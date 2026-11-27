@@ -1,0 +1,79 @@
+"use client";
+
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import Lenis from "lenis";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { dictionaries, type Dict, type Locale } from "@/lib/content";
+
+type SiteCtx = {
+  locale: Locale;
+  t: Dict;
+  rtl: boolean;
+  ready: boolean;
+  setReady: (v: boolean) => void;
+  scrollTo: (target: number | string, opts?: { immediate?: boolean }) => void;
+};
+
+const Ctx = createContext<SiteCtx | null>(null);
+
+export function SiteProvider({ locale, children }: { locale: Locale; children: React.ReactNode }) {
+  const lenisRef = useRef<Lenis | null>(null);
+  const [ready, setReady] = useState(false);
+
+  // Smooth scrolling, driven by GSAP's ticker so Lenis and ScrollTrigger stay in lockstep.
+  useEffect(() => {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9 });
+    lenisRef.current = lenis;
+    lenis.on("scroll", ScrollTrigger.update);
+    const tick = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+    lenis.stop();
+
+    return () => {
+      gsap.ticker.remove(tick);
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  // Scroll is locked until the preloader hands over to the hero.
+  useEffect(() => {
+    const html = document.documentElement;
+    if (ready) {
+      html.classList.remove("is-loading");
+      lenisRef.current?.start();
+      document.fonts?.ready.then(() => ScrollTrigger.refresh());
+    } else {
+      html.classList.add("is-loading");
+      lenisRef.current?.stop();
+    }
+  }, [ready]);
+
+  const scrollTo = useCallback((target: number | string, opts?: { immediate?: boolean }) => {
+    const lenis = lenisRef.current;
+    if (lenis) {
+      lenis.scrollTo(target, { duration: opts?.immediate ? 0 : 1.6, immediate: opts?.immediate, force: true });
+      return;
+    }
+    if (typeof target === "number") window.scrollTo({ top: target, behavior: "smooth" });
+    else document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
+  }, []);
+
+  const value = useMemo<SiteCtx>(
+    () => ({ locale, t: dictionaries[locale], rtl: locale === "ar", ready, setReady, scrollTo }),
+    [locale, ready, scrollTo],
+  );
+
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+export function useSite() {
+  const v = useContext(Ctx);
+  if (!v) throw new Error("useSite must be used inside SiteProvider");
+  return v;
+}
