@@ -7,7 +7,6 @@ import { SiteProvider, useSite } from "./SiteContext";
 import Preloader from "./Preloader";
 import Header from "./Header";
 import Hero from "./Hero";
-import Showcase from "./Showcase";
 import Services from "./Services";
 import IrisBridge from "./IrisBridge";
 import Why from "./Why";
@@ -53,18 +52,17 @@ function Page() {
   return (
     <main ref={root}>
       <Hero />
-      <Showcase />
       <Services />
       <IrisBridge from="mint" to="paper" index="02" title={t.why.eyebrow} origin={rtl ? "30% 58%" : "70% 58%"} />
       <Why />
       <IrisBridge
         from="paper"
-        to="paper"
+        to="red"
         accent="red"
         index="03"
         title={t.heart.eyebrow}
         origin="50% 62%"
-        image={{ src: "/images/heart-hand.webp", width: 616, height: 1036 }}
+        image={{ src: "/images/building.webp", width: 500, height: 681 }}
       />
       <Heart />
       <Stats />

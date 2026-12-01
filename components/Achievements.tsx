@@ -61,7 +61,7 @@ export default function Achievements() {
           <Eyebrow index="05">{a.eyebrow}</Eyebrow>
           <Lines lines={a.lines} className="h2" />
         </div>
-        <a href="#" className="pill pill--ghost" data-reveal="">
+        <a href="#" className="pill" data-reveal="">
           {a.all} <Arrow />
         </a>
       </header>

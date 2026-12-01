@@ -113,7 +113,7 @@ export default function Services() {
         </div>
 
         {/* View the service currently on screen (replaces "All departments") */}
-        <a href="#" className="svc__all pill" aria-label={`${s.cta}: ${s.items[active].name}`}>
+        <a href="#" className="svc__all pill pill--onphoto" aria-label={`${s.cta}: ${s.items[active].name}`}>
           {s.cta} <Arrow />
         </a>
       </div>

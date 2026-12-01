@@ -5,7 +5,6 @@ import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 import { useSite } from "./SiteContext";
 import { Arrow, Eyebrow, Lines, LogoMark } from "./ui";
 import { Fi } from "./icons";
-import Stethoscope from "./Stethoscope";
 
 function MessageForm() {
   const { t } = useSite();
@@ -43,11 +42,11 @@ function MessageForm() {
             <span>{f.phone}</span>
             <input name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder={f.phonePh} dir="ltr" />
           </label>
-          <label className="cform__field cform__field--wide">
+          <label className="cform__field">
             <span>{f.email}</span>
             <input name="email" type="email" autoComplete="email" placeholder={f.emailPh} dir="ltr" required />
           </label>
-          <label className="cform__field cform__field--wide">
+          <label className="cform__field">
             <span>{f.topic}</span>
             <select name="topic" defaultValue={f.topics[0]}>
               {f.topics.map((o) => (
@@ -57,9 +56,9 @@ function MessageForm() {
           </label>
           <label className="cform__field cform__field--wide">
             <span>{f.message}</span>
-            <textarea name="message" rows={4} placeholder={f.messagePh} required />
+            <textarea name="message" rows={3} placeholder={f.messagePh} required />
           </label>
-          <button className="cform__send" type="submit">
+          <button className="cform__send btn-glass btn-glass--primary" type="submit">
             {f.send}
             <Fi name="paper-plane" size={16} />
           </button>
@@ -79,13 +78,6 @@ export default function Contact() {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
-        // The stethoscope draws itself in: ink and core strokes together, then the solid parts.
-        const art = root.current!.querySelector(".contact__art")!;
-        gsap
-          .timeline({ scrollTrigger: { trigger: art, start: "top 85%", once: true } })
-          .fromTo(art.querySelectorAll(".steth__ink, .steth__core"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 2.2, ease: "power2.inOut", stagger: 0.04 })
-          .fromTo(art.querySelectorAll(".steth__part"), { autoAlpha: 0, scale: 0.6, transformOrigin: "50% 50%" }, { autoAlpha: 1, scale: 1, duration: 0.8, ease: "back.out(1.6)", stagger: 0.12 }, 0.9);
-
         gsap.from(".contact__channel", {
           y: 24,
           autoAlpha: 0,
@@ -113,10 +105,10 @@ export default function Contact() {
   );
 
   const channels = [
-    { icon: "ambulance", label: `${c.emergency} · ${c.emergencyNote}`, value: c.emergencyNum, href: `tel:${c.emergencyNum}`, urgent: true },
-    { icon: "phone-call", label: c.appointments, value: c.phone, href: `tel:${c.phone.replace(/\s/g, "")}`, ltr: true },
-    { icon: "envelope", label: c.emailLabel, value: c.email, href: `mailto:${c.email}`, ltr: true },
-    { icon: "marker", label: c.visit, value: c.address, href: "#", extra: c.directions },
+    { id: "emergency", label: `${c.emergency} · ${c.emergencyNote}`, value: c.emergencyNum, href: `tel:${c.emergencyNum}`, urgent: true },
+    { id: "phone", label: c.appointments, value: c.phone, href: `tel:${c.phone.replace(/\s/g, "")}`, ltr: true },
+    { id: "email", label: c.emailLabel, value: c.email, href: `mailto:${c.email}`, ltr: true },
+    { id: "visit", label: c.visit, value: c.address, href: "#", extra: c.directions },
   ];
 
   return (
@@ -129,10 +121,7 @@ export default function Contact() {
 
           <ul className="contact__channels">
             {channels.map((ch) => (
-              <li key={ch.icon} className="contact__channel" data-urgent={ch.urgent || undefined}>
-                <span className="contact__ico">
-                  <Fi name={ch.icon} size={18} />
-                </span>
+              <li key={ch.id} className="contact__channel" data-urgent={ch.urgent || undefined}>
                 <span className="contact__ch-body">
                   <span className="contact__ch-label">{ch.label}</span>
                   <a href={ch.href} className="contact__ch-value" dir={ch.ltr ? "ltr" : undefined}>
@@ -147,10 +136,6 @@ export default function Contact() {
               </li>
             ))}
           </ul>
-
-          <div className="contact__art">
-            <Stethoscope className="steth" />
-          </div>
         </div>
 
         <MessageForm />

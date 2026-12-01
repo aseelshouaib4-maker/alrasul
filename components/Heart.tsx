@@ -74,7 +74,7 @@ export default function Heart() {
   );
 
   return (
-    <section className="heart tone-paper" id="heart" ref={root}>
+    <section className="heart tone-heart" id="heart" ref={root}>
       <div className="heart__stage">
         <div className="heart__glow" aria-hidden />
         <div className="heart__top">
@@ -108,7 +108,7 @@ export default function Heart() {
               </li>
             ))}
           </ul>
-          <a href="#" className="pill pill--glow heart__cta">
+          <a href="#" className="pill heart__cta">
             {h.cta} <Arrow />
           </a>
         </div>

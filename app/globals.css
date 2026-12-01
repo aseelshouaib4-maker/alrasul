@@ -169,11 +169,13 @@ main > * + * {
   background: var(--mint);
   color: var(--ink);
 }
-.tone-red {
-  background: var(--red-deep);
-  color: #fff;
-  --line: rgba(255, 255, 255, 0.16);
-  --muted: rgba(255, 255, 255, 0.72);
+/* Heart Center red. White for large type (4.2:1), black for small text (5:1). */
+.tone-red,
+.tone-heart {
+  background: var(--red);
+  color: #000;
+  --line: rgba(0, 0, 0, 0.18);
+  --muted: #000;
 }
 .tone-deep {
   background: var(--deep);
@@ -245,6 +247,26 @@ main > * + * {
   background: var(--green);
 }
 
+/* Glass buttons. Secondary: frosted white. Primary: tinted turquoise glass
+   (white text stays above 4.5:1). A soft sheen sits on the top edge. */
+.pill,
+.btn-glass {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+}
+.pill::before,
+.btn-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 45%);
+  pointer-events: none;
+}
 .pill {
   display: inline-flex;
   align-items: center;
@@ -252,30 +274,42 @@ main > * + * {
   height: 52px;
   padding: 0 24px;
   border-radius: 999px;
-  background: var(--ink);
-  color: var(--paper);
-  border: 1px solid transparent;
-  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(232, 246, 241, 0.62) 100%);
+  color: var(--ink);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(16, 41, 42, 0.05), 0 0 0 1px rgba(16, 41, 42, 0.06),
+    0 12px 28px -16px rgba(16, 41, 42, 0.4);
+  font-weight: 600;
   white-space: nowrap;
   width: fit-content;
-  transition: background 0.4s, color 0.4s, border-color 0.4s;
+  transition: background 0.4s, box-shadow 0.4s;
 }
-.pill--ghost {
-  background: transparent;
-  color: inherit;
-  border-color: currentColor;
+.pill:hover {
+  background: linear-gradient(135deg, #fff 0%, rgba(232, 246, 241, 0.9) 100%);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(16, 41, 42, 0.05), 0 0 0 1px rgba(16, 41, 42, 0.08),
+    0 18px 34px -16px rgba(16, 41, 42, 0.45);
 }
-.pill--ghost:hover {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
+/* over photos: thinner fill so the image shows through the frost */
+.pill--onphoto {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.56) 100%);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
 }
-.pill--glow {
-  background: var(--glow);
-  color: var(--deep);
+.btn-glass--primary {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: linear-gradient(180deg, rgba(17, 117, 118, 0.95) 0%, rgba(10, 90, 91, 0.96) 100%);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -10px 18px -10px rgba(4, 45, 46, 0.45),
+    0 14px 30px -16px rgba(10, 90, 91, 0.75);
+  transition: background 0.35s, box-shadow 0.35s;
 }
-.pill--glow:hover {
-  background: var(--paper);
+.btn-glass--primary::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 38%);
+}
+.btn-glass--primary:hover {
+  background: linear-gradient(180deg, rgba(14, 104, 105, 0.97) 0%, rgba(8, 78, 79, 0.98) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -10px 18px -10px rgba(4, 45, 46, 0.5),
+    0 18px 36px -16px rgba(10, 90, 91, 0.85);
 }
 
 .link {
@@ -465,7 +499,8 @@ a:hover > .arrow {
 .nav__bar::before,
 .nav__drop ul,
 .nav__panel,
-.bookw {
+.bookw,
+.pop {
   background: var(--glass-tint), var(--glass-fill);
   border: 1px solid var(--glass-border);
   /* literal value: the CSS compiler drops backdrop-filter when it is a var() */
@@ -843,77 +878,75 @@ a:hover > .arrow {
 }
 
 /* ==========================================================================
-   Hero — banner (text + framed photo) with a glass booking widget
+   Hero — full-bleed photo banner, copy on a frosted band, booking widget
    ========================================================================== */
 .hero {
   position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  padding: 108px var(--gutter) 72px; /* bottom room for the scroll cue */
+  background: var(--mint);
+}
+.hero__stage {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  row-gap: clamp(14px, 3vh, 32px);
+  padding: clamp(96px, 14vh, 124px) var(--gutter) clamp(16px, 3vh, 30px);
   overflow: hidden;
-  background: var(--paper);
 }
-/* Full-bleed photo: hidden until the zoom-through on scroll hands over to it. */
+.hero__media,
+.hero__media-in {
+  position: absolute;
+  inset: 0;
+}
 .hero__media {
-  position: absolute;
-  inset: 0;
   z-index: 0;
-  opacity: 0;
-  visibility: hidden;
-}
-.hero__media-in,
-.hero__zoom {
-  position: absolute;
-  inset: 0;
+  overflow: hidden;
 }
 .hero__img {
   object-fit: cover;
-  object-position: 100% 42%;
+  object-position: 68% 38%;
 }
-.hero__shade {
+/* Frosted band on the reading side: blur plus a soft white wash that fades
+   out toward the building, so the copy reads without hiding the photo. */
+.hero__veil {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(16, 41, 42, 0) 40%, rgba(16, 41, 42, 0.35) 100%);
-  opacity: 0;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 1;
+  width: min(66%, 1000px);
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.46) 55%, rgba(255, 255, 255, 0) 100%);
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+  backdrop-filter: blur(22px) saturate(1.15);
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 50%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 50%, transparent 100%);
   pointer-events: none;
 }
-.hero__grid {
-  position: relative;
-  z-index: 2;
-  flex: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  column-gap: clamp(28px, 4vw, 72px);
-  min-height: 0;
+[dir="rtl"] .hero__veil {
+  background: linear-gradient(to left, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.46) 55%, rgba(255, 255, 255, 0) 100%);
+  -webkit-mask-image: linear-gradient(to left, #000 0%, #000 50%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 0%, #000 50%, transparent 100%);
 }
-/* The logo, on a soft mint glow */
-.hero__logo {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 0;
-}
-.hero__logo::before {
+/* a light wash under the booking widget keeps the bottom of the photo calm */
+.hero__stage::after {
   content: "";
   position: absolute;
-  inset: 0 6% 24%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(215, 239, 231, 0.95), rgba(215, 239, 231, 0));
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 1;
+  height: 34%;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
   pointer-events: none;
 }
-.hero__logo img {
+.hero__side {
   position: relative;
-  width: min(420px, 80%);
-  height: auto;
-}
-.hero__content {
+  z-index: 2;
   align-self: center;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 22px;
+  gap: clamp(14px, 2.4vh, 22px);
+  max-width: 620px;
 }
 .hero__eyebrow {
   display: inline-flex;
@@ -922,10 +955,12 @@ a:hover > .arrow {
   height: 36px;
   padding: 0 16px;
   border-radius: 999px;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 1px 0 #fff, 0 6px 16px -12px rgba(16, 41, 42, 0.35);
   font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--muted);
+  font-weight: 600;
+  color: var(--ink);
 }
 .hero__eyebrow-dot {
   width: 8px;
@@ -933,89 +968,78 @@ a:hover > .arrow {
   border-radius: 50%;
   background: var(--green);
 }
+.hero__slides {
+  display: grid;
+}
+.hero__slide {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2vh, 20px);
+}
+.hero__slide:not(:first-child) {
+  opacity: 0;
+  visibility: hidden;
+}
 .hero__title {
   display: flex;
   flex-direction: column;
-  font-size: clamp(2.6rem, min(5.2vw, 9.5vh), 5.4rem);
+  font-size: clamp(2.5rem, min(5vw, 8.6vh), 5.4rem);
   line-height: 1.02;
   letter-spacing: var(--track-tight);
   font-weight: 700;
+  color: var(--ink);
 }
 [dir="rtl"] .hero__title {
   line-height: 1.3;
 }
 .hero__accent {
-  color: var(--turquoise-large);
+  color: var(--turquoise-text);
 }
 .hero__text {
-  max-width: 44ch;
+  max-width: 40ch;
   font-size: 1.08rem;
-  line-height: 1.7;
-  color: var(--muted);
+  line-height: 1.65;
+  color: rgba(16, 41, 42, 0.82);
 }
-/* In the flow (not pinned to the bottom) so it can never collide with the copy */
+.hero__ticks {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.hero__tick {
+  display: grid;
+  align-items: center;
+  width: 36px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.hero__tick span {
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(16, 41, 42, 0.22);
+  transition: background 0.4s, height 0.4s;
+}
+.hero__tick:hover span {
+  background: rgba(16, 41, 42, 0.45);
+}
+.hero__tick[data-active="true"] span {
+  height: 4px;
+  background: var(--turquoise-text);
+}
+.hero__count {
+  margin-inline-start: 10px;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: rgba(16, 41, 42, 0.78);
+}
 .hero__book {
   position: relative;
   z-index: 3;
-  width: min(1180px, 100%);
-  margin-top: clamp(28px, 5vh, 56px);
-}
-.hero__scroll {
-  position: absolute;
-  z-index: 3;
-  bottom: 22px;
-  inset-inline-start: var(--gutter);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.78rem;
-  color: var(--muted);
-}
-.hero__scroll-line {
-  position: relative;
-  width: 36px;
-  height: 1px;
-  background: var(--line);
-  overflow: hidden;
-}
-.hero__scroll-line::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--ink);
-  animation: cue 2s var(--ease) infinite;
-}
-@keyframes cue {
-  from {
-    transform: translateX(calc(-100% * var(--dir)));
-  }
-  to {
-    transform: translateX(calc(100% * var(--dir)));
-  }
-}
-.hero__iris {
-  position: absolute;
-  inset: -3px;
-  z-index: 5;
-  display: grid;
-  align-items: center;
-  clip-path: circle(0% at 50% 50%);
-  pointer-events: none;
-}
-.hero__next {
-  display: flex;
-  align-items: baseline;
-  gap: 18px;
-  padding-inline: var(--gutter);
-  font-size: clamp(2.3rem, 5vw, 5.4rem);
-  line-height: 1;
-  letter-spacing: var(--track-tight);
-  font-weight: 500;
-}
-.hero__next span {
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
-  color: var(--muted);
+  width: 100%;
 }
 
 /* Booking widget ---------------------------------------------------------- */
@@ -1025,9 +1049,9 @@ a:hover > .arrow {
   align-items: center;
   column-gap: 22px;
   row-gap: 8px;
-  padding: 16px 16px 12px;
+  padding: 14px 14px 10px;
   border-radius: 30px;
-  --glass-fill: rgba(255, 255, 255, 0.5);
+  --glass-fill: rgba(255, 255, 255, 0.62);
 }
 .bookw__head {
   display: flex;
@@ -1043,9 +1067,10 @@ a:hover > .arrow {
   width: 46px;
   height: 46px;
   border-radius: 15px;
-  background: var(--turquoise-deep);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: linear-gradient(180deg, rgba(17, 117, 118, 0.95), rgba(10, 90, 91, 0.96));
   color: #fff;
-  box-shadow: 0 8px 20px -10px rgba(71, 190, 191, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 8px 20px -10px rgba(10, 90, 91, 0.8);
 }
 .bookw__title {
   font-size: 1.05rem;
@@ -1056,7 +1081,7 @@ a:hover > .arrow {
   margin-top: 3px;
   font-size: 0.8rem;
   line-height: 1.35;
-  color: var(--muted);
+  color: rgba(16, 41, 42, 0.72);
 }
 .bookw__row {
   display: grid;
@@ -1064,34 +1089,81 @@ a:hover > .arrow {
   gap: 8px;
 }
 .bookw__field {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: stretch;
   gap: 4px;
   min-width: 0;
-  padding: 10px 16px;
+  height: 64px;
+  padding-inline: 16px 34px;
   border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.75);
-  background: rgba(255, 255, 255, 0.6);
-  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.64));
+  box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(16, 41, 42, 0.05), 0 8px 18px -14px rgba(16, 41, 42, 0.35);
+  color: var(--ink);
+  text-align: start;
+  transition: background 0.3s, border-color 0.3s;
 }
-.bookw__field:focus-within {
-  background: rgba(255, 255, 255, 0.9);
-  border-color: var(--turquoise);
-  box-shadow: 0 0 0 3px rgba(71, 190, 191, 0.18);
+.bookw__field--input {
+  padding-inline-end: 16px;
+  cursor: text;
+}
+.bookw__field:hover {
+  background: rgba(255, 255, 255, 0.94);
+}
+/* Open or typing: the field simply turns solid white. No glow ring. */
+.bookw__trigger[aria-expanded="true"],
+.bookw__field--input:focus-within {
+  background: #fff;
+  border-color: rgba(16, 41, 42, 0.16);
+}
+.bookw__trigger:focus {
+  outline: none;
+}
+.bookw__trigger:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.bookw__trigger[aria-invalid="true"] {
+  border-color: var(--red-text);
 }
 .bookw__label {
   display: flex;
   align-items: center;
   gap: 6px;
   font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--muted);
+  font-weight: 600;
+  color: rgba(16, 41, 42, 0.72);
 }
 .bookw__label .fi {
-  color: var(--turquoise);
+  color: var(--turquoise-text);
 }
-.bookw__field select,
+.bookw__value {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.bookw__value[data-empty] {
+  color: rgba(16, 41, 42, 0.62);
+  font-weight: 400;
+}
+.bookw__chev {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 14px;
+  margin-top: -8px;
+  color: rgba(16, 41, 42, 0.55);
+  transition: transform 0.35s var(--ease);
+}
+.bookw__trigger[aria-expanded="true"] .bookw__chev {
+  transform: rotate(180deg);
+}
 .bookw__field input {
   width: 100%;
   min-width: 0;
@@ -1106,11 +1178,14 @@ a:hover > .arrow {
   -webkit-appearance: none;
   text-overflow: ellipsis;
 }
+.bookw__field input:focus-visible {
+  outline: none;
+}
 [dir="rtl"] .bookw__field input[type="tel"] {
   text-align: right;
 }
 .bookw__field input::placeholder {
-  color: rgba(16, 41, 42, 0.4);
+  color: rgba(16, 41, 42, 0.62);
   font-weight: 400;
 }
 .bookw__submit {
@@ -1119,32 +1194,24 @@ a:hover > .arrow {
   justify-content: center;
   gap: 10px;
   min-width: 120px;
+  height: 64px;
   padding: 0 26px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: 18px;
-  background: var(--turquoise-deep);
-  color: #fff;
   font-size: 1rem;
   font-weight: 700;
-  box-shadow: 0 10px 26px -12px rgba(71, 190, 191, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  transition: background 0.3s, box-shadow 0.3s;
-}
-.bookw__submit:hover {
-  background: var(--green-deep);
-  box-shadow: 0 10px 26px -12px rgba(112, 185, 71, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 .bookw__done {
   display: flex;
   align-items: center;
   gap: 14px;
-  min-height: 62px;
+  min-height: 64px;
   padding: 0 18px;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.8);
   font-weight: 500;
 }
 .bookw__done .fi {
-  color: var(--green);
+  color: var(--green-deep);
 }
 .bookw__done .link {
   margin-inline-start: auto;
@@ -1154,118 +1221,230 @@ a:hover > .arrow {
   grid-column: 2;
   padding-inline: 4px;
   font-size: 0.72rem;
-  color: var(--muted);
+  color: rgba(16, 41, 42, 0.72);
+}
+.bookw__note[data-error] {
+  color: var(--red-text);
+  font-weight: 600;
 }
 
-/* ==========================================================================
-   Showcase — the hospital photo revealed on scroll (after the hero)
-   ========================================================================== */
-.show {
-  --word-dim: #7f8f8f; /* 3.4:1 on white, so dim words stay legible */
-  position: relative;
-  padding: clamp(72px, 11vh, 130px) var(--gutter) clamp(96px, 15vh, 170px);
-  overflow: hidden;
-  background: linear-gradient(180deg, #fff 0%, #f2faf7 100%);
-}
-.show__stage {
-  position: relative;
-  max-width: 1180px;
-  margin: 0 auto;
-}
-.show__frame {
-  margin: 0;
-  padding: 3px; /* thin bezel */
-  border-radius: 27px;
-  background: #10292a;
-  box-shadow: 0 60px 100px -60px rgba(16, 41, 42, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  will-change: transform;
-}
-.show__screen {
-  position: relative;
-  aspect-ratio: 21 / 9;
-  border-radius: 24px;
-  overflow: hidden;
-  background: var(--mint);
-}
-.show__photo {
-  position: absolute;
-  inset: 0;
-}
-.show__img {
-  object-fit: cover;
-  object-position: 72% 45%;
+/* Mid widths: the badge alone introduces the form, so the fields get the room. */
+@media (min-width: 900px) and (max-width: 1279px) {
+  .bookw__head {
+    padding-inline-start: 0;
+  }
+  .bookw__head > div {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .bookw {
+    column-gap: 10px;
+  }
 }
 
-/* Floating glass cards */
-.show__card {
-  position: absolute;
-  z-index: 2;
+/* Popovers (department / doctor lists, calendar) --------------------------- */
+.pop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  max-height: min(380px, 62vh);
+  padding: 8px;
+  border-radius: 22px;
+  color: var(--ink);
+  font-family: var(--font);
+  --glass-fill: rgba(255, 255, 255, 0.82);
+  animation: pop-in 0.32s var(--ease);
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+.pop__search {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px 20px 14px 14px;
-  border-radius: 22px;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  -webkit-backdrop-filter: blur(22px) saturate(1.5);
-  backdrop-filter: blur(22px) saturate(1.5);
-  box-shadow: 0 24px 50px -24px rgba(16, 41, 42, 0.45);
-  will-change: transform;
+  gap: 8px;
+  flex-shrink: 0;
+  height: 44px;
+  margin-bottom: 6px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: rgba(16, 41, 42, 0.05);
+  color: rgba(16, 41, 42, 0.6);
 }
-[dir="rtl"] .show__card {
-  padding: 14px 14px 14px 20px;
-}
-.show__card--a {
-  top: -36px;
-  inset-inline-end: -22px;
-  background: rgba(16, 41, 42, 0.86);
-  border-color: rgba(255, 255, 255, 0.14);
-  color: #fff;
-}
-.show__card--b {
-  bottom: 48px;
-  inset-inline-start: -28px;
-  background: var(--glass-tint), rgba(255, 255, 255, 0.62);
+.pop__search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  font-size: 0.95rem;
   color: var(--ink);
 }
-.show__card-ico {
+.pop__search input::placeholder {
+  color: rgba(16, 41, 42, 0.6);
+}
+.pop__list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(16, 41, 42, 0.2) transparent;
+}
+.pop__opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.pop__opt[data-active] {
+  background: rgba(215, 239, 231, 0.95);
+}
+.pop__opt[aria-selected="true"] {
+  color: #0f6b6c; /* 5.2:1 on mint */
+  font-weight: 600;
+}
+.pop__opt-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.pop__hint {
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: rgba(16, 41, 42, 0.66);
+}
+.pop__tick {
+  flex-shrink: 0;
+}
+.pop__empty {
+  padding: 14px 12px;
+  font-size: 0.9rem;
+  color: rgba(16, 41, 42, 0.66);
+}
+
+.cal {
+  padding: 6px 6px 2px;
+}
+.cal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.cal__month {
+  font-size: 1rem;
+  font-weight: 700;
+}
+.cal__nav {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 13px;
-  background: var(--turquoise);
-  color: #fff;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.6));
+  box-shadow: inset 0 1px 0 #fff, 0 4px 12px -8px rgba(16, 41, 42, 0.35);
+  color: var(--ink);
+  transition: background 0.25s;
 }
-.show__card--a .show__card-ico {
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--turquoise);
+.cal__nav:hover:not(:disabled) {
+  background: #fff;
 }
-.show__card-body {
+.cal__nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+[dir="rtl"] .cal__nav .fi {
+  transform: scaleX(-1);
+}
+.cal__grid {
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
-.show__card-body strong {
-  font-size: 1rem;
-  font-weight: 700;
+.cal__row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
 }
-.show__card-body span {
-  font-size: 0.82rem;
-  opacity: 0.75;
+.cal__wd {
+  display: grid;
+  place-items: center;
+  height: 28px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(16, 41, 42, 0.66);
 }
-
-/* The line that lights up word by word */
-.show__statement {
-  max-width: 980px;
-  margin: clamp(72px, 11vh, 130px) auto 0;
-  font-size: clamp(1.6rem, 3.1vw, 2.8rem);
-  line-height: 1.3;
+.cal__day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 40px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  font-size: 0.9rem;
   font-weight: 500;
-  letter-spacing: var(--track);
+  font-variant-numeric: tabular-nums;
   color: var(--ink);
+  transition: background 0.2s;
 }
-[dir="rtl"] .show__statement {
-  line-height: 1.55;
+.cal__day[data-out] {
+  color: rgba(16, 41, 42, 0.5);
+}
+.cal__day:hover:not(:disabled) {
+  background: rgba(215, 239, 231, 0.95);
+}
+.cal__day:disabled {
+  color: rgba(16, 41, 42, 0.25);
+  cursor: default;
+}
+.cal__day:focus {
+  outline: none;
+}
+.cal__day:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.cal__day[data-today]::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--turquoise-text);
+}
+.cal__day[data-selected] {
+  background: linear-gradient(180deg, rgba(17, 117, 118, 0.95), rgba(10, 90, 91, 0.96));
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.cal__day[data-selected]::after {
+  background: #fff;
 }
 
 /* ==========================================================================
@@ -1419,8 +1598,6 @@ a:hover > .arrow {
   z-index: 3;
   bottom: 64px;
   inset-inline-end: calc(var(--gutter) + 48px);
-  background: var(--paper);
-  border-color: var(--paper);
 }
 .svc__cards {
   display: none;
@@ -1501,14 +1678,7 @@ a:hover > .arrow {
   }
 }
 .iris__reveal.tone-red {
-  background: radial-gradient(60% 70% at 50% 55%, var(--red-mid) 0%, var(--red-deep) 70%);
-}
-.iris__reveal.tone-red .iris__title {
-  color: #fff;
-  text-shadow: 0 6px 40px rgba(43, 7, 11, 0.65);
-}
-.iris__reveal.tone-red .iris__idx {
-  color: var(--red-soft);
+  background: var(--red);
 }
 .iris__media {
   /* centred without transforms: GSAP owns this element's transform */
@@ -1525,7 +1695,7 @@ a:hover > .arrow {
   position: absolute;
   inset: -30%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(230, 57, 70, 0.16) 0%, rgba(230, 57, 70, 0) 62%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 62%);
   animation: beat 1.25s infinite;
 }
 .iris__media-in {
@@ -1538,7 +1708,7 @@ a:hover > .arrow {
   /* the photo is cut at the wrist; fade it out instead of showing a hard edge */
   -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
   mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
-  filter: drop-shadow(0 30px 40px rgba(16, 41, 42, 0.18));
+  filter: drop-shadow(0 30px 40px rgba(60, 6, 12, 0.3));
 }
 /* Accent bridges (white onto white): the iris edge is drawn as a ring. */
 .iris__ring {
@@ -1570,8 +1740,12 @@ a:hover > .arrow {
   background: var(--turquoise);
   color: var(--turquoise);
 }
-.iris--red.iris--media .iris__reveal .iris__title {
-  text-shadow: 0 4px 30px rgba(255, 255, 255, 0.9);
+.iris--red .iris__reveal.tone-red .iris__title {
+  color: #fff;
+  text-shadow: 0 6px 30px rgba(90, 10, 20, 0.35);
+}
+.iris--red .iris__reveal.tone-red .iris__idx {
+  color: #000;
 }
 .iris--media .iris__reveal .iris__copy {
   position: relative;
@@ -1679,7 +1853,7 @@ a:hover > .arrow {
   aspect-ratio: 1;
   border-radius: 50%;
   translate: -50% -50%;
-  background: radial-gradient(circle, rgba(230, 57, 70, 0.08), transparent 60%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.16), transparent 60%);
   animation: beat 1.25s infinite;
   pointer-events: none;
 }
@@ -1714,7 +1888,7 @@ a:hover > .arrow {
 }
 .heart__text {
   max-width: 38ch;
-  color: var(--muted);
+  color: #000;
 }
 .heart__ecg {
   position: relative;
@@ -1735,20 +1909,20 @@ a:hover > .arrow {
 }
 .heart__ghost {
   fill: none;
-  stroke: rgba(230, 57, 70, 0.14);
+  stroke: rgba(255, 255, 255, 0.28);
   stroke-width: 2;
 }
 .heart__trace {
   fill: none;
-  stroke: var(--red);
+  stroke: #fff;
   stroke-width: 3;
   stroke-linejoin: round;
   stroke-linecap: round;
-  filter: drop-shadow(0 4px 10px rgba(230, 57, 70, 0.35));
+  filter: drop-shadow(0 4px 10px rgba(90, 10, 20, 0.3));
 }
 .heart__dot {
-  fill: var(--red);
-  filter: drop-shadow(0 0 10px rgba(230, 57, 70, 0.6));
+  fill: #fff;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
 }
 .heart__bottom {
   position: relative;
@@ -1769,7 +1943,7 @@ a:hover > .arrow {
   line-height: 0.85;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: var(--red);
+  color: #fff;
 }
 .heart__facts {
   list-style: none;
@@ -1784,25 +1958,20 @@ a:hover > .arrow {
 .heart__fact span {
   font-size: 0.75rem;
   margin-top: 0.3em;
-  color: var(--red-soft);
 }
 .heart .eyebrow__dot {
-  background: var(--red);
+  background: #fff;
 }
+.heart .eyebrow,
 .heart .eyebrow__idx,
 .heart__fact span {
-  color: var(--red-text);
+  color: #000;
 }
-.heart .h2 .mask:last-child .mask__in {
-  color: var(--red);
-}
-.heart .heart__cta {
-  background: var(--red-text);
+.heart .h2 .mask:first-child .mask__in {
   color: #fff;
 }
-.heart .heart__cta:hover {
-  background: #fff;
-  color: var(--red-text);
+.heart .h2 .mask:last-child .mask__in {
+  color: #000;
 }
 
 /* ==========================================================================
@@ -2263,8 +2432,11 @@ a:hover > .arrow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   align-items: start;
-  gap: clamp(40px, 6vw, 110px);
-  padding: clamp(110px, 16vh, 170px) var(--gutter) clamp(80px, 12vh, 140px);
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  gap: clamp(32px, 5vw, 96px);
+  padding: clamp(92px, 13vh, 124px) var(--gutter) clamp(24px, 5vh, 56px);
   overflow: hidden;
   /* soft blue light behind the form so the glass has something to frost */
   background: radial-gradient(38% 46% at 80% 30%, rgba(71, 190, 191, 0.16) 0%, rgba(71, 190, 191, 0) 70%),
@@ -2280,7 +2452,7 @@ a:hover > .arrow {
 .contact__left {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: clamp(10px, 2vh, 18px);
 }
 .contact__title {
   margin-top: 4px;
@@ -2293,111 +2465,50 @@ a:hover > .arrow {
 }
 .contact__channels {
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 28px;
+  margin-top: clamp(4px, 2vh, 22px);
 }
 .contact__channel {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-}
-.contact__ico {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  border: 1px solid rgba(16, 41, 42, 0.1);
-  background: #fff;
-  color: var(--blue);
-  box-shadow: 0 6px 16px -10px rgba(16, 41, 42, 0.25);
-}
-.contact__channel[data-urgent] .contact__ico {
-  background: var(--blue);
-  border-color: var(--blue);
-  color: #fff;
+  padding: clamp(12px, 2.4vh, 22px) 0;
+  border-top: 1px solid rgba(16, 41, 42, 0.12);
 }
 .contact__ch-body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2px;
+  gap: 4px;
 }
 .contact__ch-label {
-  font-size: 0.76rem;
-  color: rgba(16, 41, 42, 0.55);
+  font-size: 0.78rem;
+  color: rgba(16, 41, 42, 0.68);
 }
 .contact__ch-value {
-  font-size: 1.08rem;
-  font-weight: 500;
+  font-size: 1.1rem;
+  font-weight: 600;
   transition: color 0.3s;
 }
 .contact__ch-value:hover {
   color: var(--blue);
 }
 .contact__channel[data-urgent] .contact__ch-value {
-  font-size: 1.5rem;
+  font-size: 1.7rem;
+  line-height: 1.1;
   font-weight: 700;
   color: var(--blue);
 }
 .contact__ch-extra {
-  margin-top: 6px;
+  margin-top: 4px;
   font-size: 0.85rem;
-}
-.contact__art {
-  width: min(460px, 100%);
-  margin-top: 10px;
-}
-.steth {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-.steth__ink,
-.steth__core {
-  fill: none;
-  stroke-dasharray: 1;
-}
-.steth__ink {
-  stroke: var(--black);
-}
-.steth__core {
-  stroke: #fff;
-}
-.steth__solid {
-  fill: #fff;
-  stroke: var(--black);
-  stroke-width: 2.4;
-}
-.steth__ring {
-  fill: none;
-  stroke: var(--blue);
-  stroke-width: 1.6;
-}
-.steth__ring--soft {
-  stroke: rgba(71, 190, 191, 0.35);
-  stroke-width: 1.2;
-}
-.steth__shine {
-  fill: none;
-  stroke: rgba(16, 41, 42, 0.35);
-  stroke-width: 1.4;
-  stroke-linecap: round;
-}
-[dir="rtl"] .steth {
-  transform: scaleX(-1);
 }
 
 /* Glass message form */
 .cform {
   display: flex;
   flex-direction: column;
-  gap: 22px;
-  padding: clamp(26px, 3vw, 42px);
+  gap: clamp(12px, 2vh, 18px);
+  padding: clamp(20px, 3.4vh, 34px) clamp(22px, 2.6vw, 36px);
   border-radius: 30px;
   border: 1px solid rgba(255, 255, 255, 0.7);
   background: linear-gradient(140deg, rgba(255, 255, 255, 0.8), rgba(215, 239, 231, 0.45));
@@ -2427,12 +2538,12 @@ a:hover > .arrow {
 .cform__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: clamp(10px, 1.8vh, 16px) 14px;
 }
 .cform__field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
 }
 .cform__field--wide {
@@ -2453,8 +2564,8 @@ a:hover > .arrow {
 .cform__field textarea {
   width: 100%;
   min-width: 0;
-  padding: 14px 18px;
-  border-radius: 16px;
+  padding: clamp(10px, 1.6vh, 13px) 16px;
+  border-radius: 14px;
   border: 1px solid rgba(16, 41, 42, 0.1);
   background: rgba(255, 255, 255, 0.75);
   font-size: 0.98rem;
@@ -2466,7 +2577,7 @@ a:hover > .arrow {
 }
 .cform__field textarea {
   resize: vertical;
-  min-height: 120px;
+  min-height: clamp(72px, 12vh, 110px);
   line-height: 1.5;
 }
 .cform__field select {
@@ -2489,9 +2600,8 @@ a:hover > .arrow {
 .cform__field input:focus,
 .cform__field select:focus,
 .cform__field textarea:focus {
-  border-color: var(--blue);
+  border-color: rgba(16, 41, 42, 0.3);
   background: #fff;
-  box-shadow: 0 0 0 4px rgba(71, 190, 191, 0.12);
 }
 .cform__send {
   grid-column: 1 / -1;
@@ -2499,17 +2609,10 @@ a:hover > .arrow {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  height: 56px;
-  border: 0;
+  height: clamp(48px, 7vh, 54px);
   border-radius: 16px;
-  background: var(--black);
-  color: #fff;
   font-size: 1rem;
   font-weight: 600;
-  transition: background 0.3s;
-}
-.cform__send:hover {
-  background: var(--blue);
 }
 [dir="rtl"] .cform__send .fi {
   transform: scaleX(-1);
@@ -2645,6 +2748,18 @@ a:hover > .arrow {
     margin-bottom: 8px;
   }
 
+  /* Hero messages: switched with the markers instead of the scroll */
+  .hero__slide {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s var(--ease), visibility 0s 0.6s;
+  }
+  .hero__slide[data-active="true"] {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.6s var(--ease), visibility 0s;
+  }
+
   /* Story banner: tap-through instead of a pinned scroll */
   .story__slide,
   .story__text,
@@ -2716,59 +2831,26 @@ a:hover > .arrow {
     grid-column: 1 / -1;
   }
 
-  .hero {
-    padding: 92px var(--gutter) 40px;
+  .hero__stage {
+    height: auto;
+    min-height: 100svh;
+    grid-template-rows: auto auto;
+    align-content: space-between;
+    padding: 96px var(--gutter) 16px;
   }
-  .hero__media,
-  .hero__scroll,
-  .hero__iris {
-    display: none;
+  .hero__veil,
+  [dir="rtl"] .hero__veil {
+    width: auto;
+    inset-inline-end: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.45) 55%, rgba(255, 255, 255, 0.2) 100%);
+    -webkit-mask-image: none;
+    mask-image: none;
   }
-  .hero__grid {
-    grid-template-columns: 1fr;
-    row-gap: 26px;
-  }
-  .hero__logo {
-    order: -1;
-    padding: 8px 0 0;
-  }
-  .hero__logo img {
-    width: min(58vw, 260px);
-  }
-  .show__screen {
-    aspect-ratio: 4 / 3;
-  }
-  .show__card {
-    padding: 10px 14px 10px 10px;
-    border-radius: 18px;
-  }
-  .show__card-ico {
-    width: 34px;
-    height: 34px;
-  }
-  .show__card--a {
-    top: -26px;
-    inset-inline-end: 8px;
-  }
-  .show__card--b {
-    bottom: -26px;
-    inset-inline-start: 8px;
-  }
-  .show__statement {
-    font-size: 1.45rem;
-  }
-  .hero__content {
-    padding-bottom: 0;
-    gap: 16px;
+  .hero__side {
+    align-self: start;
   }
   .hero__title {
-    font-size: 11vw;
-  }
-  .hero__book {
-    position: relative;
-    inset: auto;
-    width: auto;
-    margin-top: 26px;
+    font-size: 10.5vw;
   }
   .bookw {
     grid-template-columns: 1fr;
@@ -2790,6 +2872,9 @@ a:hover > .arrow {
   }
   .bookw__note {
     grid-column: 1;
+  }
+  .bookw__submit {
+    height: 56px;
   }
 
   .iris__title {
@@ -2911,8 +2996,8 @@ a:hover > .arrow {
     grid-template-columns: 1fr;
     padding: 96px var(--gutter) 72px;
   }
-  .contact__art {
-    width: min(320px, 80%);
+  .contact__channels {
+    grid-template-columns: 1fr;
   }
   .cform__grid {
     grid-template-columns: 1fr;
