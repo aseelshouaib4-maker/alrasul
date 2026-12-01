@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Noto_Kufi_Arabic } from "next/font/google";
 import { dictionaries, isLocale } from "@/lib/content";
-import "@flaticon/flaticon-uicons/css/bold/rounded.css";
 import "../globals.css";
 
-// Typeface: Frutiger LT Arabic only (brand rule), for Arabic and English.
-// It is declared with @font-face in globals.css and loaded from /public/fonts.
+// Brand typeface: Frutiger LT Arabic (licensed, not in the repo yet).
+// Until its web fonts are added to public/fonts (see globals.css), Noto Kufi
+// Arabic stands in for both scripts. It is downloaded at build time and served
+// from this site, so nothing is requested from Google at runtime.
+const kufi = Noto_Kufi_Arabic({
+  subsets: ["arabic", "latin"],
+  weight: ["300", "400", "500"],
+  variable: "--font-kufi",
+  display: "swap",
+});
 
 export const dynamicParams = false;
 
@@ -30,7 +38,7 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return (
-    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className="is-loading">
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${kufi.variable} is-loading`}>
       <body>{children}</body>
     </html>
   );

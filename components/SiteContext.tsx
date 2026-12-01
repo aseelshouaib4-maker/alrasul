@@ -11,7 +11,7 @@ type SiteCtx = {
   rtl: boolean;
   ready: boolean;
   setReady: (v: boolean) => void;
-  scrollTo: (target: number | string, opts?: { immediate?: boolean }) => void;
+  scrollTo: (target: number | string, opts?: { immediate?: boolean; duration?: number; onComplete?: () => void }) => void;
 };
 
 const Ctx = createContext<SiteCtx | null>(null);
@@ -54,15 +54,27 @@ export function SiteProvider({ locale, children }: { locale: Locale; children: R
     }
   }, [ready]);
 
-  const scrollTo = useCallback((target: number | string, opts?: { immediate?: boolean }) => {
-    const lenis = lenisRef.current;
-    if (lenis) {
-      lenis.scrollTo(target, { duration: opts?.immediate ? 0 : 1.6, immediate: opts?.immediate, force: true });
-      return;
-    }
-    if (typeof target === "number") window.scrollTo({ top: target, behavior: "smooth" });
-    else document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
-  }, []);
+  const scrollTo = useCallback(
+    (target: number | string, opts?: { immediate?: boolean; duration?: number; onComplete?: () => void }) => {
+      const lenis = lenisRef.current;
+      if (lenis) {
+        // Lenis skips the first native scroll event after one of its own glides, so a
+        // jump made outside it (keyboard, scrollbar, anchor) can leave it out of date.
+        if (lenis.isScrolling !== "smooth") lenis.animatedScroll = lenis.targetScroll = lenis.actualScroll;
+        lenis.scrollTo(target, {
+          duration: opts?.immediate ? 0 : (opts?.duration ?? 1.6),
+          immediate: opts?.immediate,
+          force: true,
+          onComplete: opts?.onComplete,
+        });
+        return;
+      }
+      if (typeof target === "number") window.scrollTo({ top: target, behavior: "smooth" });
+      else document.querySelector(target)?.scrollIntoView({ behavior: "smooth" });
+      opts?.onComplete?.();
+    },
+    [],
+  );
 
   const value = useMemo<SiteCtx>(
     () => ({ locale, t: dictionaries[locale], rtl: locale === "ar", ready, setReady, scrollTo }),

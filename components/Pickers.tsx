@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Fi } from "./icons";
+import { Icon, type IconName } from "./icons";
 
 /* --------------------------------------------------------------------------
    Shared popover: rendered into <body> so no section's overflow can clip it,
@@ -105,7 +105,7 @@ export function ListPicker({
 }: {
   name: string;
   label: string;
-  icon: string;
+  icon: IconName;
   placeholder: string;
   value: string;
   options: Option[];
@@ -178,7 +178,7 @@ export function ListPicker({
       <button
         ref={anchor}
         type="button"
-        className="bookw__field bookw__trigger"
+        className="bw__field bw__trigger"
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-invalid={invalid || undefined}
@@ -191,20 +191,20 @@ export function ListPicker({
           }
         }}
       >
-        <span className="bookw__label" id={`${uid}-l`}>
-          <Fi name={icon} size={14} />
+        <span className="bw__label" id={`${uid}-l`}>
+          <Icon name={icon} size={16} />
           {label}
         </span>
-        <span className="bookw__value" id={`${uid}-v`} data-empty={!current || undefined} title={current?.label}>
+        <span className="bw__value" id={`${uid}-v`} data-empty={!current || undefined} title={current?.label}>
           {current ? current.label : placeholder}
         </span>
-        <Fi name="angle-small-down" size={16} className="bookw__chev" />
+        <Icon name="chevron-down" size={16} stroke={1} className="bw__chev" />
       </button>
       <input type="hidden" name={name} value={value} />
 
       <Popover open={open} panel={panel} min={300} label={label} onKeyDown={onKey}>
         <div className="pop__search">
-          <Fi name="search" size={14} />
+          <Icon name="search" size={16} />
           <input
             ref={search}
             type="text"
@@ -239,7 +239,7 @@ export function ListPicker({
                 <span>{o.label}</span>
                 {o.hint && <span className="pop__hint">{o.hint}</span>}
               </span>
-              {o.value === value && <Fi name="check" size={13} className="pop__tick" />}
+              {o.value === value && <Icon name="check" size={16} className="pop__tick" />}
             </li>
           ))}
           {!shown.length && <li className="pop__empty">{emptyText}</li>}
@@ -372,21 +372,21 @@ export function DatePicker({
       <button
         ref={anchor}
         type="button"
-        className="bookw__field bookw__trigger"
+        className="bw__field bw__trigger"
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-invalid={invalid || undefined}
         aria-labelledby={`${uid}-l ${uid}-v`}
         onClick={() => (open ? close(false) : setOpen(true))}
       >
-        <span className="bookw__label" id={`${uid}-l`}>
-          <Fi name="calendar" size={14} />
+        <span className="bw__label" id={`${uid}-l`}>
+          <Icon name="calendar" size={16} />
           {label}
         </span>
-        <span className="bookw__value" id={`${uid}-v`} data-empty={!value || undefined}>
+        <span className="bw__value" id={`${uid}-v`} data-empty={!value || undefined}>
           {value ? fmt.format(fromIso(value)) : placeholder}
         </span>
-        <Fi name="angle-small-down" size={16} className="bookw__chev" />
+        <Icon name="chevron-down" size={16} stroke={1} className="bw__chev" />
       </button>
       <input type="hidden" name={name} value={value} />
 
@@ -395,13 +395,13 @@ export function DatePicker({
           <div className="cal">
             <div className="cal__head">
               <button type="button" className="cal__nav" aria-label={prevLabel} disabled={!canPrev} onClick={() => move(addMonths(focus, -1))}>
-                <Fi name="angle-small-left" size={18} />
+                <Icon name="chevron-left" size={18} stroke={1} />
               </button>
               <p className="cal__month" aria-live="polite">
                 {monthFmt.format(focus)}
               </p>
               <button type="button" className="cal__nav" aria-label={nextLabel} disabled={!canNext} onClick={() => move(addMonths(focus, 1))}>
-                <Fi name="angle-small-right" size={18} />
+                <Icon name="chevron-right" size={18} stroke={1} />
               </button>
             </div>
             <div className="cal__grid" role="grid" aria-label={monthFmt.format(focus)} ref={grid} onKeyDown={onGridKey}>

@@ -2,52 +2,60 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP, ScrollTrigger } from "@/lib/gsap";
+import { BIC_URL } from "@/lib/content";
 import { useSite } from "./SiteContext";
-import { Arrow } from "./ui";
-import { Burger, Chevron, Close } from "./icons";
+import { Cta, LogoMark } from "./ui";
+import { Icon } from "./icons";
 
 export default function Header() {
   const { t, locale, scrollTo, ready } = useSite();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [panel, setPanel] = useState<"search" | "lang" | null>(null);
   const [active, setActive] = useState(0);
   const hdr = useRef<HTMLElement>(null);
-  const bar = useRef<HTMLDivElement>(null);
   const menu = useRef<HTMLDivElement>(null);
-  const burger = useRef<HTMLButtonElement>(null);
+  const searchInput = useRef<HTMLInputElement>(null);
   const menuTl = useRef<gsap.core.Timeline | null>(null);
-  const holdRef = useRef(false); // keep the bar visible while the menu is open
-  holdRef.current = menuOpen;
+  // While the menu or a panel is open the bar stays put and stays solid.
+  const open = menuOpen || panel !== null;
+  const holdRef = useRef(false);
+  holdRef.current = open;
 
   // Intro: the bar drops in as the preloader hands over.
   useGSAP(
     () => {
       if (!ready || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      gsap.from(bar.current, { yPercent: -150, autoAlpha: 0, duration: 1.3, ease: "expo.out", delay: 0.45 });
-      gsap.from(".nav__link, .nav__actions > *", {
-        y: -14,
-        autoAlpha: 0,
-        duration: 1,
-        ease: "expo.out",
-        stagger: 0.04,
-        delay: 0.7,
-      });
+      gsap.from(".nav__in > *", { y: -18, autoAlpha: 0, duration: 1.1, ease: "expo.out", stagger: 0.07, delay: 0.5 });
     },
     { dependencies: [ready], scope: hdr },
   );
 
-  // Hide on scroll down, reveal on scroll up; highlight the item for the section in view.
+  // Clear over the hero only at the very top; solid from the first scroll.
+  // Hide on scroll down, return on scroll up; mark the item for the section in view.
   useGSAP(() => {
     const el = hdr.current!;
+    let anchor = 0; // where the scroll last changed direction
+    let dir = 1;
+    let down = false;
     const hide = ScrollTrigger.create({
       start: 0,
       end: "max",
       onUpdate: (self) => {
+        const y = self.scroll();
+        el.dataset.scrolled = String(y > 12);
+        if (self.direction !== dir) {
+          dir = self.direction;
+          anchor = y;
+        }
         if (holdRef.current) return;
-        const down = self.direction === 1 && self.scroll() > 200;
+        // Small upward corrections (a stage settling on its state) do not bring the bar back.
+        const next = dir === 1 ? y > 200 : y > 200 && anchor - y < 70;
+        if (next === down) return;
+        down = next;
         el.dataset.hidden = String(down);
         const focused = document.activeElement as HTMLElement | null;
         if (down && focused && el.contains(focused)) focused.blur();
-        gsap.to(el, { yPercent: down ? -160 : 0, duration: 0.7, ease: "power3.out", overwrite: true });
+        gsap.to(el, { yPercent: down ? -110 : 0, duration: 0.6, ease: "power3.out", overwrite: true });
       },
     });
     const spies = t.nav.items.flatMap((it, i) => {
@@ -67,51 +75,43 @@ export default function Header() {
     };
   }, []);
 
-  // Collapse the links into the burger whenever they don't fit (depends on
-  // language and viewport, so it's measured rather than hard-coded).
-  // (The bar hugs its content, so compare what the links need with the room the
-  // header has; scrollWidth would also count the hidden dropdowns.)
+  // Panels close on Escape or a click outside the header.
   useEffect(() => {
-    const el = bar.current!;
-    const room = hdr.current!;
-    const check = () => {
-      el.classList.remove("nav__bar--compact");
-      const links = el.querySelector<HTMLElement>(".nav__links")!;
-      const actions = el.querySelector<HTMLElement>(".nav__actions")!;
-      const cs = getComputedStyle(el);
-      const need =
-        links.scrollWidth +
-        actions.offsetWidth +
-        parseFloat(cs.columnGap || "0") +
-        parseFloat(cs.paddingLeft) +
-        parseFloat(cs.paddingRight);
-      el.classList.toggle("nav__bar--compact", need > room.clientWidth);
+    if (!panel) return;
+    if (panel === "search") searchInput.current?.focus();
+    const key = (e: KeyboardEvent) => e.key === "Escape" && setPanel(null);
+    const down = (e: PointerEvent) => !hdr.current?.contains(e.target as Node) && setPanel(null);
+    document.addEventListener("keydown", key);
+    document.addEventListener("pointerdown", down);
+    return () => {
+      document.removeEventListener("keydown", key);
+      document.removeEventListener("pointerdown", down);
     };
-    const ro = new ResizeObserver(check);
-    ro.observe(room);
-    document.fonts?.ready.then(check);
-    return () => ro.disconnect();
-  }, []);
+  }, [panel]);
 
-  // Full-screen menu (small screens): opens as an iris from the burger.
+  // Small screens: the menu unrolls from the bar.
   const { contextSafe } = useGSAP({ scope: menu });
   const toggleMenu = contextSafe((next: boolean) => {
     const el = menu.current!;
-    const r = burger.current!.getBoundingClientRect();
-    const at = `${r.left + r.width / 2}px ${r.top + r.height / 2}px`;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     menuTl.current?.kill();
     setMenuOpen(next);
+    setPanel(null);
+    if (reduce) {
+      gsap.set(el, { visibility: next ? "visible" : "hidden", clipPath: "none" });
+      return;
+    }
     if (next) {
       menuTl.current = gsap
         .timeline()
-        .set(el, { visibility: "visible", clipPath: `circle(0px at ${at})` })
-        .to(el, { clipPath: `circle(150vmax at ${at})`, duration: 1, ease: "expo.inOut" })
-        .fromTo(".menu__link .mask__in", { yPercent: 110 }, { yPercent: 0, duration: 0.9, ease: "expo.out", stagger: 0.05 }, 0.35)
-        .fromTo(".menu__aside > *", { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, ease: "expo.out", stagger: 0.06 }, 0.5);
+        .set(el, { visibility: "visible", clipPath: "inset(0% 0% 100% 0%)" })
+        .to(el, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.8, ease: "expo.inOut" })
+        .fromTo(".menu__link .mask__in", { yPercent: 110 }, { yPercent: 0, duration: 0.9, ease: "expo.out", stagger: 0.05 }, 0.3)
+        .fromTo(".menu__foot > *", { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, ease: "expo.out", stagger: 0.06 }, 0.5);
     } else {
       menuTl.current = gsap
         .timeline()
-        .to(el, { clipPath: `circle(0px at ${at})`, duration: 0.8, ease: "expo.inOut" })
+        .to(el, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.6, ease: "expo.inOut" })
         .set(el, { visibility: "hidden" });
     }
   });
@@ -119,88 +119,157 @@ export default function Header() {
   const go = (e: React.MouseEvent, href: string) => {
     e.preventDefault();
     if (menuOpen) toggleMenu(false);
-    if (href.startsWith("#") && href.length > 1) setTimeout(() => scrollTo(href), menuOpen ? 450 : 0);
+    if (href === "#top") setTimeout(() => scrollTo(0), menuOpen ? 400 : 0);
+    else if (href.startsWith("#") && href.length > 1) setTimeout(() => scrollTo(href), menuOpen ? 400 : 0);
   };
 
-  const otherLocale = locale === "en" ? "ar" : "en";
+  // "Book now" returns to the booking widget and puts the cursor in its first field.
+  const book = (e: React.MouseEvent) => {
+    e.preventDefault();
+    if (menuOpen) toggleMenu(false);
+    setPanel(null);
+    scrollTo(0);
+    const focus = () => document.querySelector<HTMLButtonElement>("#book .bw__trigger")?.focus({ preventScroll: true });
+    setTimeout(focus, window.scrollY > 40 ? 1700 : 100);
+  };
+
+  const langs = t.nav.languages.map((l) => (
+    <li key={l.code}>
+      <a href={`/${l.code}`} lang={l.code} aria-current={l.code === locale ? "true" : undefined}>
+        {l.label}
+      </a>
+    </li>
+  ));
 
   return (
     <>
-      <header className="nav" ref={hdr}>
-        <div className="nav__bar" ref={bar}>
-          <ul className="nav__links">
-            {t.nav.items.map((it, i) => (
-              <li className="nav__item" key={it.label}>
-                <a
-                  className="nav__link"
-                  href={it.href}
-                  aria-current={active === i ? "true" : undefined}
-                  aria-haspopup={it.children.length ? "true" : undefined}
-                  onClick={(e) => go(e, it.href)}
-                >
-                  {it.label}
-                  {it.children.length > 0 && <Chevron className="nav__chev" />}
-                </a>
-                {it.children.length > 0 && (
-                  <div className="nav__drop">
-                    <ul>
-                      {it.children.map((c) => (
-                        <li key={c.label}>
-                          <a href={c.href} onClick={(e) => go(e, c.href)}>
-                            {c.label}
-                            <Arrow />
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
+      <header className="nav" ref={hdr} data-open={open || undefined}>
+        <div className="nav__in">
+          <a className="nav__logo" href="#top" onClick={(e) => go(e, "#top")} aria-label={t.name}>
+            <LogoMark height={44} />
+            <span className="nav__logo-text">
+              {t.logo.map((l) => (
+                <span key={l}>{l}</span>
+              ))}
+            </span>
+          </a>
 
-          <div className="nav__actions">
-            <a className="nav__lang" href={`/${otherLocale}`} lang={otherLocale} aria-label={t.nav.lang}>
-              {t.nav.langCode}
+          <nav className="nav__links" aria-label={t.nav.menu}>
+            <ul>
+              {t.nav.items.map((it, i) => (
+                <li className="nav__item" key={it.label}>
+                  <a
+                    className="nav__link"
+                    href={it.href}
+                    aria-current={active === i ? "true" : undefined}
+                    aria-haspopup={it.children.length ? "true" : undefined}
+                    onClick={(e) => go(e, it.href)}
+                  >
+                    {it.label}
+                    {it.children.length > 0 && <Icon name="chevron-down" size={14} className="nav__chev" />}
+                  </a>
+                  {it.children.length > 0 && (
+                    <div className="nav__drop">
+                      <ul>
+                        {it.children.map((c) => (
+                          <li key={c.label}>
+                            <a href={c.href} onClick={(e) => go(e, c.href)}>
+                              {c.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="nav__tools">
+            <a className="nav__bic" href={BIC_URL} target="_blank" rel="noopener noreferrer" aria-label={t.nav.bicTitle}>
+              <Icon name="heart-pulse" size={20} stroke={1.5} className="nav__bic-ico" />
+              <span>{t.nav.bic}</span>
             </a>
             <button
-              ref={burger}
-              className="nav__icon nav__burger"
+              type="button"
+              className="nav__icon"
+              aria-label={t.nav.search}
+              aria-expanded={panel === "search"}
+              aria-controls="nav-search"
+              onClick={() => setPanel(panel === "search" ? null : "search")}
+            >
+              <Icon name={panel === "search" ? "close" : "search"} size={20} />
+            </button>
+            <div className="nav__lang">
+              <button
+                type="button"
+                className="nav__icon"
+                aria-label={t.nav.language}
+                aria-expanded={panel === "lang"}
+                aria-controls="nav-lang"
+                onClick={() => setPanel(panel === "lang" ? null : "lang")}
+              >
+                <Icon name="globe" size={20} />
+              </button>
+              <ul className="nav__lang-pop" id="nav-lang" hidden={panel !== "lang"}>
+                {langs}
+              </ul>
+            </div>
+            <Cta href="#book" size="sm" reveal="none" className="nav__book" onClick={book}>
+              {t.nav.book}
+            </Cta>
+            <button
+              type="button"
+              className="nav__burger"
               aria-label={menuOpen ? t.nav.close : t.nav.menu}
               aria-expanded={menuOpen}
               aria-controls="site-menu"
               onClick={() => toggleMenu(!menuOpen)}
             >
-              {menuOpen ? <Close /> : <Burger />}
+              <span />
+              <span />
             </button>
           </div>
+        </div>
+
+        <div className="nav__search" id="nav-search" hidden={panel !== "search"}>
+          <form className="nav__search-form" role="search" onSubmit={(e) => e.preventDefault()}>
+            <Icon name="search" size={22} />
+            <input ref={searchInput} type="search" name="q" placeholder={t.nav.searchTitle} aria-label={t.nav.searchTitle} />
+          </form>
+          <ul className="nav__search-quick">
+            {t.nav.searchQuick.map((q) => (
+              <li key={q}>
+                <a href="#">{q}</a>
+              </li>
+            ))}
+          </ul>
         </div>
       </header>
 
       <div className="menu" id="site-menu" ref={menu} aria-hidden={!menuOpen}>
-        <nav className="menu__nav">
-          {t.nav.items.map((l, i) => (
+        <nav className="menu__nav" aria-label={t.nav.menu}>
+          {t.nav.items.map((l) => (
             <a key={l.label} className="menu__link" href={l.href} onClick={(e) => go(e, l.href)}>
-              <span className="menu__idx">{String(i + 1).padStart(2, "0")}</span>
               <span className="mask">
                 <span className="mask__in">{l.label}</span>
               </span>
             </a>
           ))}
         </nav>
-        <aside className="menu__aside">
-          <p className="menu__label">{t.nav.portalsTitle}</p>
-          {t.nav.portals.map((p) => (
-            <a key={p} className="menu__portal" href="#">
-              {p}
-              <Arrow />
-            </a>
-          ))}
-          <p className="menu__label">{t.contact.emergency}</p>
-          <a className="menu__emergency" href={`tel:${t.contact.emergencyNum}`}>
-            {t.contact.emergencyNum}
+        <div className="menu__foot">
+          <a className="nav__bic" href={BIC_URL} target="_blank" rel="noopener noreferrer" aria-label={t.nav.bicTitle}>
+            <Icon name="heart-pulse" size={20} stroke={1.5} className="nav__bic-ico" />
+            <span>{t.nav.bic}</span>
           </a>
-        </aside>
+          <ul className="menu__langs" aria-label={t.nav.language}>
+            {langs}
+          </ul>
+          <Cta href="#book" reveal="none" onClick={book}>
+            {t.nav.book}
+          </Cta>
+        </div>
       </div>
     </>
   );

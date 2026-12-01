@@ -1,179 +1,139 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
+import { useState } from "react";
 import { useSite } from "./SiteContext";
-import { Arrow, Eyebrow, Lines, LogoMark } from "./ui";
-import { Fi } from "./icons";
+import { BrandLabel, Cta, Lines, LogoMark } from "./ui";
+import { Icon } from "./icons";
 
 function MessageForm() {
   const { t } = useSite();
   const f = t.contact.form;
   const [sent, setSent] = useState(false);
+
+  if (sent) {
+    return (
+      <div className="cform cform--done" role="status">
+        <Icon name="check" size={26} />
+        <p>{f.sent}</p>
+        <button type="button" className="tlink" onClick={() => setSent(false)}>
+          {f.again}
+        </button>
+      </div>
+    );
+  }
   return (
     <form
       className="cform"
+      aria-label={f.title}
+      data-reveal=""
       onSubmit={(e) => {
         e.preventDefault();
         setSent(true);
       }}
     >
-      <div className="cform__head">
-        <h3 className="cform__title">{f.title}</h3>
-        <p className="cform__sub">{f.sub}</p>
-      </div>
-      <span className="cform__rule" aria-hidden />
-
-      {sent ? (
-        <div className="cform__done" role="status">
-          <Fi name="check-circle" size={24} />
-          <p>{f.sent}</p>
-          <button type="button" className="link" onClick={() => setSent(false)}>
-            {f.again}
-          </button>
-        </div>
-      ) : (
-        <div className="cform__grid">
-          <label className="cform__field">
-            <span>{f.name}</span>
-            <input name="name" autoComplete="name" placeholder={f.namePh} required />
-          </label>
-          <label className="cform__field">
-            <span>{f.phone}</span>
-            <input name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder={f.phonePh} dir="ltr" />
-          </label>
-          <label className="cform__field">
-            <span>{f.email}</span>
-            <input name="email" type="email" autoComplete="email" placeholder={f.emailPh} dir="ltr" required />
-          </label>
-          <label className="cform__field">
-            <span>{f.topic}</span>
-            <select name="topic" defaultValue={f.topics[0]}>
-              {f.topics.map((o) => (
-                <option key={o}>{o}</option>
-              ))}
-            </select>
-          </label>
-          <label className="cform__field cform__field--wide">
-            <span>{f.message}</span>
-            <textarea name="message" rows={3} placeholder={f.messagePh} required />
-          </label>
-          <button className="cform__send btn-glass btn-glass--primary" type="submit">
-            {f.send}
-            <Fi name="paper-plane" size={16} />
-          </button>
-        </div>
-      )}
+      <label className="cform__field">
+        <span>{f.name}</span>
+        <input name="name" autoComplete="name" required />
+      </label>
+      <label className="cform__field">
+        <span>{f.phone}</span>
+        <input name="phone" type="tel" inputMode="tel" autoComplete="tel" dir="ltr" />
+      </label>
+      <label className="cform__field cform__field--wide">
+        <span>{f.email}</span>
+        <input name="email" type="email" autoComplete="email" dir="ltr" required />
+      </label>
+      <label className="cform__field cform__field--wide">
+        <span>{f.message}</span>
+        <textarea name="message" rows={3} required />
+      </label>
+      <Cta type="submit">{f.send}</Cta>
     </form>
   );
 }
 
 export default function Contact() {
-  const { t, locale, scrollTo } = useSite();
+  const { t, scrollTo } = useSite();
   const c = t.contact;
   const f = t.footer;
-  const root = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(MOTION_OK, () => {
-        gsap.from(".contact__channel", {
-          y: 24,
-          autoAlpha: 0,
-          duration: 1,
-          ease: "expo.out",
-          stagger: 0.08,
-          scrollTrigger: { trigger: ".contact__channels", start: "top 85%" },
-        });
-        gsap.from(".cform", {
-          y: 50,
-          autoAlpha: 0,
-          duration: 1.3,
-          ease: "expo.out",
-          scrollTrigger: { trigger: ".cform", start: "top 88%" },
-        });
-        gsap.from(".foot__word .mask__in", {
-          yPercent: 100,
-          ease: "none",
-          stagger: 0.1,
-          scrollTrigger: { trigger: ".foot__word", start: "top bottom", end: "bottom bottom", scrub: true },
-        });
-      });
-    },
-    { scope: root },
-  );
-
-  const channels = [
-    { id: "emergency", label: `${c.emergency} · ${c.emergencyNote}`, value: c.emergencyNum, href: `tel:${c.emergencyNum}`, urgent: true },
-    { id: "phone", label: c.appointments, value: c.phone, href: `tel:${c.phone.replace(/\s/g, "")}`, ltr: true },
-    { id: "email", label: c.emailLabel, value: c.email, href: `mailto:${c.email}`, ltr: true },
-    { id: "visit", label: c.visit, value: c.address, href: "#", extra: c.directions },
-  ];
 
   return (
-    <section className="contact" id="contact" ref={root}>
-      <div className="contact__wrap">
-        <div className="contact__left">
-          <Eyebrow index="07">{c.eyebrow}</Eyebrow>
-          <Lines lines={[c.title]} className="h2 contact__title" />
-          <p className="contact__sub">{c.sub}</p>
+    <>
+      <section className="contact sec" id="contact">
+        <div className="contact__grid">
+          <div className="contact__intro">
+            <BrandLabel>{c.eyebrow}</BrandLabel>
+            <Lines lines={c.lines} className="h2" />
+            <p className="contact__sub" data-reveal="">
+              {c.sub}
+            </p>
 
-          <ul className="contact__channels">
-            {channels.map((ch) => (
-              <li key={ch.id} className="contact__channel" data-urgent={ch.urgent || undefined}>
-                <span className="contact__ch-body">
-                  <span className="contact__ch-label">{ch.label}</span>
-                  <a href={ch.href} className="contact__ch-value" dir={ch.ltr ? "ltr" : undefined}>
-                    {ch.value}
+            <dl className="contact__facts">
+              <div data-reveal="">
+                <dt>{c.phoneLabel}</dt>
+                <dd>
+                  <a href={`tel:${c.phoneHref}`} dir="ltr">
+                    {c.phone}
                   </a>
-                  {ch.extra && (
-                    <a href="#" className="link contact__ch-extra">
-                      {ch.extra} <Arrow />
-                    </a>
-                  )}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <MessageForm />
-      </div>
-
-      <footer className="foot tone-foot">
-        <div className="foot__cols">
-          <div className="foot__brand">
-            <LogoMark full height={72} />
-            {locale === "en" && <p>{t.name}</p>}
+                </dd>
+              </div>
+              <div data-reveal="">
+                <dt>{c.emergency}</dt>
+                <dd>{c.emergencyNote}</dd>
+              </div>
+              <div data-reveal="">
+                <dt>{c.visit}</dt>
+                <dd>
+                  {c.address}
+                  <a href="#" className="tlink">
+                    {c.directions}
+                  </a>
+                </dd>
+              </div>
+            </dl>
           </div>
-          {f.groups.map((g) => (
-            <div key={g.title} className="foot__col">
-              <p className="foot__title">{g.title}</p>
-              {g.links.map((l) => (
-                <a key={l} href="#">
-                  {l}
-                </a>
-              ))}
-            </div>
-          ))}
+
+          <MessageForm />
+        </div>
+      </section>
+
+      <footer className="foot">
+        {/* The guide's contact strip, on its slanted panel */}
+        <div className="foot__strip">
+          <a href={`https://${f.site}`} dir="ltr">
+            {f.site}
+          </a>
+          <a href={`tel:${c.phoneHref}`} dir="ltr">
+            {f.phone}
+          </a>
         </div>
 
-        <p className="foot__word" aria-hidden>
-          {f.wordmark.map((w) => (
-            <span className="mask" key={w}>
-              <span className="mask__in">{w}</span>
-            </span>
-          ))}
-        </p>
+        <div className="foot__in">
+          <div className="foot__cols">
+            <div className="foot__brand">
+              <LogoMark height={56} />
+              <p>{t.name}</p>
+            </div>
+            {f.groups.map((g) => (
+              <div key={g.title} className="foot__col">
+                <p className="foot__title">{g.title}</p>
+                {g.links.map((l) => (
+                  <a key={l} href="#">
+                    {l}
+                  </a>
+                ))}
+              </div>
+            ))}
+          </div>
 
-        <div className="foot__bar">
-          <span>{f.rights}</span>
-          <button onClick={() => scrollTo(0)} className="link">
-            {t.common.backTop} <Arrow className="arrow--up" />
-          </button>
+          <div className="foot__bar">
+            <span>{f.rights}</span>
+            <button type="button" onClick={() => scrollTo(0)} className="tlink">
+              {t.common.backTop}
+            </button>
+          </div>
         </div>
       </footer>
-    </section>
+    </>
   );
 }

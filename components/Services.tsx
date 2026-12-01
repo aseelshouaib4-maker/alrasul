@@ -2,64 +2,65 @@
 
 import { useRef, useState } from "react";
 import { gsap, useGSAP, ScrollTrigger, MOTION_OK, DESKTOP } from "@/lib/gsap";
-import { useSite } from "./SiteContext";
-import { Arrow, Eyebrow, Visual } from "./ui";
+import { createSteps } from "@/lib/steps";
 import { SERVICE_IMAGES } from "@/lib/testImages";
+import { useSite } from "./SiteContext";
+import { BrandLabel, Cta, Photo } from "./ui";
 
-const TONES = ["glow", "teal", "sand", "mint", "deep"] as const;
-
+/**
+ * Featured services. On desktop the stage holds while each scroll triggers the
+ * next service: the brand bar slides to its name, the photo wipes over the last
+ * one and the description changes, each on its own clock.
+ */
 export default function Services() {
   const { t, scrollTo } = useSite();
   const s = t.services;
   const n = s.items.length;
   const root = useRef<HTMLElement>(null);
   const st = useRef<ScrollTrigger | null>(null);
-  const activeRef = useRef(0);
   const [active, setActive] = useState(0);
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add(`${MOTION_OK} and ${DESKTOP}`, () => {
-        const layers = gsap.utils.toArray<HTMLElement>(".svc__layer");
-        const caps = gsap.utils.toArray<HTMLElement>(".svc__cap");
-        gsap.set(layers.slice(1), { clipPath: "circle(0% at 50% 100%)" });
-        gsap.set(caps.slice(1), { autoAlpha: 0, y: 16 });
+        const q = gsap.utils.selector(root);
+        const layers = q<HTMLElement>(".svc__layer");
+        const caps = q<HTMLElement>(".svc__cap");
+        const rows = q<HTMLElement>(".svc__row");
+        const bar = q<HTMLElement>(".svc__bar")[0];
+        let z = 1;
 
-        const tl = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: ".svc__stage",
-            start: "top top",
-            end: () => `+=${innerHeight * (n - 1) * 0.85}`,
-            pin: true,
-            scrub: 0.6,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-            snap: { snapTo: 1 / (n - 1), duration: { min: 0.25, max: 0.7 }, ease: "power2.inOut", delay: 0.08 },
-            onUpdate: (self) => {
-              const i = Math.round(self.progress * (n - 1));
-              if (i !== activeRef.current) {
-                activeRef.current = i;
-                setActive(i);
-              }
-            },
-          },
-        });
-        st.current = tl.scrollTrigger ?? null;
+        gsap.set(layers.slice(1), { clipPath: "inset(100% 0% 0% 0%)" });
+        gsap.set(caps.slice(1), { autoAlpha: 0, y: 14 });
+        const place = (i: number, instant = false) =>
+          gsap.to(bar, { y: rows[i].offsetTop, height: rows[i].offsetHeight, duration: instant ? 0 : 0.7, ease: "expo.out", overwrite: true });
+        place(0, true);
 
-        layers.forEach((layer, i) => {
-          if (i === 0) return;
-          tl.to(layer, { clipPath: "circle(150% at 50% 100%)", duration: 1, ease: "power1.inOut" }, i - 1)
-            .to(layers[i - 1].querySelector(".visual"), { scale: 1.18, yPercent: -6, duration: 1 }, i - 1)
-            .fromTo(layer.querySelector(".visual"), { scale: 1.25 }, { scale: 1, duration: 1 }, i - 1)
-            // overlapping crossfade so the description is never blank mid-swap
-            .to(caps[i - 1], { autoAlpha: 0, y: -16, duration: 0.25 }, i - 1 + 0.3)
-            .to(caps[i], { autoAlpha: 1, y: 0, duration: 0.3 }, i - 1 + 0.42);
-        });
-        tl.fromTo(".svc__meter span", { scaleY: 1 / n }, { scaleY: 1, duration: n - 1 }, 0);
+        const show = (i: number, prev: number) => {
+          const down = i > prev;
+          setActive(i);
+          place(i);
+          const layer = layers[i];
+          gsap.set(layer, { zIndex: ++z, clipPath: down ? "inset(100% 0% 0% 0%)" : "inset(0% 0% 100% 0%)" });
+          gsap.to(layer, { clipPath: "inset(0% 0% 0% 0%)", duration: 1, ease: "expo.inOut", overwrite: true });
+          gsap.fromTo(layer.querySelector(".photo__in"), { scale: 1.22 }, { scale: 1, duration: 1.5, ease: "expo.out", overwrite: true });
+          caps.forEach((c, k) =>
+            gsap.to(
+              c,
+              k === i
+                ? { autoAlpha: 1, y: 0, duration: 0.7, delay: 0.25, ease: "expo.out", overwrite: true }
+                : { autoAlpha: 0, y: -10, duration: 0.25, ease: "power2.in", overwrite: true },
+            ),
+          );
+          gsap.fromTo(q(".svc__block"), { y: down ? 18 : -18 }, { y: 0, duration: 1.2, ease: "expo.out", overwrite: true });
+        };
 
+        st.current = createSteps({ trigger: q(".svc__stage")[0], steps: n, onStep: show, scrollTo });
+        const onResize = () => place(st.current ? Math.round(st.current.progress * (n - 1)) : 0, true);
+        ScrollTrigger.addEventListener("refresh", onResize);
         return () => {
+          ScrollTrigger.removeEventListener("refresh", onResize);
           st.current = null;
         };
       });
@@ -75,67 +76,68 @@ export default function Services() {
   return (
     <section className="svc" id="services" ref={root}>
       <div className="svc__stage">
-        <div className="svc__head">
-          <Eyebrow index="01">{s.eyebrow}</Eyebrow>
-          <h2 className="svc__title">{s.title}</h2>
-          {/* The description follows the active service as you scroll */}
-          <div className="svc__caps" aria-live="polite">
+        <div className="svc__side">
+          <BrandLabel as="h2">{s.eyebrow}</BrandLabel>
+
+          <div className="svc__list">
+            <span className="svc__bar" aria-hidden />
+            <ol>
+              {s.items.map((it, i) => (
+                <li key={it.name}>
+                  <button type="button" className="svc__row" aria-current={active === i ? "true" : undefined} onClick={() => jump(i)}>
+                    {it.name}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="svc__foot">
+            {/* The description follows the service on screen */}
+            <div className="svc__caps" aria-live="polite">
+              {s.items.map((it, i) => (
+                <p className="svc__cap" key={it.name} aria-hidden={active !== i}>
+                  {it.text}
+                </p>
+              ))}
+            </div>
+            <Cta href="#" aria-label={`${s.cta}: ${s.items[active].name}`}>
+              {s.cta}
+            </Cta>
+          </div>
+        </div>
+
+        <div className="svc__media">
+          <span className="svc__dots" aria-hidden />
+          <span className="svc__block" aria-hidden />
+          <div className="svc__frame">
             {s.items.map((it, i) => (
-              <div className="svc__cap" key={it.name} aria-hidden={active !== i}>
-                <p>{it.text}</p>
+              <div className="svc__layer" key={it.name}>
+                <Photo src={SERVICE_IMAGES[i]} alt={it.name} sizes="(max-width: 900px) 100vw, 50vw" />
+                <span className="chip svc__tag">{it.tag}</span>
               </div>
             ))}
           </div>
         </div>
-
-        <ol className="svc__list">
-          {s.items.map((it, i) => (
-            <li key={it.name}>
-              <button className="svc__row" data-active={active === i} onClick={() => jump(i)}>
-                <span className="svc__num">{String(i + 1).padStart(2, "0")}</span>
-                <span className="svc__name">{it.name}</span>
-              </button>
-            </li>
-          ))}
-        </ol>
-
-        <div className="svc__frame">
-          {s.items.map((it, i) => (
-            <div className="svc__layer" key={it.name}>
-              <Visual pattern={i} tone={TONES[i % TONES.length]} label={`${t.common.photo} · ${it.name}`} src={SERVICE_IMAGES[i]} alt={it.name} />
-              {/* the service's tag rides on its own image */}
-              <span className="svc__layer-tag">{it.tag}</span>
-            </div>
-          ))}
-          <div className="svc__meter" aria-hidden>
-            <span />
-          </div>
-        </div>
-
-        {/* View the service currently on screen (replaces "All departments") */}
-        <a href="#" className="svc__all pill pill--onphoto" aria-label={`${s.cta}: ${s.items[active].name}`}>
-          {s.cta} <Arrow />
-        </a>
       </div>
 
-      {/* Mobile / reduced-motion: plain stacked cards */}
+      {/* Small screens and reduced motion: one card per service */}
       <div className="svc__cards">
-        <div className="svc__cards-head">
-          <Eyebrow index="01">{s.eyebrow}</Eyebrow>
-          <h2 className="svc__title">{s.title}</h2>
-          <p className="svc__intro">{s.intro}</p>
-        </div>
+        <BrandLabel as="h2">{s.eyebrow}</BrandLabel>
+        <p className="svc__intro" data-reveal="">
+          {s.intro}
+        </p>
         {s.items.map((it, i) => (
           <article className="svc__card" key={it.name} data-reveal="">
-            <Visual pattern={i} tone={TONES[i % TONES.length]} label={`${t.common.photo} · ${it.name}`} src={SERVICE_IMAGES[i]} alt={it.name} />
-            <div>
-              <span className="svc__num">{String(i + 1).padStart(2, "0")}</span>
-              <h3>{it.name}</h3>
-              <p>{it.text}</p>
-              <a href="#" className="link">
-                {s.cta} <Arrow />
-              </a>
+            <div className="svc__card-media">
+              <Photo src={SERVICE_IMAGES[i]} alt={it.name} sizes="100vw" />
+              <span className="chip svc__tag">{it.tag}</span>
             </div>
+            <h3>{it.name}</h3>
+            <p>{it.text}</p>
+            <a href="#" className="tlink">
+              {s.cta}
+            </a>
           </article>
         ))}
       </div>

@@ -1,84 +1,80 @@
 "use client";
 
-import { useRef } from "react";
-import { gsap, useGSAP, MOTION_OK, DESKTOP } from "@/lib/gsap";
-import { useSite } from "./SiteContext";
-import { Arrow, Eyebrow, Lines } from "./ui";
+import { useRef, useState } from "react";
+import Image from "next/image";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { CERTIFICATE_IMAGE } from "@/lib/testImages";
-import CertFrame from "./CertFrame";
+import { useSite } from "./SiteContext";
+import { BrandLabel, Cta, Lines } from "./ui";
 
 /**
- * Certificates hung like a small gallery wall. Each frame draws itself in as it
- * enters, then the certificate fades up inside it.
- * Certificate images: add `src` to each CertFrame when they're ready.
+ * Achievements as an index and a viewer: the list on one side, the selected
+ * certificate shown large in a plain rectangle on the other. Pointing at or
+ * focusing a row brings its certificate up.
  */
 export default function Achievements() {
   const { t } = useSite();
   const a = t.achievements;
   const root = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(0);
+  const activeRef = useRef(0);
+  const z = useRef(1);
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(MOTION_OK, () => {
-        gsap.utils.toArray<HTMLElement>(".cert").forEach((cert, i) => {
-          const tl = gsap.timeline({
-            scrollTrigger: { trigger: cert, start: "top 88%", once: true },
-            delay: (i % 4) * 0.12,
-          });
-          tl.fromTo(
-            cert.querySelectorAll(".cert-frame__outer, .cert-frame__inner"),
-            { strokeDashoffset: 1 },
-            { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut", stagger: 0.15 },
-          )
-            .fromTo(cert.querySelector(".cert-frame__paper"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8 }, 0.7)
-            .fromTo(cert.querySelector(".cert-frame__tag"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 }, 1.1)
-            .fromTo(cert.querySelector(".cert__caption"), { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, ease: "expo.out" }, 0.9);
-        });
-      });
-      // Desktop: a gentle parallax so the wall feels hung at different depths.
-      mm.add(`${MOTION_OK} and ${DESKTOP}`, () => {
-        gsap.utils.toArray<HTMLElement>(".cert").forEach((cert, i) => {
-          gsap.fromTo(
-            cert,
-            { y: i % 2 ? 60 : 20 },
-            {
-              y: i % 2 ? -20 : -40,
-              ease: "none",
-              scrollTrigger: { trigger: ".cert-wall", start: "top bottom", end: "bottom top", scrub: true },
-            },
-          );
-        });
-      });
-    },
-    { scope: root },
-  );
+  const { contextSafe } = useGSAP({ scope: root });
+  const show = contextSafe((i: number) => {
+    if (i === activeRef.current) return;
+    const down = i > activeRef.current;
+    activeRef.current = i;
+    setActive(i);
+    const sheets = gsap.utils.toArray<HTMLElement>(".ach__sheet", root.current);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.set(sheets, { zIndex: (k) => (k === i ? 1 : 0), clipPath: "none" });
+      return;
+    }
+    gsap.set(sheets[i], { zIndex: ++z.current, clipPath: down ? "inset(100% 0% 0% 0%)" : "inset(0% 0% 100% 0%)" });
+    gsap.to(sheets[i], { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "expo.inOut", overwrite: true });
+    gsap.fromTo(sheets[i].querySelector("img"), { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "expo.out", overwrite: true });
+  });
 
   return (
-    <section className="ach sec tone-paper" id="achievements" ref={root}>
+    <section className="ach sec" id="achievements" ref={root}>
       <header className="sec__head">
         <div>
-          <Eyebrow index="05">{a.eyebrow}</Eyebrow>
+          <BrandLabel>{a.eyebrow}</BrandLabel>
           <Lines lines={a.lines} className="h2" />
         </div>
-        <a href="#" className="pill" data-reveal="">
-          {a.all} <Arrow />
-        </a>
+        <Cta href="#">{a.all}</Cta>
       </header>
 
-      <ul className="cert-wall">
-        {a.items.map((it) => (
-          <li className="cert" key={it.title}>
-            <a href="#" className="cert__link">
-              <CertFrame label={`${t.common.photo} · ${a.cert}`} src={CERTIFICATE_IMAGE} />
-              <span className="cert__caption">
-                <span className="cert__year">{it.year}</span>
-                <span className="cert__title">{it.title}</span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <div className="ach__grid">
+        <div className="ach__viewer" data-reveal="">
+          <span className="ach__block" aria-hidden />
+          <div className="ach__mat">
+            {a.items.map((it, i) => (
+              <div className="ach__sheet" key={it.title} aria-hidden={active !== i}>
+                <Image src={CERTIFICATE_IMAGE} alt={`${a.certAlt}: ${it.title}`} fill sizes="(max-width: 900px) 80vw, 32vw" />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <ol className="ach__list">
+          {a.items.map((it, i) => (
+            <li key={it.title} data-reveal="">
+              <a
+                href="#"
+                className="ach__row"
+                aria-current={active === i ? "true" : undefined}
+                onPointerEnter={() => show(i)}
+                onFocus={() => show(i)}
+              >
+                <span className="ach__year">{it.year}</span>
+                <span className="ach__title">{it.title}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }
