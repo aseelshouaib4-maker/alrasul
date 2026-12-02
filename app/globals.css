@@ -31,7 +31,12 @@
   --green: #70b947;
   --yellow: #e7e016;
   --ink: #1c1a33; /* color.text.primary */
-  --turquoise-deep: #2b9d9e; /* the button's hover fill: ink on it is 5.1:1 */
+  --turquoise-deep: #2b9d9e;
+  /* Glass: one material for the navbar, its menus and the buttons. */
+  --glass-blur: blur(18px) saturate(170%);
+  --glass-light: rgba(255, 255, 255, 0.66); /* frosted white, over light content */
+  --glass-dark: rgba(28, 26, 51, 0.2); /* frosted ink, over the hero photo */
+  --glass-edge: rgba(255, 255, 255, 0.6);
   --ink-2: #5e5b73; /* color.text.secondary */
   --tint: #e2f2f3; /* the guide's light turquoise */
   --white: #fff;
@@ -225,16 +230,20 @@ ol {
   margin-top: clamp(19.8px, 2.6vw, 36px);
 }
 
-/* The one call to action: the brand turquoise with an ink label (white on this
-   turquoise is 2.2:1, too faint to read); `--light` is the white inverse for
-   dark sections. On hover the label rolls and a deeper shade of the same colour
-   fills the button from the point where the pointer came in, then drains toward
-   where it leaves (ui.tsx sets --x, --y and --d). It draws itself in the first
-   time it comes into view (.is-in). No arrow, no side bar. */
+/* The one call to action, in glass: a frosted turquoise pane with a light edge
+   and a soft sheen, ink label; `--light` is frosted white with a white label,
+   for dark sections and photos. On hover the label rolls and a deeper tint of
+   the glass fills the button from the point where the pointer came in, then
+   drains toward where it leaves (ui.tsx sets --x, --y and --d). It draws itself
+   in the first time it comes into view (.is-in). No arrow, no side bar. */
 .cta {
   --h: 48.6px;
-  --fill: var(--turquoise);
-  --fill-hover: var(--turquoise-deep);
+  --pane: rgba(71, 190, 191, 0.44);
+  --fill-hover: rgba(71, 190, 191, 0.66);
+  --edge: rgba(71, 190, 191, 0.75);
+  --hi: rgba(255, 255, 255, 0.9);
+  --sheen: rgba(255, 255, 255, 0.5);
+  --lift: 0 12px 28px -16px rgba(28, 26, 51, 0.45);
   position: relative;
   isolation: isolate;
   display: inline-flex;
@@ -245,7 +254,10 @@ ol {
   padding-inline: 28.8px;
   border: 0;
   border-radius: var(--r);
-  background: var(--fill);
+  background: var(--pane);
+  box-shadow: var(--lift);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   color: var(--ink);
   font-size: 1rem;
   font-weight: 600;
@@ -255,6 +267,17 @@ ol {
   cursor: pointer;
   clip-path: inset(0 100% 0 0 round var(--r));
   transition: clip-path 0.9s var(--ease);
+}
+/* Edge, top highlight and sheen sit over the hover fill and under the label. */
+.cta::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--sheen), transparent 58%);
+  box-shadow: inset 0 0 0 1px var(--edge), inset 0 1px 0 var(--hi);
+  pointer-events: none;
 }
 .cta__fill {
   position: absolute;
@@ -282,12 +305,17 @@ ol {
 }
 .cta.is-in,
 [dir="rtl"] .cta.is-in {
-  clip-path: inset(0 0 0 0 round var(--r));
+  clip-path: inset(-30px -30px -30px -30px round calc(var(--r) + 30px));
 }
-.cta--light {
-  --fill: var(--white);
-  --fill-hover: var(--tint);
-  color: var(--ink);
+.cta--light,
+.nav:not([data-scrolled="true"]):not([data-open]) .nav__book {
+  --pane: rgba(255, 255, 255, 0.14);
+  --fill-hover: rgba(255, 255, 255, 0.26);
+  --edge: rgba(255, 255, 255, 0.38);
+  --hi: rgba(255, 255, 255, 0.55);
+  --sheen: rgba(255, 255, 255, 0.2);
+  --lift: 0 12px 28px -16px rgba(0, 0, 0, 0.55);
+  color: var(--white);
 }
 .cta--sm {
   --h: 39.6px;
@@ -326,7 +354,11 @@ ol {
 }
 .cta:focus-visible {
   outline: 2px solid var(--ink);
-  outline-offset: -4.5px; /* the clip would hide a ring outside the button */
+  outline-offset: -4.5px;
+}
+.cta--light:focus-visible,
+.nav:not([data-scrolled="true"]):not([data-open]) .nav__book:focus-visible {
+  outline-color: var(--white);
 }
 
 /* Text link: a short closing line that runs to full length on hover. */
@@ -465,9 +497,11 @@ ol {
 }
 
 /* ==========================================================================
-   Navigation
-   Clear over the hero only at the very top of the page; solid white from the
-   first scroll, and whenever a panel or the menu is open.
+   Navigation — glass
+   Over the hero: frosted ink with white text. From the first scroll, and while
+   a panel or the menu is open: frosted white with ink text. The glass sits on
+   its own layer (::before) so the bar does not become the backdrop of its own
+   menus — they are glass over the page as well.
    ========================================================================== */
 .nav {
   position: fixed;
@@ -475,13 +509,27 @@ ol {
   top: 0;
   z-index: 50;
   color: var(--white);
-  transition: background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+  transition: color 0.4s ease;
+}
+.nav::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-color: var(--glass-dark);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
 }
 .nav[data-scrolled="true"],
 .nav[data-open] {
-  background: var(--white);
   color: var(--ink);
-  box-shadow: 0 1px 0 var(--line);
+}
+.nav[data-scrolled="true"]::before,
+.nav[data-open]::before {
+  background-color: var(--glass-light);
+  box-shadow: inset 0 -1px 0 var(--glass-edge), 0 1px 0 var(--line), 0 14px 34px -26px rgba(28, 26, 51, 0.45);
 }
 .nav__in {
   display: flex;
@@ -577,9 +625,11 @@ ol {
 .nav__lang-pop {
   padding: 7.2px;
   border-radius: var(--r-lg);
-  background: var(--white);
+  background: rgba(255, 255, 255, 0.74);
   color: var(--ink);
-  box-shadow: var(--shadow);
+  box-shadow: inset 0 0 0 1px var(--glass-edge), var(--shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
 }
 .nav__drop a,
 .nav__lang-pop a {
@@ -594,7 +644,7 @@ ol {
 .nav__drop a:hover,
 .nav__drop a:focus-visible,
 .nav__lang-pop a:hover {
-  background: var(--tint);
+  background: rgba(71, 190, 191, 0.16);
   padding-inline-start: 18px;
 }
 
@@ -716,9 +766,11 @@ ol {
   inset-inline: 0;
   padding: 28.8px var(--gutter) 36px;
   border-top: 1px solid var(--line);
-  background: var(--white);
+  background: rgba(255, 255, 255, 0.8);
   color: var(--ink);
   box-shadow: 0 36px 54px -36px rgba(28, 26, 51, 0.3);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
 }
 .nav__search-form,
 .nav__search-quick {
@@ -2608,6 +2660,23 @@ ol {
   }
   .foot__brand {
     grid-column: 1 / -1;
+  }
+}
+
+/* Less transparency asked for: the glass turns solid. */
+@media (prefers-reduced-transparency: reduce) {
+  .nav[data-scrolled="true"]::before,
+  .nav[data-open]::before,
+  .nav__drop ul,
+  .nav__lang-pop,
+  .nav__search {
+    background-color: var(--white);
+  }
+  .cta {
+    --pane: var(--tint);
+  }
+  .cta--light {
+    --pane: var(--ink);
   }
 }
 
