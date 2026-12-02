@@ -202,7 +202,7 @@ ol {
   flex: none;
   width: 4.5px;
   margin-block: -0.32em;
-  background: var(--turquoise);
+  background: var(--green); /* the brand line is green; the Heart Center's is red */
   transform-origin: top;
 }
 .bl--red .bl__bar {
@@ -2315,14 +2315,9 @@ ol {
   padding-bottom: 18px;
   border-bottom: 1px solid var(--line);
 }
-.news__count {
-  font-size: var(--fs-small);
-  color: var(--ink-2);
-  font-variant-numeric: tabular-nums;
-}
 .news__texts {
   display: grid;
-  margin-block: 23.4px 27px;
+  margin-top: 23.4px;
 }
 .news__text {
   grid-area: 1 / 1;

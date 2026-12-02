@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 465 659" width="465" height="659">
+  <rect width="465" height="659" fill="#fbf8f1"/>
+  <rect x="18" y="18" width="429" height="623" fill="none" stroke="#1f4e5f" stroke-width="6"/>
+  <rect x="30" y="30" width="405" height="599" fill="none" stroke="#1f4e5f" stroke-width="1.2"/>
+  <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle" fill="#1f2a33">
+    <text x="232.5" y="112" font-size="13" letter-spacing="4" fill="#1f4e5f">SAMPLE · PLACEHOLDER</text>
+    <text x="232.5" y="168" font-size="34">Certificate</text>
+    <text x="232.5" y="204" font-size="20" font-style="italic">of Accreditation</text>
+    <line x1="152" y1="232" x2="313" y2="232" stroke="#c9a227" stroke-width="1.5"/>
+    <text x="232.5" y="276" font-size="13">This is to certify that</text>
+    <text x="232.5" y="312" font-size="19">Al-Rassoul Al-Aazam Hospital</text>
+    <text x="232.5" y="348" font-size="13">has met the standards for</text>
+    <text x="232.5" y="382" font-size="20" fill="#1f4e5f">Patient Safety</text>
+    <text x="232.5" y="440" font-size="12" fill="#5a6670">Issued 2026</text>
+  </g>
+  <circle cx="232.5" cy="535" r="44" fill="#c9a227"/>
+  <circle cx="232.5" cy="535" r="34" fill="none" stroke="#fbf8f1" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <path d="M212 575 L204 618 L222 606 L232 622 L232 578 Z M253 575 L261 618 L243 606 L233 622 L233 578 Z" fill="#a9861a"/>
+</svg>

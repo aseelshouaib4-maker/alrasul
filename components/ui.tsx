@@ -32,7 +32,7 @@ export function Lines({ lines, as = "h2", className, reveal = true }: LinesProps
 export function BrandLabel({
   children,
   index,
-  tone = "turquoise",
+  tone = "green",
   as = "p",
   reveal = true,
   className,

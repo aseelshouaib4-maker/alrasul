@@ -289,3 +289,19 @@ Wanted: "the whole site is very zoomed in on 100%.. perhaps if we can shrink eve
 Cause: rule missing
 Weight: once
 Pictures: design/shots/L-029-before.jpg
+
+## L-036 · 2026-12-02
+Rule: The brand-line bar beside numbered section labels is green, not turquoise (the Heart Center keeps its red).
+Wrong: Every section label's bar was turquoise.
+Wanted: "the dashes next to the 00 titles, let it be green instead of blue"
+Cause: client taste
+Weight: once
+Pictures: design/shots/L-036-before.jpg
+
+## L-037 · 2026-12-02
+Rule: A story box carries one main action, the story's own "Read more" button; no position counter and no second "see all" button beside it.
+Wrong: The news box showed "02 / 04", a small "Read" text link and a "Media center" button.
+Wanted: "remove the 02/04 indication no need. and remove the media center cta and make the more as the main cta"
+Cause: nobody asked
+Weight: once
+Pictures: design/shots/L-037-before.jpg

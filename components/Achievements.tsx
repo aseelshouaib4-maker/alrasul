@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { CERTIFICATE_IMAGE } from "@/lib/testImages";
+import { CERTIFICATE_IMAGES } from "@/lib/testImages";
 import { useSite } from "./SiteContext";
 import { BrandLabel, Cta, Lines } from "./ui";
 
@@ -32,7 +32,8 @@ export default function Achievements() {
       return;
     }
     gsap.set(sheets[i], { zIndex: ++z.current, clipPath: down ? "inset(100% 0% 0% 0%)" : "inset(0% 0% 100% 0%)" });
-    gsap.to(sheets[i], { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "expo.inOut", overwrite: true });
+    // Set off by the pointer, so it moves on the first frame (an out-ease), as in the services list.
+    gsap.to(sheets[i], { clipPath: "inset(0% 0% 0% 0%)", duration: 0.85, ease: "expo.out", overwrite: true });
     gsap.fromTo(sheets[i].querySelector("img"), { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "expo.out", overwrite: true });
   });
 
@@ -52,7 +53,12 @@ export default function Achievements() {
           <div className="ach__mat">
             {a.items.map((it, i) => (
               <div className="ach__sheet" key={it.title} aria-hidden={active !== i}>
-                <Image src={CERTIFICATE_IMAGE} alt={`${a.certAlt}: ${it.title}`} fill sizes="(max-width: 900px) 80vw, 32vw" />
+                <Image
+                  src={CERTIFICATE_IMAGES[i % CERTIFICATE_IMAGES.length]}
+                  alt={`${a.certAlt}: ${it.title}`}
+                  fill
+                  sizes="(max-width: 900px) 80vw, 32vw"
+                />
               </div>
             ))}
           </div>

@@ -20,7 +20,7 @@ const en = {
   short: "RAH",
   logo: ["Al-Rassoul Al-Aazam", "Hospital"],
   preloader: ["Al-Rassoul", "Al-Aazam Hospital"],
-  common: { backTop: "Back to top", read: "Read" },
+  common: { backTop: "Back to top" },
   nav: {
     menu: "Menu",
     close: "Close",
@@ -175,7 +175,7 @@ const en = {
   news: {
     eyebrow: "Latest news",
     lines: ["From our", "newsroom."],
-    all: "Media center",
+    more: "Read more",
     items: [
       { tag: "News", date: "12 Nov 2026", title: "Heart Center opens a new cardiac rehabilitation unit" },
       { tag: "Article", date: "4 Nov 2026", title: "When to go to the emergency room" },
@@ -226,7 +226,7 @@ const ar: Dict = {
   short: "RAH",
   logo: ["مستشفى", "الرسول الأعظم"],
   preloader: ["مستشفى", "الرسول الأعظم"],
-  common: { backTop: "العودة إلى الأعلى", read: "اقرأ" },
+  common: { backTop: "العودة إلى الأعلى" },
   nav: {
     menu: "القائمة",
     close: "إغلاق",
@@ -381,7 +381,7 @@ const ar: Dict = {
   news: {
     eyebrow: "أحدث الأخبار",
     lines: ["من مركزنا", "الإعلامي."],
-    all: "المركز الإعلامي",
+    more: "اقرأ المزيد",
     items: [
       { tag: "خبر", date: "12 تشرين الثاني 2026", title: "مركز القلب يفتتح وحدة جديدة للتأهيل القلبي" },
       { tag: "مقال", date: "4 تشرين الثاني 2026", title: "متى تذهب إلى الطوارئ؟" },

@@ -25,5 +25,8 @@ export const SERVICE_IMAGES = [T.emergency, T.room, T.newborn, T.scanner, T.surg
 /** Latest news: one per story */
 export const NEWS_IMAGES = [T.room, T.emergency, T.surgery, T.ultrasound];
 
-/** Achievements: the certificate shown for every entry (465 × 659) */
-export const CERTIFICATE_IMAGE = T.certificate;
+/**
+ * Achievements: one sample certificate per entry (465 × 659), so the swap
+ * between them can be judged. Generic, marked "sample", no real body's branding.
+ */
+export const CERTIFICATE_IMAGES = [1, 2, 3, 4].map((n) => `/images/test/cert-${n}.svg`);

@@ -10,9 +10,9 @@ import { BrandLabel, Cta, Photo } from "./ui";
 /**
  * Latest news as a full-screen story banner. Each scroll brings the next
  * story: its photo wipes up over the last one and its headline rolls into the
- * box. The box is the brand's edge box — fixed to the side of the screen, with
- * the side strip on its leading edge — and the rail of hairlines shows the
- * position, as in the hero.
+ * box with its own "Read more" button. The box is the brand's edge box — fixed
+ * to the side of the screen, with the side strip on its leading edge — and the
+ * rail of hairlines shows the position, as in the hero.
  */
 export default function News() {
   const { t, scrollTo } = useSite();
@@ -110,9 +110,6 @@ export default function News() {
             <BrandLabel as="h2" index="05" reveal={false}>
               {nw.eyebrow}
             </BrandLabel>
-            <span className="news__count" aria-hidden>
-              {String(active + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
-            </span>
           </div>
 
           <div className="news__texts">
@@ -127,16 +124,18 @@ export default function News() {
                     <span className="mask__in">{it.title}</span>
                   </span>
                 </h3>
-                <a href="#" className="tlink news__read" tabIndex={active === i ? 0 : -1}>
-                  {t.common.read}
-                </a>
+                <Cta
+                  href="#"
+                  reveal="none"
+                  className="news__read"
+                  tabIndex={active === i ? 0 : -1}
+                  aria-label={`${nw.more}: ${it.title}`}
+                >
+                  {nw.more}
+                </Cta>
               </article>
             ))}
           </div>
-
-          <Cta href="#" reveal="none">
-            {nw.all}
-          </Cta>
         </div>
       </div>
     </section>
