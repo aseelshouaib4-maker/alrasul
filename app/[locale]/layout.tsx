@@ -9,8 +9,7 @@ import "../globals.css";
 // Arabic stands in for both scripts. It is downloaded at build time and served
 // from this site, so nothing is requested from Google at runtime.
 const kufi = Noto_Kufi_Arabic({
-  subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500"],
+  subsets: ["arabic", "latin"], // variable font: every weight from Light to Bold
   variable: "--font-kufi",
   display: "swap",
 });

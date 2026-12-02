@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { dictionaries, type Dict, type Locale } from "@/lib/content";
+import { setLenis, LERP } from "@/lib/lenis";
 
 type SiteCtx = {
   locale: Locale;
@@ -26,8 +27,9 @@ export function SiteProvider({ locale, children }: { locale: Locale; children: R
     window.scrollTo(0, 0);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9 });
+    const lenis = new Lenis({ lerp: LERP, wheelMultiplier: 0.9 });
     lenisRef.current = lenis;
+    setLenis(lenis);
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
@@ -38,6 +40,7 @@ export function SiteProvider({ locale, children }: { locale: Locale; children: R
       gsap.ticker.remove(tick);
       lenis.destroy();
       lenisRef.current = null;
+      setLenis(null);
     };
   }, []);
 

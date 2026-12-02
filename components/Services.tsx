@@ -2,23 +2,24 @@
 
 import { useRef, useState } from "react";
 import { gsap, useGSAP, ScrollTrigger, MOTION_OK, DESKTOP } from "@/lib/gsap";
-import { createSteps } from "@/lib/steps";
 import { SERVICE_IMAGES } from "@/lib/testImages";
 import { useSite } from "./SiteContext";
 import { BrandLabel, Cta, Photo } from "./ui";
 
 /**
- * Featured services. On desktop the stage holds while each scroll triggers the
- * next service: the brand bar slides to its name, the photo wipes over the last
- * one and the description changes, each on its own clock.
+ * Featured services. The page scrolls straight through; pointing at a service
+ * selects it: its name grows while the others stay small, the brand bar slides
+ * to it, its photo wipes over the last one and the description changes. Every
+ * change starts on the first frame (out-eases only), so it answers the pointer
+ * at once. Keyboard focus and a tap select the same way.
  */
 export default function Services() {
-  const { t, scrollTo } = useSite();
+  const { t } = useSite();
   const s = t.services;
-  const n = s.items.length;
   const root = useRef<HTMLElement>(null);
-  const st = useRef<ScrollTrigger | null>(null);
+  const activeRef = useRef(0);
   const [active, setActive] = useState(0);
+  const api = useRef<{ show: (i: number) => void }>({ show: () => {} });
 
   useGSAP(
     () => {
@@ -31,60 +32,99 @@ export default function Services() {
         const bar = q<HTMLElement>(".svc__bar")[0];
         let z = 1;
 
-        gsap.set(layers.slice(1), { clipPath: "inset(100% 0% 0% 0%)" });
-        gsap.set(caps.slice(1), { autoAlpha: 0, y: 14 });
-        const place = (i: number, instant = false) =>
-          gsap.to(bar, { y: rows[i].offsetTop, height: rows[i].offsetHeight, duration: instant ? 0 : 0.7, ease: "expo.out", overwrite: true });
-        place(0, true);
+        gsap.set(layers, { clipPath: (i: number) => (i === activeRef.current ? "inset(0% 0% 0% 0%)" : "inset(100% 0% 0% 0%)") });
+        gsap.set(caps, { autoAlpha: (i: number) => (i === activeRef.current ? 1 : 0) });
+        // The selected name grows (CSS) while the brand bar travels to it, so the
+        // bar is drawn from the rows' live positions on every frame of the move.
+        const track = { p: 1 };
+        let from = activeRef.current;
+        let to = activeRef.current;
+        const draw = () => {
+          const a = rows[from];
+          const b = rows[to];
+          gsap.set(bar, {
+            y: a.offsetTop + (b.offsetTop - a.offsetTop) * track.p,
+            height: a.offsetHeight + (b.offsetHeight - a.offsetHeight) * track.p,
+          });
+        };
+        const place = (i: number, instant = false) => {
+          from = instant ? i : to;
+          to = i;
+          if (instant) {
+            track.p = 1;
+            return draw();
+          }
+          gsap.fromTo(track, { p: 0 }, { p: 1, duration: 0.55, ease: "power3.out", onUpdate: draw, overwrite: true });
+        };
+        place(activeRef.current, true);
+        // The rows keep changing size after the bar's own move has ended; follow them to the last frame.
+        const sizes = new ResizeObserver(draw);
+        rows.forEach((r) => sizes.observe(r));
 
-        const show = (i: number, prev: number) => {
+        api.current.show = (i: number) => {
+          const prev = activeRef.current;
+          if (i === prev) return;
           const down = i > prev;
+          activeRef.current = i;
           setActive(i);
           place(i);
           const layer = layers[i];
           gsap.set(layer, { zIndex: ++z, clipPath: down ? "inset(100% 0% 0% 0%)" : "inset(0% 0% 100% 0%)" });
-          gsap.to(layer, { clipPath: "inset(0% 0% 0% 0%)", duration: 1, ease: "expo.inOut", overwrite: true });
-          gsap.fromTo(layer.querySelector(".photo__in"), { scale: 1.22 }, { scale: 1, duration: 1.5, ease: "expo.out", overwrite: true });
+          gsap.to(layer, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.85, ease: "expo.out", overwrite: true });
+          gsap.fromTo(layer.querySelector(".photo__in"), { scale: 1.14 }, { scale: 1, duration: 1.2, ease: "expo.out", overwrite: true });
           caps.forEach((c, k) =>
             gsap.to(
               c,
               k === i
-                ? { autoAlpha: 1, y: 0, duration: 0.7, delay: 0.25, ease: "expo.out", overwrite: true }
-                : { autoAlpha: 0, y: -10, duration: 0.25, ease: "power2.in", overwrite: true },
+                ? { startAt: { y: 10 }, autoAlpha: 1, y: 0, duration: 0.5, delay: 0.08, ease: "expo.out", overwrite: true }
+                : { autoAlpha: 0, duration: 0.18, ease: "power2.out", overwrite: true },
             ),
           );
-          gsap.fromTo(q(".svc__block"), { y: down ? 18 : -18 }, { y: 0, duration: 1.2, ease: "expo.out", overwrite: true });
+          gsap.fromTo(q(".svc__block"), { y: down ? 14 : -14 }, { y: 0, duration: 0.9, ease: "expo.out", overwrite: true });
         };
 
-        st.current = createSteps({ trigger: q(".svc__stage")[0], steps: n, onStep: show, scrollTo });
-        const onResize = () => place(st.current ? Math.round(st.current.progress * (n - 1)) : 0, true);
-        ScrollTrigger.addEventListener("refresh", onResize);
+        const onRefresh = () => place(activeRef.current, true);
+        ScrollTrigger.addEventListener("refresh", onRefresh);
         return () => {
-          ScrollTrigger.removeEventListener("refresh", onResize);
-          st.current = null;
+          sizes.disconnect();
+          ScrollTrigger.removeEventListener("refresh", onRefresh);
+          api.current.show = () => {};
         };
       });
     },
     { scope: root },
   );
 
-  const jump = (i: number) => {
-    const trigger = st.current;
-    if (trigger) scrollTo(trigger.start + ((trigger.end - trigger.start) * i) / (n - 1));
+  const select = (i: number) => {
+    api.current.show(i);
+    if (activeRef.current !== i) {
+      // no stage (reduced motion): keep the state in step anyway
+      activeRef.current = i;
+      setActive(i);
+    }
   };
 
   return (
     <section className="svc" id="services" ref={root}>
       <div className="svc__stage">
         <div className="svc__side">
-          <BrandLabel as="h2">{s.eyebrow}</BrandLabel>
+          <BrandLabel as="h2" index="01">
+            {s.eyebrow}
+          </BrandLabel>
 
           <div className="svc__list">
             <span className="svc__bar" aria-hidden />
             <ol>
               {s.items.map((it, i) => (
                 <li key={it.name}>
-                  <button type="button" className="svc__row" aria-current={active === i ? "true" : undefined} onClick={() => jump(i)}>
+                  <button
+                    type="button"
+                    className="svc__row"
+                    aria-current={active === i ? "true" : undefined}
+                    onPointerEnter={(e) => e.pointerType === "mouse" && select(i)}
+                    onFocus={() => select(i)}
+                    onClick={() => select(i)}
+                  >
                     {it.name}
                   </button>
                 </li>
@@ -110,7 +150,7 @@ export default function Services() {
         <div className="svc__media">
           <span className="svc__dots" aria-hidden />
           <span className="svc__block" aria-hidden />
-          <div className="svc__frame">
+          <div className="svc__frame" data-wipe="">
             {s.items.map((it, i) => (
               <div className="svc__layer" key={it.name}>
                 <Photo src={SERVICE_IMAGES[i]} alt={it.name} sizes="(max-width: 900px) 100vw, 50vw" />
@@ -123,7 +163,9 @@ export default function Services() {
 
       {/* Small screens and reduced motion: one card per service */}
       <div className="svc__cards">
-        <BrandLabel as="h2">{s.eyebrow}</BrandLabel>
+        <BrandLabel as="h2" index="01">
+          {s.eyebrow}
+        </BrandLabel>
         <p className="svc__intro" data-reveal="">
           {s.intro}
         </p>

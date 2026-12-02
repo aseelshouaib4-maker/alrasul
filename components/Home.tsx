@@ -7,9 +7,9 @@ import { SiteProvider } from "./SiteContext";
 import Preloader from "./Preloader";
 import Header from "./Header";
 import Hero from "./Hero";
-import Hem from "./Hem";
 import Booking from "./Booking";
 import Services from "./Services";
+import Finder from "./Finder";
 import Why from "./Why";
 import Heart from "./Heart";
 import Achievements from "./Achievements";
@@ -43,6 +43,22 @@ function Page() {
             .from(el.querySelector(".bl__bar"), { scaleY: 0, duration: 0.7, ease: "expo.out" })
             .from(el.querySelector(".bl__text"), { xPercent: rtl ? 105 : -105, duration: 0.9, ease: "expo.out" }, 0.15);
         });
+        // Photos drift inside their frames as they pass (continuous travel, so scrubbed).
+        gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {
+          gsap.fromTo(
+            el.querySelector(".photo__in"),
+            { yPercent: -7, scale: 1.16 },
+            { yPercent: 7, scale: 1.16, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } },
+          );
+        });
+        // Frames open from their leading edge.
+        gsap.utils.toArray<HTMLElement>("[data-wipe]").forEach((el) => {
+          gsap.fromTo(
+            el,
+            { clipPath: rtl ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)" },
+            { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.inOut", scrollTrigger: { trigger: el, start: "top 82%" } },
+          );
+        });
         const reveals = gsap.utils.toArray<HTMLElement>("[data-reveal]");
         gsap.set(reveals, { autoAlpha: 0, y: 32 });
         ScrollTrigger.batch(reveals, {
@@ -65,15 +81,14 @@ function Page() {
   return (
     <main ref={root}>
       <Hero />
-      {/* Everything after the hero is one sheet that rises over it. */}
       <div className="sheet">
-        <Hem />
         <Booking />
         <Services />
         <Why />
         <Heart />
         <Achievements />
         <News />
+        <Finder />
         <Contact />
       </div>
     </main>

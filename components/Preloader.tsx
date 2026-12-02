@@ -39,7 +39,7 @@ export default function Preloader() {
   return (
     <div className="pre" ref={root} aria-hidden>
       <div className="pre__mark">
-        <LogoMark height={64} />
+        <LogoMark height={58} />
       </div>
       <div className="pre__line">
         <span className="pre__bar" />

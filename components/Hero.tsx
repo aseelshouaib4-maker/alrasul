@@ -6,17 +6,18 @@ import { HERO_IMAGES } from "@/lib/testImages";
 import { useSite } from "./SiteContext";
 import { Photo } from "./ui";
 import { Harpoon } from "./icons";
+import Wave from "./Wave";
 
 /** Seconds each slide stays before the next one takes over. */
 const SLIDE_S = 6.5;
 
 /**
- * Hero slider. The stage is fixed, so the rest of the page rises over it.
- * It follows the brand's "side strip" poster: a photo under a dark veil, the
- * message, and a vertical strip beside it. Here the strip is cut into one
- * segment per slide and each segment fills while its slide is on screen.
- * Slides change on a timer, from the strip, the hover arrows or a swipe —
- * never from scrolling.
+ * Hero slider, full height, scrolling away with the page. It follows the
+ * brand's "side strip" poster: a photo under a dark veil, the message, and a
+ * vertical strip beside it. Here the strip is cut into one hairline segment per
+ * slide and each segment fills while its slide is on screen. Slides change on a
+ * timer, from the strip, the hover arrows or a swipe — never from scrolling.
+ * The flowing edge runs along the bottom.
  */
 export default function Hero() {
   const { t, ready, rtl } = useSite();
@@ -139,7 +140,6 @@ export default function Hero() {
         c.addEventListener("pointerleave", leave);
       });
 
-      const stage = q<HTMLElement>(".hero__fix")[0];
       const cover = ScrollTrigger.create({
         trigger: el,
         start: "top top",
@@ -148,9 +148,14 @@ export default function Hero() {
           hold.covered = self.progress > 0.55;
           sync();
         },
-        // Fully covered: stop painting it.
-        onToggle: (self) => gsap.set(stage, { visibility: self.isActive || self.progress < 1 ? "visible" : "hidden" }),
       });
+      // Leaving: the photo and the message fall behind at their own rates (continuous travel, so scrubbed).
+      if (motion) {
+        gsap
+          .timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true } })
+          .to(q(".hero__medias"), { yPercent: 14 }, 0)
+          .to(q(".hero__slides"), { y: -90, autoAlpha: 0.2 }, 0);
+      }
 
       return () => {
         timer?.kill();
@@ -186,12 +191,14 @@ export default function Hero() {
 
   return (
     <section className="hero" id="top" ref={root}>
-      <div className="hero__fix" onPointerDown={onDown} onPointerUp={onUp}>
-        {h.slides.map((s, i) => (
-          <div className="hero__media" key={i}>
-            <Photo src={HERO_IMAGES[i]} alt={s.alt} sizes="100vw" priority={i === 0} />
-          </div>
-        ))}
+      <div className="hero__stage" onPointerDown={onDown} onPointerUp={onUp}>
+        <div className="hero__medias">
+          {h.slides.map((s, i) => (
+            <div className="hero__media" key={i}>
+              <Photo src={HERO_IMAGES[i]} alt={s.alt} sizes="100vw" priority={i === 0} />
+            </div>
+          ))}
+        </div>
         <div className="hero__veil" aria-hidden />
 
         <div className="hero__strip" role="group" aria-label={h.slidesLabel}>
@@ -215,9 +222,9 @@ export default function Hero() {
             return (
               <div className="hero__slide" key={i} aria-hidden={active !== i}>
                 <Tag className="hero__title">
-                  {s.title.map((l) => (
+                  {s.title.map((l, k) => (
                     <span className="mask" key={l}>
-                      <span className="mask__in">{l}</span>
+                      <span className={`mask__in ${k === 1 ? "hero__accent" : ""}`}>{l}</span>
                     </span>
                   ))}
                 </Tag>
@@ -235,6 +242,8 @@ export default function Hero() {
             <Harpoon />
           </button>
         </div>
+
+        <Wave className="hero__wave" />
       </div>
     </section>
   );

@@ -10,8 +10,8 @@ import { DatePicker, ListPicker, type Option } from "./Pickers";
 
 /**
  * Booking widget: department, doctor, day and phone, confirmed by a call-back.
- * It sits on the top edge of the page that rises over the hero, half over the
- * photo and half over the white.
+ * On wide screens it floats over the foot of the hero, above the flowing edge;
+ * on small screens it follows the hero.
  */
 export default function Booking() {
   const { t, locale, ready } = useSite();
@@ -97,7 +97,7 @@ export default function Booking() {
 
           {sent ? (
             <div className="bw__done" role="status">
-              <Icon name="check" size={22} />
+              <Icon name="check" size={20} />
               <p>{b.sent}</p>
               <button
                 type="button"
@@ -165,7 +165,7 @@ export default function Booking() {
               />
               <label className="bw__field bw__field--input">
                 <span className="bw__label">
-                  <Icon name="phone" size={16} />
+                  <Icon name="phone" size={14} />
                   {b.phone}
                 </span>
                 <input name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder={b.phonePh} required dir="ltr" />

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP, ScrollTrigger } from "@/lib/gsap";
-import { BIC_URL } from "@/lib/content";
+import { BCI_URL } from "@/lib/content";
 import { useSite } from "./SiteContext";
 import { Cta, LogoMark } from "./ui";
 import { Icon } from "./icons";
@@ -146,7 +146,7 @@ export default function Header() {
       <header className="nav" ref={hdr} data-open={open || undefined}>
         <div className="nav__in">
           <a className="nav__logo" href="#top" onClick={(e) => go(e, "#top")} aria-label={t.name}>
-            <LogoMark height={44} />
+            <LogoMark height={40} />
             <span className="nav__logo-text">
               {t.logo.map((l) => (
                 <span key={l}>{l}</span>
@@ -166,7 +166,7 @@ export default function Header() {
                     onClick={(e) => go(e, it.href)}
                   >
                     {it.label}
-                    {it.children.length > 0 && <Icon name="chevron-down" size={14} className="nav__chev" />}
+                    {it.children.length > 0 && <Icon name="chevron-down" size={13} className="nav__chev" />}
                   </a>
                   {it.children.length > 0 && (
                     <div className="nav__drop">
@@ -187,10 +187,6 @@ export default function Header() {
           </nav>
 
           <div className="nav__tools">
-            <a className="nav__bic" href={BIC_URL} target="_blank" rel="noopener noreferrer" aria-label={t.nav.bicTitle}>
-              <Icon name="heart-pulse" size={20} stroke={1.5} className="nav__bic-ico" />
-              <span>{t.nav.bic}</span>
-            </a>
             <button
               type="button"
               className="nav__icon"
@@ -199,7 +195,7 @@ export default function Header() {
               aria-controls="nav-search"
               onClick={() => setPanel(panel === "search" ? null : "search")}
             >
-              <Icon name={panel === "search" ? "close" : "search"} size={20} />
+              <Icon name={panel === "search" ? "close" : "search"} size={18} />
             </button>
             <div className="nav__lang">
               <button
@@ -210,7 +206,7 @@ export default function Header() {
                 aria-controls="nav-lang"
                 onClick={() => setPanel(panel === "lang" ? null : "lang")}
               >
-                <Icon name="globe" size={20} />
+                <Icon name="globe" size={18} />
               </button>
               <ul className="nav__lang-pop" id="nav-lang" hidden={panel !== "lang"}>
                 {langs}
@@ -219,6 +215,10 @@ export default function Header() {
             <Cta href="#book" size="sm" reveal="none" className="nav__book" onClick={book}>
               {t.nav.book}
             </Cta>
+            <a className="nav__bci" href={BCI_URL} target="_blank" rel="noopener noreferrer" aria-label={t.nav.bciTitle}>
+              <Icon name="heart-pulse" size={18} stroke={1.5} className="nav__bci-ico" />
+              <span>{t.nav.bci}</span>
+            </a>
             <button
               type="button"
               className="nav__burger"
@@ -235,7 +235,7 @@ export default function Header() {
 
         <div className="nav__search" id="nav-search" hidden={panel !== "search"}>
           <form className="nav__search-form" role="search" onSubmit={(e) => e.preventDefault()}>
-            <Icon name="search" size={22} />
+            <Icon name="search" size={20} />
             <input ref={searchInput} type="search" name="q" placeholder={t.nav.searchTitle} aria-label={t.nav.searchTitle} />
           </form>
           <ul className="nav__search-quick">
@@ -259,9 +259,9 @@ export default function Header() {
           ))}
         </nav>
         <div className="menu__foot">
-          <a className="nav__bic" href={BIC_URL} target="_blank" rel="noopener noreferrer" aria-label={t.nav.bicTitle}>
-            <Icon name="heart-pulse" size={20} stroke={1.5} className="nav__bic-ico" />
-            <span>{t.nav.bic}</span>
+          <a className="nav__bci" href={BCI_URL} target="_blank" rel="noopener noreferrer" aria-label={t.nav.bciTitle}>
+            <Icon name="heart-pulse" size={18} stroke={1.5} className="nav__bci-ico" />
+            <span>{t.nav.bci}</span>
           </a>
           <ul className="menu__langs" aria-label={t.nav.language}>
             {langs}

@@ -31,12 +31,15 @@ export function Lines({ lines, as = "h2", className, reveal = true }: LinesProps
  */
 export function BrandLabel({
   children,
+  index,
   tone = "turquoise",
   as = "p",
   reveal = true,
   className,
 }: {
   children: React.ReactNode;
+  /** the section's number, e.g. "01" */
+  index?: string;
   tone?: "turquoise" | "green" | "yellow" | "red";
   as?: "p" | "h2" | "h3";
   reveal?: boolean;
@@ -47,7 +50,10 @@ export function BrandLabel({
     <Tag className={`bl bl--${tone} ${className ?? ""}`} data-bl={reveal ? "" : undefined}>
       <span className="bl__bar" aria-hidden />
       <span className="bl__clip">
-        <span className="bl__text">{children}</span>
+        <span className="bl__text">
+          {index && <span className="bl__idx">{index}</span>}
+          {children}
+        </span>
       </span>
     </Tag>
   );
@@ -56,6 +62,8 @@ export function BrandLabel({
 type CtaProps = {
   children: string;
   size?: "md" | "sm";
+  /** "dark" on light grounds (default); "light" is the inverse, for dark sections and photos */
+  tone?: "dark" | "light";
   className?: string;
   /** "scroll": drawn in by the global reveal · "manual": a timeline adds .is-in · "none": always visible */
   reveal?: "scroll" | "manual" | "none";
@@ -65,29 +73,60 @@ type CtaProps = {
 );
 
 /**
- * The site's one call to action. Turquoise with dark text (brand contrast rule),
- * a green brand bar on its leading edge that sweeps across on hover while the
- * label rolls, and no arrow.
+ * Points the hover fill at the pointer: the circle is centred where the pointer
+ * crosses the edge and sized to cover the whole button from there, so it grows
+ * in from that point and drains back toward the point where the pointer leaves.
  */
-export function Cta({ children, size = "md", className, reveal = "scroll", ...rest }: CtaProps) {
-  const cls = `cta ${size === "sm" ? "cta--sm" : ""} ${reveal === "none" ? "is-in" : ""} ${className ?? ""}`;
+function aimFill(e: React.PointerEvent<HTMLElement>) {
+  const el = e.currentTarget;
+  const r = el.getBoundingClientRect();
+  const x = e.clientX - r.left;
+  const y = e.clientY - r.top;
+  const d = 2 * Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y)) + 4;
+  el.style.setProperty("--x", `${x}px`);
+  el.style.setProperty("--y", `${y}px`);
+  el.style.setProperty("--d", `${d}px`);
+}
+
+/**
+ * The site's one call to action: the brand turquoise with an ink label, or the
+ * white inverse on dark sections. On hover the label rolls and a deeper shade
+ * fills it from where the pointer came in. No arrow, no side bar.
+ */
+export function Cta({ children, size = "md", tone = "dark", className, reveal = "scroll", ...rest }: CtaProps) {
+  const cls = `cta ${size === "sm" ? "cta--sm" : ""} ${tone === "light" ? "cta--light" : ""} ${reveal === "none" ? "is-in" : ""} ${className ?? ""}`;
   const inner = (
-    <span className="cta__label">
-      <span className="cta__roll" data-text={children}>
-        {children}
+    <>
+      <span className="cta__fill" aria-hidden />
+      <span className="cta__label">
+        <span className="cta__roll" data-text={children}>
+          {children}
+        </span>
       </span>
-    </span>
+    </>
   );
   const data = reveal === "scroll" ? { "data-cta": "" } : {};
+  const enter = rest.onPointerEnter as React.PointerEventHandler<HTMLElement> | undefined;
+  const leave = rest.onPointerLeave as React.PointerEventHandler<HTMLElement> | undefined;
+  const pointer = {
+    onPointerEnter: (e: React.PointerEvent<HTMLElement>) => {
+      aimFill(e);
+      enter?.(e);
+    },
+    onPointerLeave: (e: React.PointerEvent<HTMLElement>) => {
+      aimFill(e);
+      leave?.(e);
+    },
+  };
   if (rest.href !== undefined) {
     return (
-      <a className={cls} {...data} {...(rest as React.AnchorHTMLAttributes<HTMLAnchorElement>)}>
+      <a className={cls} {...data} {...(rest as React.AnchorHTMLAttributes<HTMLAnchorElement>)} {...pointer}>
         {inner}
       </a>
     );
   }
   return (
-    <button className={cls} {...data} {...(rest as React.ButtonHTMLAttributes<HTMLButtonElement>)}>
+    <button className={cls} {...data} {...(rest as React.ButtonHTMLAttributes<HTMLButtonElement>)} {...pointer}>
       {inner}
     </button>
   );

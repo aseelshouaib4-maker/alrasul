@@ -40,7 +40,7 @@ export default function Achievements() {
     <section className="ach sec" id="achievements" ref={root}>
       <header className="sec__head">
         <div>
-          <BrandLabel>{a.eyebrow}</BrandLabel>
+          <BrandLabel index="04">{a.eyebrow}</BrandLabel>
           <Lines lines={a.lines} className="h2" />
         </div>
         <Cta href="#">{a.all}</Cta>

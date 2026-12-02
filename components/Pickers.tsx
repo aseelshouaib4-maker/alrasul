@@ -192,19 +192,19 @@ export function ListPicker({
         }}
       >
         <span className="bw__label" id={`${uid}-l`}>
-          <Icon name={icon} size={16} />
+          <Icon name={icon} size={14} />
           {label}
         </span>
         <span className="bw__value" id={`${uid}-v`} data-empty={!current || undefined} title={current?.label}>
           {current ? current.label : placeholder}
         </span>
-        <Icon name="chevron-down" size={16} stroke={1} className="bw__chev" />
+        <Icon name="chevron-down" size={14} stroke={1} className="bw__chev" />
       </button>
       <input type="hidden" name={name} value={value} />
 
       <Popover open={open} panel={panel} min={300} label={label} onKeyDown={onKey}>
         <div className="pop__search">
-          <Icon name="search" size={16} />
+          <Icon name="search" size={14} />
           <input
             ref={search}
             type="text"
@@ -239,7 +239,7 @@ export function ListPicker({
                 <span>{o.label}</span>
                 {o.hint && <span className="pop__hint">{o.hint}</span>}
               </span>
-              {o.value === value && <Icon name="check" size={16} className="pop__tick" />}
+              {o.value === value && <Icon name="check" size={14} className="pop__tick" />}
             </li>
           ))}
           {!shown.length && <li className="pop__empty">{emptyText}</li>}
@@ -380,13 +380,13 @@ export function DatePicker({
         onClick={() => (open ? close(false) : setOpen(true))}
       >
         <span className="bw__label" id={`${uid}-l`}>
-          <Icon name="calendar" size={16} />
+          <Icon name="calendar" size={14} />
           {label}
         </span>
         <span className="bw__value" id={`${uid}-v`} data-empty={!value || undefined}>
           {value ? fmt.format(fromIso(value)) : placeholder}
         </span>
-        <Icon name="chevron-down" size={16} stroke={1} className="bw__chev" />
+        <Icon name="chevron-down" size={14} stroke={1} className="bw__chev" />
       </button>
       <input type="hidden" name={name} value={value} />
 
@@ -395,13 +395,13 @@ export function DatePicker({
           <div className="cal">
             <div className="cal__head">
               <button type="button" className="cal__nav" aria-label={prevLabel} disabled={!canPrev} onClick={() => move(addMonths(focus, -1))}>
-                <Icon name="chevron-left" size={18} stroke={1} />
+                <Icon name="chevron-left" size={16} stroke={1} />
               </button>
               <p className="cal__month" aria-live="polite">
                 {monthFmt.format(focus)}
               </p>
               <button type="button" className="cal__nav" aria-label={nextLabel} disabled={!canNext} onClick={() => move(addMonths(focus, 1))}>
-                <Icon name="chevron-right" size={18} stroke={1} />
+                <Icon name="chevron-right" size={16} stroke={1} />
               </button>
             </div>
             <div className="cal__grid" role="grid" aria-label={monthFmt.format(focus)} ref={grid} onKeyDown={onGridKey}>

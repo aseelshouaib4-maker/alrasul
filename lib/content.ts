@@ -7,8 +7,8 @@
 
 export type Locale = "en" | "ar";
 
-/** BIC website. TODO: replace with the real address. */
-export const BIC_URL = "#";
+/** Beirut Cardiac Institute (BCI) website. TODO: replace with the real address. */
+export const BCI_URL = "#";
 
 const LANGUAGES: { code: Locale; label: string }[] = [
   { code: "en", label: "English" },
@@ -20,7 +20,7 @@ const en = {
   short: "RAH",
   logo: ["Al-Rassoul Al-Aazam", "Hospital"],
   preloader: ["Al-Rassoul", "Al-Aazam Hospital"],
-  common: { backTop: "Back to top" },
+  common: { backTop: "Back to top", read: "Read" },
   nav: {
     menu: "Menu",
     close: "Close",
@@ -30,8 +30,8 @@ const en = {
     searchQuick: ["Find a doctor", "All departments", "Test results", "Visiting hours"],
     language: "Language",
     languages: LANGUAGES,
-    bic: "BIC",
-    bicTitle: "BIC website",
+    bci: "BCI",
+    bciTitle: "BCI website",
     items: [
       { label: "Home", href: "#top", children: [] },
       {
@@ -128,15 +128,22 @@ const en = {
       { name: "Surgery", tag: "Day & inpatient", text: "General and specialized surgery in modern operating theatres." },
     ],
   },
+  finder: {
+    eyebrow: "Find care",
+    lines: ["Find the right doctor", "or department."],
+    text: "Over 30 specialties and more than 120 doctors, in one directory.",
+    cta: "Browse departments",
+    link: "Find a doctor",
+  },
   why: {
     eyebrow: "Why RAH",
     lead: "Why",
     brand: "RAH",
     lines: ["Three reasons", "families choose us."],
     reasons: [
-      { short: "Expertise", value: 120, prefix: "", suffix: "+", label: "consultant physicians" },
-      { short: "Technology", value: 24, prefix: "", suffix: "/7", label: "imaging & laboratory" },
-      { short: "Compassion", value: 98, prefix: "", suffix: "%", label: "patient satisfaction" },
+      { value: 120, prefix: "", suffix: "+", label: "consultant physicians" },
+      { value: 24, prefix: "", suffix: "/7", label: "imaging & laboratory" },
+      { value: 98, prefix: "", suffix: "%", label: "patient satisfaction" },
     ],
   },
   heart: {
@@ -219,7 +226,7 @@ const ar: Dict = {
   short: "RAH",
   logo: ["مستشفى", "الرسول الأعظم"],
   preloader: ["مستشفى", "الرسول الأعظم"],
-  common: { backTop: "العودة إلى الأعلى" },
+  common: { backTop: "العودة إلى الأعلى", read: "اقرأ" },
   nav: {
     menu: "القائمة",
     close: "إغلاق",
@@ -229,8 +236,8 @@ const ar: Dict = {
     searchQuick: ["ابحث عن طبيب", "جميع الأقسام", "نتائج الفحوصات", "مواعيد الزيارة"],
     language: "اللغة",
     languages: LANGUAGES,
-    bic: "BIC",
-    bicTitle: "موقع BIC",
+    bci: "BCI",
+    bciTitle: "موقع BCI",
     items: [
       { label: "الرئيسية", href: "#top", children: [] },
       {
@@ -327,15 +334,22 @@ const ar: Dict = {
       { name: "الجراحة", tag: "يومية وداخلية", text: "جراحة عامة وتخصصية في غرف عمليات حديثة." },
     ],
   },
+  finder: {
+    eyebrow: "ابحث عن الرعاية",
+    lines: ["اعثروا على الطبيب", "أو القسم المناسب."],
+    text: "أكثر من 30 اختصاصًا وأكثر من 120 طبيبًا، في دليل واحد.",
+    cta: "تصفّح الأقسام",
+    link: "ابحث عن طبيب",
+  },
   why: {
     eyebrow: "لماذا الرسول الأعظم",
     lead: "لماذا",
     brand: "الرسول الأعظم",
     lines: ["ثلاثة أسباب", "تجعل العائلات تختارنا."],
     reasons: [
-      { short: "الخبرة", value: 120, prefix: "+", suffix: "", label: "طبيبًا استشاريًا" },
-      { short: "التقنية", value: 24, prefix: "", suffix: "/7", label: "تصوير ومختبر" },
-      { short: "الرعاية", value: 98, prefix: "", suffix: "%", label: "رضا المرضى" },
+      { value: 120, prefix: "+", suffix: "", label: "طبيبًا استشاريًا" },
+      { value: 24, prefix: "", suffix: "/7", label: "تصوير ومختبر" },
+      { value: 98, prefix: "", suffix: "%", label: "رضا المرضى" },
     ],
   },
   heart: {

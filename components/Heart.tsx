@@ -35,9 +35,9 @@ const fmt = (v: number) => Math.round(v).toLocaleString("en-US");
 
 /**
  * Heart Center. It opens on its name, over a textured red field. The first
- * scroll opens the section from the heart mark. After that, each scroll draws
- * one more heartbeat, then stops while the figure counts to the next statistic
- * and its name rolls in. Nothing is tied to scroll speed.
+ * scroll opens the section from the heart mark. After that, each scroll — one
+ * gesture, however hard — draws one more heartbeat, then stops while the figure
+ * counts to the next statistic and its name rolls in.
  */
 export default function Heart() {
   const { t, rtl, scrollTo } = useSite();
@@ -58,7 +58,6 @@ export default function Heart() {
         const tip = q<SVGPathElement>(".heart__tip")[0];
         const num = q<HTMLElement>(".heart__num-value")[0];
         const labels = q<HTMLElement>(".heart__label .mask__in");
-        const fills = q<HTMLElement>(".heart__seg-fill");
         const cta = q<HTMLElement>(".heart__bottom .cta")[0];
         const len = trace.getTotalLength();
         const ecg = { p: 0 };
@@ -75,7 +74,6 @@ export default function Heart() {
         gsap.set(trace, { strokeDasharray: len });
         gsap.set(tip, { strokeDasharray: `${TIP} ${len + TIP}` });
         gsap.set(labels, { yPercent: 110 });
-        gsap.set(fills, { scaleY: 0 });
         drawEcg();
         num.textContent = "0";
 
@@ -96,7 +94,6 @@ export default function Heart() {
             else if (i === shown) gsap.to(l, { yPercent: up ? -110 : 110, duration: 0.45, delay, ease: "power3.in", overwrite: true });
             else gsap.set(l, { yPercent: 110 });
           });
-          fills.forEach((f, i) => gsap.to(f, { scaleY: i <= k ? 1 : 0, duration: 0.8, delay, ease: "expo.out", overwrite: true }));
           shown = k;
         };
 
@@ -127,7 +124,6 @@ export default function Heart() {
           gsap.to(ecg, { p: 0, duration: 0.5, onUpdate: drawEcg, overwrite: true });
           gsap.to(count, { v: 0, duration: 0.5, overwrite: true, onUpdate: () => (num.textContent = fmt(count.v)) });
           gsap.to(labels, { yPercent: 110, duration: 0.3, overwrite: true });
-          gsap.to(fills, { scaleY: 0, duration: 0.3, overwrite: true });
           shown = -1;
         };
 
@@ -204,7 +200,7 @@ export default function Heart() {
         <div className="heart__body">
           <header className="heart__top">
             <div>
-              <BrandLabel tone="red" reveal={false}>
+              <BrandLabel tone="red" index="03" reveal={false}>
                 {h.eyebrow}
               </BrandLabel>
               <Lines lines={h.lines} as="h3" className="h2" reveal={false} />
@@ -250,18 +246,11 @@ export default function Heart() {
                 </li>
               ))}
             </ul>
-            <Cta href="#" reveal="manual">
+            <Cta href="#" tone="light" reveal="manual">
               {h.cta}
             </Cta>
           </div>
 
-          <div className="heart__strip" aria-hidden>
-            {h.stats.map((s) => (
-              <span className="heart__seg" key={s.label}>
-                <span className="heart__seg-fill" />
-              </span>
-            ))}
-          </div>
         </div>
       </div>
     </section>
