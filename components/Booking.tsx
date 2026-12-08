@@ -10,8 +10,8 @@ import { DatePicker, ListPicker, type Option } from "./Pickers";
 
 /**
  * Booking widget: department, doctor, day and phone, confirmed by a call-back.
- * On wide screens it floats over the foot of the hero, above the flowing edge;
- * on small screens it follows the hero.
+ * It sits at the foot of the hero, inside it, so it stays fixed with the hero
+ * while the page slides up over both.
  */
 export default function Booking() {
   const { t, locale, ready } = useSite();

@@ -305,3 +305,186 @@ Wanted: "remove the 02/04 indication no need. and remove the media center cta an
 Cause: nobody asked
 Weight: once
 Pictures: design/shots/L-037-before.jpg
+
+## L-038 · 2026-12-06
+Rule: Every screen must hold on a short laptop (about 1366×650 visible): the hero message keeps clear air under the nav and above the booking widget, and the hero type scales with the screen's height as well as its width.
+Wrong: On an HP laptop the hero title almost touched the navbar.
+Wanted: "i opened the website on an HP laptop and it's disastrous... the height of the laptop screen was low.. so accomodate to tthat. especially the hero, there was a very narrow space betwen the text and the avbar"
+Cause: rule missing (L-035 checked a 1440-wide screen only, not a short one)
+Weight: once
+Pictures: design/shots/L-038-before.jpg
+
+## L-039 · 2026-12-06
+Rule: Arabic line height stays close to the English: headings about 1.25–1.4, body about 1.65–1.7. A looser Arabic setting reads as a gap between lines.
+Wrong: Arabic headings were set at 1.5 and body text at 1.8–1.9.
+Wanted: "in arabic, the line height of the font we're using is very high, please reduce it .. because rn it looks like a gap and it shouldnt.. reduce it to almost match how the english font looks"
+Cause: rule missing
+Weight: stated as a rule
+Pictures: design/shots/L-039-before.jpg
+
+## L-040 · 2026-12-06
+Rule: Follow the client's brand guide literally. Section dashes are horizontal, sit under the section number and are as thick as the guide's dash (3.75pt). The guide's navy goes only on small marks (section dashes, the nav underline, the CTA), never on a large area.
+Wrong: Section labels had a vertical green bar beside the text, and the guide's navy was not used anywhere.
+Wanted: "the client wants us to abide by the branding guidelines they sent… the dasehd of the sections should be same thickness of the dashes they included in the branding (yea, they were this strict)… im thinking to use it under the numbers.. so it would be 01 title (with the line under the 01)"; navy "just in the items like the underlined navbar for example, dashes of the section, etc.."
+Why: The client uses its dashes horizontally and checks the guide closely.
+Cause: rule ignored (the brand guide draws its dashes horizontally; L-028 and L-036 built a vertical bar). Replaces L-036.
+Weight: stated as a rule
+Pictures: design/shots/L-040-before.jpg
+
+## L-041 · 2026-12-06
+Rule: No circles anywhere in a composition (round photo crops, discs, rings, dots) and no parallax cluster of pictures. Layered pictures are rectangles that arrive once and then stay still.
+Wrong: Find care was a cluster of round photos with coloured dots and rings, drifting with parallax.
+Wanted: "We dont wnat circles or parallax.. they all said it looked childish. so we dont want any circles whats'so ever."
+Why: The client found it childish.
+Cause: client taste (related to L-001; takes back the parallax in L-022)
+Weight: stated as a rule
+Pictures: design/shots/L-041-before.jpg
+
+## L-042 · 2026-12-06
+Rule: No flowing wave edge, in the hero or the footer; the hero is a plain full-screen photo.
+Wrong: An animated wave edge ran along the bottom of the hero and the top of the footer.
+Wanted: "remove the flowing elements, they dont like it at all (remove from both footer and hero)… hero should be full screen"
+Cause: client taste (reverses the Keep in L-025)
+Weight: once
+Pictures: design/shots/L-042-before.jpg
+
+## L-043 · 2026-12-06
+Rule: The CTA is a solid button in the guide's navy with a soft sheen at the top, a darker rim, a tinted drop shadow and a white label, as in Bayan's reference. The hover stays navy.
+Wrong: The CTA was a pale turquoise glass pill.
+Wanted: "cta buttons. they didnt like how they looked, so i attached an image of a button i liked.. we could do something like it"
+Cause: client taste (replaces L-029; the reference's arrow is left out per L-004)
+Weight: once
+Pictures: design/shots/L-043-before.jpg
+
+## L-044 · 2026-12-06
+Rule: Red is the Heart Center's accent (its dash, its ECG line), never a section background.
+Wrong: The Heart Center sat on a full red background.
+Wanted: "the bg of the heart center section should be white. the client doesnt want to use the red as bg"
+Cause: client taste
+Weight: stated as a rule
+Pictures: none (the before picture was not taken before the change)
+
+## L-045 · 2026-12-06
+Rule: The booking widget is only as wide as its fields need (about 860px at most) and never spans the screen.
+Wrong: The booking widget stretched almost the full width of the hero.
+Wanted: "client said that the booking widget is too wide.. so narrow it down as much as possible.. we dont need all the width (especially on the hp laptop it's very very wide)"
+Cause: client taste
+Weight: once
+Pictures: design/shots/L-038-before.jpg (same frame)
+
+## L-046 · 2026-12-06
+Rule: The CTA stays the primary turquoise. A reference button sets its form (sheen, rim, shadow, radius), not its colour.
+Wrong: The CTA was turned navy, taking the colour from the reference image and the guide's CTA spec.
+Wanted: "the CTA should not be this color please. leave it as the primary teal .."
+Cause: nobody asked (I read the reference's indigo and the guide's navy CTA as a colour change; she only wanted the look)
+Weight: second time (see L-043, which this corrects; L-029 set turquoise first)
+Pictures: design/shots/L-046-before.jpg
+
+## L-047 · 2026-12-06
+Rule: The booking widget is centred horizontally in the hero.
+Wrong: The narrowed widget was aligned to the start edge, under the hero text.
+Wanted: "the booking widget should be align edin the middle please."
+Cause: nobody asked (I chose the start edge when narrowing it in L-045)
+Weight: once
+Pictures: design/shots/L-047-before.jpg
+
+## L-048 · 2026-12-06
+Rule: A held section never slows down someone who keeps scrolling. One deliberate gesture still moves one step, but a quick second gesture or a continuous wheel spin passes straight through every held section, up or down.
+Wrong: Why, the Heart Center and News each caught the page, and a continuous wheel spin counted as one gesture and was swallowed, so scrolling fast stalled at every held section.
+Wanted: "regarding the scroll, it should be smoother.. right nowif i want to scorll down/up fast, it just unberables.. so please make it fast"
+Cause: rule missing (L-023 covered a single swipe, not repeated or continuous scrolling)
+Weight: second time (see L-034, the earlier scroll complaint about held sections)
+Pictures: none (motion)
+
+## L-049 · 2026-12-06
+Rule: Every section has a real title under its label. When a list's items are links to their own pages, the section needs no extra button.
+Wrong: Featured services showed only the "01 Featured services" label, plus a "View service" button.
+Wanted: "in the featured services section, we have a subtitle but we dont have a title.. so please ad it.. also, remove the CTA since clicking on the service takes the user to the page"
+Cause: nobody asked
+Weight: once
+Pictures: design/shots/L-049-before.jpg
+
+## L-050 · 2026-12-06
+Rule: No pregnancy (bare belly) photos anywhere on the site, stand-ins included.
+Wrong: The neonatal ICU news story showed an ultrasound on a pregnant belly.
+Wanted: "remove any images that has the belly (pregnancy image).. please"
+Cause: rule missing
+Weight: stated as a rule
+Pictures: design/shots/L-050-before.jpg
+
+## L-051 · 2026-12-06
+Rule: Section labels use the guide's vertical bar beside the number and name, in navy at the guide's dash thickness (3.75pt). The Heart Center's bar stays red.
+Wrong: The label had a horizontal dash under the number, built on the client's remark that the guide uses dashes horizontally.
+Wanted: "they are literally using the dash line across the titles.. so idk whey they said not to sue it vertically.. but in any case, restore back the subtitle to the design they were in (verticlal dashed lime).. but keep the thickness and color as is."
+Why: The brand guide itself runs its bars vertically along its titles.
+Cause: nobody asked (the client's remark contradicted its own guide, and I rebuilt on the remark without pointing out the guide's vertical bars). Takes back the direction in L-040 and keeps its thickness and colour.
+Weight: second time (see L-040, L-036)
+Pictures: design/shots/L-051-before.jpg
+
+## L-052 · 2026-12-06
+Rule: The hero message is all white, with the guide's thick turquoise bar beside it, as on the brand posters. The bar is 0.28 of the headline's size, half a headline from the words, and runs from the top of the title to the end of the paragraph, on the start side.
+Wrong: The hero title's second line was turquoise, and the message had no bar.
+Wanted: "in the hero section, make it all white please, and add the same weighted line next to it as the image attached (it's from the branding doc)"
+Cause: rule missing (takes back the accent line in L-016)
+Weight: once
+Pictures: design/shots/L-052-before.jpg
+
+## L-053 · 2026-12-06
+Rule: The hero's brand bar runs along the title only; the paragraph below lines up with the title, without a bar beside it.
+Wrong: The bar ran from the top of the title to the end of the paragraph, as in the brand-doc image.
+Wanted: "in the hero, the line should be across the title only,"
+Cause: client taste (corrects L-052, which copied the brand-doc image's full-height bar)
+Weight: second time (see L-052)
+Pictures: design/shots/L-053-before.jpg
+
+## L-054 · 2026-12-06
+Rule: The hero message is centred on the screen's vertical middle, not in the space left between the nav and the widget; on a screen too short for that it moves down toward the widget and never under the nav. Check a tall wide screen (1920×1080) as well as a short laptop.
+Wrong: On a wide screen the message sat about 80px above the middle, because it was centred in the band between the nav and the widget.
+Wanted: "the same issue is still there, which is the top padding/ it should be bigger... the title and text on hero should be aligned in the middle (y-axis).. right now on the wide screen it's too high"
+Cause: rule missing (L-038 fixed the short laptop by centring in the band, which sits high on a tall screen)
+Weight: second time (see L-038)
+Pictures: design/shots/L-054-before.jpg
+
+## L-055 · 2026-12-06
+Rule: The hero is fixed and the page slides up over it, led by a shaped hem: an upside-down umbrella (one wide canopy curve, lowest in the middle), held still. The booking widget rides up just ahead of the page, and the hero message fades out before the widget reaches it.
+Wrong: The hero scrolled away with the page and met the next section on a straight edge.
+Wanted: "on scrolling down from the hero, i want a shape on the hem.. and perhaps we have the hero fixed? the shape could be umbrella (upside down),or the same flowing element shape lets try it out with fixed hero"
+Cause: client taste (brings back the fixed hero taken out in L-025, now at full height, and a hem shape after L-042 removed the moving wave; the footer stays plain)
+Weight: once
+Pictures: design/shots/L-055-before.jpg
+Keep: the hem in components/Hem.tsx (umbrella by default; the old wave shape, still, with ?hem=wave) and the pin in components/Hero.tsx
+
+## L-056 · 2026-12-06
+Rule: The hero's hem is the wave (the earlier flowing edge's shape, held still, with its turquoise layer just behind), not a single umbrella curve.
+Wrong: The page rose over the hero on one wide upside-down-umbrella curve.
+Wanted: "the wave hem is much better"
+Cause: client taste (chosen between the two shapes built in L-055)
+Weight: once
+Pictures: design/shots/L-056-before.jpg
+Keep: the still wave in components/Hem.tsx
+
+## L-057 · 2026-12-06
+Rule: A fixed hero holds completely still while the page covers it: the photo and the message stay where they are. The message may only fade, in place, as the booking widget reaches it.
+Wrong: The hero was pinned, but its message still drifted up 60px as the page rose, so it did not read as fixed.
+Wanted: "also, make the hero fixed please"
+Cause: nobody asked (the drift was carried over from the scrolling hero)
+Weight: second time (see L-055)
+Pictures: none (motion; a still picture cannot show the drift)
+
+## L-058 · 2026-12-06
+Rule: A fixed hero is fixed as one whole screen: the photo, the message and the booking widget hold still together and the page covers all of them at once. The widget belongs to the hero; it never rides up ahead of the page.
+Wrong: The hero was pinned, but the booking widget sat in the page and rode up over the still hero just ahead of the hem, with the message fading as it arrived.
+Wanted: "when i say the hero should be fixed, i mean with the widget.. so that screen would cover it alotgther"
+Cause: nobody asked ("fixed" was read as the photo and the message only)
+Weight: third time (see L-055, L-057)
+Pictures: design/shots/L-058-before.jpg
+Keep: Booking rendered inside the hero section (components/Hero.tsx); the hero sized to its message and widget (--msg-h, --book-h in app/globals.css), scrolling to the widget first on a screen too short for both
+
+## L-059 · 2026-12-08
+Rule: The page's side margins are generous: about 6% of the screen width on each side (86px at 1440, 115px at 1920, never under ~22px on a phone), set once as the gutter token so every section, the nav's logo and the hero line up on it.
+Wrong: The side margins were 3.4% of the width (49px at 1440, 18px on a phone), which read as thin.
+Wanted: "increase the left and right padding across the website please.. i noticed that they are very thin, wihch make it look less modern"
+Why: thin side margins make the site look less modern.
+Cause: rule missing
+Weight: stated as a rule
+Pictures: design/shots/L-059-before.jpg

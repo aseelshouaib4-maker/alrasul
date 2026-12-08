@@ -4,14 +4,22 @@ import { useRef, useState } from "react";
 import { gsap, useGSAP, ScrollTrigger, MOTION_OK, DESKTOP } from "@/lib/gsap";
 import { SERVICE_IMAGES } from "@/lib/testImages";
 import { useSite } from "./SiteContext";
-import { BrandLabel, Cta, Photo } from "./ui";
+import { BrandLabel, Lines, Photo } from "./ui";
+
+/** Each service's own page. None exists yet, so the links go nowhere for now. */
+const serviceHref = (_i: number) => "#";
+/** A placeholder link must not throw the page back to the top. */
+const stayPut = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  if (e.currentTarget.getAttribute("href") === "#") e.preventDefault();
+};
 
 /**
  * Featured services. The page scrolls straight through; pointing at a service
  * selects it: its name grows while the others stay small, the brand bar slides
  * to it, its photo wipes over the last one and the description changes. Every
  * change starts on the first frame (out-eases only), so it answers the pointer
- * at once. Keyboard focus and a tap select the same way.
+ * at once. Keyboard focus selects the same way. Each name is the link to its
+ * service's page, so the section needs no button of its own.
  */
 export default function Services() {
   const { t } = useSite();
@@ -108,25 +116,24 @@ export default function Services() {
     <section className="svc" id="services" ref={root}>
       <div className="svc__stage">
         <div className="svc__side">
-          <BrandLabel as="h2" index="01">
-            {s.eyebrow}
-          </BrandLabel>
+          <BrandLabel index="01">{s.eyebrow}</BrandLabel>
+          <Lines lines={s.lines} className="h2 svc__title" />
 
           <div className="svc__list">
             <span className="svc__bar" aria-hidden />
             <ol>
               {s.items.map((it, i) => (
                 <li key={it.name}>
-                  <button
-                    type="button"
+                  <a
                     className="svc__row"
+                    href={serviceHref(i)}
                     aria-current={active === i ? "true" : undefined}
                     onPointerEnter={(e) => e.pointerType === "mouse" && select(i)}
                     onFocus={() => select(i)}
-                    onClick={() => select(i)}
+                    onClick={stayPut}
                   >
                     {it.name}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ol>
@@ -141,9 +148,6 @@ export default function Services() {
                 </p>
               ))}
             </div>
-            <Cta href="#" aria-label={`${s.cta}: ${s.items[active].name}`}>
-              {s.cta}
-            </Cta>
           </div>
         </div>
 
@@ -163,9 +167,8 @@ export default function Services() {
 
       {/* Small screens and reduced motion: one card per service */}
       <div className="svc__cards">
-        <BrandLabel as="h2" index="01">
-          {s.eyebrow}
-        </BrandLabel>
+        <BrandLabel index="01">{s.eyebrow}</BrandLabel>
+        <Lines lines={s.lines} className="h2 svc__title" />
         <p className="svc__intro" data-reveal="">
           {s.intro}
         </p>
@@ -175,11 +178,13 @@ export default function Services() {
               <Photo src={SERVICE_IMAGES[i]} alt={it.name} sizes="100vw" />
               <span className="chip svc__tag">{it.tag}</span>
             </div>
-            <h3>{it.name}</h3>
+            <h3>
+              {/* The whole card is the link (its ::after covers the card). */}
+              <a className="svc__card-link" href={serviceHref(i)} onClick={stayPut}>
+                {it.name}
+              </a>
+            </h3>
             <p>{it.text}</p>
-            <a href="#" className="tlink">
-              {s.cta}
-            </a>
           </article>
         ))}
       </div>

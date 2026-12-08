@@ -5,7 +5,6 @@ import { HERO_IMAGES } from "@/lib/testImages";
 import { useSite } from "./SiteContext";
 import { BrandLabel, Cta, Lines, LogoMark, Photo } from "./ui";
 import { Icon } from "./icons";
-import Wave from "./Wave";
 
 function MessageForm() {
   const { t } = useSite();
@@ -57,7 +56,7 @@ function MessageForm() {
 /**
  * Contact: half picture, half form. The hospital fills one half of the screen,
  * edge to edge, and carries the ways to reach it; the other half is the form.
- * The footer follows on a light ground, under the flowing edge.
+ * The footer follows on a light ground.
  */
 export default function Contact() {
   const { t, scrollTo } = useSite();
@@ -106,7 +105,6 @@ export default function Contact() {
       </section>
 
       <footer className="foot">
-        <Wave className="foot__wave" />
         <div className="foot__in">
           <div className="foot__cols">
             <div className="foot__brand">

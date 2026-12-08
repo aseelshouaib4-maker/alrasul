@@ -7,7 +7,7 @@ import { SiteProvider } from "./SiteContext";
 import Preloader from "./Preloader";
 import Header from "./Header";
 import Hero from "./Hero";
-import Booking from "./Booking";
+import Hem from "./Hem";
 import Services from "./Services";
 import Finder from "./Finder";
 import Why from "./Why";
@@ -36,7 +36,7 @@ function Page() {
             scrollTrigger: { trigger: el, start: "top 88%" },
           });
         });
-        // Brand labels: the bar is drawn, then the name slides out from behind it.
+        // Brand labels: the dash is drawn, then the number and the name rise out of it.
         gsap.utils.toArray<HTMLElement>("[data-bl]").forEach((el) => {
           gsap
             .timeline({ scrollTrigger: { trigger: el, start: "top 90%" } })
@@ -82,7 +82,7 @@ function Page() {
     <main ref={root}>
       <Hero />
       <div className="sheet">
-        <Booking />
+        <Hem />
         <Services />
         <Why />
         <Heart />

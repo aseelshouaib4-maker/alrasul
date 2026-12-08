@@ -34,7 +34,7 @@ const D = ecgPath();
 const fmt = (v: number) => Math.round(v).toLocaleString("en-US");
 
 /**
- * Heart Center. It opens on its name, over a textured red field. The first
+ * Heart Center. It opens on its name, on white, with the beating mark. The first
  * scroll opens the section from the heart mark. After that, each scroll — one
  * gesture, however hard — draws one more heartbeat, then stops while the figure
  * counts to the next statistic and its name rolls in.
@@ -246,7 +246,7 @@ export default function Heart() {
                 </li>
               ))}
             </ul>
-            <Cta href="#" tone="light" reveal="manual">
+            <Cta href="#" reveal="manual">
               {h.cta}
             </Cta>
           </div>

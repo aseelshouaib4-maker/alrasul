@@ -55,7 +55,7 @@ export default function Header() {
         el.dataset.hidden = String(down);
         const focused = document.activeElement as HTMLElement | null;
         if (down && focused && el.contains(focused)) focused.blur();
-        gsap.to(el, { yPercent: down ? -110 : 0, duration: 0.6, ease: "power3.out", overwrite: true });
+        gsap.to(el, { yPercent: down ? -150 : 0, duration: 0.6, ease: "power3.out", overwrite: true }); // clears the top margin too
       },
     });
     const spies = t.nav.items.flatMap((it, i) => {
@@ -212,6 +212,9 @@ export default function Header() {
                 {langs}
               </ul>
             </div>
+            <a className="nav__icon" href="#" aria-label={t.nav.account} title={t.nav.account}>
+              <Icon name="user" size={18} />
+            </a>
             <Cta href="#book" size="sm" reveal="none" className="nav__book" onClick={book}>
               {t.nav.book}
             </Cta>
@@ -266,6 +269,10 @@ export default function Header() {
           <ul className="menu__langs" aria-label={t.nav.language}>
             {langs}
           </ul>
+          <a className="menu__account" href="#">
+            <Icon name="user" size={18} />
+            {t.nav.account}
+          </a>
           <Cta href="#book" reveal="none" onClick={book}>
             {t.nav.book}
           </Cta>
