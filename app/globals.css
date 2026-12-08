@@ -40,7 +40,9 @@
   --turquoise-deep: #2b9d9e;
   /* Glass: one material for the navbar, its menus and the buttons. */
   --glass-blur: blur(18px) saturate(170%);
-  --glass-light: rgba(255, 255, 255, 0.74); /* frosted white: the nav bar and its menus */
+  --glass-light: rgba(255, 255, 255, 0.5); /* frosted white, mostly clear: the nav bar */
+  --glass-light-up: rgba(255, 255, 255, 0.66); /* the nav bar once the page has scrolled under it */
+  --nav-shadow: 0 6px 24px -8px rgba(28, 26, 51, 0.14); /* a light drop shadow in place of an edge */
   --glass-dark: rgba(28, 26, 51, 0.2); /* frosted ink, over the hero photo */
   --glass-edge: rgba(255, 255, 255, 0.6);
   --ink-2: #5e5b73; /* color.text.secondary */
@@ -58,15 +60,14 @@
 
   --gutter: clamp(21.6px, 6vw, 129.6px); /* the page's side margin: every section, the nav's logo and the hero line up on it */
   --nav-h: 64.8px;
-  --nav-top: clamp(9px, 1.6vh, 16.2px); /* the floating bar's margin from the top */
-  --nav-x: clamp(9px, 1.4vw, 21.6px); /* …and from the sides */
-  --nav-clear: calc(var(--nav-top) + var(--nav-h)); /* where content can start under the bar */
+  --nav-clear: var(--nav-h); /* where content can start under the bar */
   --dash: 3.75pt; /* the guide's cover dash */
   --dash-sm: 3pt; /* the guide's heading bars */
   --sec-y: clamp(100.8px, 13vw, 187.2px); /* air above and below every section */
-  --r: 7.2px;
-  --r-lg: 12.6px;
-  --r-img: 14.4px; /* photos and the blocks behind them */
+  /* Corners: the guide has none, so images and shapes are square. Only the
+     buttons and the news edge box are rounded. */
+  --r: 7.2px; /* small buttons: the nav's icons and the BCI link */
+  --r-img: 14.4px; /* the news edge box */
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --shadow: 0 0 0 1px rgba(28, 26, 51, 0.08), 0 27px 63px -27px rgba(28, 26, 51, 0.4);
@@ -412,7 +413,6 @@ ol {
   align-items: center;
   height: 27px;
   padding-inline: 12.6px;
-  border-radius: 899.1px;
   background: var(--tint);
   color: var(--ink);
   font-size: 0.8125rem;
@@ -500,17 +500,17 @@ ol {
 }
 
 /* ==========================================================================
-   Navigation — a floating glass bar
-   It floats clear of the screen edges, frosted white at all times so the logo
-   keeps its colours and the navy dash reads over the hero photo. Once the page
-   scrolls, and while a panel or the menu is open, the glass turns denser. The
-   glass sits on its own layer (::before) so the bar does not become the
-   backdrop of its own menus — they are glass over the page as well.
+   Navigation — a full-width glass bar
+   It runs edge to edge along the top: clear frosted white, so the photo shows
+   through while the logo keeps its colours, with a light drop shadow and no
+   edge line. Once the page scrolls, and while a panel or the menu is open, the
+   glass turns a little denser. The glass sits on its own layer (::before) so
+   the bar does not become the backdrop of its own menus.
    ========================================================================== */
 .nav {
   position: fixed;
-  top: var(--nav-top);
-  inset-inline: var(--nav-x);
+  top: 0;
+  inset-inline: 0;
   z-index: 50;
   color: var(--ink);
 }
@@ -519,24 +519,21 @@ ol {
   position: absolute;
   z-index: -1;
   inset: 0;
-  border-radius: var(--r-lg);
   background-color: var(--glass-light);
-  box-shadow: inset 0 0 0 1px var(--glass-edge), 0 18px 40px -26px rgba(28, 26, 51, 0.55);
+  box-shadow: var(--nav-shadow);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   transition: background-color 0.4s ease, box-shadow 0.4s ease;
 }
 .nav[data-scrolled="true"]::before,
 .nav[data-open]::before {
-  background-color: rgba(255, 255, 255, 0.86);
-  box-shadow: inset 0 0 0 1px var(--glass-edge), 0 0 0 1px var(--line), 0 18px 40px -28px rgba(28, 26, 51, 0.45);
+  background-color: var(--glass-light-up);
 }
 .nav__in {
   display: flex;
   align-items: center;
   height: var(--nav-h);
-  /* the logo lines up with the page's own gutter */
-  padding-inline: max(14.4px, calc(var(--gutter) - var(--nav-x)));
+  padding-inline: var(--gutter); /* the logo lines up with the page's own gutter */
 }
 .nav__logo {
   display: flex;
@@ -623,7 +620,6 @@ ol {
 .nav__drop ul,
 .nav__lang-pop {
   padding: 7.2px;
-  border-radius: var(--r-lg);
   background: rgba(255, 255, 255, 0.74);
   color: var(--ink);
   box-shadow: inset 0 0 0 1px var(--glass-edge), var(--shadow);
@@ -636,7 +632,6 @@ ol {
   align-items: center;
   gap: 10.8px;
   padding: 9px 12.6px;
-  border-radius: 5.4px;
   font-size: 0.9375rem;
   transition: background-color 0.25s ease, padding 0.5s var(--ease);
 }
@@ -751,13 +746,12 @@ ol {
 /* Search panel */
 .nav__search {
   position: absolute;
-  top: calc(100% + 7.2px);
+  top: 100%; /* hangs straight under the bar */
   inset-inline: 0;
   padding: 28.8px var(--gutter) 36px;
-  border-radius: var(--r-lg);
   background: rgba(255, 255, 255, 0.86);
   color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--glass-edge), 0 36px 54px -36px rgba(28, 26, 51, 0.3);
+  box-shadow: 0 36px 54px -36px rgba(28, 26, 51, 0.3);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
 }
@@ -806,7 +800,6 @@ ol {
   align-items: center;
   height: 32.4px;
   padding-inline: 14.4px;
-  border-radius: 899.1px;
   background: var(--tint);
   font-size: 0.875rem;
   transition: background-color 0.3s ease;
@@ -1112,7 +1105,6 @@ ol {
 }
 .bw {
   padding: 18px 21.6px 19.8px;
-  border-radius: var(--r-lg);
   background: var(--white);
   box-shadow: var(--shadow);
 }
@@ -1165,7 +1157,6 @@ ol {
 .bw__field--input:focus-within {
   outline: 2px solid var(--ink);
   outline-offset: -2px;
-  border-radius: 5.4px;
 }
 /* The field's name leads: bold and dark. The value under it is the quieter line. */
 .bw__label {
@@ -1323,7 +1314,6 @@ ol {
   left: 0;
   z-index: 70;
   overflow: hidden;
-  border-radius: var(--r-lg);
   background: var(--white);
   color: var(--ink);
   box-shadow: var(--shadow);
@@ -1360,7 +1350,6 @@ ol {
   justify-content: space-between;
   gap: 10.8px;
   padding: 9px 10.8px;
-  border-radius: 5.4px;
   font-size: 0.9375rem;
   cursor: pointer;
 }
@@ -1433,7 +1422,6 @@ ol {
   width: 34.2px;
   height: 34.2px;
   border: 0;
-  border-radius: 5.4px;
   background: none;
   font-size: var(--fs-small);
 }
@@ -1484,7 +1472,6 @@ ol {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: var(--r-img);
 }
 .svc__card-link:focus-visible {
   outline: none;
@@ -1498,7 +1485,6 @@ ol {
   aspect-ratio: 3 / 2;
   margin-bottom: 18px;
   overflow: hidden;
-  border-radius: var(--r-img);
 }
 .svc__card-media .photo {
   position: absolute;
@@ -1612,7 +1598,6 @@ ol {
     position: absolute;
     inset: 0;
     overflow: hidden;
-    border-radius: var(--r-img);
     background: var(--tint);
   }
   .svc__layer,
@@ -1628,7 +1613,6 @@ ol {
     inset-inline-end: -19.8px;
     width: 93.6px;
     height: 42%;
-    border-radius: var(--r-img);
     background: var(--turquoise);
   }
   .svc__dots {
@@ -1683,7 +1667,6 @@ ol {
 .find__block,
 .find__frame {
   position: absolute;
-  border-radius: var(--r-img);
 }
 .find__ph {
   overflow: hidden;
@@ -2500,8 +2483,6 @@ ol {
   isolation: isolate;
   min-height: clamp(504px, 80vh, 756px);
   overflow: hidden;
-  border-start-end-radius: var(--r-img);
-  border-end-end-radius: var(--r-img);
   color: var(--white);
 }
 .contact__media .photo {

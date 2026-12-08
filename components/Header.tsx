@@ -55,7 +55,7 @@ export default function Header() {
         el.dataset.hidden = String(down);
         const focused = document.activeElement as HTMLElement | null;
         if (down && focused && el.contains(focused)) focused.blur();
-        gsap.to(el, { yPercent: down ? -150 : 0, duration: 0.6, ease: "power3.out", overwrite: true }); // clears the top margin too
+        gsap.to(el, { yPercent: down ? -150 : 0, duration: 0.6, ease: "power3.out", overwrite: true }); // clears its shadow too
       },
     });
     const spies = t.nav.items.flatMap((it, i) => {

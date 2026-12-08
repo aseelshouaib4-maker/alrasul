@@ -488,3 +488,21 @@ Why: thin side margins make the site look less modern.
 Cause: rule missing
 Weight: stated as a rule
 Pictures: design/shots/L-059-before.jpg
+
+## L-060 · 2026-12-08
+Rule: No rounded corners on images or shapes (photos, colour blocks, frames, the nav bar, the booking card, menus and popovers, tags, fields), because the brand guide has none. Only buttons and the news edge box keep rounded corners.
+Wrong: Photos, the blocks behind them, the nav bar, the booking card, the pickers and the tags all had rounded corners (7–14px, pills for tags).
+Wanted: "i want to remove all corner radii from the images and shapes please. because the branding doesnt have it. keep it on the buttons. keep it on the latest news white box"
+Why: the branding doesn't have rounded corners.
+Cause: client taste (reverses L-020's "images corners a bit rounded", now that the guide is followed strictly)
+Weight: stated as a rule
+Pictures: design/shots/L-060-before.jpg, design/shots/L-060-before-hero.jpg
+
+## L-061 · 2026-12-09
+Rule: The navbar runs full width along the top of the screen (not floating), as clear frosted glass with a light drop shadow and no edge line around it.
+Wrong: A floating bar inset from the top and sides, now square-cornered (L-060), in denser glass with a white edge line and a long shadow.
+Wanted: "for the navbar, lets make it not floating, but full width, since it's not nice as sharp edges.. and perhaps make the bg blur more transparent so that it looks transparent more, and remove th stroke aorund it.. make it as light drop shadow instead"
+Why: a floating bar with sharp edges is not nice.
+Cause: client taste (follows from L-060's square corners; ends the floating bar tried on 2026-12-06)
+Weight: once
+Pictures: design/shots/L-061-before.jpg
