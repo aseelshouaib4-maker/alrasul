@@ -1,17 +1,26 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { gsap, useGSAP, ScrollTrigger } from "@/lib/gsap";
 import { BCI_URL } from "@/lib/content";
 import { useSite } from "./SiteContext";
 import { Cta, LogoMark } from "./ui";
 import { Icon } from "./icons";
 
-export default function Header() {
-  const { t, locale, scrollTo, ready } = useSite();
+/**
+ * The site's navigation. On the homepage its links glide to the sections and
+ * the bar is clear over the hero; on other pages the links are ordinary links
+ * (homepage sections are reached through the homepage) and `solid` keeps the
+ * bar frosted white over a light page. `current` names the top-level item the
+ * page belongs to, e.g. "/about".
+ */
+export default function Header({ solid = false, current }: { solid?: boolean; current?: string } = {}) {
+  const { t, locale, scrollTo, ready, home, href } = useSite();
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [panel, setPanel] = useState<"search" | "lang" | null>(null);
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(() => (current ? t.nav.items.findIndex((it) => it.href === current) : 0));
   const hdr = useRef<HTMLElement>(null);
   const menu = useRef<HTMLDivElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
@@ -42,7 +51,7 @@ export default function Header() {
       end: "max",
       onUpdate: (self) => {
         const y = self.scroll();
-        el.dataset.scrolled = String(y > 12);
+        el.dataset.scrolled = String(solid || y > 12);
         if (self.direction !== dir) {
           dir = self.direction;
           anchor = y;
@@ -58,8 +67,8 @@ export default function Header() {
         gsap.to(el, { yPercent: down ? -110 : 0, duration: 0.6, ease: "power3.out", overwrite: true });
       },
     });
-    const spies = t.nav.items.flatMap((it, i) => {
-      const target = it.href.length > 1 ? document.querySelector(it.href) : null;
+    const spies = (home ? t.nav.items : []).flatMap((it, i) => {
+      const target = it.href.startsWith("#") && it.href.length > 1 ? document.getElementById(it.href.slice(1)) : null;
       if (!target) return [];
       return ScrollTrigger.create({
         trigger: target,
@@ -116,7 +125,12 @@ export default function Header() {
     }
   });
 
+  // Page links (and every link off the homepage) are followed as they are; on the homepage, anchors glide.
   const go = (e: React.MouseEvent, href: string) => {
+    if (href.startsWith("/") || (!home && href !== "#")) {
+      if (menuOpen) toggleMenu(false);
+      return;
+    }
     e.preventDefault();
     if (menuOpen) toggleMenu(false);
     if (href === "#top") setTimeout(() => scrollTo(0), menuOpen ? 400 : 0);
@@ -125,6 +139,7 @@ export default function Header() {
 
   // "Book now" returns to the booking widget and puts the cursor in its first field.
   const book = (e: React.MouseEvent) => {
+    if (!home) return; // the link takes the visitor to the homepage's booking widget
     e.preventDefault();
     if (menuOpen) toggleMenu(false);
     setPanel(null);
@@ -135,7 +150,7 @@ export default function Header() {
 
   const langs = t.nav.languages.map((l) => (
     <li key={l.code}>
-      <a href={`/${l.code}`} lang={l.code} aria-current={l.code === locale ? "true" : undefined}>
+      <a href={pathname.replace(/^\/(en|ar)(?=\/|$)/, `/${l.code}`)} lang={l.code} aria-current={l.code === locale ? "true" : undefined}>
         {l.label}
       </a>
     </li>
@@ -143,9 +158,9 @@ export default function Header() {
 
   return (
     <>
-      <header className="nav" ref={hdr} data-open={open || undefined}>
+      <header className="nav" ref={hdr} data-open={open || undefined} data-scrolled={solid ? "true" : undefined}>
         <div className="nav__in">
-          <a className="nav__logo" href="#top" onClick={(e) => go(e, "#top")} aria-label={t.name}>
+          <a className="nav__logo" href={href("#top")} onClick={(e) => go(e, "#top")} aria-label={t.name}>
             <LogoMark height={40} />
             <span className="nav__logo-text">
               {t.logo.map((l) => (
@@ -160,8 +175,8 @@ export default function Header() {
                 <li className="nav__item" key={it.label}>
                   <a
                     className="nav__link"
-                    href={it.href}
-                    aria-current={active === i ? "true" : undefined}
+                    href={href(it.href)}
+                    aria-current={(home || current) && active === i ? "true" : undefined}
                     aria-haspopup={it.children.length ? "true" : undefined}
                     onClick={(e) => go(e, it.href)}
                   >
@@ -173,7 +188,11 @@ export default function Header() {
                       <ul>
                         {it.children.map((c) => (
                           <li key={c.label}>
-                            <a href={c.href} onClick={(e) => go(e, c.href)}>
+                            <a
+                              href={href(c.href)}
+                              onClick={(e) => go(e, c.href)}
+                              aria-current={!home && href(c.href) === pathname ? "page" : undefined}
+                            >
                               {c.label}
                             </a>
                           </li>
@@ -212,7 +231,7 @@ export default function Header() {
                 {langs}
               </ul>
             </div>
-            <Cta href="#book" size="sm" reveal="none" className="nav__book" onClick={book}>
+            <Cta href={href("#book")} size="sm" reveal="none" className="nav__book" onClick={book}>
               {t.nav.book}
             </Cta>
             <a className="nav__bci" href={BCI_URL} target="_blank" rel="noopener noreferrer" aria-label={t.nav.bciTitle}>
@@ -251,7 +270,7 @@ export default function Header() {
       <div className="menu" id="site-menu" ref={menu} aria-hidden={!menuOpen}>
         <nav className="menu__nav" aria-label={t.nav.menu}>
           {t.nav.items.map((l) => (
-            <a key={l.label} className="menu__link" href={l.href} onClick={(e) => go(e, l.href)}>
+            <a key={l.label} className="menu__link" href={href(l.href)} onClick={(e) => go(e, l.href)}>
               <span className="mask">
                 <span className="mask__in">{l.label}</span>
               </span>
@@ -266,7 +285,7 @@ export default function Header() {
           <ul className="menu__langs" aria-label={t.nav.language}>
             {langs}
           </ul>
-          <Cta href="#book" reveal="none" onClick={book}>
+          <Cta href={href("#book")} reveal="none" onClick={book}>
             {t.nav.book}
           </Cta>
         </div>

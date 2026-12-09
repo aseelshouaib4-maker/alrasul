@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { HERO_IMAGES } from "@/lib/testImages";
 import { useSite } from "./SiteContext";
-import { BrandLabel, Cta, Lines, LogoMark, Photo } from "./ui";
+import { BrandLabel, Cta, Lines, Photo } from "./ui";
 import { Icon } from "./icons";
-import Wave from "./Wave";
+import Footer from "./Footer";
 
 function MessageForm() {
   const { t } = useSite();
@@ -57,12 +57,11 @@ function MessageForm() {
 /**
  * Contact: half picture, half form. The hospital fills one half of the screen,
  * edge to edge, and carries the ways to reach it; the other half is the form.
- * The footer follows on a light ground, under the flowing edge.
+ * The footer (components/Footer.tsx) follows.
  */
 export default function Contact() {
-  const { t, scrollTo } = useSite();
+  const { t } = useSite();
   const c = t.contact;
-  const f = t.footer;
 
   return (
     <>
@@ -105,40 +104,7 @@ export default function Contact() {
         </div>
       </section>
 
-      <footer className="foot">
-        <Wave className="foot__wave" />
-        <div className="foot__in">
-          <div className="foot__cols">
-            <div className="foot__brand">
-              <LogoMark height={58} />
-              <p>{t.name}</p>
-              <a href={`https://${f.site}`} dir="ltr">
-                {f.site}
-              </a>
-              <a href={`tel:${c.phoneHref}`} dir="ltr">
-                {f.phone}
-              </a>
-            </div>
-            {f.groups.map((g) => (
-              <div key={g.title} className="foot__col">
-                <p className="foot__title">{g.title}</p>
-                {g.links.map((l) => (
-                  <a key={l} href="#">
-                    {l}
-                  </a>
-                ))}
-              </div>
-            ))}
-          </div>
-
-          <div className="foot__bar">
-            <span>{f.rights}</span>
-            <button type="button" onClick={() => scrollTo(0)} className="tlink">
-              {t.common.backTop}
-            </button>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }

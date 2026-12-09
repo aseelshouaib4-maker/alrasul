@@ -36,13 +36,14 @@ const en = {
       { label: "Home", href: "#top", children: [] },
       {
         label: "About",
-        href: "#",
+        href: "/about",
         children: [
-          { label: "About us", href: "#" },
-          { label: "Mission & vision", href: "#" },
-          { label: "Achievements", href: "#achievements" },
-          { label: "Quality & patient safety", href: "#" },
-          { label: "Careers", href: "#" },
+          { label: "Who we are", href: "/about" },
+          { label: "Mission & vision", href: "/about/mission-vision" },
+          { label: "RAH in numbers", href: "/about/in-numbers" },
+          { label: "Heart Center", href: "/about/heart-center" },
+          { label: "Recognitions", href: "/about/recognitions" },
+          { label: "Quality & patient safety", href: "/about/quality-safety" },
         ],
       },
       {
@@ -208,10 +209,10 @@ const en = {
   },
   footer: {
     groups: [
-      { title: "Hospital", links: ["About us", "Achievements", "Departments", "Careers"] },
-      { title: "Patients", links: ["Patient & Visitor Guide", "Find a doctor", "Request appointment", "Insurance & coverage"] },
-      { title: "Media", links: ["News", "Scientific articles", "Videos", "Podcasts"] },
-      { title: "Portals", links: ["Patient Portal", "Doctor Portal", "Devices"] },
+      { title: "Hospital", links: [{ label: "About us", href: "/about" }, { label: "Achievements", href: "#achievements" }, { label: "Departments", href: "#services" }, { label: "Careers", href: "#" }] },
+      { title: "Patients", links: [{ label: "Patient & Visitor Guide", href: "#" }, { label: "Find a doctor", href: "#" }, { label: "Request appointment", href: "#book" }, { label: "Insurance & coverage", href: "#" }] },
+      { title: "Media", links: [{ label: "News", href: "#news" }, { label: "Scientific articles", href: "#" }, { label: "Videos", href: "#" }, { label: "Podcasts", href: "#" }] },
+      { title: "Portals", links: [{ label: "Patient Portal", href: "#" }, { label: "Doctor Portal", href: "#" }, { label: "Devices", href: "#" }] },
     ],
     site: "www.alrassoul.org",
     phone: "01 456 456",
@@ -242,13 +243,14 @@ const ar: Dict = {
       { label: "الرئيسية", href: "#top", children: [] },
       {
         label: "عن المستشفى",
-        href: "#",
+        href: "/about",
         children: [
-          { label: "من نحن", href: "#" },
-          { label: "الرسالة والرؤية", href: "#" },
-          { label: "الإنجازات", href: "#achievements" },
-          { label: "الجودة وسلامة المرضى", href: "#" },
-          { label: "الوظائف", href: "#" },
+          { label: "من نحن", href: "/about" },
+          { label: "الرسالة والرؤية", href: "/about/mission-vision" },
+          { label: "الرسول الأعظم بالأرقام", href: "/about/in-numbers" },
+          { label: "مركز القلب", href: "/about/heart-center" },
+          { label: "التقديرات والشهادات", href: "/about/recognitions" },
+          { label: "الجودة وسلامة المرضى", href: "/about/quality-safety" },
         ],
       },
       {
@@ -414,10 +416,10 @@ const ar: Dict = {
   },
   footer: {
     groups: [
-      { title: "المستشفى", links: ["من نحن", "الإنجازات", "الأقسام", "الوظائف"] },
-      { title: "المرضى", links: ["دليل المرضى والزوار", "ابحث عن طبيب", "طلب موعد", "التأمين والتغطية"] },
-      { title: "الإعلام", links: ["الأخبار", "المقالات العلمية", "الفيديو", "البودكاست"] },
-      { title: "البوابات", links: ["بوابة المرضى", "بوابة الأطباء", "الأجهزة"] },
+      { title: "المستشفى", links: [{ label: "من نحن", href: "/about" }, { label: "الإنجازات", href: "#achievements" }, { label: "الأقسام", href: "#services" }, { label: "الوظائف", href: "#" }] },
+      { title: "المرضى", links: [{ label: "دليل المرضى والزوار", href: "#" }, { label: "ابحث عن طبيب", href: "#" }, { label: "طلب موعد", href: "#book" }, { label: "التأمين والتغطية", href: "#" }] },
+      { title: "الإعلام", links: [{ label: "الأخبار", href: "#news" }, { label: "المقالات العلمية", href: "#" }, { label: "الفيديو", href: "#" }, { label: "البودكاست", href: "#" }] },
+      { title: "البوابات", links: [{ label: "بوابة المرضى", href: "#" }, { label: "بوابة الأطباء", href: "#" }, { label: "الأجهزة", href: "#" }] },
     ],
     site: "www.alrassoul.org",
     phone: "01 456 456",
@@ -427,3 +429,14 @@ const ar: Dict = {
 
 export const dictionaries: Record<Locale, Dict> = { en, ar };
 export const isLocale = (v: string): v is Locale => v === "en" || v === "ar";
+
+/**
+ * Turns a link from the copy into a real address. Page links ("/about") get
+ * the locale; homepage anchors ("#news") stay anchors on the homepage and point
+ * back to it from any other page. A bare "#" is a link still to be made.
+ */
+export function siteHref(href: string, locale: Locale, home: boolean) {
+  if (href.startsWith("/")) return `/${locale}${href}`;
+  if (href === "#" || home) return href;
+  return href === "#top" ? `/${locale}` : `/${locale}${href}`;
+}
