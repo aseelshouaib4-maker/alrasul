@@ -10,6 +10,14 @@ export type Locale = "en" | "ar";
 /** Beirut Cardiac Institute (BCI) website. TODO: replace with the real address. */
 export const BCI_URL = "#";
 
+/**
+ * The About us pages are hidden from visitors while the client reviews the
+ * homepage. While false, every About link is a placeholder ("#") and the
+ * /about addresses answer "not found". Set to true to bring them back.
+ */
+export const SHOW_ABOUT = false;
+const about = (path: string) => (SHOW_ABOUT ? path : "#");
+
 const LANGUAGES: { code: Locale; label: string }[] = [
   { code: "en", label: "English" },
   { code: "ar", label: "العربية" },
@@ -37,14 +45,14 @@ const en = {
       { label: "Home", href: "#top", children: [] },
       {
         label: "About",
-        href: "/about",
+        href: about("/about"),
         children: [
-          { label: "Who we are", href: "/about" },
-          { label: "Mission & vision", href: "/about/mission-vision" },
-          { label: "RAH in numbers", href: "/about/in-numbers" },
-          { label: "Heart Center", href: "/about/heart-center" },
-          { label: "Recognitions", href: "/about/recognitions" },
-          { label: "Quality & patient safety", href: "/about/quality-safety" },
+          { label: "Who we are", href: about("/about") },
+          { label: "Mission & vision", href: about("/about/mission-vision") },
+          { label: "RAH in numbers", href: about("/about/in-numbers") },
+          { label: "Heart Center", href: about("/about/heart-center") },
+          { label: "Recognitions", href: about("/about/recognitions") },
+          { label: "Quality & patient safety", href: about("/about/quality-safety") },
         ],
       },
       {
@@ -209,7 +217,7 @@ const en = {
   },
   footer: {
     groups: [
-      { title: "Hospital", links: [{ label: "About us", href: "/about" }, { label: "Achievements", href: "#achievements" }, { label: "Departments", href: "#services" }, { label: "Careers", href: "#" }] },
+      { title: "Hospital", links: [{ label: "About us", href: about("/about") }, { label: "Achievements", href: "#achievements" }, { label: "Departments", href: "#services" }, { label: "Careers", href: "#" }] },
       { title: "Patients", links: [{ label: "Patient & Visitor Guide", href: "#" }, { label: "Find a doctor", href: "#" }, { label: "Request appointment", href: "#book" }, { label: "Insurance & coverage", href: "#" }] },
       { title: "Media", links: [{ label: "News", href: "#news" }, { label: "Scientific articles", href: "#" }, { label: "Videos", href: "#" }, { label: "Podcasts", href: "#" }] },
       { title: "Portals", links: [{ label: "Patient Portal", href: "#" }, { label: "Doctor Portal", href: "#" }, { label: "Devices", href: "#" }] },
@@ -244,14 +252,14 @@ const ar: Dict = {
       { label: "الرئيسية", href: "#top", children: [] },
       {
         label: "عن المستشفى",
-        href: "/about",
+        href: about("/about"),
         children: [
-          { label: "من نحن", href: "/about" },
-          { label: "الرسالة والرؤية", href: "/about/mission-vision" },
-          { label: "الرسول الأعظم بالأرقام", href: "/about/in-numbers" },
-          { label: "مركز القلب", href: "/about/heart-center" },
-          { label: "التقديرات والشهادات", href: "/about/recognitions" },
-          { label: "الجودة وسلامة المرضى", href: "/about/quality-safety" },
+          { label: "من نحن", href: about("/about") },
+          { label: "الرسالة والرؤية", href: about("/about/mission-vision") },
+          { label: "الرسول الأعظم بالأرقام", href: about("/about/in-numbers") },
+          { label: "مركز القلب", href: about("/about/heart-center") },
+          { label: "التقديرات والشهادات", href: about("/about/recognitions") },
+          { label: "الجودة وسلامة المرضى", href: about("/about/quality-safety") },
         ],
       },
       {
@@ -416,7 +424,7 @@ const ar: Dict = {
   },
   footer: {
     groups: [
-      { title: "المستشفى", links: [{ label: "من نحن", href: "/about" }, { label: "الإنجازات", href: "#achievements" }, { label: "الأقسام", href: "#services" }, { label: "الوظائف", href: "#" }] },
+      { title: "المستشفى", links: [{ label: "من نحن", href: about("/about") }, { label: "الإنجازات", href: "#achievements" }, { label: "الأقسام", href: "#services" }, { label: "الوظائف", href: "#" }] },
       { title: "المرضى", links: [{ label: "دليل المرضى والزوار", href: "#" }, { label: "ابحث عن طبيب", href: "#" }, { label: "طلب موعد", href: "#book" }, { label: "التأمين والتغطية", href: "#" }] },
       { title: "الإعلام", links: [{ label: "الأخبار", href: "#news" }, { label: "المقالات العلمية", href: "#" }, { label: "الفيديو", href: "#" }, { label: "البودكاست", href: "#" }] },
       { title: "البوابات", links: [{ label: "بوابة المرضى", href: "#" }, { label: "بوابة الأطباء", href: "#" }, { label: "الأجهزة", href: "#" }] },
