@@ -357,6 +357,10 @@ ol {
   padding-inline: 21.6px;
   font-size: 0.9375rem;
 }
+.cta__icon {
+  display: grid;
+  margin-inline-end: 7.2px;
+}
 .cta__label {
   display: block;
   height: 1.6em;
@@ -707,23 +711,11 @@ ol {
   gap: 3.6px;
   margin-inline-start: auto;
 }
+/* BCI: the red call-to-action button (.cta--red), small, with its beating heart. */
 .nav__bci {
-  display: inline-flex;
-  align-items: center;
-  gap: 7.2px;
-  height: 39.6px;
-  padding-inline: 10.8px 14.4px;
   margin-inline-start: 7.2px;
-  border-radius: var(--r);
-  background: var(--red-text);
-  color: var(--white);
-  font-size: 0.9375rem;
-  font-weight: 500;
+  padding-inline: 14.4px 18px;
   letter-spacing: 0.06em;
-  transition: background-color 0.3s ease;
-}
-.nav__bci:hover {
-  background: #a8212d !important;
 }
 .nav__bci-ico {
   animation: beat 1.7s ease-in-out infinite;
@@ -1692,12 +1684,12 @@ ol {
     border: 1.5px solid var(--yellow);
     pointer-events: none;
   }
-  /* The guide's dot field, out in the open space toward the list. */
+  /* The guide's dot field, peeking out from behind the photo's lower start corner. */
   .svc__dots {
     position: absolute;
     z-index: -1;
-    top: 82%;
-    inset-inline-start: -38%; /* clear of the description beside it */
+    top: 80%;
+    inset-inline-start: -17%; /* half tucked behind the photo, so it never reaches the description */
     width: 176.4px;
     height: 138.6px;
     background: radial-gradient(circle, rgba(28, 26, 51, 0.24) 1.3px, transparent 1.8px) 0 0 / 12.6px 12.6px;

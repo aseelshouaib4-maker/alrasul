@@ -246,10 +246,19 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
             <Cta href={href("#book")} size="sm" reveal="none" className="nav__book" onClick={book}>
               {t.nav.book}
             </Cta>
-            <a className="nav__bci" href={BCI_URL} target="_blank" rel="noopener noreferrer" aria-label={t.nav.bciTitle}>
-              <Icon name="heart-pulse" size={18} stroke={1.5} className="nav__bci-ico" />
-              <span>{t.nav.bci}</span>
-            </a>
+            <Cta
+              href={BCI_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t.nav.bciTitle}
+              size="sm"
+              tone="red"
+              reveal="none"
+              className="nav__bci"
+              icon={<Icon name="heart-pulse" size={18} stroke={1.5} className="nav__bci-ico" />}
+            >
+              {t.nav.bci}
+            </Cta>
             <button
               type="button"
               className="nav__burger"
@@ -290,10 +299,19 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
           ))}
         </nav>
         <div className="menu__foot">
-          <a className="nav__bci" href={BCI_URL} target="_blank" rel="noopener noreferrer" aria-label={t.nav.bciTitle}>
-            <Icon name="heart-pulse" size={18} stroke={1.5} className="nav__bci-ico" />
-            <span>{t.nav.bci}</span>
-          </a>
+          <Cta
+            href={BCI_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={t.nav.bciTitle}
+            size="sm"
+            tone="red"
+            reveal="none"
+            className="nav__bci"
+            icon={<Icon name="heart-pulse" size={18} stroke={1.5} className="nav__bci-ico" />}
+          >
+            {t.nav.bci}
+          </Cta>
           <ul className="menu__langs" aria-label={t.nav.language}>
             {langs}
           </ul>

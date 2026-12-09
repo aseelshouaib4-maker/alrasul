@@ -67,6 +67,8 @@ type CtaProps = {
   /** "dark" on light grounds (default); "light" is the inverse, for dark sections and photos; "red" belongs to the Heart Center / BCI */
   tone?: "dark" | "light" | "red";
   className?: string;
+  /** an icon before the label (decorative) */
+  icon?: React.ReactNode;
   /** "scroll": drawn in by the global reveal · "manual": a timeline adds .is-in · "none": always visible */
   reveal?: "scroll" | "manual" | "none";
 } & (
@@ -95,11 +97,16 @@ function aimFill(e: React.PointerEvent<HTMLElement>) {
  * white inverse on dark sections. On hover the label rolls and a deeper shade
  * fills it from where the pointer came in. No arrow, no side bar.
  */
-export function Cta({ children, size = "md", tone = "dark", className, reveal = "scroll", ...rest }: CtaProps) {
+export function Cta({ children, size = "md", tone = "dark", className, reveal = "scroll", icon, ...rest }: CtaProps) {
   const cls = `cta ${size === "sm" ? "cta--sm" : ""} ${tone === "light" ? "cta--light" : tone === "red" ? "cta--red" : ""} ${reveal === "none" ? "is-in" : ""} ${className ?? ""}`;
   const inner = (
     <>
       <span className="cta__fill" aria-hidden />
+      {icon && (
+        <span className="cta__icon" aria-hidden>
+          {icon}
+        </span>
+      )}
       <span className="cta__label">
         <span className="cta__roll" data-text={children}>
           {children}

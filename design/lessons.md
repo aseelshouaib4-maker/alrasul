@@ -588,3 +588,11 @@ Wanted: "the indicators in the latest news, should match the ones in the hero in
 Cause: rule missing
 Weight: once
 Pictures: none
+
+## L-073 · 2026-12-10
+Rule: The navbar's BCI button is the same red call-to-action button as "Visit BCI" (sheen, rim, hover fill from the pointer, rolling label), small, with its beating heart icon. Buttons that share a colour share their behaviour.
+Wanted: "the BCI button in the navbar should be like the visit BCI button in terms of effects"
+Cause: nobody asked (the nav BCI was a plain tinted link with only a colour change on hover)
+Weight: once
+Pictures: none
+Keep: Cta tone="red" size="sm" icon=… (components/ui.tsx)
