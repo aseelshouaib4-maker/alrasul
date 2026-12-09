@@ -598,7 +598,7 @@ Pictures: none
 Keep: Cta tone="red" size="sm" icon=… (components/ui.tsx)
 
 ## L-074 · 2026-12-10
-Rule: The nav underline is a 1px hairline set about 13px under the letters (13.5px above the bar's foot), not pressed against them.
+Rule: The nav underline is a 2px line set well under the letters (13px above the bar’s foot), not pressed against them. (1px was then "a little" too thin: 2026-12-10.)
 Wrong: 1.5px, only ~5px under the letters.
 Wanted: "the underlined line under the navbar is very close to the text and very tall"
 Cause: client taste
@@ -611,4 +611,19 @@ Wrong: Bars were 5.4px on an 86.4px gutter; on a 1× monitor the browser snapped
 Wanted: "the dash in the title … on the desktop screen is thinner than the one in the section titles.. make sure they are the same everywhere"
 Cause: nobody asked (the 90% scale made every length fractional)
 Weight: second time (see L-064)
+Pictures: none
+
+## L-076 · 2026-12-10
+Rule: Slide indicators (hero strip, news rail) sit halfway between the screen edge and the page margin (--rail-inset: half the gutter, 43px at 1440, 12px on phones): narrower than the margin, never on the edge. They are navigation chrome, not content.
+Wrong: on the margin line (77px at 1440).
+Wanted: "not on the edge, but narrower than the padding"
+Cause: client taste
+Weight: once
+Pictures: none
+
+## L-077 · 2026-12-10
+Rule: Anything that flies in from the side waits off-screen, so <main> has overflow-x: clip. Check scrollWidth == innerWidth on a phone in both languages before handoff.
+Wrong: achievement rows waiting 110px to the side made the phone page 462px wide, so it zoomed out and cut off the navbar's Book now.
+Cause: nobody asked (found in QA)
+Weight: once
 Pictures: none

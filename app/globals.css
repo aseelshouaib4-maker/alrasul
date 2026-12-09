@@ -61,6 +61,7 @@
   --gutter: round(clamp(21.6px, 6vw, 129.6px), 1px); /* the page's side margin: every section, the nav's logo and the hero line up on it; rounded to whole pixels so the bars on it never straddle two */
   --nav-h: 64.8px;
   --nav-clear: var(--nav-h); /* where content can start under the bar */
+  --rail-inset: max(10.8px, round(var(--gutter) / 2, 1px)); /* slide indicators (hero, news): halfway between the screen edge and the page margin */
   --dash: 6px; /* the brand bar: one width for every bar beside a title, the hero's included (as in the guide's heading sample); whole pixels so it renders the same on any screen */
   --dash-sm: 3pt; /* the guide's heading bars */
   --sec-y: clamp(100.8px, 13vw, 187.2px); /* air above and below every section */
@@ -638,13 +639,13 @@ ol {
   font-weight: 500;
   white-space: nowrap;
 }
-/* A hairline in navy under the whole word, for the section in view, set well below the letters. */
+/* A thin (2px) navy line under the whole word, for the section in view, set well below the letters. */
 .nav__link::after {
   content: "";
   position: absolute;
   inset-inline: 0;
-  bottom: 13.5px; /* a clear gap under the letters */
-  height: 1px;
+  bottom: 13px; /* a clear gap under the letters */
+  height: 2px;
   background: var(--navy);
   transform: scaleX(0);
   transform-origin: var(--start) center;
@@ -996,7 +997,7 @@ ol {
 .hero__strip {
   position: absolute;
   z-index: 6;
-  inset-inline-end: max(10.8px, calc(var(--gutter) - 9px));
+  inset-inline-end: var(--rail-inset);
   top: calc(var(--nav-clear) + 21.6px);
   bottom: var(--book-bottom);
   display: flex;
@@ -1110,6 +1111,11 @@ ol {
    paints the white under its curve there, so the hero shows above the curve. */
 :root {
   --hem-h: clamp(36px, 6.5vw, 118.8px);
+}
+/* Rows that fly in from the side wait off-screen; clip them so the page never gets wider than the screen
+   (clip, not hidden: it makes no scroll box, so pins and sticky parts keep working). */
+main {
+  overflow-x: clip;
 }
 .sheet {
   position: relative;
@@ -2479,7 +2485,7 @@ ol {
 .news__rail {
   position: absolute;
   z-index: 501;
-  inset-inline-start: max(10.8px, calc(var(--gutter) - 9px));
+  inset-inline-start: var(--rail-inset);
   top: calc(var(--nav-clear) + 21.6px);
   bottom: var(--book-bottom);
   display: flex;
