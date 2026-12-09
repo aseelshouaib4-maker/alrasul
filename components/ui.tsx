@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { FOCUS } from "@/lib/testImages";
 
 type LinesProps = {
   lines: string[];
@@ -145,6 +146,14 @@ export function LogoMark({ height = 40, full = false, className }: { height?: nu
   );
 }
 
+/**
+ * Stand-in photos from Unsplash are sized by Unsplash's own CDN (the URL sets the
+ * width) and load straight from it: fetching them through the local image
+ * optimizer times out on slow connections. RAH's own photos, once in
+ * public/images, go through the optimizer as usual.
+ */
+export const isRemote = (src: string) => src.startsWith("http");
+
 /** A photo that fills its box. The inner wrapper is the one animations scale. */
 export function Photo({
   src,
@@ -162,7 +171,16 @@ export function Photo({
   return (
     <div className={`photo ${className ?? ""}`}>
       <div className="photo__in">
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="photo__img" />
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes={sizes}
+          priority={priority}
+          unoptimized={isRemote(src)}
+          className="photo__img"
+          style={FOCUS[src] ? { objectPosition: FOCUS[src] } : undefined}
+        />
       </div>
     </div>
   );

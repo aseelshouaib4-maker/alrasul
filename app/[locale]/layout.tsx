@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Noto_Kufi_Arabic } from "next/font/google";
 import { dictionaries, isLocale } from "@/lib/content";
 import "../globals.css";
+import "../about.css";
 
 // Brand typeface: Frutiger LT Arabic (licensed, not in the repo yet).
 // Until its web fonts are added to public/fonts (see globals.css), Noto Kufi
