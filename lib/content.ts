@@ -138,11 +138,12 @@ const en = {
     eyebrow: "Why RAH",
     lead: "Why",
     brand: "RAH",
-    lines: ["Three reasons", "families choose us."],
+    lines: ["Four reasons", "families choose us."],
     reasons: [
       { value: 120, prefix: "", suffix: "+", label: "consultant physicians" },
       { value: 24, prefix: "", suffix: "/7", label: "imaging & laboratory" },
       { value: 98, prefix: "", suffix: "%", label: "patient satisfaction" },
+      { value: 30, prefix: "", suffix: "+", label: "medical specialties" },
     ],
   },
   heart: {
@@ -343,11 +344,12 @@ const ar: Dict = {
     eyebrow: "لماذا الرسول الأعظم",
     lead: "لماذا",
     brand: "الرسول الأعظم",
-    lines: ["ثلاثة أسباب", "تجعل العائلات تختارنا."],
+    lines: ["أربعة أسباب", "تجعل العائلات تختارنا."],
     reasons: [
       { value: 120, prefix: "+", suffix: "", label: "طبيبًا استشاريًا" },
       { value: 24, prefix: "", suffix: "/7", label: "تصوير ومختبر" },
       { value: 98, prefix: "", suffix: "%", label: "رضا المرضى" },
+      { value: 30, prefix: "+", suffix: "", label: "اختصاصًا طبيًا" },
     ],
   },
   heart: {

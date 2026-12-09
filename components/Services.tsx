@@ -123,7 +123,7 @@ export default function Services() {
             <span className="svc__bar" aria-hidden />
             <ol>
               {s.items.map((it, i) => (
-                <li key={it.name}>
+                <li key={it.name} data-reveal="start">
                   <a
                     className="svc__row"
                     href={serviceHref(i)}
@@ -139,7 +139,7 @@ export default function Services() {
             </ol>
           </div>
 
-          <div className="svc__foot">
+          <div className="svc__foot" data-reveal="">
             {/* The description follows the service on screen */}
             <div className="svc__caps" aria-live="polite">
               {s.items.map((it, i) => (
@@ -152,15 +152,19 @@ export default function Services() {
         </div>
 
         <div className="svc__media">
-          <span className="svc__dots" aria-hidden />
-          <span className="svc__block" aria-hidden />
-          <div className="svc__frame" data-wipe="">
-            {s.items.map((it, i) => (
-              <div className="svc__layer" key={it.name}>
-                <Photo src={SERVICE_IMAGES[i]} alt={it.name} sizes="(max-width: 900px) 100vw, 50vw" />
-                <span className="chip svc__tag">{it.tag}</span>
-              </div>
-            ))}
+          {/* A 3:4 portrait; a turquoise block behind its top corner and a thin
+              yellow frame laid over it, offset toward the list and down. */}
+          <div className="svc__pic">
+            <span className="svc__dots" aria-hidden />
+            <span className="svc__block" aria-hidden />
+            <div className="svc__frame" data-wipe="">
+              {s.items.map((it, i) => (
+                <div className="svc__layer" key={it.name}>
+                <Photo src={SERVICE_IMAGES[i]} alt={it.name} sizes="(max-width: 900px) 100vw, 40vw" />
+                </div>
+              ))}
+            </div>
+            <span className="svc__outline" aria-hidden data-reveal="start" />
           </div>
         </div>
       </div>
@@ -176,7 +180,6 @@ export default function Services() {
           <article className="svc__card" key={it.name} data-reveal="">
             <div className="svc__card-media">
               <Photo src={SERVICE_IMAGES[i]} alt={it.name} sizes="100vw" />
-              <span className="chip svc__tag">{it.tag}</span>
             </div>
             <h3>
               {/* The whole card is the link (its ::after covers the card). */}

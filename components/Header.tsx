@@ -37,12 +37,21 @@ export default function Header() {
     let anchor = 0; // where the scroll last changed direction
     let dir = 1;
     let down = false;
+    // Over the hero the bar is a dark fade with white content; it turns to the
+    // white glass once the page's hem has risen past it.
+    const hem = document.querySelector<HTMLElement>(".hem");
+    const overHero = () => {
+      el.dataset.hero = String(!!hem && hem.getBoundingClientRect().bottom > el.offsetHeight);
+    };
+    overHero();
     const hide = ScrollTrigger.create({
       start: 0,
       end: "max",
+      onRefresh: overHero,
       onUpdate: (self) => {
         const y = self.scroll();
         el.dataset.scrolled = String(y > 12);
+        overHero();
         if (self.direction !== dir) {
           dir = self.direction;
           anchor = y;

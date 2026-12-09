@@ -34,10 +34,12 @@ const D = ecgPath();
 const fmt = (v: number) => Math.round(v).toLocaleString("en-US");
 
 /**
- * Heart Center. It opens on its name, on white, with the beating mark. The first
- * scroll opens the section from the heart mark. After that, each scroll — one
- * gesture, however hard — draws one more heartbeat, then stops while the figure
- * counts to the next statistic and its name rolls in.
+ * Heart Center. It opens on its name in red, beating, set around the section's
+ * heartbeat line: "Heart" above it, flown in from the start side, "Center"
+ * below it, from the end side. The line is the stats' own and never moves. The
+ * first scroll sends the words back out the way they came while the content
+ * takes its place; after that, each scroll — one gesture, however hard — draws
+ * one more heartbeat, then stops while the figure counts to the next statistic.
  */
 export default function Heart() {
   const { t, rtl, scrollTo } = useSite();
@@ -52,8 +54,7 @@ export default function Heart() {
 
       mm.add(`${MOTION_OK} and ${DESKTOP}`, () => {
         const stage = q<HTMLElement>(".heart__stage")[0];
-        const body = q<HTMLElement>(".heart__body")[0];
-        const mark = q<HTMLElement>(".heart__mark")[0];
+        const line = q<SVGSVGElement>(".heart__ecg svg")[0];
         const trace = q<SVGPathElement>(".heart__trace")[0];
         const tip = q<SVGPathElement>(".heart__tip")[0];
         const num = q<HTMLElement>(".heart__num-value")[0];
@@ -63,7 +64,19 @@ export default function Heart() {
         const ecg = { p: 0 };
         const count = { v: 0 };
         let shown = -1;
-        let iris: gsap.core.Timeline | null = null;
+        // "Heart" travels on the start side, "Center" on the end side.
+        const off = (side: -1 | 1) => side * (rtl ? -1 : 1) * innerWidth * 0.75;
+
+        // The line is the stats' own line, never moved: the name is set around it,
+        // "Heart" just above and "Center" just below.
+        const align = () => {
+          const s = stage.getBoundingClientRect();
+          const r = line.getBoundingClientRect();
+          stage.style.setProperty("--ecg-top", `${r.top - s.top}px`);
+          stage.style.setProperty("--ecg-h", `${r.height}px`);
+        };
+        align();
+        ScrollTrigger.addEventListener("refresh", align);
 
         const drawEcg = () => {
           const at = len * ecg.p;
@@ -97,41 +110,35 @@ export default function Heart() {
           shown = k;
         };
 
-        const open = () => {
-          // Open from wherever the heart mark is right now.
-          const s = stage.getBoundingClientRect();
-          const m = mark.getBoundingClientRect();
-          const x = m.left + m.width / 2 - s.left;
-          const y = m.top + m.height / 2 - s.top;
-          const r = Math.ceil(Math.hypot(Math.max(x, s.width - x), Math.max(y, s.height - y))) + 8;
-          iris?.kill();
-          iris = gsap
-            .timeline()
-            .set(body, { visibility: "visible" })
-            .to(mark, { scale: 1.25, duration: 0.25, ease: "power2.out" }, 0)
-            .fromTo(body, { clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${r}px at ${x}px ${y}px)`, duration: 1.15, ease: "expo.inOut" }, 0.08)
-            .fromTo(q(".heart__top .bl__bar"), { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: "expo.out" }, 0.7)
-            .fromTo(q(".heart__top .bl__text"), { xPercent: rtl ? 105 : -105 }, { xPercent: 0, duration: 0.8, ease: "expo.out" }, 0.8)
-            .fromTo(q(".heart__top .mask__in"), { yPercent: 112 }, { yPercent: 0, duration: 1.1, ease: "expo.out", stagger: 0.09 }, 0.8)
-            .fromTo(q(".heart__text"), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 1, ease: "expo.out" }, 0.95)
-            .fromTo(q(".heart__num, .heart__per"), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1, ease: "expo.out", stagger: 0.08 }, 0.95)
-            .call(() => cta.classList.add("is-in"), [], 1.2);
-        };
+        // The name flies in as the section arrives ("Heart" from the start side,
+        // "Center" from the end side) and back out if you scroll back up past it.
+        gsap
+          .timeline({ scrollTrigger: { trigger: stage, start: "top 65%", toggleActions: "play none none reverse" } })
+          .fromTo(q(".heart__word--a"), { x: off(-1), autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 1.3, ease: "expo.out" }, 0)
+          .fromTo(q(".heart__word--b"), { x: off(1), autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 1.3, ease: "expo.out" }, 0.1);
+
+        // The first scroll: the words leave the way they came while the content
+        // takes its place around the same line; then the line starts to beat.
+        const swap = gsap
+          .timeline({ paused: true })
+          .to(q(".heart__word--a .heart__word-mid"), { x: off(-1), autoAlpha: 0, duration: 0.8, ease: "power3.in" }, 0)
+          .to(q(".heart__word--b .heart__word-mid"), { x: off(1), autoAlpha: 0, duration: 0.8, ease: "power3.in" }, 0.05)
+          .fromTo(q(".heart__top .bl__bar"), { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: "expo.out", immediateRender: true }, 0.55)
+          .fromTo(q(".heart__top .bl__text"), { xPercent: rtl ? 105 : -105 }, { xPercent: 0, duration: 0.8, ease: "expo.out", immediateRender: true }, 0.65)
+          .fromTo(q(".heart__top .mask__in"), { yPercent: 112 }, { yPercent: 0, duration: 1.1, ease: "expo.out", stagger: 0.09, immediateRender: true }, 0.65)
+          .fromTo(q(".heart__text"), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 1, ease: "expo.out", immediateRender: true }, 0.8)
+          .fromTo(q(".heart__num, .heart__caption"), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1, ease: "expo.out", stagger: 0.08, immediateRender: true }, 0.8)
+          .call(() => cta.classList.add("is-in"), [], 1.05);
+
+        const open = () => swap.timeScale(1).play();
         const close = () => {
-          iris?.timeScale(2).reverse();
-          gsap.set(mark, { scale: 1, delay: 0.6 });
+          swap.timeScale(1.8).reverse();
           cta.classList.remove("is-in");
           gsap.to(ecg, { p: 0, duration: 0.5, onUpdate: drawEcg, overwrite: true });
           gsap.to(count, { v: 0, duration: 0.5, overwrite: true, onUpdate: () => (num.textContent = fmt(count.v)) });
           gsap.to(labels, { yPercent: 110, duration: 0.3, overwrite: true });
           shown = -1;
         };
-
-        // The name arrives as the section comes into view.
-        gsap
-          .timeline({ scrollTrigger: { trigger: stage, start: "top 60%", once: true } })
-          .from(q(".heart__name .mask__in"), { yPercent: 112, duration: 1.2, ease: "expo.out", stagger: 0.09 })
-          .from(mark, { autoAlpha: 0, y: 20, duration: 1, ease: "expo.out" }, 0.2);
 
         const steps = createSteps({
           trigger: stage,
@@ -142,13 +149,14 @@ export default function Heart() {
             if (i === 0) return close();
             if (prev === 0 || shown < 0) {
               open();
-              stat(i - 1, 0.75);
+              stat(i - 1, 0.85);
             } else stat(i - 1);
           },
         });
         return () => {
           steps.kill();
-          iris?.kill();
+          swap.kill();
+          ScrollTrigger.removeEventListener("refresh", align);
         };
       });
 
@@ -177,24 +185,19 @@ export default function Heart() {
     <section className="heart" id="heart" ref={root}>
       <div className="heart__stage">
         <div className="heart__cover">
+          {/* Small screens: the cover's own faint trace. On desktop the stats' line is shared. */}
           <svg className="heart__cover-line" viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden>
             <path d={D} />
           </svg>
-          <div className="heart__cover-in">
-            <span className="heart__mark" aria-hidden>
-              <svg viewBox="0 0 24 24" fill="none">
-                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
-                <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" />
-              </svg>
-            </span>
-            <h2 className="heart__name">
-              {h.title.map((l) => (
-                <span className="mask" key={l}>
-                  <span className="mask__in">{l}</span>
+          <h2 className="heart__name">
+            {h.title.map((l, i) => (
+              <span className={`heart__word heart__word--${i ? "b" : "a"}`} key={l}>
+                <span className="heart__word-mid">
+                  <span className="heart__word-in">{l}</span>
                 </span>
-              ))}
-            </h2>
-          </div>
+              </span>
+            ))}
+          </h2>
         </div>
 
         <div className="heart__body">

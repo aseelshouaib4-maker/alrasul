@@ -41,14 +41,14 @@ export default function Achievements() {
     <section className="ach sec" id="achievements" ref={root}>
       <header className="sec__head">
         <div>
-          <BrandLabel index="04">{a.eyebrow}</BrandLabel>
+          <BrandLabel index="05">{a.eyebrow}</BrandLabel>
           <Lines lines={a.lines} className="h2" />
         </div>
         <Cta href="#">{a.all}</Cta>
       </header>
 
       <div className="ach__grid">
-        <div className="ach__viewer" data-reveal="">
+        <div className="ach__viewer" data-reveal="start">
           <span className="ach__block" aria-hidden />
           <div className="ach__mat">
             {a.items.map((it, i) => (
@@ -66,7 +66,7 @@ export default function Achievements() {
 
         <ol className="ach__list">
           {a.items.map((it, i) => (
-            <li key={it.title} data-reveal="">
+            <li key={it.title} data-reveal="end">
               <a
                 href="#"
                 className="ach__row"

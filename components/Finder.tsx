@@ -8,11 +8,11 @@ import { useSite } from "./SiteContext";
 import { BrandLabel, Cta, Lines } from "./ui";
 
 /**
- * A short prompt to the departments page. The picture is two portrait photos
- * in layers: the main one with a yellow block set behind it and offset, so it
- * reads as a raised panel, and a smaller one over its lower corner with the
- * brand's thin turquoise frame behind it. Everything arrives once, in order,
- * and then stays still — no parallax, no floating.
+ * A short prompt to the departments page, laid out as in Figma (node 9:254):
+ * two portraits in white mounts, the large one high on the far side with a
+ * turquoise block behind it, the small one over its lower start corner, a thin
+ * navy frame across both and a dot field bleeding off the far edge. They arrive
+ * in order each time the section comes into view, then stay still.
  */
 export default function Finder() {
   const { t, rtl } = useSite();
@@ -27,15 +27,16 @@ export default function Finder() {
         const lead = rtl ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)";
         const back = rtl ? 1 : -1; // toward the start, where the decorations tuck in behind the photos
         gsap
-          .timeline({ scrollTrigger: { trigger: q(".find__art")[0], start: "top 78%", once: true } })
-          // The main photo opens from its leading edge…
-          .fromTo(q(".find__main"), { clipPath: lead }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.inOut" }, 0)
-          .fromTo(q(".find__main .find__img"), { scale: 1.18 }, { scale: 1, duration: 2, ease: "expo.out" }, 0.2)
-          // …the yellow block slides out from behind it…
-          .from(q(".find__block"), { xPercent: 11 * back, yPercent: -8, duration: 1.2, ease: "expo.out" }, 0.9)
-          // …the small photo rises over its corner, and its frame slides out last.
-          .from(q(".find__sub"), { y: 56, autoAlpha: 0, duration: 1.2, ease: "expo.out" }, 0.75)
-          .from(q(".find__frame"), { xPercent: -10 * back, yPercent: 8, autoAlpha: 0, duration: 1.1, ease: "expo.out" }, 1.15);
+          .timeline({ scrollTrigger: { trigger: q(".find__art")[0], start: "top 80%", toggleActions: "play none none reverse" } })
+          // The large mount opens from its leading edge…
+          .fromTo(q(".find__main"), { clipPath: lead }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "expo.inOut" }, 0)
+          .fromTo(q(".find__main .find__img"), { scale: 1.18 }, { scale: 1, duration: 1.9, ease: "expo.out" }, 0.2)
+          // …the block slides out from behind it…
+          .from(q(".find__block"), { xPercent: 14 * back, yPercent: -8, autoAlpha: 0, duration: 1.2, ease: "expo.out" }, 0.75)
+          // …the small mount rises over its corner, the frame lands across both, the dots fade up.
+          .from(q(".find__sub"), { y: 64, autoAlpha: 0, duration: 1.2, ease: "expo.out" }, 0.6)
+          .from(q(".find__frame"), { xPercent: -8 * back, yPercent: 8, autoAlpha: 0, duration: 1.1, ease: "expo.out" }, 1)
+          .from(q(".find__dots"), { autoAlpha: 0, duration: 1.2, ease: "power2.out" }, 1.1);
       });
     },
     { scope: root, dependencies: [rtl], revertOnUpdate: true },
@@ -59,14 +60,19 @@ export default function Finder() {
         </div>
 
         <div className="find__art" aria-hidden>
+          <span className="find__dots" />
           <span className="find__block" />
           <div className="find__ph find__main">
-            <Image className="find__img" src={NEWS_IMAGES[2]} alt="" fill sizes="(max-width: 900px) 64vw, 30vw" />
+            <div className="find__ph-in">
+              <Image className="find__img" src={NEWS_IMAGES[2]} alt="" fill sizes="(max-width: 900px) 56vw, 22vw" />
+            </div>
+          </div>
+          <div className="find__ph find__sub">
+            <div className="find__ph-in">
+              <Image className="find__img" src={HERO_IMAGES[1]} alt="" fill sizes="(max-width: 900px) 48vw, 19vw" />
+            </div>
           </div>
           <span className="find__frame" />
-          <div className="find__ph find__sub">
-            <Image className="find__img" src={HERO_IMAGES[1]} alt="" fill sizes="(max-width: 900px) 42vw, 20vw" />
-          </div>
         </div>
       </div>
     </section>

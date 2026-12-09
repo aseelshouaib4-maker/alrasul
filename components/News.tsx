@@ -61,7 +61,7 @@ export default function News() {
           xPercent: document.documentElement.dir === "rtl" ? -105 : 105,
           duration: 1.3,
           ease: "expo.out",
-          scrollTrigger: { trigger: q(".news__stage")[0], start: "top 55%", once: true },
+          scrollTrigger: { trigger: q(".news__stage")[0], start: "top 55%", toggleActions: "play none none reverse" },
         });
 
         st.current = createSteps({ trigger: q(".news__stage")[0], steps: n, stepVh: 60, onStep: show, scrollTo });
@@ -107,7 +107,7 @@ export default function News() {
 
         <div className="news__box">
           <div className="news__top">
-            <BrandLabel as="h2" index="05" reveal={false}>
+            <BrandLabel as="h2" index="04" reveal={false}>
               {nw.eyebrow}
             </BrandLabel>
           </div>

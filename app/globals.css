@@ -20,9 +20,9 @@
             The call to action stays turquoise. Red belongs to the Heart
             Center and the BCI link only.
    Dashes   The guide's bars run vertically beside titles (section labels, the
-            hero message) and horizontally under its cover title. Thickness
-            is measured off the guide: 3.75pt for section labels, 3pt for the
-            nav underline; the hero's bar is 0.28 of its headline size.
+            hero message, list markers). Every one is the same width (--dash),
+            slim, as in the guide's heading sample. The nav marks the section
+            in view with a thin navy line under the whole word.
    Type     Titles are SemiBold. Reading text is Regular; Light is kept for
             a few quiet lines. One variable font carries every weight.
    Shape    Brand graphics (bars, boxes, frames, panels) are square-cornered,
@@ -61,7 +61,7 @@
   --gutter: clamp(21.6px, 6vw, 129.6px); /* the page's side margin: every section, the nav's logo and the hero line up on it */
   --nav-h: 64.8px;
   --nav-clear: var(--nav-h); /* where content can start under the bar */
-  --dash: 3.75pt; /* the guide's cover dash */
+  --dash: 5.4px; /* the brand bar: one width for every bar beside a title, the hero's included (as in the guide's heading sample) */
   --dash-sm: 3pt; /* the guide's heading bars */
   --sec-y: clamp(100.8px, 13vw, 187.2px); /* air above and below every section */
   /* Corners: the guide has none, so images and shapes are square. Only the
@@ -486,7 +486,7 @@ ol {
   gap: 14.4px;
 }
 .pre__bar {
-  width: 4.5px;
+  width: var(--dash);
   background: var(--turquoise);
   transform-origin: top;
 }
@@ -528,6 +528,52 @@ ol {
 .nav[data-scrolled="true"]::before,
 .nav[data-open]::before {
   background-color: var(--glass-light-up);
+}
+/* Over the hero: no glass, a dark fade from the top edge instead, and the
+   logo, links and icons in white. The buttons (Book now, BCI) keep their own
+   colours. Menus and panels hanging from the bar keep the ink. */
+.nav::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 -60% 0; /* the fade runs a little past the bar's foot */
+  background: linear-gradient(to bottom, rgba(28, 26, 51, 0.72) 0%, rgba(28, 26, 51, 0.38) 55%, rgba(28, 26, 51, 0) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+.nav[data-hero="true"]:not([data-open])::after {
+  opacity: 1;
+}
+.nav[data-hero="true"]:not([data-open])::before {
+  opacity: 0;
+}
+.nav::before {
+  transition: background-color 0.4s ease, box-shadow 0.4s ease, opacity 0.45s ease;
+}
+.nav__logo .logo,
+.nav__logo-text,
+.nav__link,
+.nav__link::after,
+.nav__tools > .nav__icon,
+.nav__lang > .nav__icon,
+.nav__burger {
+  transition: color 0.45s ease, filter 0.45s ease, background-color 0.45s ease, transform 0.5s var(--ease);
+}
+.nav[data-hero="true"]:not([data-open]) .nav__logo .logo {
+  filter: brightness(0) invert(1);
+}
+.nav[data-hero="true"]:not([data-open]) :is(.nav__logo-text, .nav__link, .nav__tools > .nav__icon, .nav__lang > .nav__icon, .nav__burger) {
+  color: var(--white);
+}
+.nav[data-hero="true"]:not([data-open]) .nav__link::after {
+  background: var(--white);
+}
+.nav[data-hero="true"]:not([data-open]) :is(.nav__tools > .nav__icon, .nav__lang > .nav__icon):hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.nav[data-hero="true"]:not([data-open]) .nav__bci {
+  background: rgba(255, 255, 255, 0.92);
 }
 .nav__in {
   display: flex;
@@ -575,14 +621,13 @@ ol {
   font-weight: 500;
   white-space: nowrap;
 }
-/* The brand dash, in navy, under the start of the item for the section in view. */
+/* A thin navy line under the whole word, for the section in view. */
 .nav__link::after {
   content: "";
   position: absolute;
-  inset-inline-start: 0;
-  bottom: 15.3px;
-  width: 1.9em;
-  height: var(--dash-sm);
+  inset-inline: 0;
+  bottom: 21.6px;
+  height: 1.5px;
   background: var(--navy);
   transform: scaleX(0);
   transform-origin: var(--start) center;
@@ -1011,12 +1056,12 @@ ol {
   display: grid;
 }
 /* The headline is sized by width and by height, so a short screen gets a
-   smaller one; the brand bar is measured off it, as on the guide's posters
-   (0.28 of the headline's size, half a headline from the words). The bar
+   smaller one. The brand bar is the site's one bar width (--dash), half a
+   headline from the words. The bar
    runs along the title only; the text below lines up with the title. */
 .hero__slide {
   --ht: clamp(1.9rem, min(4vw, 7.4vh), 3.9rem);
-  --bar-w: calc(var(--ht) * 0.28);
+  --bar-w: var(--dash);
   --bar-gap: calc(var(--ht) * 0.5);
   grid-area: 1 / 1;
   align-self: center; /* a shorter slide stays centred too */
@@ -1499,12 +1544,6 @@ ol {
   margin: 7.2px 0 14.4px;
   color: var(--ink-2);
 }
-.svc__tag {
-  position: absolute;
-  inset-inline-start: 16.2px;
-  bottom: 16.2px;
-  background: var(--white);
-}
 
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
   .svc__cards {
@@ -1535,7 +1574,7 @@ ol {
     position: absolute;
     top: 0;
     inset-inline-start: 0;
-    width: 4.5px;
+    width: var(--dash);
     height: 0;
     background: var(--turquoise);
   }
@@ -1594,6 +1633,16 @@ ol {
     isolation: isolate;
     min-height: 0;
   }
+  /* The portrait, 3:4 at the stage's full height, set in from the column's
+     far edge so the block behind it can show past its corner (Figma 9:373). */
+  .svc__pic {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    inset-inline-end: 5.2vw;
+    aspect-ratio: 3 / 4;
+    max-width: calc(100% - 5.2vw);
+  }
   .svc__frame {
     position: absolute;
     inset: 0;
@@ -1605,21 +1654,33 @@ ol {
     position: absolute;
     inset: 0;
   }
-  /* Behind the photo: a slim turquoise block and the guide's dot field. */
+  /* Behind the photo's top far corner: a slim turquoise block. */
   .svc__block {
     position: absolute;
     z-index: -1;
-    top: -19.8px;
-    inset-inline-end: -19.8px;
-    width: 93.6px;
-    height: 42%;
+    top: -4.1%;
+    inset-inline-end: -6.3%;
+    width: 21.5%;
+    height: 43.4%;
     background: var(--turquoise);
   }
+  /* Over the photo: a thin yellow frame of the same size, shifted toward the
+     list and down, so it crosses the picture's edges. */
+  .svc__outline {
+    position: absolute;
+    top: 3%;
+    inset-inline-start: -5%;
+    width: 100.8%;
+    height: 100.8%;
+    border: 1.5px solid var(--yellow);
+    pointer-events: none;
+  }
+  /* The guide's dot field, out in the open space toward the list. */
   .svc__dots {
     position: absolute;
     z-index: -1;
-    bottom: -27px;
-    inset-inline-start: -41.4px;
+    top: 82%;
+    inset-inline-start: -52%;
     width: 176.4px;
     height: 138.6px;
     background: radial-gradient(circle, rgba(28, 26, 51, 0.24) 1.3px, transparent 1.8px) 0 0 / 12.6px 12.6px;
@@ -1627,25 +1688,28 @@ ol {
 }
 
 /* ==========================================================================
-   Find care — a short prompt and two photos in layers
-   On the light tint, just before Contact. The main portrait has a yellow block
-   behind it, offset toward the far side and down, so it reads as a raised
-   panel; the smaller portrait sits over its lower corner, cut out of the main
-   one by a band of the section's own tint, with the brand's thin turquoise
-   frame offset behind it.
+   Find care — a short prompt and two photos in white mounts (Figma 9:254)
+   On the light tint, just before Contact. The large portrait sits high on the
+   far side with a turquoise block behind it; the smaller one overlaps its
+   lower start corner, and a thin navy frame crosses over both. A grey dot
+   field bleeds off the screen's far edge. Every position is a share of the
+   art's own box (484 × 482 in the design), so it scales as one picture.
    ========================================================================== */
 .find {
+  position: relative;
+  overflow: hidden; /* the dot field bleeds off the far edge */
+  padding-block: clamp(100.8px, 11.5vw, 190px);
   background: var(--tint);
 }
 .find__grid {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: clamp(36px, 7vw, 108px);
+  gap: clamp(36px, 6vw, 108px);
 }
 .find__text {
   max-width: 26rem;
-  margin-top: 19.8px;
+  margin-top: 26px;
   font-size: var(--fs-body);
   color: var(--ink-2);
 }
@@ -1654,58 +1718,76 @@ ol {
   flex-wrap: wrap;
   align-items: center;
   gap: 18px 27px;
-  margin-top: 34.2px;
+  margin-top: 44px;
 }
 .find__art {
   position: relative;
   isolation: isolate;
-  justify-self: center;
-  width: min(100%, 504px, 62vh);
-  aspect-ratio: 1 / 1.08;
+  width: clamp(320px, 33.6vw, 600px);
+  aspect-ratio: 484 / 482;
+  margin-inline-end: 8.3vw;
 }
 .find__ph,
 .find__block,
-.find__frame {
+.find__frame,
+.find__dots {
   position: absolute;
 }
+/* A white mount, the photo inset by 14px (at 1440) on every side. */
 .find__ph {
-  overflow: hidden;
+  padding: 2.9%;
   background: var(--white);
+}
+.find__ph-in {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 .find__img {
   object-fit: cover;
 }
-.find__main,
-.find__block {
-  top: 0;
-  width: 64%;
-  aspect-ratio: 4 / 5;
-}
 .find__main {
   z-index: 1;
-  inset-inline-end: 7%;
+  top: 0;
+  inset-inline-start: 35.15%;
+  width: 64.88%;
+  height: 79.88%;
 }
 .find__block {
-  top: 6%;
-  inset-inline-end: 0;
-  background: var(--yellow);
-}
-.find__sub,
-.find__frame {
-  width: 40%;
-  aspect-ratio: 3 / 4;
+  z-index: 0;
+  top: 12.01%;
+  inset-inline-start: 51.68%;
+  width: 54.96%;
+  height: 74.9%;
+  background: var(--turquoise);
 }
 .find__sub {
-  z-index: 3;
-  bottom: 0;
-  inset-inline-start: 5%;
-  box-shadow: 0 0 0 7.2px var(--tint), 0 27px 45px -30px rgba(28, 26, 51, 0.5);
+  z-index: 2;
+  top: 33.55%;
+  inset-inline-start: 4.99%;
+  width: 54.96%;
+  height: 71.37%;
 }
 .find__frame {
-  z-index: 2;
-  bottom: 7%;
-  inset-inline-start: 0;
-  border: 1.5px solid var(--turquoise);
+  z-index: 3;
+  top: 28.57%;
+  inset-inline-start: 0.44%;
+  width: 54.55%;
+  height: 68.05%;
+  border: 1.5px solid var(--navy);
+  pointer-events: none;
+}
+.find__dots {
+  z-index: 0;
+  top: 79.8%;
+  inset-inline-start: 115.5%;
+  width: 33.06%;
+  height: 44.4%;
+  background: url("/images/dot-field.svg") 0 0 / 100% 100% no-repeat;
+}
+[dir="rtl"] .find__dots {
+  transform: scaleX(-1);
 }
 @media (max-width: 899px) {
   .find__grid {
@@ -1713,7 +1795,8 @@ ol {
     gap: 50.4px;
   }
   .find__art {
-    width: min(100%, 414px);
+    width: min(84vw, 440px);
+    margin-inline-end: 0;
   }
 }
 
@@ -1808,26 +1891,19 @@ ol {
 }
 .why__metrics {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(25.2px, 3.4vw, 54px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(21.6px, 2.8vw, 46.8px);
   margin-top: clamp(43.2px, 7vh, 86.4px);
 }
 .why__metric {
   padding-top: 16.2px;
   border-top: 1px solid var(--line);
 }
-.why__metric-idx {
-  display: block;
-  margin-bottom: clamp(9px, 2vh, 21.6px);
-  font-size: 0.8125rem;
-  color: var(--ink-2);
-  font-variant-numeric: tabular-nums;
-}
 .why__num {
   display: flex;
   align-items: baseline;
   direction: ltr;
-  font-size: clamp(4rem, min(10vw, 19vh), 10.5rem);
+  font-size: clamp(3rem, min(7vw, 15vh), 8rem);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.045em;
@@ -1919,7 +1995,8 @@ ol {
 }
 @media (max-width: 899px) {
   .why__metrics {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 36px;
   }
   .why__g--ask-block,
   .why__g--ask-bar,
@@ -2000,46 +2077,56 @@ ol {
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
-.heart__cover-in {
+/* The name, in red, beating (the CSS beat sits on the innermost span, so it
+   never shares a transform with the words' flights). */
+.heart__name {
   position: relative;
   z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(12.6px, 2vw, 27px);
-  text-align: center;
-}
-.heart__mark {
-  display: block;
-  width: clamp(50.4px, 6vw, 82.8px);
-  aspect-ratio: 1;
-}
-.heart__mark svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-  stroke: var(--red);
-  stroke-width: 1.25;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  animation: beat 1.7s ease-in-out infinite;
-}
-.heart__name {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0 0.24em;
   font-size: clamp(3.2rem, 12vw, 13rem);
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.04em;
+  color: var(--red);
+  text-align: center;
 }
 [dir="rtl"] .heart__name {
   font-size: clamp(3rem, 10.5vw, 11.5rem);
   line-height: 1.25;
 }
-.heart__name .mask {
-  display: inline-block;
+.heart__word,
+.heart__word-mid,
+.heart__word-in {
+  display: block;
+}
+.heart__word-in {
+  animation: heartbeat 1.6s ease-in-out infinite;
+}
+.heart__word--b .heart__word-in {
+  animation-delay: 0.06s;
+}
+@keyframes heartbeat {
+  0%,
+  40%,
+  100% {
+    transform: scale(1);
+  }
+  10% {
+    transform: scale(1.06);
+  }
+  18% {
+    transform: scale(0.99);
+  }
+  26% {
+    transform: scale(1.04);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heart__word-in {
+    animation: none;
+  }
 }
 
 .heart__body {
@@ -2080,7 +2167,7 @@ ol {
   stroke-linejoin: round;
 }
 .heart__ghost {
-  stroke: rgba(28, 26, 51, 0.1);
+  stroke: rgba(230, 57, 70, 0.22);
   stroke-width: 1.25;
 }
 .heart__trace {
@@ -2114,7 +2201,7 @@ ol {
   display: flex;
   flex-direction: column;
   padding-inline-start: 14.4px;
-  border-inline-start: 3.6px solid var(--yellow);
+  border-inline-start: var(--dash) solid var(--yellow);
 }
 .heart__row-num {
   font-size: clamp(2.4rem, 6vw, 4.5rem);
@@ -2158,7 +2245,48 @@ ol {
     justify-content: space-between;
     gap: 0;
     padding-block: clamp(90px, 14vh, 122.4px) clamp(32.4px, 6vh, 57.6px);
-    visibility: hidden;
+    background: none;
+  }
+  /* The cover lies over the body and shares its heartbeat line: "Heart" rests
+     on the line's peaks, "Center" hangs under its troughs (--ecg-* from Heart.tsx). */
+  .heart__cover {
+    z-index: 2;
+    display: block;
+    padding: 0;
+    overflow: visible;
+    background: none;
+    pointer-events: none;
+  }
+  .heart__cover-line {
+    display: none;
+  }
+  .heart__name {
+    position: absolute;
+    inset-inline: var(--gutter);
+    top: var(--ecg-top, 50%);
+    height: var(--ecg-h, 20vh);
+    display: block;
+    font-size: clamp(3.2rem, min(11vw, 19vh), 12rem);
+    line-height: 1;
+  }
+  [dir="rtl"] .heart__name {
+    font-size: clamp(3rem, min(9.5vw, 16vh), 10.5rem);
+    line-height: 1.2;
+  }
+  .heart__word {
+    position: absolute;
+    white-space: nowrap;
+  }
+  .heart__word--a {
+    bottom: 88%;
+    inset-inline-start: 0;
+  }
+  .heart__word--b {
+    top: 76%;
+    inset-inline-end: 0;
+  }
+  .heart__word-in {
+    transform-origin: center;
   }
   /* Trace and figure are sized by the screen's height too, so the whole
      body fits a short laptop screen. */
@@ -2182,7 +2310,7 @@ ol {
   }
   .heart__caption {
     padding-inline-start: 16.2px;
-    border-inline-start: 3.6px solid var(--yellow);
+    border-inline-start: var(--dash) solid var(--yellow);
   }
   .heart__labels {
     display: grid;
@@ -2266,7 +2394,7 @@ ol {
   top: 22%;
   bottom: 22%;
   inset-inline-start: 0;
-  width: 4.5px;
+  width: var(--dash);
   background: var(--turquoise);
   transform: scaleY(0);
   transition: transform 0.6s var(--ease);
@@ -2378,7 +2506,7 @@ ol {
   bottom: clamp(43.2px, 9vh, 93.6px);
   width: min(522px, 46vw);
   padding: 30.6px clamp(25.2px, 3.4vw, 46.8px) 36px clamp(25.2px, 3vw, 39.6px);
-  border-inline-start: 5.4px solid var(--turquoise);
+  border-inline-start: var(--dash) solid var(--turquoise);
   border-start-start-radius: var(--r-img);
   border-end-start-radius: var(--r-img);
   background: var(--white);
@@ -2504,7 +2632,7 @@ ol {
   inset-inline: var(--gutter) clamp(21.6px, 4vw, 50.4px);
   bottom: clamp(28.8px, 4.4vw, 54px);
   padding-inline-start: 19.8px;
-  border-inline-start: 3.6px solid var(--turquoise);
+  border-inline-start: var(--dash) solid var(--turquoise);
 }
 .contact__facts > div {
   padding-block: 9px;

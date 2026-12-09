@@ -506,3 +506,47 @@ Why: a floating bar with sharp edges is not nice.
 Cause: client taste (follows from L-060's square corners; ends the floating bar tried on 2026-12-06)
 Weight: once
 Pictures: design/shots/L-061-before.jpg
+
+## L-062 · 2026-12-09
+Rule: Over the hero the navbar has no glass: a dark fade from the top edge, with the logo, links and icons in white. The buttons (Book now, BCI) keep their colours. Once the page's hem passes under the bar it returns to the white glass.
+Wanted: "when in the hero, the bg of the navbar should be fading dark gradient with the logo and everything else in white (except for the buttons)"
+Cause: client taste
+Weight: once
+Pictures: none
+Keep: data-hero on .nav (Header.tsx), .nav::after fade
+
+## L-063 · 2026-12-09
+Rule: The nav marks the section in view with a thin line (1.5px) under the whole word, in navy. Not a short thick dash.
+Wanted: "i dont want a thick short line under the selected page.. but as it was before, thin line that underlines under the whole word, only this current blue"
+Cause: client taste (undoes the 3pt short dash of 2026-12-06)
+Weight: once
+Pictures: none
+
+## L-064 · 2026-12-09
+Rule: Every brand bar beside a title is the same width (--dash, 5.4px), the hero's included, slim as in the guide's heading sample. Never size a bar off a poster's fixed pixels or off the headline size.
+Wrong: Section labels 3.75pt, list markers 4.5px, yellow captions 3.6px, the hero bar 0.28 of its headline (~17px, "very thick").
+Wanted: "the dashes on the whole website… are each of different width.. lets make them all the same… the dash on the hero title is very thick, let be a bit slimmer"
+Cause: rule missing
+Weight: stated as a rule
+Pictures: none
+
+## L-065 · 2026-12-09
+Rule: No pill tags on photos in Featured services. The photo is a 3:4 portrait with a thin yellow frame of its size laid over it, offset toward the list and down (Figma 9:373).
+Cause: client taste
+Weight: once
+Pictures: none
+
+## L-066 · 2026-12-09
+Rule: Heart Center cover: no heart icon. "Heart" (red, beating) sits above the section's own heartbeat line and "Center" below it; they fly in from opposite sides, and on the first scroll fly back out the way they came while the content arrives. The line never moves; it is the one the stats then draw on.
+Wanted: "the line of the heart could be where the one in the heart stats is, same position.. heart is above the line, and center is below… they fly out opposite to how they entered"
+Cause: client taste (replaces the iris opening from the heart mark)
+Weight: once
+Pictures: none
+
+## L-067 · 2026-12-09
+Rule: Content flies in as it enters (up from below, or in from a side for list rows and side-by-side pictures) and plays again every time it re-enters: scroll back up past it and it goes back out. No "once" reveals.
+Wrong: The achievements list and most blocks only faded up a little, once.
+Wanted: "everything just appears.. they fly in classically.. when we scroll back then down, i want the animation to be repeated"
+Cause: client taste
+Weight: stated as a rule
+Pictures: none

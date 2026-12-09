@@ -113,7 +113,7 @@ export default function Why() {
         // The question arrives as it comes into view; the mark is drawn, then its point lands.
         gsap.set(hook, { strokeDasharray: 1, strokeDashoffset: 1 });
         const intro = gsap
-          .timeline({ scrollTrigger: { trigger: stage, start: "top 60%", once: true } })
+          .timeline({ scrollTrigger: { trigger: stage, start: "top 60%", toggleActions: "play none none reverse" } })
           .from(q(".why__q .mask__in"), { yPercent: 112, duration: 1.2, ease: "expo.out", stagger: 0.09 })
           .to(hook, { strokeDashoffset: 0, duration: 0.9, ease: "power3.inOut" }, 0.35)
           .from(dot, { scale: 0, duration: 0.8, ease: "back.out(2.4)" }, 1.05)
@@ -171,11 +171,11 @@ export default function Why() {
         nums.forEach((_, i) => show(i, 0));
         gsap.set(q(".why__hook path"), { strokeDasharray: 1, strokeDashoffset: 1 });
         gsap
-          .timeline({ scrollTrigger: { trigger: stage, start: "top 70%", once: true } })
+          .timeline({ scrollTrigger: { trigger: stage, start: "top 70%", toggleActions: "play none none reverse" } })
           .from(q(".why__q .mask__in"), { yPercent: 112, duration: 1.2, ease: "expo.out", stagger: 0.09 })
           .to(q(".why__hook path"), { strokeDashoffset: 0, duration: 0.9, ease: "power3.inOut" }, 0.35)
           .from(q(".why__dot"), { scale: 0, duration: 0.8, ease: "back.out(2.4)" }, 1.05);
-        const tl = gsap.timeline({ scrollTrigger: { trigger: q(".why__answer")[0], start: "top 72%", once: true } });
+        const tl = gsap.timeline({ scrollTrigger: { trigger: q(".why__answer")[0], start: "top 72%", toggleActions: "play none none reverse" } });
         tl.fromTo(q(".why__title .mask__in"), { yPercent: 112 }, { yPercent: 0, duration: 1.1, ease: "expo.out", stagger: 0.09 }, 0);
         figures(tl, 0.2);
       });
@@ -219,9 +219,8 @@ export default function Why() {
           </BrandLabel>
           <Lines lines={w.lines} as="h3" className="h2 why__title" reveal={false} />
           <ol className="why__metrics">
-            {w.reasons.map((r, i) => (
+            {w.reasons.map((r) => (
               <li className="why__metric" key={r.label}>
-                <span className="why__metric-idx">{String(i + 1).padStart(2, "0")}</span>
                 <p className="why__num" aria-label={`${r.prefix}${r.value}${r.suffix} ${r.label}`}>
                   {r.prefix && <span className="why__num-affix">{r.prefix}</span>}
                   <span className="why__num-value">{r.value}</span>
