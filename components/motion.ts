@@ -21,7 +21,7 @@ export const fmt = (v: number) => Math.round(v).toLocaleString("en-US");
  *   data-blur      a title's words come into focus one after the other
  *   data-sweep     a brand block crosses each line and uncovers it as it leaves
  *   data-close     the brand's closing line draws itself out under a title
- *   data-bl        brand labels: the bar grows, then the name slides out of it
+ *   data-bl        brand labels: the dash is drawn, then the number and the name rise out of it
  *   data-parallax  a photo drifts inside its frame
  *   data-depth     a floating element travels at its own depth (number = distance)
  *   data-lean      inside [data-lean-area], leans away from the pointer

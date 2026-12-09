@@ -7,7 +7,6 @@ const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?w=1600
 
 const T = {
   hospital: "/images/hospital-photo.webp",
-  ultrasound: "/images/test/maternity.jpg",
   emergency: "/images/test/emergency.jpg",
   room: "/images/test/room.jpg",
   surgery: "/images/test/surgery.jpg",
@@ -22,8 +21,8 @@ export const HERO_IMAGES = [T.hospital, T.emergency, T.surgery];
 /** Featured services: Emergency, Cardiology, Maternity, Diagnostics, Surgery — one photo each */
 export const SERVICE_IMAGES = [T.emergency, T.room, T.newborn, T.scanner, T.surgery];
 
-/** Latest news: one per story */
-export const NEWS_IMAGES = [T.room, T.emergency, T.surgery, T.ultrasound];
+/** Latest news: one per story. No pregnancy (belly) photos anywhere on the site. */
+export const NEWS_IMAGES = [T.room, T.emergency, T.surgery, T.newborn];
 
 /**
  * Achievements: one sample certificate per entry (465 × 659), so the swap

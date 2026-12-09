@@ -64,7 +64,7 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
         el.dataset.hidden = String(down);
         const focused = document.activeElement as HTMLElement | null;
         if (down && focused && el.contains(focused)) focused.blur();
-        gsap.to(el, { yPercent: down ? -110 : 0, duration: 0.6, ease: "power3.out", overwrite: true });
+        gsap.to(el, { yPercent: down ? -150 : 0, duration: 0.6, ease: "power3.out", overwrite: true }); // clears its shadow too
       },
     });
     const spies = (home ? t.nav.items : []).flatMap((it, i) => {
@@ -231,6 +231,9 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
                 {langs}
               </ul>
             </div>
+            <a className="nav__icon" href="#" aria-label={t.nav.account} title={t.nav.account}>
+              <Icon name="user" size={18} />
+            </a>
             <Cta href={href("#book")} size="sm" reveal="none" className="nav__book" onClick={book}>
               {t.nav.book}
             </Cta>
@@ -285,6 +288,10 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
           <ul className="menu__langs" aria-label={t.nav.language}>
             {langs}
           </ul>
+          <a className="menu__account" href="#">
+            <Icon name="user" size={18} />
+            {t.nav.account}
+          </a>
           <Cta href={href("#book")} reveal="none" onClick={book}>
             {t.nav.book}
           </Cta>

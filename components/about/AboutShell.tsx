@@ -37,7 +37,7 @@ function Body({ chapter }: { chapter: ChapterSlug }) {
       <main ref={root} className="ab" id="top">
         <Page />
       </main>
-      <Footer wave={false} />
+      <Footer />
     </>
   );
 }

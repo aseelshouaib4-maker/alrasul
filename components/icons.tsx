@@ -44,6 +44,12 @@ const PATHS = {
       <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" />
     </>
   ),
+  user: (
+    <>
+      <circle cx="12" cy="8" r="4.5" />
+      <path d="M20 21a8 8 0 0 0-16 0" />
+    </>
+  ),
   "chevron-down": <path d="m6 9 6 6 6-6" />,
   "chevron-left": <path d="m15 18-6-6 6-6" />,
   "chevron-right": <path d="m9 18 6-6-6-6" />,
@@ -98,26 +104,6 @@ export function Icon({
       aria-hidden
     >
       {PATHS[name]}
-    </svg>
-  );
-}
-
-/** Harpoon arrow: a hairline shaft with a single barb. Points to the inline end; flips in RTL. */
-export function Harpoon({ className, back = false }: { className?: string; back?: boolean }) {
-  return (
-    <svg
-      className={`harpoon ${back ? "harpoon--back" : ""} ${className ?? ""}`}
-      width="56"
-      height="16"
-      viewBox="0 0 56 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.25"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-    >
-      <path d="M1 10h54l-9-8" />
     </svg>
   );
 }

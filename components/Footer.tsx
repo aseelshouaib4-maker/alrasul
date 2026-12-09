@@ -2,17 +2,15 @@
 
 import { useSite } from "./SiteContext";
 import { LogoMark } from "./ui";
-import Wave from "./Wave";
 
-/** The footer: a light ground, so the logo keeps its colours, under the flowing edge (left off on the About pages). Shared by every page. */
-export default function Footer({ wave = true }: { wave?: boolean } = {}) {
+/** The footer: a light ground, so the logo keeps its colours. Shared by every page. */
+export default function Footer() {
   const { t, scrollTo, href } = useSite();
   const c = t.contact;
   const f = t.footer;
 
   return (
     <footer className="foot">
-      {wave && <Wave className="foot__wave" />}
       <div className="foot__in">
         <div className="foot__cols">
           <div className="foot__brand">

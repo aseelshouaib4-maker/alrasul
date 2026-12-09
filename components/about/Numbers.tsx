@@ -209,7 +209,7 @@ function People() {
       mm.add(MOTION_OK, () => {
         gsap
           .timeline({ scrollTrigger: { trigger: root.current, start: "top 72%", once: true } })
-          .fromTo(".pv__frame", { clipPath: "inset(9% 7% 9% 7% round 14.4px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1.6, ease: "expo.inOut" })
+          .fromTo(".pv__frame", { clipPath: "inset(9% 7% 9% 7%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.6, ease: "expo.inOut" })
           .from(".pv__zoom", { scale: 1.22, duration: 2.4, ease: "expo.out" }, 0)
           .from(".pv .bl", { autoAlpha: 0, y: 16, duration: 0.9, ease: "expo.out" }, 0.7)
           .from(".pv__w", { autoAlpha: 0, filter: "blur(14px)", yPercent: 30, duration: 1.3, ease: "expo.out", stagger: 0.07 }, 0.8)

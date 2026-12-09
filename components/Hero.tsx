@@ -1,23 +1,23 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP, ScrollTrigger, MOTION_OK } from "@/lib/gsap";
 import { HERO_IMAGES } from "@/lib/testImages";
 import { useSite } from "./SiteContext";
 import { Photo } from "./ui";
-import { Harpoon } from "./icons";
-import Wave from "./Wave";
+import Booking from "./Booking";
 
 /** Seconds each slide stays before the next one takes over. */
 const SLIDE_S = 6.5;
 
 /**
- * Hero slider, full height, scrolling away with the page. It follows the
- * brand's "side strip" poster: a photo under a dark veil, the message, and a
- * vertical strip beside it. Here the strip is cut into one hairline segment per
- * slide and each segment fills while its slide is on screen. Slides change on a
- * timer, from the strip, the hover arrows or a swipe — never from scrolling.
- * The flowing edge runs along the bottom.
+ * Hero slider, full screen and fixed together with the booking widget at its
+ * foot: the page slides up over the whole screen, led by the hem
+ * (components/Hem.tsx). It follows the brand's posters: a photo under a
+ * dark veil, the message in white with the guide's thick turquoise bar along
+ * the title, and a vertical strip on the far side. The strip is cut into one
+ * hairline dash per slide and each dash fills while its slide is on screen.
+ * Slides change on a timer, from the strip or a swipe — never from scrolling.
  */
 export default function Hero() {
   const { t, ready, rtl } = useSite();
@@ -91,8 +91,10 @@ export default function Hero() {
           .set(outM, { autoAlpha: 0, zIndex: 0 }, 1.25)
           .to(outC.querySelectorAll(".mask__in"), { yPercent: -110, duration: 0.55, ease: "power3.in", stagger: 0.05 }, 0)
           .to(outC.querySelector(".hero__text"), { autoAlpha: 0, duration: 0.3 }, 0)
+          .to(outC.querySelector(".hero__bar"), { scaleY: 0, duration: 0.55, ease: "power3.in" }, 0.05)
           .set(outC, { autoAlpha: 0 }, 0.62)
           .set(inC, { autoAlpha: 1 }, 0.5)
+          .fromTo(inC.querySelector(".hero__bar"), { scaleY: 0 }, { scaleY: 1, duration: 0.9, ease: "expo.out" }, 0.5)
           .fromTo(inC.querySelectorAll(".mask__in"), { yPercent: 110 }, { yPercent: 0, duration: 1.1, ease: "expo.out", stagger: 0.09 }, 0.55)
           .fromTo(inC.querySelector(".hero__text"), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: "expo.out" }, 0.8);
         startTimer();
@@ -106,6 +108,7 @@ export default function Hero() {
             .timeline({ delay: 0.15 })
             .fromTo(medias[0].querySelector(".photo__in"), { scale: 1.2 }, { scale: 1.05, duration: 2.2, ease: "expo.out" }, 0)
             .to(medias[0].querySelector(".photo__in"), { scale: 1, duration: SLIDE_S - 1.4, ease: "none" }, 2.2)
+            .from(copies[0].querySelector(".hero__bar"), { scaleY: 0, duration: 1.1, ease: "expo.out" }, 0.25)
             .from(copies[0].querySelectorAll(".mask__in"), { yPercent: 115, duration: 1.3, ease: "expo.out", stagger: 0.1 }, 0.35)
             .from(copies[0].querySelector(".hero__text"), { y: 20, autoAlpha: 0, duration: 1.1, ease: "expo.out" }, 0.6)
             .from(q(".hero__seg"), { scaleY: 0, duration: 1.1, ease: "expo.out", stagger: 0.1 }, 0.5);
@@ -128,7 +131,7 @@ export default function Hero() {
       document.addEventListener("visibilitychange", onVis);
       document.addEventListener("focusin", onFocus);
       document.addEventListener("focusout", onFocus);
-      const controls = q<HTMLElement>(".hero__arrows, .hero__strip");
+      const controls = q<HTMLElement>(".hero__strip");
       const over = (v: boolean) => () => {
         hold.controls = v;
         sync();
@@ -140,6 +143,22 @@ export default function Hero() {
         c.addEventListener("pointerleave", leave);
       });
 
+      // The whole first screen — photo, message and booking widget — stays put and
+      // the page slides up over it; nothing in it moves. It lets go only once the
+      // sheet, hem included, has reached the top, so it is fully covered by then.
+      // No pin spacing: the page keeps its length and nothing below moves. On a
+      // screen shorter than the hero, it scrolls up to the widget first, then holds.
+      const sheet = document.querySelector<HTMLElement>(".sheet");
+      const fix = sheet
+        ? ScrollTrigger.create({
+            trigger: el,
+            start: () => (el.offsetHeight > window.innerHeight ? "bottom bottom" : "top top"),
+            endTrigger: sheet,
+            end: () => `top+=${sheet.querySelector<SVGElement>(".hem")?.getBoundingClientRect().height ?? 0} top`,
+            pin: true,
+            pinSpacing: false,
+          })
+        : null;
       const cover = ScrollTrigger.create({
         trigger: el,
         start: "top top",
@@ -149,18 +168,12 @@ export default function Hero() {
           sync();
         },
       });
-      // Leaving: the photo and the message fall behind at their own rates (continuous travel, so scrubbed).
-      if (motion) {
-        gsap
-          .timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true } })
-          .to(q(".hero__medias"), { yPercent: 14 }, 0)
-          .to(q(".hero__slides"), { y: -90, autoAlpha: 0.2 }, 0);
-      }
 
       return () => {
         timer?.kill();
         swap?.kill();
         cover.kill();
+        fix?.kill();
         document.removeEventListener("visibilitychange", onVis);
         document.removeEventListener("focusin", onFocus);
         document.removeEventListener("focusout", onFocus);
@@ -172,6 +185,30 @@ export default function Hero() {
     },
     { dependencies: [ready, rtl], scope: root, revertOnUpdate: true },
   );
+
+  // The hero is laid out around the widget and the message, whose heights change
+  // with the screen, the language and the form's state; CSS gets them as
+  // --book-h and --msg-h. They can change the hero's height, so the pin is re-measured.
+  useEffect(() => {
+    const el = root.current!;
+    const card = el.querySelector<HTMLElement>(".book__card");
+    const stack = el.querySelector<HTMLElement>(".hero__stack");
+    if (!card || !stack) return;
+    let last = "";
+    const measure = () => {
+      const [b, m] = [card.offsetHeight, stack.offsetHeight];
+      if (`${b}/${m}` === last) return;
+      last = `${b}/${m}`;
+      el.style.setProperty("--book-h", `${b}px`);
+      el.style.setProperty("--msg-h", `${m}px`);
+      ScrollTrigger.refresh();
+    };
+    const ro = new ResizeObserver(measure);
+    ro.observe(card);
+    ro.observe(stack);
+    measure();
+    return () => ro.disconnect();
+  }, []);
 
   const step = (dir: 1 | -1) => api.current.go((activeRef.current + dir + n) % n, dir);
 
@@ -217,34 +254,31 @@ export default function Hero() {
         </div>
 
         <div className="hero__slides">
-          {h.slides.map((s, i) => {
-            const Tag = i === 0 ? "h1" : "p";
-            return (
-              <div className="hero__slide" key={i} aria-hidden={active !== i}>
-                <Tag className="hero__title">
-                  {s.title.map((l, k) => (
-                    <span className="mask" key={l}>
-                      <span className={`mask__in ${k === 1 ? "hero__accent" : ""}`}>{l}</span>
-                    </span>
-                  ))}
-                </Tag>
-                <p className="hero__text">{s.text}</p>
-              </div>
-            );
-          })}
+          <div className="hero__stack">
+            {h.slides.map((s, i) => {
+              const Tag = i === 0 ? "h1" : "p";
+              return (
+                <div className="hero__slide" key={i} aria-hidden={active !== i}>
+                  {/* The brand bar runs along the title only; the text lines up with the title. */}
+                  <div className="hero__head">
+                    <span className="hero__bar" aria-hidden />
+                    <Tag className="hero__title">
+                      {s.title.map((l) => (
+                        <span className="mask" key={l}>
+                          <span className="mask__in">{l}</span>
+                        </span>
+                      ))}
+                    </Tag>
+                  </div>
+                  <p className="hero__text">{s.text}</p>
+                </div>
+              );
+            })}
+          </div>
         </div>
-
-        <div className="hero__arrows">
-          <button type="button" className="hero__arrow" aria-label={h.prev} onClick={() => step(-1)}>
-            <Harpoon back />
-          </button>
-          <button type="button" className="hero__arrow" aria-label={h.next} onClick={() => step(1)}>
-            <Harpoon />
-          </button>
-        </div>
-
-        <Wave className="hero__wave" />
       </div>
+
+      <Booking />
     </section>
   );
 }

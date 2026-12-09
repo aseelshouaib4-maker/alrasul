@@ -31,7 +31,7 @@ export function SiteProvider({ locale, home = false, children }: { locale: Local
     window.scrollTo(0, 0);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const lenis = new Lenis({ lerp: LERP, wheelMultiplier: 0.9 });
+    const lenis = new Lenis({ lerp: LERP });
     lenisRef.current = lenis;
     setLenis(lenis);
     lenis.on("scroll", ScrollTrigger.update);

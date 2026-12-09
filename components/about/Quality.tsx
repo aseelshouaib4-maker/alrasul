@@ -35,7 +35,7 @@ function Goals() {
           items.forEach((el) => {
             gsap
               .timeline({ scrollTrigger: { trigger: el, start: "top 82%", once: true } })
-              .from(el.querySelector(".sg__ph"), { clipPath: "inset(100% 0% 0% 0% round 14.4px)", duration: 1.2, ease: "expo.inOut" })
+              .from(el.querySelector(".sg__ph"), { clipPath: "inset(100% 0% 0% 0%)", duration: 1.2, ease: "expo.inOut" })
               .from(el.querySelector(".sg__ph .photo__in"), { scale: 1.25, duration: 1.6, ease: "expo.out" }, 0.2)
               .from(el.querySelectorAll(".sg__idx, .sg__name, .sg__text"), { autoAlpha: 0, y: 26, duration: 1, ease: "expo.out", stagger: 0.09 }, 0.25);
           });

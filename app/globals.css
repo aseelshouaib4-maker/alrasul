@@ -16,8 +16,13 @@
 /* ==========================================================================
    Tokens — from the RAH design system v1.3
    Colour   Turquoise leads, green supports, yellow is a point of detail.
-            The guide's navy is left out on purpose. Red belongs to the Heart
-            Center and the BIC link only.
+            Navy is used sparingly: the brand dashes and the nav underline.
+            The call to action stays turquoise. Red belongs to the Heart
+            Center and the BCI link only.
+   Dashes   The guide's bars run vertically beside titles (section labels, the
+            hero message) and horizontally under its cover title. Thickness
+            is measured off the guide: 3.75pt for section labels, 3pt for the
+            nav underline; the hero's bar is 0.28 of its headline size.
    Type     Titles are SemiBold. Reading text is Regular; Light is kept for
             a few quiet lines. One variable font carries every weight.
    Shape    Brand graphics (bars, boxes, frames, panels) are square-cornered,
@@ -30,11 +35,14 @@
   --turquoise: #47bebf;
   --green: #70b947;
   --yellow: #e7e016;
+  --navy: #3200ff; /* color.secondary.navy: dashes and underlines only */
   --ink: #1c1a33; /* color.text.primary */
   --turquoise-deep: #2b9d9e;
   /* Glass: one material for the navbar, its menus and the buttons. */
   --glass-blur: blur(18px) saturate(170%);
-  --glass-light: rgba(255, 255, 255, 0.66); /* frosted white, over light content */
+  --glass-light: rgba(255, 255, 255, 0.5); /* frosted white, mostly clear: the nav bar */
+  --glass-light-up: rgba(255, 255, 255, 0.66); /* the nav bar once the page has scrolled under it */
+  --nav-shadow: 0 6px 24px -8px rgba(28, 26, 51, 0.14); /* a light drop shadow in place of an edge */
   --glass-dark: rgba(28, 26, 51, 0.2); /* frosted ink, over the hero photo */
   --glass-edge: rgba(255, 255, 255, 0.6);
   --ink-2: #5e5b73; /* color.text.secondary */
@@ -50,19 +58,20 @@
   --fs-body: 1.0625rem;
   --fs-small: 0.875rem;
 
-  --gutter: clamp(18px, 3.4vw, 50.4px);
-  --nav-h: 75.6px;
+  --gutter: clamp(21.6px, 6vw, 129.6px); /* the page's side margin: every section, the nav's logo and the hero line up on it */
+  --nav-h: 64.8px;
+  --nav-clear: var(--nav-h); /* where content can start under the bar */
+  --dash: 3.75pt; /* the guide's cover dash */
+  --dash-sm: 3pt; /* the guide's heading bars */
   --sec-y: clamp(100.8px, 13vw, 187.2px); /* air above and below every section */
-  --r: 7.2px;
-  --r-lg: 12.6px;
-  --r-img: 14.4px; /* photos and the blocks behind them */
+  /* Corners: the guide has none, so images and shapes are square. Only the
+     buttons and the news edge box are rounded. */
+  --r: 7.2px; /* small buttons: the nav's icons and the BCI link */
+  --r-img: 14.4px; /* the news edge box */
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --shadow: 0 0 0 1px rgba(28, 26, 51, 0.08), 0 27px 63px -27px rgba(28, 26, 51, 0.4);
 
-  /* Film grain and soft mottling for flat colour fields */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
 
   --dir: 1;
   --start: left;
@@ -116,7 +125,7 @@ body {
   overflow-x: clip;
 }
 [dir="rtl"] body {
-  line-height: 1.8;
+  line-height: 1.65;
 }
 /* One family, one posture: no italics anywhere. */
 em,
@@ -156,9 +165,7 @@ ol {
   outline-offset: 2.7px;
 }
 .hero__stage :focus-visible,
-.contact__media :focus-visible,
-.heart :focus-visible,
-.nav:not([data-scrolled="true"]):not([data-open]) :focus-visible {
+.contact__media :focus-visible {
   outline-color: var(--white);
 }
 ::selection {
@@ -190,10 +197,11 @@ ol {
   letter-spacing: -0.025em;
 }
 [dir="rtl"] .h2 {
-  line-height: 1.5;
+  line-height: 1.28;
 }
 
-/* The brand line: the guide's vertical bar, the section's number, its name. */
+/* Section label: the brand's vertical bar beside the number and the name, as
+   the guide runs its bars along its titles. Navy, as thick as the guide's dash. */
 .bl {
   display: flex;
   align-items: stretch;
@@ -203,11 +211,14 @@ ol {
   line-height: 1.3;
   color: var(--ink);
 }
+[dir="rtl"] .bl {
+  line-height: 1.45;
+}
 .bl__bar {
   flex: none;
-  width: 4.5px;
+  width: var(--dash);
   margin-block: -0.32em;
-  background: var(--green); /* the brand line is green; the Heart Center's is red */
+  background: var(--navy);
   transform-origin: top;
 }
 .bl--red .bl__bar {
@@ -222,28 +233,33 @@ ol {
 }
 .bl__idx {
   margin-inline-end: 0.8em;
-  font-weight: 400;
-  color: var(--ink-2);
+  font-weight: 600;
+  color: var(--navy);
   font-variant-numeric: tabular-nums;
+}
+.bl--red .bl__idx {
+  color: var(--red-text);
 }
 .bl + .h2 {
   margin-top: clamp(19.8px, 2.6vw, 36px);
 }
 
-/* The one call to action, in glass: a frosted turquoise pane with a light edge
-   and a soft sheen, ink label; `--light` is frosted white with a white label,
-   for dark sections and photos. On hover the label rolls and a deeper tint of
-   the glass fills the button from the point where the pointer came in, then
-   drains toward where it leaves (ui.tsx sets --x, --y and --d). It draws itself
-   in the first time it comes into view (.is-in). No arrow, no side bar. */
+/* The one call to action: the brand turquoise, solid and lit like Bayan's
+   reference button: a deeper turquoise rim, a soft glow at the top, a
+   turquoise lift under it. The label is ink: white on #47bebf is 2.2:1.
+   `--light` is the white inverse for dark grounds. On hover the label rolls
+   and a deeper turquoise fills the button from the point where the pointer
+   came in, then drains toward where it leaves (ui.tsx sets --x, --y and --d).
+   It draws itself in the first time it comes into view (.is-in). No arrow. */
 .cta {
   --h: 48.6px;
-  --pane: rgba(71, 190, 191, 0.44);
-  --fill-hover: rgba(71, 190, 191, 0.66);
-  --edge: rgba(71, 190, 191, 0.75);
-  --hi: rgba(255, 255, 255, 0.9);
-  --sheen: rgba(255, 255, 255, 0.5);
-  --lift: 0 12px 28px -16px rgba(28, 26, 51, 0.45);
+  --rad: calc(var(--h) * 0.26);
+  --pane: var(--turquoise);
+  --fill-hover: var(--turquoise-deep);
+  --rim: var(--turquoise-deep);
+  --glow: rgba(255, 255, 255, 0.42);
+  --hi: rgba(255, 255, 255, 0.45);
+  --lift: 0 14px 24px -14px rgba(43, 157, 158, 0.75), 0 2px 5px -2px rgba(28, 26, 51, 0.24);
   position: relative;
   isolation: isolate;
   display: inline-flex;
@@ -253,11 +269,9 @@ ol {
   height: var(--h);
   padding-inline: 28.8px;
   border: 0;
-  border-radius: var(--r);
+  border-radius: var(--rad);
   background: var(--pane);
   box-shadow: var(--lift);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
   color: var(--ink);
   font-size: 1rem;
   font-weight: 600;
@@ -265,18 +279,18 @@ ol {
   white-space: nowrap;
   overflow: hidden;
   cursor: pointer;
-  clip-path: inset(0 100% 0 0 round var(--r));
-  transition: clip-path 0.9s var(--ease);
+  clip-path: inset(0 100% 0 0 round var(--rad));
+  transition: clip-path 0.9s var(--ease), box-shadow 0.4s var(--ease), translate 0.4s var(--ease);
 }
-/* Edge, top highlight and sheen sit over the hover fill and under the label. */
+/* Rim, top highlight and glow sit over the hover fill and under the label. */
 .cta::after {
   content: "";
   position: absolute;
   z-index: -1;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(180deg, var(--sheen), transparent 58%);
-  box-shadow: inset 0 0 0 1px var(--edge), inset 0 1px 0 var(--hi);
+  background: radial-gradient(62% 85% at 50% -12%, var(--glow), transparent 72%);
+  box-shadow: inset 0 0 0 1.5px var(--rim), inset 0 1.5px 0 var(--hi);
   pointer-events: none;
 }
 .cta__fill {
@@ -299,23 +313,28 @@ ol {
   .cta:hover .cta__fill {
     transform: translate(-50%, -50%) scale(1);
   }
+  .cta:hover {
+    --lift: 0 18px 28px -14px rgba(43, 157, 158, 0.85), 0 2px 5px -2px rgba(28, 26, 51, 0.24);
+  }
+}
+.cta:active {
+  translate: 0 1px;
 }
 [dir="rtl"] .cta {
-  clip-path: inset(0 0 0 100% round var(--r));
+  clip-path: inset(0 0 0 100% round var(--rad));
 }
 .cta.is-in,
 [dir="rtl"] .cta.is-in {
-  clip-path: inset(-30px -30px -30px -30px round calc(var(--r) + 30px));
+  clip-path: inset(-30px -30px -30px -30px round calc(var(--rad) + 30px));
 }
-.cta--light,
-.nav:not([data-scrolled="true"]):not([data-open]) .nav__book {
-  --pane: rgba(255, 255, 255, 0.14);
-  --fill-hover: rgba(255, 255, 255, 0.26);
-  --edge: rgba(255, 255, 255, 0.38);
-  --hi: rgba(255, 255, 255, 0.55);
-  --sheen: rgba(255, 255, 255, 0.2);
-  --lift: 0 12px 28px -16px rgba(0, 0, 0, 0.55);
-  color: var(--white);
+.cta--light {
+  --pane: var(--white);
+  --fill-hover: rgba(71, 190, 191, 0.2);
+  --rim: rgba(28, 26, 51, 0.1);
+  --glow: transparent;
+  --hi: transparent;
+  --lift: 0 14px 24px -14px rgba(0, 0, 0, 0.5);
+  color: var(--ink);
 }
 .cta--sm {
   --h: 39.6px;
@@ -353,11 +372,10 @@ ol {
   transform: translateY(-100%);
 }
 .cta:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: -4.5px;
+  outline: 2px solid var(--turquoise-deep);
+  outline-offset: 3px;
 }
-.cta--light:focus-visible,
-.nav:not([data-scrolled="true"]):not([data-open]) .nav__book:focus-visible {
+.cta--light:focus-visible {
   outline-color: var(--white);
 }
 
@@ -395,7 +413,6 @@ ol {
   align-items: center;
   height: 27px;
   padding-inline: 12.6px;
-  border-radius: 899.1px;
   background: var(--tint);
   color: var(--ink);
   font-size: 0.8125rem;
@@ -417,20 +434,6 @@ ol {
 .ico {
   flex: none;
   display: block;
-}
-
-/* The flowing edge (components/Wave.tsx). --wave is the colour it leads into. */
-.wave {
-  display: block;
-  width: 100%;
-  pointer-events: none;
-}
-.wave__back {
-  fill: var(--turquoise);
-  opacity: 0.55;
-}
-.wave__front {
-  fill: var(--wave, var(--white));
 }
 
 /* Generic section: generous air above and below, so no two sections touch. */
@@ -493,49 +496,44 @@ ol {
   line-height: 1.3;
 }
 [dir="rtl"] .pre__name {
-  line-height: 1.6;
+  line-height: 1.4;
 }
 
 /* ==========================================================================
-   Navigation — glass
-   Over the hero: frosted ink with white text. From the first scroll, and while
-   a panel or the menu is open: frosted white with ink text. The glass sits on
-   its own layer (::before) so the bar does not become the backdrop of its own
-   menus — they are glass over the page as well.
+   Navigation — a full-width glass bar
+   It runs edge to edge along the top: clear frosted white, so the photo shows
+   through while the logo keeps its colours, with a light drop shadow and no
+   edge line. Once the page scrolls, and while a panel or the menu is open, the
+   glass turns a little denser. The glass sits on its own layer (::before) so
+   the bar does not become the backdrop of its own menus.
    ========================================================================== */
 .nav {
   position: fixed;
-  inset-inline: 0;
   top: 0;
+  inset-inline: 0;
   z-index: 50;
-  color: var(--white);
-  transition: color 0.4s ease;
+  color: var(--ink);
 }
 .nav::before {
   content: "";
   position: absolute;
   z-index: -1;
   inset: 0;
-  background-color: var(--glass-dark);
-  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.16);
+  background-color: var(--glass-light);
+  box-shadow: var(--nav-shadow);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   transition: background-color 0.4s ease, box-shadow 0.4s ease;
 }
-.nav[data-scrolled="true"],
-.nav[data-open] {
-  color: var(--ink);
-}
 .nav[data-scrolled="true"]::before,
 .nav[data-open]::before {
-  background-color: var(--glass-light);
-  box-shadow: inset 0 -1px 0 var(--glass-edge), 0 1px 0 var(--line), 0 14px 34px -26px rgba(28, 26, 51, 0.45);
+  background-color: var(--glass-light-up);
 }
 .nav__in {
   display: flex;
   align-items: center;
   height: var(--nav-h);
-  padding-inline: var(--gutter);
+  padding-inline: var(--gutter); /* the logo lines up with the page's own gutter */
 }
 .nav__logo {
   display: flex;
@@ -545,11 +543,7 @@ ol {
 }
 .nav__logo .logo {
   width: auto;
-  height: 39.6px;
-  transition: filter 0.4s ease;
-}
-.nav:not([data-scrolled="true"]):not([data-open]) .nav__logo .logo {
-  filter: brightness(0) invert(1); /* the guide's white logo, for coloured grounds */
+  height: 36px;
 }
 .nav__logo-text {
   display: flex;
@@ -581,13 +575,15 @@ ol {
   font-weight: 500;
   white-space: nowrap;
 }
+/* The brand dash, in navy, under the start of the item for the section in view. */
 .nav__link::after {
   content: "";
   position: absolute;
-  inset-inline: 0;
-  bottom: 21.6px;
-  height: 2px;
-  background: var(--turquoise);
+  inset-inline-start: 0;
+  bottom: 15.3px;
+  width: 1.9em;
+  height: var(--dash-sm);
+  background: var(--navy);
   transform: scaleX(0);
   transform-origin: var(--start) center;
   transition: transform 0.5s var(--ease);
@@ -624,7 +620,6 @@ ol {
 .nav__drop ul,
 .nav__lang-pop {
   padding: 7.2px;
-  border-radius: var(--r-lg);
   background: rgba(255, 255, 255, 0.74);
   color: var(--ink);
   box-shadow: inset 0 0 0 1px var(--glass-edge), var(--shadow);
@@ -637,7 +632,6 @@ ol {
   align-items: center;
   gap: 10.8px;
   padding: 9px 12.6px;
-  border-radius: 5.4px;
   font-size: 0.9375rem;
   transition: background-color 0.25s ease, padding 0.5s var(--ease);
 }
@@ -663,17 +657,12 @@ ol {
   padding-inline: 10.8px 14.4px;
   margin-inline-start: 7.2px;
   border-radius: var(--r);
-  background: var(--white);
+  background: rgba(207, 44, 58, 0.08);
   color: var(--red-text);
   font-size: 0.9375rem;
   font-weight: 500;
   letter-spacing: 0.06em;
   transition: background-color 0.3s ease;
-}
-.nav[data-scrolled="true"] .nav__bci,
-.nav[data-open] .nav__bci,
-.menu .nav__bci {
-  background: rgba(207, 44, 58, 0.08);
 }
 .nav__bci:hover {
   background: rgba(207, 44, 58, 0.16) !important;
@@ -693,12 +682,7 @@ ol {
 }
 .nav__icon:hover,
 .nav__icon[aria-expanded="true"] {
-  background: rgba(255, 255, 255, 0.18);
-}
-.nav[data-scrolled="true"] .nav__icon:hover,
-.nav[data-open] .nav__icon:hover,
-.nav[data-open] .nav__icon[aria-expanded="true"] {
-  background: var(--tint);
+  background: rgba(28, 26, 51, 0.06);
 }
 .nav__lang {
   position: relative;
@@ -762,11 +746,10 @@ ol {
 /* Search panel */
 .nav__search {
   position: absolute;
-  top: 100%;
+  top: 100%; /* hangs straight under the bar */
   inset-inline: 0;
   padding: 28.8px var(--gutter) 36px;
-  border-top: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.86);
   color: var(--ink);
   box-shadow: 0 36px 54px -36px rgba(28, 26, 51, 0.3);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -817,7 +800,6 @@ ol {
   align-items: center;
   height: 32.4px;
   padding-inline: 14.4px;
-  border-radius: 899.1px;
   background: var(--tint);
   font-size: 0.875rem;
   transition: background-color 0.3s ease;
@@ -835,7 +817,7 @@ ol {
   flex-direction: column;
   justify-content: space-between;
   gap: 28.8px;
-  padding: calc(var(--nav-h) + 25.2px) var(--gutter) 28.8px;
+  padding: calc(var(--nav-clear) + 25.2px) var(--gutter) 28.8px;
   background: var(--white);
   color: var(--ink);
   visibility: hidden;
@@ -852,7 +834,7 @@ ol {
   line-height: 1.3;
 }
 [dir="rtl"] .menu__link {
-  line-height: 1.6;
+  line-height: 1.35;
 }
 .menu__foot {
   display: flex;
@@ -873,6 +855,13 @@ ol {
   gap: 7.2px;
   padding-block: 9px;
 }
+.menu__account {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding-block: 9px;
+  font-weight: 500;
+}
 
 @media (max-width: 1239px) {
   .nav__links {
@@ -884,7 +873,7 @@ ol {
 }
 @media (max-width: 719px) {
   :root {
-    --nav-h: 61.2px;
+    --nav-h: 57.6px;
   }
   .menu .nav__bci {
     margin-inline-start: 0;
@@ -895,7 +884,7 @@ ol {
     display: none;
   }
   .nav__logo .logo {
-    height: 34.2px;
+    height: 32.4px;
   }
 }
 @media (max-width: 479px) {
@@ -905,23 +894,25 @@ ol {
 }
 
 /* ==========================================================================
-   Hero — the brand's side-strip poster, as a full-height slider
+   Hero — the brand's side-strip poster, as a full-screen slider
+   Fixed together with the booking widget at its foot: the page, led by its
+   hem, slides up over the whole screen. The message is centred on the screen's
+   middle; a short screen still keeps air under the nav and above the widget.
+   The strip of slide dashes runs down the far side.
    ========================================================================== */
+:root {
+  --book-bottom: clamp(21.6px, 5.5vh, 64.8px); /* widget's distance from the hero's foot */
+}
 .hero {
+  --book-h: 153px; /* the widget's height; Hero.tsx replaces it with the measured one */
+  --msg-h: 160px; /* the message's height (the tallest slide); measured the same way */
+  --top-clear: calc(var(--nav-clear) + 18px); /* where the message may start */
+  --book-clear: calc(var(--book-bottom) + var(--book-h) + clamp(18px, 4vh, 43.2px)); /* where the message must stop */
   position: relative;
   height: 100svh;
-  min-height: 630px;
-}
-/* A white hairline over the hero's last pixel row: on fractional pixel ratios the
-   clipped edge of the stage can let a sliver of the photo through under the wave. */
-.hero::after {
-  content: "";
-  position: absolute;
-  z-index: 8;
-  inset-inline: 0;
-  bottom: -1px;
-  height: 2px;
-  background: var(--white);
+  /* Never shorter than the message and the widget need. A screen shorter than
+     that scrolls down to the widget first, then holds (Hero.tsx). */
+  min-height: calc(var(--top-clear) + var(--msg-h) + var(--book-clear));
 }
 .hero__stage {
   position: absolute;
@@ -937,33 +928,27 @@ ol {
   position: absolute;
   inset: 0;
 }
+/* Dark behind the message, a light shade on the far side for the strip. */
 .hero__veil {
   position: absolute;
   inset: 0;
   z-index: 3;
   pointer-events: none;
-  background: linear-gradient(to bottom, rgba(28, 26, 51, 0.55) 0%, rgba(28, 26, 51, 0) 28%),
-    linear-gradient(to right, rgba(28, 26, 51, 0.82) 0%, rgba(28, 26, 51, 0.55) 34%, rgba(28, 26, 51, 0) 70%);
+  background: linear-gradient(to bottom, rgba(28, 26, 51, 0.45) 0%, rgba(28, 26, 51, 0) 24%),
+    linear-gradient(to right, rgba(28, 26, 51, 0.82) 0%, rgba(28, 26, 51, 0.55) 34%, rgba(28, 26, 51, 0) 66%, rgba(28, 26, 51, 0.3) 100%);
 }
 [dir="rtl"] .hero__veil {
-  background: linear-gradient(to bottom, rgba(28, 26, 51, 0.55) 0%, rgba(28, 26, 51, 0) 28%),
-    linear-gradient(to left, rgba(28, 26, 51, 0.82) 0%, rgba(28, 26, 51, 0.55) 34%, rgba(28, 26, 51, 0) 70%);
-}
-.hero__wave {
-  position: absolute;
-  z-index: 4;
-  inset-inline: 0;
-  bottom: -2.7px; /* overlaps the edge so no sliver of photo shows under it */
-  height: clamp(90px, 12.5vw, 165.6px);
+  background: linear-gradient(to bottom, rgba(28, 26, 51, 0.45) 0%, rgba(28, 26, 51, 0) 24%),
+    linear-gradient(to left, rgba(28, 26, 51, 0.82) 0%, rgba(28, 26, 51, 0.55) 34%, rgba(28, 26, 51, 0) 66%, rgba(28, 26, 51, 0.3) 100%);
 }
 
-/* The side strip: one hairline segment per slide, each filling over its slide's time. */
+/* The side strip: one hairline dash per slide, each filling in yellow over its slide's time. */
 .hero__strip {
   position: absolute;
   z-index: 6;
-  inset-inline-start: max(10.8px, calc(var(--gutter) - 23.4px));
-  top: calc(var(--nav-h) + 10.8px);
-  bottom: clamp(108px, 14.5vw, 189px);
+  inset-inline-end: max(10.8px, calc(var(--gutter) - 9px));
+  top: calc(var(--nav-clear) + 21.6px);
+  bottom: var(--book-bottom);
   display: flex;
   flex-direction: column;
   gap: 5.4px;
@@ -974,7 +959,7 @@ ol {
   width: 2px;
   padding: 0;
   border: 0;
-  background: rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.42);
   transform-origin: top;
   transition: background-color 0.3s ease;
 }
@@ -985,121 +970,141 @@ ol {
   inset-inline: -10.8px;
 }
 .hero__seg:hover {
-  background: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.7);
 }
 .hero__seg-fill {
   position: absolute;
   inset: 0;
-  background: var(--turquoise);
+  background: var(--yellow);
   transform: scaleY(0);
   transform-origin: top;
 }
 
+/* The message is centred on the screen's middle, not on the space left
+   between the nav and the widget. The two spacers start out unequal by the
+   difference between the widget's clearance and the nav's, so the message's
+   centre lands at 50%. On a screen too short for that, the top spacer gives
+   way first and the message settles just above the widget, never under the nav. */
 .hero__slides {
   position: absolute;
   z-index: 5;
   inset-inline-start: var(--gutter);
-  top: var(--nav-h);
-  bottom: 279px; /* clears the booking widget */
-  display: grid;
-  align-items: center;
-  width: min(44rem, 100% - var(--gutter) * 2);
+  top: var(--top-clear);
+  bottom: var(--book-clear);
+  display: flex;
+  flex-direction: column;
+  width: min(44rem, 100% - var(--gutter) * 2 - 36px);
 }
+.hero__slides::before,
+.hero__slides::after {
+  content: "";
+  flex: 1 1 0;
+}
+.hero__slides::before {
+  flex-basis: max(0px, var(--book-clear) - var(--top-clear));
+}
+.hero__slides::after {
+  flex-basis: max(0px, var(--top-clear) - var(--book-clear));
+}
+.hero__stack {
+  flex: none;
+  display: grid;
+}
+/* The headline is sized by width and by height, so a short screen gets a
+   smaller one; the brand bar is measured off it, as on the guide's posters
+   (0.28 of the headline's size, half a headline from the words). The bar
+   runs along the title only; the text below lines up with the title. */
 .hero__slide {
+  --ht: clamp(1.9rem, min(4vw, 7.4vh), 3.9rem);
+  --bar-w: calc(var(--ht) * 0.28);
+  --bar-gap: calc(var(--ht) * 0.5);
   grid-area: 1 / 1;
+  align-self: center; /* a shorter slide stays centred too */
+}
+.hero__head {
+  display: flex;
+  align-items: stretch;
+  gap: var(--bar-gap);
+}
+.hero__bar {
+  flex: none;
+  width: var(--bar-w);
+  background: var(--turquoise);
+  transform-origin: top;
 }
 .hero__title {
-  font-size: clamp(2.1rem, 4vw, 3.9rem);
+  min-width: 0;
+}
+.hero__title {
+  font-size: var(--ht);
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.025em;
 }
 [dir="rtl"] .hero__title {
-  line-height: 1.5;
-}
-/* Second line in the brand turquoise: 7.5:1 on the veil's dark side. */
-.hero__accent {
-  color: var(--turquoise);
+  line-height: 1.28;
 }
 .hero__text {
   max-width: 30rem;
-  margin-top: clamp(12.6px, 1.6vw, 21.6px);
+  margin-top: clamp(10.8px, 2.2vh, 21.6px);
+  margin-inline-start: calc(var(--bar-w) + var(--bar-gap));
   font-size: clamp(1rem, 1.2vw, 1.125rem);
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.92);
-}
-[dir="rtl"] .hero__text {
-  line-height: 1.9;
-}
-
-/* Arrows: shown when the pointer is over the hero (or a key lands on them). */
-.hero__arrows {
-  position: absolute;
-  z-index: 6;
-  inset-inline-end: calc(var(--gutter) - 10.8px);
-  top: 40%;
-  display: flex;
-  gap: 3.6px;
-  opacity: 0;
-  transform: translateY(-50%);
-  transition: opacity 0.5s ease;
-}
-.hero__stage:hover .hero__arrows,
-.hero__arrows:focus-within {
-  opacity: 1;
-}
-.hero__arrow {
-  display: grid;
-  place-items: center;
-  width: 75.6px;
-  height: 54px;
-  border: 0;
-  background: none;
   color: var(--white);
 }
-.harpoon {
-  display: block;
-  overflow: visible;
-  filter: drop-shadow(0 1px 4.5px rgba(28, 26, 51, 0.55));
-  transition: translate 0.5s var(--ease);
-}
-.harpoon--back,
-[dir="rtl"] .harpoon {
-  scale: -1 1;
-}
-[dir="rtl"] .harpoon--back {
-  scale: 1 1;
-}
-.hero__arrow:hover .harpoon {
-  translate: calc(7.2px * var(--dir)) 0;
-}
-.hero__arrow:hover .harpoon--back {
-  translate: calc(-7.2px * var(--dir)) 0;
+[dir="rtl"] .hero__text {
+  line-height: 1.7;
 }
 
+/* The page, sliding up over the fixed hero. Its top band is clear and the hem
+   paints the white under its curve there, so the hero shows above the curve. */
+:root {
+  --hem-h: clamp(36px, 6.5vw, 118.8px);
+}
 .sheet {
   position: relative;
-  background: var(--white);
+  background: linear-gradient(to bottom, transparent var(--hem-h), var(--white) var(--hem-h));
+}
+.hem {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: var(--hem-h);
+  overflow: visible; /* the fill runs past the band's foot, so no seam shows */
+  pointer-events: none;
+}
+.hem__front {
+  fill: var(--white);
+}
+.hem__back {
+  fill: var(--turquoise);
+  opacity: 0.55;
 }
 
 /* ==========================================================================
-   Booking widget — floats over the foot of the hero, above the flowing edge
+   Booking widget — a compact card at the foot of the hero, inside it, so it
+   stays fixed with the hero while the page covers both. It takes only the
+   width its four fields need.
    ========================================================================== */
 .book {
-  position: relative;
+  position: absolute;
   z-index: 7;
+  inset-inline: 0;
+  bottom: 0;
   height: 0;
 }
+/* Centred in the hero, only as wide as its fields need. */
 .book__card {
   position: absolute;
-  bottom: clamp(64.8px, 7.6vw, 100.8px);
-  inset-inline: var(--gutter);
-  max-width: 1152px;
+  bottom: var(--book-bottom);
+  inset-inline: 0;
+  width: min(864px, 100% - var(--gutter) * 2 - 36px);
   margin-inline: auto;
 }
 .bw {
-  padding: 19.8px 25.2px 21.6px;
-  border-radius: var(--r-lg);
+  padding: 18px 21.6px 19.8px;
   background: var(--white);
   box-shadow: var(--shadow);
 }
@@ -1108,11 +1113,11 @@ ol {
   align-items: center;
   justify-content: space-between;
   gap: 21.6px;
-  padding-bottom: 16.2px;
+  padding-bottom: 14.4px;
   border-bottom: 1px solid var(--line);
 }
 .bw__title {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 600;
 }
 .bw__sub {
@@ -1136,7 +1141,7 @@ ol {
   row-gap: 3.6px;
   column-gap: 9px;
   min-height: 50.4px;
-  padding: 3.6px 19.8px;
+  padding: 3.6px 14.4px;
   border: 0;
   border-inline-start: 1px solid var(--line);
   border-radius: 0;
@@ -1152,7 +1157,6 @@ ol {
 .bw__field--input:focus-within {
   outline: 2px solid var(--ink);
   outline-offset: -2px;
-  border-radius: 5.4px;
 }
 /* The field's name leads: bold and dark. The value under it is the quieter line. */
 .bw__label {
@@ -1207,12 +1211,20 @@ ol {
 [dir="rtl"] .bw__field--input input {
   text-align: right;
 }
+/* The number is typed left to right, but the Arabic hint reads from the right,
+   so on a narrow field it loses its end, not its start. */
+.bw__field--input input:placeholder-shown {
+  text-overflow: ellipsis;
+}
+[dir="rtl"] .bw__field--input input:placeholder-shown {
+  direction: rtl;
+}
 .bw__field--input input::placeholder {
   color: var(--ink-2);
   opacity: 1;
 }
 .bw__submit {
-  margin-inline-start: 19.8px;
+  margin-inline-start: 14.4px;
 }
 .bw__done {
   display: flex;
@@ -1229,34 +1241,34 @@ ol {
   margin-inline-end: auto;
 }
 
+/* Narrower screens: the widget stacks into a taller card at the hero's foot,
+   and the message is centred in the space left above it. */
 @media (max-width: 1099px) {
   .hero {
-    min-height: 540px;
+    --book-h: 300px;
   }
-  .hero__slides {
-    inset-inline-start: calc(var(--gutter) + 12.6px);
-    bottom: 135px;
-    width: calc(100% - var(--gutter) * 2 - 12.6px);
+  .hero__slides::before,
+  .hero__slides::after {
+    flex-basis: 0;
   }
   .hero__strip {
-    inset-inline-start: calc(var(--gutter) - 3.6px);
-    bottom: 135px;
+    bottom: var(--book-clear);
   }
   .hero__veil,
   [dir="rtl"] .hero__veil {
     background: linear-gradient(to bottom, rgba(28, 26, 51, 0.6) 0%, rgba(28, 26, 51, 0.4) 30%, rgba(28, 26, 51, 0.8) 100%);
   }
-  .hero__arrows {
-    display: none;
-  }
   .book {
+    bottom: var(--book-bottom);
     height: auto;
     padding-inline: var(--gutter);
   }
   .book__card {
     position: relative;
     inset: auto;
-    margin-top: -79.2px;
+    width: auto;
+    max-width: 720px;
+    margin: 0 auto;
   }
   .bw {
     padding: 18px;
@@ -1267,7 +1279,7 @@ ol {
     gap: 9px;
   }
   .bw__row {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0 21.6px;
     padding-top: 3.6px;
   }
@@ -1283,9 +1295,15 @@ ol {
     margin: 16.2px 0 0;
   }
 }
+/* Phones keep two fields to a row and tighter rows, so the card and the
+   message share one screen. */
 @media (max-width: 559px) {
   .bw__row {
-    grid-template-columns: 1fr;
+    gap: 0 14.4px;
+  }
+  .bw__field,
+  .bw__field:first-child {
+    padding: 10.8px 0;
   }
 }
 
@@ -1296,7 +1314,6 @@ ol {
   left: 0;
   z-index: 70;
   overflow: hidden;
-  border-radius: var(--r-lg);
   background: var(--white);
   color: var(--ink);
   box-shadow: var(--shadow);
@@ -1333,7 +1350,6 @@ ol {
   justify-content: space-between;
   gap: 10.8px;
   padding: 9px 10.8px;
-  border-radius: 5.4px;
   font-size: 0.9375rem;
   cursor: pointer;
 }
@@ -1406,7 +1422,6 @@ ol {
   width: 34.2px;
   height: 34.2px;
   border: 0;
-  border-radius: 5.4px;
   background: none;
   font-size: var(--fs-small);
 }
@@ -1432,8 +1447,7 @@ ol {
    ========================================================================== */
 .svc {
   position: relative;
-  padding-block: var(--sec-y);
-  background: var(--white);
+  padding-block: var(--sec-y); /* the sheet gives the white; its top band holds the hem */
 }
 /* Small screens and reduced motion: one card per service */
 .svc__stage {
@@ -1449,15 +1463,28 @@ ol {
   color: var(--ink-2);
 }
 .svc__card {
+  position: relative;
   padding-block: 25.2px;
   border-top: 1px solid var(--line);
+}
+/* The service's name is its link; the link's ::after makes the whole card the target. */
+.svc__card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.svc__card-link:focus-visible {
+  outline: none;
+}
+.svc__card-link:focus-visible::after {
+  outline: 2px solid var(--turquoise-deep);
+  outline-offset: 4px;
 }
 .svc__card-media {
   position: relative;
   aspect-ratio: 3 / 2;
   margin-bottom: 18px;
   overflow: hidden;
-  border-radius: var(--r-img);
 }
 .svc__card-media .photo {
   position: absolute;
@@ -1495,6 +1522,9 @@ ol {
     flex-direction: column;
     min-height: 0;
   }
+  .svc__title {
+    margin-bottom: clamp(10.8px, 2.4vh, 25.2px);
+  }
   .svc__list {
     position: relative;
     margin-block: auto;
@@ -1526,15 +1556,19 @@ ol {
     transition: font-size 0.5s var(--ease), color 0.35s var(--ease), font-weight 0.4s var(--ease), padding 0.5s var(--ease);
   }
   [dir="rtl"] .svc__row {
-    line-height: 1.5;
+    line-height: 1.3;
   }
   .svc__row:hover {
     color: var(--ink);
   }
+  .svc__row:focus-visible {
+    outline: 2px solid var(--turquoise-deep);
+    outline-offset: 2px;
+  }
   .svc__row[aria-current="true"] {
     padding: 0.08em 0;
     color: var(--turquoise);
-    font-size: clamp(2.8rem, min(5.2vw, 9.5vh), 5.25rem);
+    font-size: clamp(2.8rem, min(5.2vw, 8.2vh), 5.25rem);
     font-weight: 600;
     letter-spacing: -0.03em;
   }
@@ -1564,7 +1598,6 @@ ol {
     position: absolute;
     inset: 0;
     overflow: hidden;
-    border-radius: var(--r-img);
     background: var(--tint);
   }
   .svc__layer,
@@ -1580,7 +1613,6 @@ ol {
     inset-inline-end: -19.8px;
     width: 93.6px;
     height: 42%;
-    border-radius: var(--r-img);
     background: var(--turquoise);
   }
   .svc__dots {
@@ -1595,9 +1627,13 @@ ol {
 }
 
 /* ==========================================================================
-   Find care — a short prompt and a cluster of circles
+   Find care — a short prompt and two photos in layers
+   On the light tint, just before Contact. The main portrait has a yellow block
+   behind it, offset toward the far side and down, so it reads as a raised
+   panel; the smaller portrait sits over its lower corner, cut out of the main
+   one by a band of the section's own tint, with the brand's thin turquoise
+   frame offset behind it.
    ========================================================================== */
-/* On the light tint, just before Contact. */
 .find {
   background: var(--tint);
 }
@@ -1620,50 +1656,63 @@ ol {
   gap: 18px 27px;
   margin-top: 34.2px;
 }
-.find__cluster {
+.find__art {
   position: relative;
+  isolation: isolate;
   justify-self: center;
-  width: min(100%, 576px);
-  aspect-ratio: 1.12 / 1;
+  width: min(100%, 504px, 62vh);
+  aspect-ratio: 1 / 1.08;
 }
-.find__c {
+.find__ph,
+.find__block,
+.find__frame {
   position: absolute;
-  aspect-ratio: 1;
 }
-.find__c-p,
-.find__c-f {
-  width: 100%;
-  height: 100%;
-}
-.find__c-f {
-  position: relative;
+.find__ph {
   overflow: hidden;
-  border-radius: 50%;
-}
-.find__photo {
   background: var(--white);
 }
-.find__photo img {
+.find__img {
   object-fit: cover;
 }
-.find__shape--turquoise {
-  background: var(--turquoise);
+.find__main,
+.find__block {
+  top: 0;
+  width: 64%;
+  aspect-ratio: 4 / 5;
 }
-.find__shape--green {
-  background: var(--green);
+.find__main {
+  z-index: 1;
+  inset-inline-end: 7%;
 }
-.find__shape--yellow {
+.find__block {
+  top: 6%;
+  inset-inline-end: 0;
   background: var(--yellow);
 }
-.find__shape--ring {
-  border: 1.5px solid rgba(28, 26, 51, 0.24);
+.find__sub,
+.find__frame {
+  width: 40%;
+  aspect-ratio: 3 / 4;
+}
+.find__sub {
+  z-index: 3;
+  bottom: 0;
+  inset-inline-start: 5%;
+  box-shadow: 0 0 0 7.2px var(--tint), 0 27px 45px -30px rgba(28, 26, 51, 0.5);
+}
+.find__frame {
+  z-index: 2;
+  bottom: 7%;
+  inset-inline-start: 0;
+  border: 1.5px solid var(--turquoise);
 }
 @media (max-width: 899px) {
   .find__grid {
     grid-template-columns: 1fr;
     gap: 50.4px;
   }
-  .find__cluster {
+  .find__art {
     width: min(100%, 414px);
   }
 }
@@ -1703,7 +1752,7 @@ ol {
 }
 [dir="rtl"] .why__q {
   font-size: clamp(2.5rem, 8.6vw, 9rem);
-  line-height: 1.5;
+  line-height: 1.25;
 }
 .why__q .mask {
   display: inline-block;
@@ -1916,12 +1965,14 @@ ol {
 /* ==========================================================================
    Heart Center
    ========================================================================== */
+/* On white throughout: red is kept for the heart itself (its mark, its trace,
+   its dash), never as a background. */
 .heart {
   position: relative;
-  background: var(--ink);
-  color: var(--white);
+  background: var(--white);
+  color: var(--ink);
 }
-/* The opening: red, with soft mottling, film grain and one faint trace. */
+/* The opening: the name on white, the beating mark and one faint red trace. */
 .heart__cover {
   position: relative;
   isolation: isolate;
@@ -1930,26 +1981,7 @@ ol {
   min-height: 64svh;
   padding: 86.4px var(--gutter);
   overflow: hidden;
-  background: radial-gradient(115% 95% at 50% 42%, #f0535f 0%, var(--red) 42%, #a81a28 100%);
-}
-.heart__cover::before,
-.heart__cover::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.heart__cover::before {
-  z-index: 0;
-  background: var(--mottle) center / cover no-repeat;
-  mix-blend-mode: multiply;
-  opacity: 0.32;
-}
-.heart__cover::after {
-  z-index: 2;
-  background: var(--grain);
-  mix-blend-mode: soft-light;
-  opacity: 0.75;
+  background: var(--white);
 }
 .heart__cover-line {
   position: absolute;
@@ -1964,7 +1996,7 @@ ol {
 }
 .heart__cover-line path {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.3);
+  stroke: rgba(230, 57, 70, 0.32);
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
@@ -1986,7 +2018,7 @@ ol {
   display: block;
   width: 100%;
   height: 100%;
-  stroke: var(--white);
+  stroke: var(--red);
   stroke-width: 1.25;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -2004,7 +2036,7 @@ ol {
 }
 [dir="rtl"] .heart__name {
   font-size: clamp(3rem, 10.5vw, 11.5rem);
-  line-height: 1.5;
+  line-height: 1.25;
 }
 .heart__name .mask {
   display: inline-block;
@@ -2016,7 +2048,7 @@ ol {
   flex-direction: column;
   gap: clamp(28.8px, 5vw, 57.6px);
   padding: clamp(64.8px, 10vw, 108px) var(--gutter);
-  background: var(--ink);
+  background: var(--white);
 }
 .heart__top {
   display: grid;
@@ -2024,17 +2056,11 @@ ol {
   align-items: end;
   gap: clamp(21.6px, 6vw, 86.4px);
 }
-.heart__top .bl {
-  color: var(--white);
-}
-.heart__top .bl__idx {
-  color: rgba(255, 255, 255, 0.6);
-}
 .heart__text {
   justify-self: end;
   max-width: 30rem;
   font-size: var(--fs-body);
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--ink-2);
 }
 .heart__ecg {
   margin-inline: calc(var(--gutter) * -1);
@@ -2054,7 +2080,7 @@ ol {
   stroke-linejoin: round;
 }
 .heart__ghost {
-  stroke: rgba(255, 255, 255, 0.14);
+  stroke: rgba(28, 26, 51, 0.1);
   stroke-width: 1.25;
 }
 .heart__trace {
@@ -2062,7 +2088,7 @@ ol {
   stroke-width: 2.6;
 }
 .heart__tip {
-  stroke: var(--white);
+  stroke: var(--ink);
   stroke-width: 2.6;
   opacity: 0;
 }
@@ -2097,10 +2123,10 @@ ol {
   letter-spacing: -0.035em;
 }
 .heart__row-label {
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--ink);
 }
 .heart__row-label span {
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--ink-2);
 }
 @media (max-width: 899px) {
   .heart__top {
@@ -2134,8 +2160,10 @@ ol {
     padding-block: clamp(90px, 14vh, 122.4px) clamp(32.4px, 6vh, 57.6px);
     visibility: hidden;
   }
+  /* Trace and figure are sized by the screen's height too, so the whole
+     body fits a short laptop screen. */
   .heart__ecg svg {
-    max-height: 30vh;
+    max-height: 21vh;
   }
   .heart__list {
     display: none;
@@ -2146,7 +2174,7 @@ ol {
     gap: clamp(12.6px, 2vh, 21.6px);
   }
   .heart__num {
-    font-size: clamp(4.5rem, min(12vw, 22vh), 12rem);
+    font-size: clamp(4.5rem, min(12vw, 17.5vh), 12rem);
     font-weight: 600;
     line-height: 0.92;
     letter-spacing: -0.045em;
@@ -2168,7 +2196,7 @@ ol {
   }
   .heart__per {
     font-size: 1rem;
-    color: rgba(255, 255, 255, 0.62);
+    color: var(--ink-2);
   }
 }
 
@@ -2197,7 +2225,7 @@ ol {
   inset-inline-start: -21.6px;
   width: 48%;
   height: 34%;
-  background: var(--turquoise);
+  background: var(--yellow);
 }
 /* A plain rectangle: white mount, hairline edge. */
 .ach__mat {
@@ -2261,7 +2289,7 @@ ol {
   transition: color 0.5s ease;
 }
 [dir="rtl"] .ach__title {
-  line-height: 1.6;
+  line-height: 1.4;
 }
 .ach__row[aria-current="true"] .ach__title,
 .ach__row:hover .ach__title {
@@ -2389,7 +2417,7 @@ ol {
   letter-spacing: -0.02em;
 }
 [dir="rtl"] .news__title {
-  line-height: 1.55;
+  line-height: 1.35;
 }
 /* Without the pinned stage (small screens, reduced motion) the rail simply switches stories. */
 @media (max-width: 899px), (prefers-reduced-motion: reduce) {
@@ -2445,7 +2473,7 @@ ol {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: stretch;
   gap: clamp(36px, 7vw, 115.2px);
-  padding-block: var(--sec-y) calc(var(--sec-y) + clamp(72px, 10vw, 126px));
+  padding-block: var(--sec-y);
   padding-inline-end: var(--gutter);
   background: var(--white);
 }
@@ -2455,8 +2483,6 @@ ol {
   isolation: isolate;
   min-height: clamp(504px, 80vh, 756px);
   overflow: hidden;
-  border-start-end-radius: var(--r-img);
-  border-end-end-radius: var(--r-img);
   color: var(--white);
 }
 .contact__media .photo {
@@ -2584,19 +2610,12 @@ ol {
 }
 
 /* ==========================================================================
-   Footer — a light ground, so the logo keeps its colours, under the flowing edge
+   Footer — a light ground, so the logo keeps its colours
    ========================================================================== */
 .foot {
   position: relative;
   background: var(--tint);
   color: var(--ink);
-}
-.foot__wave {
-  --wave: var(--tint);
-  position: absolute;
-  inset-inline: 0;
-  bottom: calc(100% - 2.7px);
-  height: clamp(72px, 10vw, 126px);
 }
 .foot__in {
   padding: clamp(32.4px, 4vw, 57.6px) var(--gutter) 25.2px;
@@ -2671,12 +2690,6 @@ ol {
   .nav__lang-pop,
   .nav__search {
     background-color: var(--white);
-  }
-  .cta {
-    --pane: var(--tint);
-  }
-  .cta--light {
-    --pane: var(--ink);
   }
 }
 

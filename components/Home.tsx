@@ -7,7 +7,7 @@ import { useReveals } from "./motion";
 import Preloader from "./Preloader";
 import Header from "./Header";
 import Hero from "./Hero";
-import Booking from "./Booking";
+import Hem from "./Hem";
 import Services from "./Services";
 import Finder from "./Finder";
 import Why from "./Why";
@@ -28,7 +28,7 @@ function Page() {
     <main ref={root}>
       <Hero />
       <div className="sheet">
-        <Booking />
+        <Hem />
         <Services />
         <Why />
         <Heart />

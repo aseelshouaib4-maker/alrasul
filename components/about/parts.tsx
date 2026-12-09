@@ -85,14 +85,14 @@ export function SecHead({
   index,
   label,
   lines,
-  tone = "green",
+  tone = "navy",
   className,
   children,
 }: {
   index?: string;
   label: string;
   lines: string[];
-  tone?: "green" | "red";
+  tone?: "navy" | "red";
   className?: string;
   children?: React.ReactNode;
 }) {
@@ -110,11 +110,11 @@ export function SecHead({
 }
 
 /**
- * A chapter's banner: its photograph across the full screen under the bar, the
- * brand's dark veil over it, and the title at its foot. As the curtain lifts
+ * A chapter's banner: its photograph across the width of the screen under the
+ * bar, the brand's dark veil over it, and the title centred on it. As the curtain lifts
  * the photo settles and the title's words come into focus one by one; the lead
  * and the way back (breadcrumb) follow. Scrolling on, the photo drifts slower
- * than the page. Text sits on the veil's darkest part, at full contrast.
+ * than the page. The veil is deepest behind the title, so it reads at full contrast.
  */
 export function Banner({ index, lines, lead, tone = "turquoise" }: { index: number; lines: string[]; lead: string; tone?: "turquoise" | "red" }) {
   const { locale, ready } = useSite();

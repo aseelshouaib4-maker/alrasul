@@ -15,9 +15,70 @@ type StepsOptions = {
   scrollTo: (y: number, opts?: { duration?: number; onComplete?: () => void }) => void;
 };
 
+/* ---- travel: keep scrolling and the stages let you through ----
+ * One deliberate gesture moves one state, however hard the swipe. But someone
+ * who keeps scrolling wants to get somewhere, and stopping them at every state
+ * is what made fast scrolling unbearable. So the wheel stream is watched for
+ * the whole page, and "travel" starts when either
+ *   - a new gesture begins within REPEAT_MS of the one before (flick, flick…), or
+ *   - one gesture keeps going past SUSTAIN_MS without dying down (a mouse wheel
+ *     spun on and on; a trackpad's inertia always falls away, so it never counts).
+ * While travelling, no stage catches the page or swallows the wheel: the scroll
+ * runs on and each stage's state follows the scroll position. Travel ends
+ * TRAVEL_HOLD ms after the last wheel event, or when the direction turns; a
+ * stage the page then rests in settles on its nearest state.
+ * Shared by every stage, so the next stage does not catch a fast scroll either.
+ */
+const REPEAT_MS = 900;
+const SUSTAIN_MS = 450;
+const SUSTAIN_RATIO = 0.65; // the stream still runs at this share of its peak rate
+const RATE_WINDOW = 160;
+const TRAVEL_HOLD = 350;
+const wheelLog = {
+  installed: false,
+  last: 0,
+  sign: 0,
+  start: 0, // when the current gesture began
+  prevStart: -Infinity, // when the one before it began
+  peak: 0,
+  samples: [] as { t: number; d: number }[],
+  until: 0,
+};
+export const isTravelling = () => performance.now() < wheelLog.until;
+
+function trackWheel(e: WheelEvent) {
+  if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+  const w = wheelLog;
+  const now = performance.now();
+  const abs = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1);
+  const sign = Math.sign(e.deltaY);
+  const turned = sign !== 0 && w.sign !== 0 && sign !== w.sign;
+  const quiet = now - w.last > 140;
+  w.last = now;
+  if (sign) w.sign = sign;
+  if (turned) {
+    // A change of direction is a fresh start: it ends any travel and is never a repeat.
+    w.until = 0;
+    w.prevStart = -Infinity;
+  }
+  if (quiet || turned) {
+    if (!turned) w.prevStart = w.start;
+    w.start = now;
+    w.peak = 0;
+    w.samples.length = 0;
+  }
+  w.samples.push({ t: now, d: abs });
+  while (w.samples.length && now - w.samples[0].t > RATE_WINDOW) w.samples.shift();
+  const rate = w.samples.reduce((sum, x) => sum + x.d, 0);
+  w.peak = Math.max(w.peak, rate);
+  const repeat = quiet && !turned && now - w.prevStart < REPEAT_MS;
+  const sustained = now - w.start > SUSTAIN_MS && rate >= SUSTAIN_RATIO * w.peak;
+  if (repeat || sustained || now < w.until) w.until = now + TRAVEL_HOLD;
+}
+
 /**
  * A pinned stage with discrete states, where one scroll gesture moves exactly
- * one state.
+ * one state — unless the visitor keeps scrolling (see "travel" above).
  *
  * Arriving: when a wheel scroll heads into the stage, the smooth scroll's goal
  * is moved to the stage's edge while the page is still on its way, so the stage
@@ -36,6 +97,12 @@ type StepsOptions = {
  * scroll position (with a little hysteresis) and the page settles on it at rest.
  */
 export function createSteps({ trigger, steps, stepVh = 55, onStep, scrollTo }: StepsOptions) {
+  // Registered once, before any stage's own listener, so it sees every wheel event
+  // (a stage that swallows one stops it from reaching listeners added after it).
+  if (!wheelLog.installed) {
+    wheelLog.installed = true;
+    window.addEventListener("wheel", trackWheel, { capture: true, passive: true });
+  }
   const last = steps - 1;
   const HYSTERESIS = 0.07;
   let current = 0;
@@ -79,6 +146,11 @@ export function createSteps({ trigger, steps, stepVh = 55, onStep, scrollTo }: S
       e.preventDefault();
       e.stopImmediatePropagation();
     };
+    // Travelling: hand the wheel to the page and stop steering it.
+    if (isTravelling()) {
+      landing = settling = gated = false;
+      return;
+    }
     // Still easing into the stage: nothing may push the page past its edge.
     if (landing && !st.isActive) return swallow();
     if (!st.isActive) return;
@@ -124,6 +196,7 @@ export function createSteps({ trigger, steps, stepVh = 55, onStep, scrollTo }: S
       if (performance.now() - landedAt > 3000) landing = settling = false; // never stay stuck
       return;
     }
+    if (isTravelling()) return; // a fast scroll passes the stage's edges without being caught
     if (performance.now() - lastWheel > 300) return; // only a wheel scroll is steered; links and keys pass through
     const y = lenis.animatedScroll;
     const goal = lenis.targetScroll;
@@ -140,7 +213,7 @@ export function createSteps({ trigger, steps, stepVh = 55, onStep, scrollTo }: S
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
         if (!st.isActive) return;
-        if (Math.abs(st.scroll() - y) > 1) return void settle.restart(true); // still moving: look again
+        if (isTravelling() || Math.abs(st.scroll() - y) > 1) return void settle.restart(true); // still moving: look again
         if (Math.abs(y - rest(current)) < 2) return;
         glide(current);
       }),
@@ -154,7 +227,7 @@ export function createSteps({ trigger, steps, stepVh = 55, onStep, scrollTo }: S
   // Arrived in a single frame (a very short distance): ease back to the edge.
   // The stage is pinned by then, so this reads as the stage settling, not a jump.
   const arrive = (i: number) => {
-    if (landing || performance.now() - lastWheel > 250) return;
+    if (landing || isTravelling() || performance.now() - lastWheel > 250) return;
     land(i);
   };
 

@@ -32,6 +32,7 @@ const en = {
     languages: LANGUAGES,
     bci: "BCI",
     bciTitle: "BCI website",
+    account: "Patient portal",
     items: [
       { label: "Home", href: "#top", children: [] },
       {
@@ -85,8 +86,6 @@ const en = {
   hero: {
     text: "Over 30 specialties, a 24-hour emergency department and a dedicated Heart Center. Choose a department and a day, and we'll call you to confirm the time.",
     slidesLabel: "Highlights",
-    prev: "Previous slide",
-    next: "Next slide",
     slides: [
       { title: ["Specialist care,", "close to home."], text: "Over 30 specialties and a 24-hour emergency department, in one place.", alt: "The hospital building" },
       { title: ["Emergency care,", "day and night."], text: "Our emergency team is on site around the clock, every day of the year.", alt: "The emergency team at work" },
@@ -119,8 +118,8 @@ const en = {
   },
   services: {
     eyebrow: "Featured services",
+    lines: ["The care we are", "known for."],
     intro: "Specialist teams working side by side, from the first consultation to recovery.",
-    cta: "View service",
     items: [
       { name: "Emergency", tag: "Open 24/7", text: "A round-the-clock emergency department with rapid triage and on-call specialists." },
       { name: "Cardiology", tag: "Heart Center", text: "Diagnosis, intervention and rehabilitation, led by our dedicated Heart Center." },
@@ -239,6 +238,7 @@ const ar: Dict = {
     languages: LANGUAGES,
     bci: "BCI",
     bciTitle: "موقع BCI",
+    account: "بوابة المريض",
     items: [
       { label: "الرئيسية", href: "#top", children: [] },
       {
@@ -292,8 +292,6 @@ const ar: Dict = {
   hero: {
     text: "أكثر من 30 اختصاصًا، وقسم طوارئ يعمل على مدار الساعة، ومركز متخصّص للقلب. اختاروا القسم واليوم المناسب، وسنتصل بكم لتأكيد الموعد.",
     slidesLabel: "أبرز ما لدينا",
-    prev: "الشريحة السابقة",
-    next: "الشريحة التالية",
     slides: [
       { title: ["رعاية متخصّصة،", "قريبة منكم."], text: "أكثر من 30 اختصاصًا وقسم طوارئ على مدار الساعة، في مكان واحد.", alt: "مبنى المستشفى" },
       { title: ["طوارئ", "ليلًا ونهارًا."], text: "فريق الطوارئ حاضر على مدار الساعة، طوال أيام السنة.", alt: "فريق الطوارئ أثناء العمل" },
@@ -326,8 +324,8 @@ const ar: Dict = {
   },
   services: {
     eyebrow: "الخدمات المميزة",
+    lines: ["الرعاية التي", "نُعرف بها."],
     intro: "فرق تخصصية تعمل جنبًا إلى جنب، من الاستشارة الأولى حتى التعافي.",
-    cta: "عرض الخدمة",
     items: [
       { name: "الطوارئ", tag: "على مدار الساعة", text: "قسم طوارئ يعمل على مدار الساعة مع فرز سريع وأطباء اختصاصيين مناوبين." },
       { name: "أمراض القلب", tag: "مركز القلب", text: "تشخيص وتدخل وتأهيل بقيادة مركز القلب المتخصص." },
