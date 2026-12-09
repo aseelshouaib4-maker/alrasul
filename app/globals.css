@@ -336,6 +336,22 @@ ol {
   --lift: 0 14px 24px -14px rgba(0, 0, 0, 0.5);
   color: var(--ink);
 }
+/* Red: the Heart Center's way to BCI. White label (5:1 on this red). */
+.cta--red {
+  --pane: var(--red-text);
+  --fill-hover: #a8212d;
+  --rim: #a8212d;
+  --lift: 0 14px 24px -14px rgba(207, 44, 58, 0.7), 0 2px 5px -2px rgba(28, 26, 51, 0.24);
+  color: var(--white);
+}
+@media (hover: hover) {
+  .cta--red:hover {
+    --lift: 0 18px 28px -14px rgba(207, 44, 58, 0.8), 0 2px 5px -2px rgba(28, 26, 51, 0.24);
+  }
+}
+.cta--red:focus-visible {
+  outline-color: var(--red-text);
+}
 .cta--sm {
   --h: 39.6px;
   padding-inline: 21.6px;
@@ -572,9 +588,6 @@ ol {
 .nav[data-hero="true"]:not([data-open]) :is(.nav__tools > .nav__icon, .nav__lang > .nav__icon):hover {
   background: rgba(255, 255, 255, 0.14);
 }
-.nav[data-hero="true"]:not([data-open]) .nav__bci {
-  background: rgba(255, 255, 255, 0.92);
-}
 .nav__in {
   display: flex;
   align-items: center;
@@ -702,15 +715,15 @@ ol {
   padding-inline: 10.8px 14.4px;
   margin-inline-start: 7.2px;
   border-radius: var(--r);
-  background: rgba(207, 44, 58, 0.08);
-  color: var(--red-text);
+  background: var(--red-text);
+  color: var(--white);
   font-size: 0.9375rem;
   font-weight: 500;
   letter-spacing: 0.06em;
   transition: background-color 0.3s ease;
 }
 .nav__bci:hover {
-  background: rgba(207, 44, 58, 0.16) !important;
+  background: #a8212d !important;
 }
 .nav__bci-ico {
   animation: beat 1.7s ease-in-out infinite;
@@ -1564,9 +1577,11 @@ ol {
   .svc__title {
     margin-bottom: clamp(10.8px, 2.4vh, 25.2px);
   }
+  /* The list and its description sit together as one block, centred in the
+     space under the title, so the description is on screen with the names. */
   .svc__list {
     position: relative;
-    margin-block: auto;
+    margin-block: auto 0;
     padding-inline-start: 25.2px;
   }
   /* The brand bar marks the service on screen and slides to the next one. */
@@ -1613,9 +1628,11 @@ ol {
   }
   .svc__foot {
     display: flex;
-    align-items: flex-end;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 28.8px;
+    margin-block: clamp(18px, 3.2vh, 32.4px) auto;
+    padding-inline-start: 25.2px; /* lines up with the names */
   }
   .svc__caps {
     display: grid;
@@ -1624,7 +1641,7 @@ ol {
   }
   .svc__cap {
     grid-area: 1 / 1;
-    align-self: end;
+    align-self: start;
     font-size: var(--fs-body);
     color: var(--ink-2);
   }
@@ -1680,7 +1697,7 @@ ol {
     position: absolute;
     z-index: -1;
     top: 82%;
-    inset-inline-start: -52%;
+    inset-inline-start: -38%; /* clear of the description beside it */
     width: 176.4px;
     height: 138.6px;
     background: radial-gradient(circle, rgba(28, 26, 51, 0.24) 1.3px, transparent 1.8px) 0 0 / 12.6px 12.6px;
@@ -2464,12 +2481,15 @@ ol {
     linear-gradient(to bottom, rgba(28, 26, 51, 0.35) 0%, rgba(28, 26, 51, 0) 22%);
 }
 /* The rail: the hero's hairline segments, one per story. */
+/* The same strip as the hero's: same thickness, same reach (from under the
+   nav to near the foot of the screen) and the same distance from the edge,
+   on the start side here because the story box holds the far side. */
 .news__rail {
   position: absolute;
   z-index: 501;
-  inset-inline-start: max(10.8px, calc(var(--gutter) - 23.4px));
-  top: 24%;
-  bottom: 24%;
+  inset-inline-start: max(10.8px, calc(var(--gutter) - 9px));
+  top: calc(var(--nav-clear) + 21.6px);
+  bottom: var(--book-bottom);
   display: flex;
   flex-direction: column;
   gap: 5.4px;
@@ -2480,7 +2500,7 @@ ol {
   width: 2px;
   padding: 0;
   border: 0;
-  background: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.42);
 }
 .news__tick::before {
   content: "";
@@ -2494,7 +2514,7 @@ ol {
 .news__tick-fill {
   position: absolute;
   inset: 0;
-  background: var(--turquoise);
+  background: var(--yellow); /* as the hero's strip */
   transform: scaleY(0);
   transform-origin: top;
 }

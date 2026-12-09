@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { gsap, useGSAP, ScrollTrigger, MOTION_OK, DESKTOP } from "@/lib/gsap";
 import { createSteps } from "@/lib/steps";
+import { BCI_URL } from "@/lib/content";
 import { useSite } from "./SiteContext";
 import { BrandLabel, Cta, Lines } from "./ui";
 
@@ -249,7 +250,7 @@ export default function Heart() {
                 </li>
               ))}
             </ul>
-            <Cta href="#" reveal="manual">
+            <Cta href={BCI_URL} target="_blank" rel="noopener noreferrer" tone="red" reveal="manual">
               {h.cta}
             </Cta>
           </div>

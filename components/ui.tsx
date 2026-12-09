@@ -64,8 +64,8 @@ export function BrandLabel({
 type CtaProps = {
   children: string;
   size?: "md" | "sm";
-  /** "dark" on light grounds (default); "light" is the inverse, for dark sections and photos */
-  tone?: "dark" | "light";
+  /** "dark" on light grounds (default); "light" is the inverse, for dark sections and photos; "red" belongs to the Heart Center / BCI */
+  tone?: "dark" | "light" | "red";
   className?: string;
   /** "scroll": drawn in by the global reveal · "manual": a timeline adds .is-in · "none": always visible */
   reveal?: "scroll" | "manual" | "none";
@@ -96,7 +96,7 @@ function aimFill(e: React.PointerEvent<HTMLElement>) {
  * fills it from where the pointer came in. No arrow, no side bar.
  */
 export function Cta({ children, size = "md", tone = "dark", className, reveal = "scroll", ...rest }: CtaProps) {
-  const cls = `cta ${size === "sm" ? "cta--sm" : ""} ${tone === "light" ? "cta--light" : ""} ${reveal === "none" ? "is-in" : ""} ${className ?? ""}`;
+  const cls = `cta ${size === "sm" ? "cta--sm" : ""} ${tone === "light" ? "cta--light" : tone === "red" ? "cta--red" : ""} ${reveal === "none" ? "is-in" : ""} ${className ?? ""}`;
   const inner = (
     <>
       <span className="cta__fill" aria-hidden />

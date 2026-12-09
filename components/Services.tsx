@@ -139,7 +139,7 @@ export default function Services() {
             </ol>
           </div>
 
-          <div className="svc__foot" data-reveal="">
+          <div className="svc__foot">
             {/* The description follows the service on screen */}
             <div className="svc__caps" aria-live="polite">
               {s.items.map((it, i) => (

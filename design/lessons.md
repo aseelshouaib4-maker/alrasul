@@ -550,3 +550,41 @@ Wanted: "everything just appears.. they fly in classically.. when we scroll back
 Cause: client taste
 Weight: stated as a rule
 Pictures: none
+
+## L-068 · 2026-12-10
+Rule: The news box shows the date only, no category tag.
+Wanted: "news section: remove the tag from the card"
+Cause: client taste (tags already gone from the services photos, L-065)
+Weight: once
+Pictures: none
+
+## L-069 · 2026-12-10
+Rule: Everything that leads to BCI is solid red with a white label: the navbar's BCI button and the Heart Center's call to action, which reads "Visit BCI" and opens the BCI site. Red stays limited to the Heart Center and BCI.
+Wrong: The nav BCI was a faint red tint with red text; the Heart Center CTA was the turquoise "Explore the Heart Center".
+Cause: client taste
+Weight: once
+Pictures: none
+Keep: Cta tone="red" (.cta--red) in components/ui.tsx
+
+## L-070 · 2026-12-10
+Rule: In Featured services, the description sits directly under the list of names, so it is on screen as soon as the section is; never pinned to the stage's foot.
+Wrong: The description sat at the bottom of an 86svh stage, below the screen when the section arrived, so it only showed after scrolling further.
+Wanted: "the description should appear directly with the services, so that if the user isnt scrolling down it appears regardless"
+Cause: nobody asked (the foot position predated the larger section padding)
+Weight: once
+Pictures: none
+
+## L-071 · 2026-12-10
+Rule: Slider/progress rails fill yellow everywhere (hero strip and news rail alike).
+Wrong: The news rail filled turquoise.
+Cause: rule missing
+Weight: once
+Pictures: none
+
+## L-072 · 2026-12-10
+Rule: Every progress strip is the hero's strip: 2px, from just under the nav to near the screen's foot, the same distance from its edge. The news rail copies it exactly (on the start side).
+Wrong: The news rail ran only 24%–76% of the screen height, closer to the edge than the hero's.
+Wanted: "the indicators in the latest news, should match the ones in the hero in terms of thickness and length compared to the section"
+Cause: rule missing
+Weight: once
+Pictures: none

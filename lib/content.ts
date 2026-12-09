@@ -167,7 +167,7 @@ const en = {
       { value: 6500, label: "Cardiac rehabilitation sessions" },
       { value: 12000, label: "Preventive cardiology visits" },
     ],
-    cta: "Explore the Heart Center",
+    cta: "Visit BCI",
   },
   achievements: {
     eyebrow: "Latest achievements",
@@ -374,7 +374,7 @@ const ar: Dict = {
       { value: 6500, label: "جلسة تأهيل قلبي" },
       { value: 12000, label: "زيارة وقائية للقلب" },
     ],
-    cta: "استكشف مركز القلب",
+    cta: "زيارة BCI",
   },
   achievements: {
     eyebrow: "أحدث الإنجازات",

@@ -116,7 +116,6 @@ export default function News() {
             {nw.items.map((it, i) => (
               <article className="news__text" key={it.title} data-active={active === i} aria-hidden={active !== i}>
                 <p className="news__tagline">
-                  <span className="chip">{it.tag}</span>
                   <span>{it.date}</span>
                 </p>
                 <h3 className="news__title">
