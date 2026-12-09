@@ -58,10 +58,10 @@
   --fs-body: 1.0625rem;
   --fs-small: 0.875rem;
 
-  --gutter: clamp(21.6px, 6vw, 129.6px); /* the page's side margin: every section, the nav's logo and the hero line up on it */
+  --gutter: round(clamp(21.6px, 6vw, 129.6px), 1px); /* the page's side margin: every section, the nav's logo and the hero line up on it; rounded to whole pixels so the bars on it never straddle two */
   --nav-h: 64.8px;
   --nav-clear: var(--nav-h); /* where content can start under the bar */
-  --dash: 5.4px; /* the brand bar: one width for every bar beside a title, the hero's included (as in the guide's heading sample) */
+  --dash: 6px; /* the brand bar: one width for every bar beside a title, the hero's included (as in the guide's heading sample); whole pixels so it renders the same on any screen */
   --dash-sm: 3pt; /* the guide's heading bars */
   --sec-y: clamp(100.8px, 13vw, 187.2px); /* air above and below every section */
   /* Corners: the guide has none, so images and shapes are square. Only the
@@ -638,13 +638,13 @@ ol {
   font-weight: 500;
   white-space: nowrap;
 }
-/* A thin navy line under the whole word, for the section in view. */
+/* A hairline in navy under the whole word, for the section in view, set well below the letters. */
 .nav__link::after {
   content: "";
   position: absolute;
   inset-inline: 0;
-  bottom: 21.6px;
-  height: 1.5px;
+  bottom: 13.5px; /* a clear gap under the letters */
+  height: 1px;
   background: var(--navy);
   transform: scaleX(0);
   transform-origin: var(--start) center;

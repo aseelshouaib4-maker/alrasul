@@ -596,3 +596,19 @@ Cause: nobody asked (the nav BCI was a plain tinted link with only a colour chan
 Weight: once
 Pictures: none
 Keep: Cta tone="red" size="sm" icon=… (components/ui.tsx)
+
+## L-074 · 2026-12-10
+Rule: The nav underline is a 1px hairline set about 13px under the letters (13.5px above the bar's foot), not pressed against them.
+Wrong: 1.5px, only ~5px under the letters.
+Wanted: "the underlined line under the navbar is very close to the text and very tall"
+Cause: client taste
+Weight: once (follows L-063)
+Pictures: none
+
+## L-075 · 2026-12-10
+Rule: Brand bars are a whole number of pixels (6px) and the page gutter they sit on is rounded to whole pixels, so every bar renders at the same width on a standard (1×) desktop screen.
+Wrong: Bars were 5.4px on an 86.4px gutter; on a 1× monitor the browser snapped some to 5 and some to 6 screen pixels, so the hero's dash looked thinner than the section titles'.
+Wanted: "the dash in the title … on the desktop screen is thinner than the one in the section titles.. make sure they are the same everywhere"
+Cause: nobody asked (the 90% scale made every length fractional)
+Weight: second time (see L-064)
+Pictures: none
