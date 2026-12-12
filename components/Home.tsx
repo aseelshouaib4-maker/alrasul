@@ -14,6 +14,7 @@ import Why from "./Why";
 import Heart from "./Heart";
 import Achievements from "./Achievements";
 import News from "./News";
+import Portal from "./Portal";
 import Contact from "./Contact";
 
 function Page() {
@@ -35,6 +36,7 @@ function Page() {
         <News />
         <Achievements />
         <Finder />
+        <Portal />
         <Contact />
       </div>
     </main>

@@ -627,3 +627,31 @@ Wrong: achievement rows waiting 110px to the side made the phone page 462px wide
 Cause: nobody asked (found in QA)
 Weight: once
 Pictures: none
+
+## L-078 · 2026-12-12
+Rule: No rounded corners anywhere — buttons, boxes, form controls, the news box. --r, --r-img and the button --rad are 0. Only true circles stay (the hover-fill circle, the question mark's dot).
+Wanted: "remove all rounded radii.. everything should be sharp, even the buttons."
+Cause: client taste
+Weight: once (replaces "radius only on buttons + news box")
+Pictures: none
+
+## L-079 · 2026-12-12
+Rule: BCI is written out: "Beirut Cardiac Institution" / "مركز بيروت للقلب". In the nav it sits on two short lines so the bar still fits at 1280 in both languages; the Heart Center's button says "Visit site".
+Wanted: "BCI should be called مركز بيروت للقلب , and in english Beirut Cardiac Institution"
+Cause: client taste
+Weight: once
+Pictures: none
+
+## L-080 · 2026-12-12
+Rule: Heart Center cover: the words fly in and keep going the same way out ("Heart" enters from the start side and leaves by the end side; "Center" the reverse). Each spike on the line is a button to its statistic.
+Wrong: words flew back out the way they came.
+Wanted: "let them leave the same way they come in.. so they fly in and continue flying out same way"
+Cause: client taste
+Weight: once (reverses L-0xx "fly out opposite")
+Pictures: none
+
+## L-081 · 2026-12-12
+Rule: Certificates: the block behind is turquoise and a yellow frame lies over the certificate, offset, as in services and Find care. Hero slides carry a secondary (ghost) button under the text. A patient-portal section sits between Find care and Contact. Arabic Why title reads "لماذا مستشفى الرسول الأعظم (ص)؟" with the name and mark kept together.
+Cause: client taste
+Weight: once
+Pictures: none

@@ -95,7 +95,7 @@ export default function Contact() {
         </div>
 
         <div className="contact__main">
-          <BrandLabel index="07">{c.eyebrow}</BrandLabel>
+          <BrandLabel index="08">{c.eyebrow}</BrandLabel>
           <Lines lines={c.lines} className="h2" />
           <p className="contact__sub" data-reveal="">
             {c.sub}

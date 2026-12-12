@@ -65,7 +65,7 @@ type CtaProps = {
   children: string;
   size?: "md" | "sm";
   /** "dark" on light grounds (default); "light" is the inverse, for dark sections and photos; "red" belongs to the Heart Center / BCI */
-  tone?: "dark" | "light" | "red";
+  tone?: "dark" | "light" | "red" | "ghost";
   className?: string;
   /** an icon before the label (decorative) */
   icon?: React.ReactNode;
@@ -98,7 +98,7 @@ function aimFill(e: React.PointerEvent<HTMLElement>) {
  * fills it from where the pointer came in. No arrow, no side bar.
  */
 export function Cta({ children, size = "md", tone = "dark", className, reveal = "scroll", icon, ...rest }: CtaProps) {
-  const cls = `cta ${size === "sm" ? "cta--sm" : ""} ${tone === "light" ? "cta--light" : tone === "red" ? "cta--red" : ""} ${reveal === "none" ? "is-in" : ""} ${className ?? ""}`;
+  const cls = `cta ${size === "sm" ? "cta--sm" : ""} ${tone === "light" ? "cta--light" : tone === "red" ? "cta--red" : tone === "ghost" ? "cta--ghost" : ""} ${reveal === "none" ? "is-in" : ""} ${className ?? ""}`;
   const inner = (
     <>
       <span className="cta__fill" aria-hidden />

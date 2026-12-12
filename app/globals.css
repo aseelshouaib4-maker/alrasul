@@ -65,10 +65,9 @@
   --dash: 6px; /* the brand bar: one width for every bar beside a title, the hero's included (as in the guide's heading sample); whole pixels so it renders the same on any screen */
   --dash-sm: 3pt; /* the guide's heading bars */
   --sec-y: clamp(100.8px, 13vw, 187.2px); /* air above and below every section */
-  /* Corners: the guide has none, so images and shapes are square. Only the
-     buttons and the news edge box are rounded. */
-  --r: 7.2px; /* small buttons: the nav's icons and the BCI link */
-  --r-img: 14.4px; /* the news edge box */
+  /* Corners: none, anywhere. Images, shapes, boxes and buttons are all square. */
+  --r: 0px;
+  --r-img: 0px;
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --shadow: 0 0 0 1px rgba(28, 26, 51, 0.08), 0 27px 63px -27px rgba(28, 26, 51, 0.4);
@@ -150,6 +149,7 @@ select,
 textarea {
   font: inherit;
   color: inherit;
+  border-radius: 0; /* no corners anywhere, form controls included */
 }
 button {
   cursor: pointer;
@@ -254,7 +254,7 @@ ol {
    It draws itself in the first time it comes into view (.is-in). No arrow. */
 .cta {
   --h: 48.6px;
-  --rad: calc(var(--h) * 0.26);
+  --rad: 0px; /* square, like everything else */
   --pane: var(--turquoise);
   --fill-hover: var(--turquoise-deep);
   --rim: var(--turquoise-deep);
@@ -352,6 +352,31 @@ ol {
 }
 .cta--red:focus-visible {
   outline-color: var(--red-text);
+}
+/* Ghost: the secondary button, for dark grounds (the hero). A white rim and
+   label on a clear pane; on hover white fills it from the pointer and the
+   label turns ink. */
+.cta--ghost {
+  --pane: rgba(255, 255, 255, 0.06);
+  --fill-hover: var(--white);
+  --rim: rgba(255, 255, 255, 0.85);
+  --glow: transparent;
+  --hi: transparent;
+  --lift: none;
+  color: var(--white);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transition: clip-path 0.9s var(--ease), color 0.45s var(--ease), translate 0.4s var(--ease);
+}
+@media (hover: hover) {
+  .cta--ghost:hover {
+    --lift: none;
+    color: var(--ink);
+  }
+}
+.cta--ghost:focus-visible {
+  color: var(--ink);
+  outline-color: var(--white);
 }
 .cta--sm {
   --h: 39.6px;
@@ -620,11 +645,12 @@ ol {
 }
 .nav__links {
   margin-inline-start: auto;
+  padding-inline: 21.6px 14.4px; /* never touching the logo or the tools */
 }
 .nav__links > ul {
   display: flex;
   align-items: center;
-  gap: clamp(19.8px, 2.7vw, 41.4px);
+  gap: clamp(16.2px, 2.2vw, 41.4px);
 }
 .nav__item {
   position: relative;
@@ -717,6 +743,43 @@ ol {
   margin-inline-start: 7.2px;
   padding-inline: 14.4px 18px;
   letter-spacing: 0.06em;
+}
+/* The full name is long for a nav button, so it sits on two short lines
+   ("Beirut Cardiac / Institution", "مركز بيروت / للقلب"); the label still rolls on hover. */
+.nav__tools > .nav__bci {
+  padding-inline: 12.6px 16.2px;
+  letter-spacing: 0.02em;
+}
+.nav__tools > .nav__bci .cta__label {
+  height: 2.3em;
+  font-size: 0.78rem;
+  line-height: 1.15;
+  white-space: normal;
+}
+.nav__tools > .nav__bci .cta__roll {
+  width: 7.4em;
+}
+[dir="rtl"] .nav__tools > .nav__bci {
+  letter-spacing: 0;
+}
+[dir="rtl"] .nav__tools > .nav__bci .cta__label {
+  height: 2.5em;
+  line-height: 1.25;
+}
+[dir="rtl"] .nav__tools > .nav__bci .cta__roll {
+  width: 5.4em;
+}
+/* Arabic labels run longer: on narrower desktops the links sit a little closer. */
+@media (max-width: 1399px) {
+  [dir="rtl"] .nav__links {
+    padding-inline: 14.4px 7.2px;
+  }
+  [dir="rtl"] .nav__links > ul {
+    gap: 1.1vw;
+  }
+  [dir="rtl"] .nav__link {
+    font-size: 0.875rem;
+  }
 }
 .nav__bci-ico {
   animation: beat 1.7s ease-in-out infinite;
@@ -1095,6 +1158,10 @@ ol {
 [dir="rtl"] .hero__title {
   line-height: 1.28;
 }
+.hero__cta {
+  margin-top: clamp(16.2px, 3vh, 28.8px);
+  margin-inline-start: calc(var(--bar-w) + var(--bar-gap));
+}
 .hero__text {
   max-width: 30rem;
   margin-top: clamp(10.8px, 2.2vh, 21.6px);
@@ -1448,7 +1515,7 @@ main {
   width: 32.4px;
   height: 32.4px;
   border: 0;
-  border-radius: 5.4px;
+  border-radius: 0;
   background: none;
 }
 [dir="rtl"] .cal__nav .ico {
@@ -1849,8 +1916,16 @@ main {
   letter-spacing: -0.04em;
 }
 [dir="rtl"] .why__q {
-  font-size: clamp(2.5rem, 8.6vw, 9rem);
+  font-size: clamp(2rem, 6vw, 6.5rem); /* the full name, "مستشفى الرسول الأعظم (ص)", on one line on desktop */
   line-height: 1.25;
+}
+[dir="rtl"] .why__mark {
+  margin-inline-start: 0.06em; /* clear of the closing bracket of "(ص)" */
+}
+.why__tail {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
 }
 .why__q .mask {
   display: inline-block;
@@ -2165,7 +2240,45 @@ main {
   color: var(--ink-2);
 }
 .heart__ecg {
+  position: relative;
   margin-inline: calc(var(--gutter) * -1);
+}
+/* The spikes: one button over each beat's peak, desktop only. A small red
+   square marks the peak on hover and stays on the statistic being shown. */
+.heart__spikes {
+  display: none;
+}
+.heart__spike {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 54px;
+  margin-inline-start: -27px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.heart__spike::before {
+  content: "";
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  background: var(--red-text);
+  transform: scale(0) rotate(45deg);
+  transition: transform 0.45s var(--ease);
+}
+.heart__spike:hover::before,
+.heart__spike:focus-visible::before,
+.heart__spike[aria-current="true"]::before {
+  transform: scale(1) rotate(45deg);
+}
+.heart__spike:focus-visible {
+  outline: 2px solid var(--red-text);
+  outline-offset: -2px;
 }
 .heart__ecg svg {
   display: block;
@@ -2311,6 +2424,11 @@ main {
   .heart__list {
     display: none;
   }
+  .heart__spikes {
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
   .heart__stat {
     display: flex;
     flex-direction: column;
@@ -2368,7 +2486,18 @@ main {
   inset-inline-start: -21.6px;
   width: 48%;
   height: 34%;
-  background: var(--yellow);
+  background: var(--turquoise);
+}
+/* The yellow frame, laid over the certificate and offset toward the far corner. */
+.ach__frame {
+  position: absolute;
+  z-index: 2;
+  top: 5%;
+  inset-inline-start: 7%;
+  width: 100%;
+  height: 100%;
+  border: 1.5px solid var(--yellow);
+  pointer-events: none;
 }
 /* A plain rectangle: white mount, hairline edge. */
 .ach__mat {
@@ -2858,5 +2987,73 @@ main {
   }
   .cta__label {
     opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   Patient portal — the way to the results people are waiting for
+   ========================================================================== */
+.portal__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(43.2px, 7vw, 129.6px);
+}
+.portal__text {
+  max-width: 30rem;
+  margin-top: 26px;
+  font-size: var(--fs-body);
+  color: var(--ink-2);
+}
+.portal__act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14.4px 25.2px;
+  margin-top: clamp(28.8px, 4vw, 43.2px);
+}
+.portal__note {
+  max-width: 16rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.portal__list {
+  border-top: 1px solid var(--line);
+}
+.portal__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "icon name" "icon desc";
+  align-items: center;
+  gap: 3.6px 21.6px;
+  padding-block: clamp(19.8px, 2.6vw, 32.4px);
+  border-bottom: 1px solid var(--line);
+}
+.portal__icon {
+  grid-area: icon;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  background: var(--tint);
+  color: var(--turquoise-deep);
+}
+.portal__name {
+  grid-area: name;
+  font-size: clamp(1.125rem, 1.7vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.portal__desc {
+  grid-area: desc;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+@media (max-width: 899px) {
+  .portal__grid {
+    grid-template-columns: 1fr;
   }
 }

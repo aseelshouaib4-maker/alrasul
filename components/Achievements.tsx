@@ -9,7 +9,9 @@ import { BrandLabel, Cta, Lines } from "./ui";
 
 /**
  * Achievements as an index and a viewer: the list on one side, the selected
- * certificate shown large in a plain rectangle on the other. Pointing at or
+ * certificate shown large in a plain rectangle on the other, a turquoise block
+ * behind its corner and a yellow frame laid over it, offset (as in the
+ * services and Find care pictures). Pointing at or
  * focusing a row brings its certificate up.
  */
 export default function Achievements() {
@@ -62,6 +64,7 @@ export default function Achievements() {
               </div>
             ))}
           </div>
+          <span className="ach__frame" aria-hidden />
         </div>
 
         <ol className="ach__list">

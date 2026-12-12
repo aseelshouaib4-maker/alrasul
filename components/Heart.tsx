@@ -32,14 +32,16 @@ function ecgPath(beats = BEATS) {
   return `${d} L${W} ${BASE}`;
 }
 const D = ecgPath();
+/** Where each beat's R peak sits, as a share of the line's width: the clickable spikes. */
+const PEAKS = Array.from({ length: BEATS }, (_, b) => ((b * W) / BEATS + (W / BEATS) * 0.28 + 82) / W);
 const fmt = (v: number) => Math.round(v).toLocaleString("en-US");
 
 /**
  * Heart Center. It opens on its name in red, beating, set around the section's
  * heartbeat line: "Heart" above it, flown in from the start side, "Center"
  * below it, from the end side. The line is the stats' own and never moves. The
- * first scroll sends the words back out the way they came while the content
- * takes its place; after that, each scroll — one gesture, however hard — draws
+ * first scroll sends the words on through, out the far side (each keeps the
+ * direction it came in with), while the content takes its place; after that, each scroll — one gesture, however hard — draws
  * one more heartbeat, then stops while the figure counts to the next statistic.
  */
 export default function Heart() {
@@ -47,6 +49,7 @@ export default function Heart() {
   const h = t.heart;
   const n = h.stats.length;
   const root = useRef<HTMLElement>(null);
+  const goStat = useRef<(k: number) => void>(() => {});
 
   useGSAP(
     () => {
@@ -61,6 +64,7 @@ export default function Heart() {
         const num = q<HTMLElement>(".heart__num-value")[0];
         const labels = q<HTMLElement>(".heart__label .mask__in");
         const cta = q<HTMLElement>(".heart__bottom .cta")[0];
+        const spikes = q<HTMLButtonElement>(".heart__spike");
         const len = trace.getTotalLength();
         const ecg = { p: 0 };
         const count = { v: 0 };
@@ -109,6 +113,7 @@ export default function Heart() {
             else gsap.set(l, { yPercent: 110 });
           });
           shown = k;
+          spikes.forEach((s, i) => (i === k ? s.setAttribute("aria-current", "true") : s.removeAttribute("aria-current")));
         };
 
         // The name flies in as the section arrives ("Heart" from the start side,
@@ -118,12 +123,13 @@ export default function Heart() {
           .fromTo(q(".heart__word--a"), { x: off(-1), autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 1.3, ease: "expo.out" }, 0)
           .fromTo(q(".heart__word--b"), { x: off(1), autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 1.3, ease: "expo.out" }, 0.1);
 
-        // The first scroll: the words leave the way they came while the content
-        // takes its place around the same line; then the line starts to beat.
+        // The first scroll: the words fly on through and out the far side ("Heart"
+        // carries on toward the end side, "Center" toward the start side) while
+        // the content takes its place around the same line; then the line beats.
         const swap = gsap
           .timeline({ paused: true })
-          .to(q(".heart__word--a .heart__word-mid"), { x: off(-1), autoAlpha: 0, duration: 0.8, ease: "power3.in" }, 0)
-          .to(q(".heart__word--b .heart__word-mid"), { x: off(1), autoAlpha: 0, duration: 0.8, ease: "power3.in" }, 0.05)
+          .to(q(".heart__word--a .heart__word-mid"), { x: off(1), autoAlpha: 0, duration: 0.8, ease: "power3.in" }, 0)
+          .to(q(".heart__word--b .heart__word-mid"), { x: off(-1), autoAlpha: 0, duration: 0.8, ease: "power3.in" }, 0.05)
           .fromTo(q(".heart__top .bl__bar"), { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: "expo.out", immediateRender: true }, 0.55)
           .fromTo(q(".heart__top .bl__text"), { xPercent: rtl ? 105 : -105 }, { xPercent: 0, duration: 0.8, ease: "expo.out", immediateRender: true }, 0.65)
           .fromTo(q(".heart__top .mask__in"), { yPercent: 112 }, { yPercent: 0, duration: 1.1, ease: "expo.out", stagger: 0.09, immediateRender: true }, 0.65)
@@ -139,6 +145,7 @@ export default function Heart() {
           gsap.to(count, { v: 0, duration: 0.5, overwrite: true, onUpdate: () => (num.textContent = fmt(count.v)) });
           gsap.to(labels, { yPercent: 110, duration: 0.3, overwrite: true });
           shown = -1;
+          spikes.forEach((s) => s.removeAttribute("aria-current"));
         };
 
         const steps = createSteps({
@@ -154,7 +161,10 @@ export default function Heart() {
             } else stat(i - 1);
           },
         });
+        // A spike on the line takes you to its statistic.
+        goStat.current = (k) => steps.go(k + 1);
         return () => {
+          goStat.current = () => {};
           steps.kill();
           swap.kill();
           ScrollTrigger.removeEventListener("refresh", align);
@@ -212,12 +222,26 @@ export default function Heart() {
             <p className="heart__text">{h.text}</p>
           </header>
 
-          <div className="heart__ecg" aria-hidden>
-            <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
+          <div className="heart__ecg">
+            <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden>
               <path d={D} className="heart__ghost" />
               <path d={D} className="heart__trace" />
               <path d={D} className="heart__tip" />
             </svg>
+            {/* Desktop: each spike is a way to its statistic. */}
+            <div className="heart__spikes">
+              {h.stats.map((s, k) => (
+                <button
+                  type="button"
+                  className="heart__spike"
+                  key={s.label}
+                  style={{ insetInlineStart: `${PEAKS[k] * 100}%` }}
+                  aria-label={`${h.spike}: ${s.label}`}
+                  title={s.label}
+                  onClick={() => goStat.current(k)}
+                />
+              ))}
+            </div>
           </div>
 
           <div className="heart__bottom">
@@ -250,7 +274,7 @@ export default function Heart() {
                 </li>
               ))}
             </ul>
-            <Cta href={BCI_URL} target="_blank" rel="noopener noreferrer" tone="red" reveal="manual">
+            <Cta href={BCI_URL} target="_blank" rel="noopener noreferrer" tone="red" reveal="manual" aria-label={t.nav.bciTitle}>
               {h.cta}
             </Cta>
           </div>

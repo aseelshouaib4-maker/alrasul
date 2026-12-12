@@ -7,8 +7,10 @@
 
 export type Locale = "en" | "ar";
 
-/** Beirut Cardiac Institute (BCI) website. TODO: replace with the real address. */
+/** Beirut Cardiac Institution (BCI) website. TODO: replace with the real address. */
 export const BCI_URL = "#";
+/** The patient portal (results, reports). TODO: replace with the real address. */
+export const PORTAL_URL = "#";
 
 /**
  * The About us pages are hidden from visitors while the client reviews the
@@ -38,8 +40,8 @@ const en = {
     searchQuick: ["Find a doctor", "All departments", "Test results", "Visiting hours"],
     language: "Language",
     languages: LANGUAGES,
-    bci: "BCI",
-    bciTitle: "BCI website",
+    bci: "Beirut Cardiac Institution",
+    bciTitle: "Beirut Cardiac Institution website (opens in a new tab)",
     account: "Patient portal",
     items: [
       { label: "Home", href: "#top", children: [] },
@@ -95,9 +97,9 @@ const en = {
     text: "Over 30 specialties, a 24-hour emergency department and a dedicated Heart Center. Choose a department and a day, and we'll call you to confirm the time.",
     slidesLabel: "Highlights",
     slides: [
-      { title: ["Specialist care,", "close to home."], text: "Over 30 specialties and a 24-hour emergency department, in one place.", alt: "The hospital building" },
-      { title: ["Emergency care,", "day and night."], text: "Our emergency team is on site around the clock, every day of the year.", alt: "The emergency team at work" },
-      { title: ["The Heart Center,", "under one roof."], text: "Diagnosis, catheterization, surgery and rehabilitation with one cardiac team.", alt: "A surgical team in theatre" },
+      { title: ["Specialist care,", "close to home."], text: "Over 30 specialties and a 24-hour emergency department, in one place.", alt: "The hospital building", cta: { label: "Explore our services", href: "#services" } },
+      { title: ["Emergency care,", "day and night."], text: "Our emergency team is on site around the clock, every day of the year.", alt: "The emergency team at work", cta: { label: "Emergency contacts", href: "#contact" } },
+      { title: ["The Heart Center,", "under one roof."], text: "Diagnosis, catheterization, surgery and rehabilitation with one cardiac team.", alt: "A surgical team in theatre", cta: { label: "Discover the Heart Center", href: "#heart" } },
     ],
     booking: {
       title: "Book an appointment",
@@ -167,7 +169,8 @@ const en = {
       { value: 6500, label: "Cardiac rehabilitation sessions" },
       { value: 12000, label: "Preventive cardiology visits" },
     ],
-    cta: "Visit BCI",
+    cta: "Visit site",
+    spike: "Show",
   },
   achievements: {
     eyebrow: "Latest achievements",
@@ -190,6 +193,18 @@ const en = {
       { tag: "Article", date: "4 Nov 2026", title: "When to go to the emergency room" },
       { tag: "Podcast", date: "28 Oct 2026", title: "Episode 12: Sleep and heart health" },
       { tag: "Video", date: "15 Oct 2026", title: "Inside our neonatal intensive care unit" },
+    ],
+  },
+  portal: {
+    eyebrow: "Patient portal",
+    lines: ["Your results,", "ready when you are."],
+    text: "Lab results, imaging reports and visit summaries appear in your patient portal as soon as your doctor releases them. No calls, no waiting at the desk.",
+    cta: "Open the patient portal",
+    note: "Sign in with the mobile number you gave at registration.",
+    items: [
+      { icon: "flask", name: "Lab results", text: "Blood tests and other lab work, with your reference ranges." },
+      { icon: "scan", name: "Imaging reports", text: "X-ray, CT, MRI and ultrasound reports from our radiologists." },
+      { icon: "file", name: "Visit summaries", text: "Your doctor's notes, prescriptions and next steps." },
     ],
   },
   contact: {
@@ -245,8 +260,8 @@ const ar: Dict = {
     searchQuick: ["ابحث عن طبيب", "جميع الأقسام", "نتائج الفحوصات", "مواعيد الزيارة"],
     language: "اللغة",
     languages: LANGUAGES,
-    bci: "BCI",
-    bciTitle: "موقع BCI",
+    bci: "مركز بيروت للقلب",
+    bciTitle: "موقع مركز بيروت للقلب (يفتح في نافذة جديدة)",
     account: "بوابة المريض",
     items: [
       { label: "الرئيسية", href: "#top", children: [] },
@@ -302,9 +317,9 @@ const ar: Dict = {
     text: "أكثر من 30 اختصاصًا، وقسم طوارئ يعمل على مدار الساعة، ومركز متخصّص للقلب. اختاروا القسم واليوم المناسب، وسنتصل بكم لتأكيد الموعد.",
     slidesLabel: "أبرز ما لدينا",
     slides: [
-      { title: ["رعاية متخصّصة،", "قريبة منكم."], text: "أكثر من 30 اختصاصًا وقسم طوارئ على مدار الساعة، في مكان واحد.", alt: "مبنى المستشفى" },
-      { title: ["طوارئ", "ليلًا ونهارًا."], text: "فريق الطوارئ حاضر على مدار الساعة، طوال أيام السنة.", alt: "فريق الطوارئ أثناء العمل" },
-      { title: ["مركز القلب،", "تحت سقف واحد."], text: "التشخيص والقسطرة والجراحة والتأهيل مع فريق قلب واحد.", alt: "فريق جراحي في غرفة العمليات" },
+      { title: ["رعاية متخصّصة،", "قريبة منكم."], text: "أكثر من 30 اختصاصًا وقسم طوارئ على مدار الساعة، في مكان واحد.", alt: "مبنى المستشفى", cta: { label: "تعرّفوا على خدماتنا", href: "#services" } },
+      { title: ["طوارئ", "ليلًا ونهارًا."], text: "فريق الطوارئ حاضر على مدار الساعة، طوال أيام السنة.", alt: "فريق الطوارئ أثناء العمل", cta: { label: "أرقام الطوارئ", href: "#contact" } },
+      { title: ["مركز القلب،", "تحت سقف واحد."], text: "التشخيص والقسطرة والجراحة والتأهيل مع فريق قلب واحد.", alt: "فريق جراحي في غرفة العمليات", cta: { label: "اكتشفوا مركز القلب", href: "#heart" } },
     ],
     booking: {
       title: "احجز موعدًا",
@@ -351,9 +366,9 @@ const ar: Dict = {
     link: "ابحث عن طبيب",
   },
   why: {
-    eyebrow: "لماذا الرسول الأعظم",
+    eyebrow: "لماذا مستشفى الرسول الأعظم (ص)",
     lead: "لماذا",
-    brand: "الرسول الأعظم",
+    brand: "مستشفى الرسول الأعظم (ص)",
     lines: ["أربعة أسباب", "تجعل العائلات تختارنا."],
     reasons: [
       { value: 120, prefix: "+", suffix: "", label: "طبيبًا استشاريًا" },
@@ -374,7 +389,8 @@ const ar: Dict = {
       { value: 6500, label: "جلسة تأهيل قلبي" },
       { value: 12000, label: "زيارة وقائية للقلب" },
     ],
-    cta: "زيارة BCI",
+    cta: "زيارة الموقع",
+    spike: "عرض",
   },
   achievements: {
     eyebrow: "أحدث الإنجازات",
@@ -397,6 +413,18 @@ const ar: Dict = {
       { tag: "مقال", date: "4 تشرين الثاني 2026", title: "متى تذهب إلى الطوارئ؟" },
       { tag: "بودكاست", date: "28 تشرين الأول 2026", title: "الحلقة 12: النوم وصحة القلب" },
       { tag: "فيديو", date: "15 تشرين الأول 2026", title: "جولة داخل وحدة العناية المركزة لحديثي الولادة" },
+    ],
+  },
+  portal: {
+    eyebrow: "بوابة المرضى",
+    lines: ["نتائجكم،", "جاهزة متى شئتم."],
+    text: "تظهر نتائج المختبر وتقارير التصوير وملخّصات الزيارات في بوابة المرضى فور أن يعتمدها طبيبكم، من دون اتصال أو انتظار عند المكتب.",
+    cta: "افتحوا بوابة المرضى",
+    note: "سجّلوا الدخول برقم الهاتف الذي قدّمتموه عند التسجيل.",
+    items: [
+      { icon: "flask", name: "نتائج المختبر", text: "فحوصات الدم وغيرها، مع المعدّلات المرجعية." },
+      { icon: "scan", name: "تقارير التصوير", text: "تقارير الأشعة والطبقي والرنين والصوتي من أطباء الأشعة." },
+      { icon: "file", name: "ملخّصات الزيارات", text: "ملاحظات طبيبكم والوصفات والخطوات التالية." },
     ],
   },
   contact: {
