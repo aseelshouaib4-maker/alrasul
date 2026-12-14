@@ -655,3 +655,33 @@ Rule: Certificates: the block behind is turquoise and a yellow frame lies over t
 Cause: client taste
 Weight: once
 Pictures: none
+
+## L-082 · 2026-12-13
+Rule: The logo is the official vector, converted from "RAH logo.pdf" (Drive › Branding guidelines - logo - fonts, page 2) and cropped to the artwork's full bounds. Never cut the logo from a brand sheet raster: the old PNG clipped the mark's tips and the "(ص)".
+Wrong: rah-lockup.png / rah-mark.png cut from the guide, cropped.
+Wanted: "the logo is cropped btw … open the pdf we have in drive in adobe illustrator and get the full logo as svg"
+Cause: systemic (asset sourcing)
+Weight: rule
+Pictures: none
+
+## L-083 · 2026-12-13
+Rule: The secondary action on this site is the text link with the short turquoise underline (as "Find a doctor" in Find care), never a new outlined button. Before adding a "secondary" style, use the one the site already has.
+Wrong: an invented white-outline ghost button under the hero text.
+Wanted: "the scondary button in the hero isnt the one i meant. we dont have a secondary button that looks like this … the same button "find a doctpr" in the find care section"
+Cause: systemic (invented a component instead of reusing)
+Weight: rule (reverses L-081's ghost button)
+Pictures: none
+
+## L-084 · 2026-12-13
+Rule: Heart Center: each statistic carries its own headline and text; on every beat the whole block changes with the figure. Only the section label stays.
+Wanted: "on scroll, they want all the info to chnage not only the ones below … that would include the big title and text (sectoin title stays the same)"
+Cause: client taste
+Weight: once
+Pictures: none
+
+## L-085 · 2026-12-13
+Rule: A review panel in the corner switches the colours (brand guide ↔ teal and green: green replaces yellow, deep teal replaces navy) and the buttons' outline (on ↔ off), so the client can compare on the live site. The patient-portal section is parked (SHOW_PORTAL=false) until it is redesigned; Contact is 07 again.
+Wanted: "a toggle switch that change the color of the website … without the yellow and navy blue" · "hide the pateint portal section.. it's not designed nicely" · "i want to see how the buttons look like without the outline stroke"
+Cause: client taste
+Weight: once
+Pictures: none

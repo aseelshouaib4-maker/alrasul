@@ -65,7 +65,7 @@ type CtaProps = {
   children: string;
   size?: "md" | "sm";
   /** "dark" on light grounds (default); "light" is the inverse, for dark sections and photos; "red" belongs to the Heart Center / BCI */
-  tone?: "dark" | "light" | "red" | "ghost";
+  tone?: "dark" | "light" | "red";
   className?: string;
   /** an icon before the label (decorative) */
   icon?: React.ReactNode;
@@ -98,7 +98,7 @@ function aimFill(e: React.PointerEvent<HTMLElement>) {
  * fills it from where the pointer came in. No arrow, no side bar.
  */
 export function Cta({ children, size = "md", tone = "dark", className, reveal = "scroll", icon, ...rest }: CtaProps) {
-  const cls = `cta ${size === "sm" ? "cta--sm" : ""} ${tone === "light" ? "cta--light" : tone === "red" ? "cta--red" : tone === "ghost" ? "cta--ghost" : ""} ${reveal === "none" ? "is-in" : ""} ${className ?? ""}`;
+  const cls = `cta ${size === "sm" ? "cta--sm" : ""} ${tone === "light" ? "cta--light" : tone === "red" ? "cta--red" : ""} ${reveal === "none" ? "is-in" : ""} ${className ?? ""}`;
   const inner = (
     <>
       <span className="cta__fill" aria-hidden />
@@ -142,11 +142,11 @@ export function Cta({ children, size = "md", tone = "dark", className, reveal = 
 }
 
 /**
- * RAH logo, cut from the brand sheet (public/brand). Raster for now —
- * swap the src for the official SVG when available.
+ * RAH logo: vector, converted from the official Illustrator file (RAH logo.pdf,
+ * page 2) and cropped to the artwork's full bounds so nothing is clipped.
  */
 export function LogoMark({ height = 40, full = false, className }: { height?: number; full?: boolean; className?: string }) {
-  const [src, w, h] = full ? ["/brand/rah-lockup.png", 892, 316] : ["/brand/rah-mark.png", 397, 316];
+  const [src, w, h] = full ? ["/brand/rah-lockup.svg", 503, 207] : ["/brand/rah-mark.svg", 215, 207];
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img src={src} width={Math.round((w / h) * height)} height={height} alt="" aria-hidden className={`logo ${className ?? ""}`} />

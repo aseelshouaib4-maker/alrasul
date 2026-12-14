@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP, ScrollTrigger, MOTION_OK } from "@/lib/gsap";
 import { HERO_IMAGES } from "@/lib/testImages";
 import { useSite } from "./SiteContext";
-import { Cta, Photo } from "./ui";
+import { Photo } from "./ui";
 import Booking from "./Booking";
 
 /** Seconds each slide stays before the next one takes over. */
@@ -271,19 +271,19 @@ export default function Hero() {
                     </Tag>
                   </div>
                   <p className="hero__text">{s.text}</p>
-                  <Cta
-                    href={s.cta.href}
-                    size="sm"
-                    tone="ghost"
-                    reveal="none"
-                    className="hero__cta"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      scrollTo(s.cta.href, { duration: 1.4 });
-                    }}
-                  >
-                    {s.cta.label}
-                  </Cta>
+                  {/* The secondary action: the text link, as "Find a doctor" in Find care. */}
+                  <div className="hero__cta">
+                    <a
+                      href={s.cta.href}
+                      className="tlink"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollTo(s.cta.href, { duration: 1.4 });
+                      }}
+                    >
+                      {s.cta.label}
+                    </a>
+                  </div>
                 </div>
               );
             })}

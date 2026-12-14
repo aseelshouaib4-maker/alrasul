@@ -77,6 +77,13 @@
   --start: left;
   --end: right;
 }
+/* The palette switch's second scheme: no yellow, no navy. Green takes the
+   yellow's places (hero and news fills, frames, the Heart Center's bars) and
+   deep teal the navy's (label bars and numbers, the nav underline). */
+html[data-palette="alt"] {
+  --yellow: var(--green);
+  --navy: var(--turquoise-deep);
+}
 [dir="rtl"] {
   --dir: -1;
   --start: right;
@@ -353,31 +360,6 @@ ol {
 .cta--red:focus-visible {
   outline-color: var(--red-text);
 }
-/* Ghost: the secondary button, for dark grounds (the hero). A white rim and
-   label on a clear pane; on hover white fills it from the pointer and the
-   label turns ink. */
-.cta--ghost {
-  --pane: rgba(255, 255, 255, 0.06);
-  --fill-hover: var(--white);
-  --rim: rgba(255, 255, 255, 0.85);
-  --glow: transparent;
-  --hi: transparent;
-  --lift: none;
-  color: var(--white);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  transition: clip-path 0.9s var(--ease), color 0.45s var(--ease), translate 0.4s var(--ease);
-}
-@media (hover: hover) {
-  .cta--ghost:hover {
-    --lift: none;
-    color: var(--ink);
-  }
-}
-.cta--ghost:focus-visible {
-  color: var(--ink);
-  outline-color: var(--white);
-}
 .cta--sm {
   --h: 39.6px;
   padding-inline: 21.6px;
@@ -632,7 +614,7 @@ ol {
 }
 .nav__logo .logo {
   width: auto;
-  height: 36px;
+  height: 40px; /* full-bounds vector mark: a little taller than the old cropped PNG to keep its weight */
 }
 .nav__logo-text {
   display: flex;
@@ -998,7 +980,7 @@ ol {
     display: none;
   }
   .nav__logo .logo {
-    height: 32.4px;
+    height: 36px;
   }
 }
 @media (max-width: 479px) {
@@ -1161,6 +1143,10 @@ ol {
 .hero__cta {
   margin-top: clamp(16.2px, 3vh, 28.8px);
   margin-inline-start: calc(var(--bar-w) + var(--bar-gap));
+}
+.hero__cta .tlink {
+  color: var(--white);
+  font-size: 1rem;
 }
 .hero__text {
   max-width: 30rem;
@@ -2233,9 +2219,28 @@ main {
   align-items: end;
   gap: clamp(21.6px, 6vw, 86.4px);
 }
+/* One headline and one text per statistic, stacked in a single cell so the
+   block keeps the height of the tallest and nothing jumps as they swap. */
+.heart__heads,
+.heart__texts {
+  display: grid;
+}
+.heart__head,
 .heart__text {
+  grid-area: 1 / 1;
+}
+.heart__head:not(.heart__head--0),
+.heart__text:not(:first-child) {
+  visibility: hidden; /* small screens and reduced motion show the first copy only */
+}
+.heart__ln {
+  display: block;
+}
+.heart__texts {
   justify-self: end;
   max-width: 30rem;
+}
+.heart__text {
   font-size: var(--fs-body);
   color: var(--ink-2);
 }
@@ -2347,7 +2352,7 @@ main {
   .heart__top {
     grid-template-columns: 1fr;
   }
-  .heart__text {
+  .heart__texts {
     justify-self: start;
   }
 }
@@ -2902,7 +2907,7 @@ main {
 }
 .foot__brand .logo {
   width: auto;
-  height: 57.6px;
+  height: 64px;
 }
 .foot__brand p {
   max-width: 14rem;
@@ -3055,5 +3060,93 @@ main {
 @media (max-width: 899px) {
   .portal__grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Review switches — the guide's colours or the teal and green set; the
+   buttons' rim on or off (components/PaletteSwitch.tsx)
+   ========================================================================== */
+html[data-rim="off"] .cta::after {
+  box-shadow: inset 0 1.5px 0 var(--hi); /* the top highlight stays, the outline goes */
+}
+.palette {
+  position: fixed;
+  inset-block-end: 18px;
+  inset-inline-end: 18px;
+  z-index: 48; /* under the nav and its menu */
+  display: grid;
+  grid-template-columns: auto auto auto;
+  gap: 7.2px 10.8px;
+  padding: 9px 12.6px;
+  background: var(--glass-light-up);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--nav-shadow);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.palette__row {
+  display: contents;
+}
+.palette__row > :first-child {
+  justify-self: end;
+}
+.palette__opt {
+  align-self: center;
+  transition: color 0.3s ease;
+}
+.palette__opt.is-on {
+  color: var(--ink);
+}
+.palette__switch {
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: var(--ink-2);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+/* the colour switch's track shows the scheme it is on */
+.palette__switch--palette {
+  background: linear-gradient(90deg, var(--turquoise) 0 50%, var(--yellow) 50% 100%);
+}
+.palette__switch[aria-checked="true"] {
+  background-color: var(--turquoise-deep);
+}
+.palette__switch--palette[aria-checked="true"] {
+  background: linear-gradient(90deg, var(--turquoise) 0 50%, var(--green) 50% 100%);
+}
+.palette__thumb {
+  position: absolute;
+  inset-block: 3px;
+  inset-inline-start: 3px;
+  width: 12px;
+  background: var(--white);
+  box-shadow: 0 1px 3px rgba(28, 26, 51, 0.3);
+  transition: transform 0.35s var(--ease);
+}
+.palette__switch[aria-checked="true"] .palette__thumb {
+  transform: translateX(calc(18px * var(--dir)));
+}
+.palette__switch:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+@media (max-width: 559px) {
+  .palette {
+    inset-block-end: 12px;
+    inset-inline-end: 12px;
+    padding: 7.2px 9px;
+    font-size: 0.6875rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .palette__thumb {
+    transition: none;
   }
 }
