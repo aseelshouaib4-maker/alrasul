@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
-import { HERO_IMAGES, NEWS_IMAGES } from "@/lib/testImages";
+import { FIND_IMAGES } from "@/lib/testImages";
 import { useSite } from "./SiteContext";
 import { BrandLabel, Cta, Lines } from "./ui";
 
@@ -64,12 +64,12 @@ export default function Finder() {
           <span className="find__block" />
           <div className="find__ph find__main">
             <div className="find__ph-in">
-              <Image className="find__img" src={NEWS_IMAGES[2]} alt="" fill sizes="(max-width: 900px) 56vw, 22vw" />
+              <Image className="find__img" src={FIND_IMAGES[0]} alt="" fill sizes="(max-width: 900px) 56vw, 22vw" />
             </div>
           </div>
           <div className="find__ph find__sub">
             <div className="find__ph-in">
-              <Image className="find__img" src={HERO_IMAGES[1]} alt="" fill sizes="(max-width: 900px) 48vw, 19vw" />
+              <Image className="find__img" src={FIND_IMAGES[1]} alt="" fill sizes="(max-width: 900px) 48vw, 19vw" />
             </div>
           </div>
           <span className="find__frame" />

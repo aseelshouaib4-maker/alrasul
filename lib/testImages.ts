@@ -5,24 +5,33 @@
  */
 const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?w=1600&q=75&auto=format&fit=crop`;
 
-const T = {
-  hospital: "/images/hospital-photo.webp",
-  emergency: "/images/test/emergency.jpg",
-  room: "/images/test/room.jpg",
-  surgery: "/images/test/surgery.jpg",
-  certificate: "/images/test/certificate.png",
-  newborn: unsplash("1626296420799-bea4a6be3eca"), // a sleeping newborn in a knit cap
-  scanner: unsplash("1666214280352-db292c05fd80"), // a scanner room
+/**
+ * RAH's own photos, first batch (14 Dec 2026, 8 of the 19 in design/image-brief.md).
+ * Still owed: an upright emergency photo, 4 news photos, 2 Find a doctor photos,
+ * 4 certificates, the contact entrance. Until they arrive, these 8 fill every slot.
+ */
+const R = {
+  building: "/images/rah/hero-building.jpg",
+  emergency: "/images/rah/hero-emergency.jpg",
+  cathLab: "/images/rah/hero-cath-lab.jpg",
+  cardiology: "/images/rah/service-cardiology.jpg",
+  maternity: "/images/rah/service-maternity.jpg",
+  diagnostics: "/images/rah/service-diagnostics.jpg",
+  surgery: "/images/rah/service-surgery.jpg",
+  team: "/images/rah/find-team.jpg",
 };
 
-/** Hero slider: one per slide */
-export const HERO_IMAGES = [T.hospital, T.emergency, T.surgery];
+/** Hero slider: one per slide (also the contact photo: the building) */
+export const HERO_IMAGES = [R.building, R.emergency, R.cathLab];
 
 /** Featured services: Emergency, Cardiology, Maternity, Diagnostics, Surgery — one photo each */
-export const SERVICE_IMAGES = [T.emergency, T.room, T.newborn, T.scanner, T.surgery];
+export const SERVICE_IMAGES = [R.emergency, R.cardiology, R.maternity, R.diagnostics, R.surgery];
 
-/** Latest news: one per story. No pregnancy (belly) photos anywhere on the site. */
-export const NEWS_IMAGES = [T.room, T.emergency, T.surgery, T.newborn];
+/** Latest news: one per story (cardiac rehab, emergency, sleep and heart podcast, neonatal unit). No pregnancy (belly) photos. */
+export const NEWS_IMAGES = [R.team, R.emergency, R.cardiology, R.maternity];
+
+/** Find a doctor: the large frame, then the small one */
+export const FIND_IMAGES = [R.team, R.cardiology];
 
 /**
  * Achievements: one sample certificate per entry (465 × 659), so the swap
@@ -51,14 +60,14 @@ const A = {
 };
 
 /** One per About chapter, in CHAPTERS order: the photo behind the chapter's banner. */
-export const CHAPTER_IMAGES = [T.hospital, A.elderCare, A.ward, A.redStethoscope, A.nurse, A.hands];
+export const CHAPTER_IMAGES = [R.building, A.elderCare, A.ward, A.redStethoscope, A.nurse, A.hands];
 
 export const ABOUT_IMAGES = {
   overview: { story: A.lobby, storySmall: A.bedside, director: A.director },
   mission: [A.bedside, A.screen],
   numbers: { glance: [A.lab, A.emptyTheatre], people: A.surgeons },
   /** The Heart Center's spaces, one each: the team, the cath labs, the cardiac theatre, the cardiac care unit */
-  heart: { center: [A.pressure, A.emptyTheatre, A.theatre, A.ward], stats: T.surgery },
+  heart: { center: [R.team, R.cathLab, A.theatre, A.ward], stats: R.cathLab },
   /** Patient safety goals, one each: identification, communication, medicines, surgery, infection, falls */
   quality: [A.bedside, A.screen, A.pharmacist, A.theatre, A.labCoat, A.elderCare],
 };
@@ -66,4 +75,8 @@ export const ABOUT_IMAGES = {
 /** Where a stand-in's subject sits, for photos whose subject is off-centre (CSS object-position). */
 export const FOCUS: Record<string, string> = {
   [A.redStethoscope]: "80% 50%",
+  [R.building]: "60% 50%", // the sign and logo, right of centre
+  [R.emergency]: "75% 50%", // the staff behind the desk, right of centre
+  [R.maternity]: "50% 30%", // the nurse's face and the baby
+  [R.team]: "50% 40%", // the monitor and the team below it
 };
