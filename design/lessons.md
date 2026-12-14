@@ -685,3 +685,18 @@ Wanted: "a toggle switch that change the color of the website … without the ye
 Cause: client taste
 Weight: once
 Pictures: none
+
+## L-086 · 2026-12-14
+Rule: Buttons have no outline stroke, only the soft top highlight; the outline switch is retired. In the teal & green palette the section labels (bar and number) and Find care's frame are green; the nav underline stays deep teal.
+Wanted: "okay to remove the stroke around the buttons." · "in the teal & green toggle, i want the section titles to be in green instead of teal … the frame arond the image should be green instead of teal"
+Cause: client taste
+Weight: once
+Pictures: none
+
+## L-087 · 2026-12-14
+Rule: Certificates: no frame over the certificate. Find care's dot field sits behind its lower far corner instead (lower right in English, mirrored in Arabic); the turquoise block stays at the top corner.
+Wrong: the yellow offset frame over the certificate (L-081).
+Wanted: "in the certificate section, remove he frame, i dont like it.. and add the dotted squared instead, perhaps on the lower right corne"
+Cause: client taste
+Weight: once (reverses L-081's certificate frame)
+Pictures: none

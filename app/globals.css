@@ -84,6 +84,14 @@ html[data-palette="alt"] {
   --yellow: var(--green);
   --navy: var(--turquoise-deep);
 }
+/* In teal and green, the section labels (bar and number) and Find care's
+   frame are green; the nav underline stays deep teal. */
+html[data-palette="alt"] :is(.bl:not(.bl--red) .bl__bar, .find__frame) {
+  --navy: var(--green);
+}
+html[data-palette="alt"] .bl:not(.bl--red) .bl__idx {
+  color: var(--green);
+}
 [dir="rtl"] {
   --dir: -1;
   --start: right;
@@ -253,8 +261,8 @@ ol {
 }
 
 /* The one call to action: the brand turquoise, solid and lit like Bayan's
-   reference button: a deeper turquoise rim, a soft glow at the top, a
-   turquoise lift under it. The label is ink: white on #47bebf is 2.2:1.
+   reference button, without its outline (client, 2026-12-14): a soft glow
+   at the top, a turquoise lift under it. The label is ink: white on #47bebf is 2.2:1.
    `--light` is the white inverse for dark grounds. On hover the label rolls
    and a deeper turquoise fills the button from the point where the pointer
    came in, then drains toward where it leaves (ui.tsx sets --x, --y and --d).
@@ -264,7 +272,6 @@ ol {
   --rad: 0px; /* square, like everything else */
   --pane: var(--turquoise);
   --fill-hover: var(--turquoise-deep);
-  --rim: var(--turquoise-deep);
   --glow: rgba(255, 255, 255, 0.42);
   --hi: rgba(255, 255, 255, 0.45);
   --lift: 0 14px 24px -14px rgba(43, 157, 158, 0.75), 0 2px 5px -2px rgba(28, 26, 51, 0.24);
@@ -290,7 +297,7 @@ ol {
   clip-path: inset(0 100% 0 0 round var(--rad));
   transition: clip-path 0.9s var(--ease), box-shadow 0.4s var(--ease), translate 0.4s var(--ease);
 }
-/* Rim, top highlight and glow sit over the hover fill and under the label. */
+/* Top highlight and glow sit over the hover fill and under the label. */
 .cta::after {
   content: "";
   position: absolute;
@@ -298,7 +305,7 @@ ol {
   inset: 0;
   border-radius: inherit;
   background: radial-gradient(62% 85% at 50% -12%, var(--glow), transparent 72%);
-  box-shadow: inset 0 0 0 1.5px var(--rim), inset 0 1.5px 0 var(--hi);
+  box-shadow: inset 0 1.5px 0 var(--hi); /* no outline: only the top highlight */
   pointer-events: none;
 }
 .cta__fill {
@@ -338,7 +345,6 @@ ol {
 .cta--light {
   --pane: var(--white);
   --fill-hover: rgba(71, 190, 191, 0.2);
-  --rim: rgba(28, 26, 51, 0.1);
   --glow: transparent;
   --hi: transparent;
   --lift: 0 14px 24px -14px rgba(0, 0, 0, 0.5);
@@ -348,7 +354,6 @@ ol {
 .cta--red {
   --pane: var(--red-text);
   --fill-hover: #a8212d;
-  --rim: #a8212d;
   --lift: 0 14px 24px -14px rgba(207, 44, 58, 0.7), 0 2px 5px -2px rgba(28, 26, 51, 0.24);
   color: var(--white);
 }
@@ -2493,16 +2498,19 @@ main {
   height: 34%;
   background: var(--turquoise);
 }
-/* The yellow frame, laid over the certificate and offset toward the far corner. */
-.ach__frame {
+/* Find care's dot field, behind the certificate's lower far corner. */
+.ach__dots {
   position: absolute;
-  z-index: 2;
-  top: 5%;
-  inset-inline-start: 7%;
-  width: 100%;
-  height: 100%;
-  border: 1.5px solid var(--yellow);
+  z-index: -1;
+  bottom: -11%;
+  inset-inline-end: -16%;
+  width: 42%;
+  aspect-ratio: 160 / 214; /* the dot field's own proportions */
+  background: url("/images/dot-field.svg") 0 0 / 100% 100% no-repeat;
   pointer-events: none;
+}
+[dir="rtl"] .ach__dots {
+  transform: scaleX(-1);
 }
 /* A plain rectangle: white mount, hairline edge. */
 .ach__mat {
@@ -3064,12 +3072,9 @@ main {
 }
 
 /* ==========================================================================
-   Review switches — the guide's colours or the teal and green set; the
-   buttons' rim on or off (components/PaletteSwitch.tsx)
+   Review switch — the guide's colours or the teal and green set
+   (components/PaletteSwitch.tsx)
    ========================================================================== */
-html[data-rim="off"] .cta::after {
-  box-shadow: inset 0 1.5px 0 var(--hi); /* the top highlight stays, the outline goes */
-}
 .palette {
   position: fixed;
   inset-block-end: 18px;

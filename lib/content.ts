@@ -199,9 +199,6 @@ const en = {
     label: "Site colours",
     guide: "Brand guide",
     alt: "Teal & green",
-    rim: "Button outline",
-    rimOn: "Outline",
-    rimOff: "No outline",
   },
   portal: {
     eyebrow: "Patient portal",
@@ -427,9 +424,6 @@ const ar: Dict = {
     label: "ألوان الموقع",
     guide: "ألوان الدليل",
     alt: "فيروزي وأخضر",
-    rim: "إطار الأزرار",
-    rimOn: "بإطار",
-    rimOff: "بلا إطار",
   },
   portal: {
     eyebrow: "بوابة المرضى",

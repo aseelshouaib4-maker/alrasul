@@ -15,7 +15,7 @@ const kufi = Noto_Kufi_Arabic({
   display: "swap",
 });
 
-const PALETTE_SCRIPT = `try{var d=document.documentElement.dataset;if(localStorage.getItem("rah-palette")==="alt")d.palette="alt";if(localStorage.getItem("rah-rim")==="off")d.rim="off"}catch(e){}`;
+const PALETTE_SCRIPT = `try{var d=document.documentElement.dataset;if(localStorage.getItem("rah-palette")==="alt")d.palette="alt"}catch(e){}`;
 
 export const dynamicParams = false;
 

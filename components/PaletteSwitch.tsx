@@ -4,23 +4,22 @@ import { useEffect, useState } from "react";
 import { useSite } from "./SiteContext";
 
 /**
- * Review switches, fixed in the corner, for comparing two looks on the live
- * page. Each sets a data attribute on <html> that globals.css reads, and is
- * remembered on this device; app/[locale]/layout.tsx applies them before paint.
- *  - Colours: the brand guide's (turquoise, green, yellow, navy) or the earlier
- *    teal and green, which puts green where the yellow is and deep teal where
- *    the navy is (data-palette="alt").
- *  - Button outline: the buttons' darker rim on or off (data-rim="off").
+ * Review switch, fixed in the corner, for comparing the colours on the live
+ * page: the brand guide's (turquoise, green, yellow, navy) or the earlier teal
+ * and green, which puts green where the yellow is, green on the section labels
+ * and Find care's frame, and deep teal on the nav underline
+ * (data-palette="alt"). Remembered on this device; app/[locale]/layout.tsx
+ * applies it before paint. (The button-outline switch was retired once the
+ * client chose no outline.)
  */
 const SWITCHES = [
   { key: "rah-palette", attr: "palette", on: "alt" },
-  { key: "rah-rim", attr: "rim", on: "off" },
 ] as const;
 
 export default function PaletteSwitch() {
   const { t } = useSite();
   const p = t.palette;
-  const [state, setState] = useState([false, false]);
+  const [state, setState] = useState([false]);
 
   useEffect(() => {
     const d = document.documentElement.dataset;
@@ -41,7 +40,6 @@ export default function PaletteSwitch() {
 
   const rows = [
     { label: p.label, off: p.guide, on: p.alt },
-    { label: p.rim, off: p.rimOn, on: p.rimOff },
   ];
   return (
     <div className="palette">
