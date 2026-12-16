@@ -700,3 +700,10 @@ Wanted: "in the certificate section, remove he frame, i dont like it.. and add t
 Cause: client taste
 Weight: once (reverses L-081's certificate frame)
 Pictures: none
+
+## L-088 · 2026-12-14
+Wrong: a small red diamond appeared on a spike's peak on hover and stayed on the statistic being shown.
+Wanted: "i dont want the spikes … to be diamonds. dont put any indictor.. they should just be clickable without any shaspe"
+Cause: added decoration the line didn't need
+Weight: once
+Pictures: none

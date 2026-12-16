@@ -2253,8 +2253,9 @@ main {
   position: relative;
   margin-inline: calc(var(--gutter) * -1);
 }
-/* The spikes: one button over each beat's peak, desktop only. A small red
-   square marks the peak on hover and stays on the statistic being shown. */
+/* The spikes: one invisible button over each beat's peak, desktop only. No
+   marker on the line; the pointer cursor shows it can be clicked. The outline
+   appears only for keyboard focus. */
 .heart__spikes {
   display: none;
 }
@@ -2268,23 +2269,6 @@ main {
   border: 0;
   background: none;
   cursor: pointer;
-}
-.heart__spike::before {
-  content: "";
-  position: absolute;
-  top: 14%;
-  left: 50%;
-  width: 10px;
-  height: 10px;
-  margin: -5px 0 0 -5px;
-  background: var(--red-text);
-  transform: scale(0) rotate(45deg);
-  transition: transform 0.45s var(--ease);
-}
-.heart__spike:hover::before,
-.heart__spike:focus-visible::before,
-.heart__spike[aria-current="true"]::before {
-  transform: scale(1) rotate(45deg);
 }
 .heart__spike:focus-visible {
   outline: 2px solid var(--red-text);
