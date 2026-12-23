@@ -627,3 +627,83 @@ Wrong: achievement rows waiting 110px to the side made the phone page 462px wide
 Cause: nobody asked (found in QA)
 Weight: once
 Pictures: none
+
+## L-078 · 2026-12-12
+Rule: No rounded corners anywhere — buttons, boxes, form controls, the news box. --r, --r-img and the button --rad are 0. Only true circles stay (the hover-fill circle, the question mark's dot).
+Wanted: "remove all rounded radii.. everything should be sharp, even the buttons."
+Cause: client taste
+Weight: once (replaces "radius only on buttons + news box")
+Pictures: none
+
+## L-079 · 2026-12-12
+Rule: BCI is written out: "Beirut Cardiac Institution" / "مركز بيروت للقلب". In the nav it sits on two short lines so the bar still fits at 1280 in both languages; the Heart Center's button says "Visit site".
+Wanted: "BCI should be called مركز بيروت للقلب , and in english Beirut Cardiac Institution"
+Cause: client taste
+Weight: once
+Pictures: none
+
+## L-080 · 2026-12-12
+Rule: Heart Center cover: the words fly in and keep going the same way out ("Heart" enters from the start side and leaves by the end side; "Center" the reverse). Each spike on the line is a button to its statistic.
+Wrong: words flew back out the way they came.
+Wanted: "let them leave the same way they come in.. so they fly in and continue flying out same way"
+Cause: client taste
+Weight: once (reverses L-0xx "fly out opposite")
+Pictures: none
+
+## L-081 · 2026-12-12
+Rule: Certificates: the block behind is turquoise and a yellow frame lies over the certificate, offset, as in services and Find care. Hero slides carry a secondary (ghost) button under the text. A patient-portal section sits between Find care and Contact. Arabic Why title reads "لماذا مستشفى الرسول الأعظم (ص)؟" with the name and mark kept together.
+Cause: client taste
+Weight: once
+Pictures: none
+
+## L-082 · 2026-12-13
+Rule: The logo is the official vector, converted from "RAH logo.pdf" (Drive › Branding guidelines - logo - fonts, page 2) and cropped to the artwork's full bounds. Never cut the logo from a brand sheet raster: the old PNG clipped the mark's tips and the "(ص)".
+Wrong: rah-lockup.png / rah-mark.png cut from the guide, cropped.
+Wanted: "the logo is cropped btw … open the pdf we have in drive in adobe illustrator and get the full logo as svg"
+Cause: systemic (asset sourcing)
+Weight: rule
+Pictures: none
+
+## L-083 · 2026-12-13
+Rule: The secondary action on this site is the text link with the short turquoise underline (as "Find a doctor" in Find care), never a new outlined button. Before adding a "secondary" style, use the one the site already has.
+Wrong: an invented white-outline ghost button under the hero text.
+Wanted: "the scondary button in the hero isnt the one i meant. we dont have a secondary button that looks like this … the same button "find a doctpr" in the find care section"
+Cause: systemic (invented a component instead of reusing)
+Weight: rule (reverses L-081's ghost button)
+Pictures: none
+
+## L-084 · 2026-12-13
+Rule: Heart Center: each statistic carries its own headline and text; on every beat the whole block changes with the figure. Only the section label stays.
+Wanted: "on scroll, they want all the info to chnage not only the ones below … that would include the big title and text (sectoin title stays the same)"
+Cause: client taste
+Weight: once
+Pictures: none
+
+## L-085 · 2026-12-13
+Rule: A review panel in the corner switches the colours (brand guide ↔ teal and green: green replaces yellow, deep teal replaces navy) and the buttons' outline (on ↔ off), so the client can compare on the live site. The patient-portal section is parked (SHOW_PORTAL=false) until it is redesigned; Contact is 07 again.
+Wanted: "a toggle switch that change the color of the website … without the yellow and navy blue" · "hide the pateint portal section.. it's not designed nicely" · "i want to see how the buttons look like without the outline stroke"
+Cause: client taste
+Weight: once
+Pictures: none
+
+## L-086 · 2026-12-14
+Rule: Buttons have no outline stroke, only the soft top highlight; the outline switch is retired. In the teal & green palette the section labels (bar and number) and Find care's frame are green; the nav underline stays deep teal.
+Wanted: "okay to remove the stroke around the buttons." · "in the teal & green toggle, i want the section titles to be in green instead of teal … the frame arond the image should be green instead of teal"
+Cause: client taste
+Weight: once
+Pictures: none
+
+## L-087 · 2026-12-14
+Rule: Certificates: no frame over the certificate. Find care's dot field sits behind its lower far corner instead (lower right in English, mirrored in Arabic); the turquoise block stays at the top corner.
+Wrong: the yellow offset frame over the certificate (L-081).
+Wanted: "in the certificate section, remove he frame, i dont like it.. and add the dotted squared instead, perhaps on the lower right corne"
+Cause: client taste
+Weight: once (reverses L-081's certificate frame)
+Pictures: none
+
+## L-088 · 2026-12-14
+Wrong: a small red diamond appeared on a spike's peak on hover and stayed on the statistic being shown.
+Wanted: "i dont want the spikes … to be diamonds. dont put any indictor.. they should just be clickable without any shaspe"
+Cause: added decoration the line didn't need
+Weight: once
+Pictures: none

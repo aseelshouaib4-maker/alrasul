@@ -20,7 +20,7 @@ const SLIDE_S = 6.5;
  * Slides change on a timer, from the strip or a swipe — never from scrolling.
  */
 export default function Hero() {
-  const { t, ready, rtl } = useSite();
+  const { t, ready, rtl, scrollTo } = useSite();
   const h = t.hero;
   const n = h.slides.length;
   const root = useRef<HTMLElement>(null);
@@ -90,13 +90,13 @@ export default function Hero() {
           .to(inM.querySelector(".photo__in"), { scale: 1, duration: SLIDE_S - 1.4, ease: "none" }, 2)
           .set(outM, { autoAlpha: 0, zIndex: 0 }, 1.25)
           .to(outC.querySelectorAll(".mask__in"), { yPercent: -110, duration: 0.55, ease: "power3.in", stagger: 0.05 }, 0)
-          .to(outC.querySelector(".hero__text"), { autoAlpha: 0, duration: 0.3 }, 0)
+          .to(outC.querySelectorAll(".hero__text, .hero__cta"), { autoAlpha: 0, duration: 0.3 }, 0)
           .to(outC.querySelector(".hero__bar"), { scaleY: 0, duration: 0.55, ease: "power3.in" }, 0.05)
           .set(outC, { autoAlpha: 0 }, 0.62)
           .set(inC, { autoAlpha: 1 }, 0.5)
           .fromTo(inC.querySelector(".hero__bar"), { scaleY: 0 }, { scaleY: 1, duration: 0.9, ease: "expo.out" }, 0.5)
           .fromTo(inC.querySelectorAll(".mask__in"), { yPercent: 110 }, { yPercent: 0, duration: 1.1, ease: "expo.out", stagger: 0.09 }, 0.55)
-          .fromTo(inC.querySelector(".hero__text"), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: "expo.out" }, 0.8);
+          .fromTo(inC.querySelectorAll(".hero__text, .hero__cta"), { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: "expo.out", stagger: 0.08 }, 0.8);
         startTimer();
       };
       api.current.go = go;
@@ -110,7 +110,7 @@ export default function Hero() {
             .to(medias[0].querySelector(".photo__in"), { scale: 1, duration: SLIDE_S - 1.4, ease: "none" }, 2.2)
             .from(copies[0].querySelector(".hero__bar"), { scaleY: 0, duration: 1.1, ease: "expo.out" }, 0.25)
             .from(copies[0].querySelectorAll(".mask__in"), { yPercent: 115, duration: 1.3, ease: "expo.out", stagger: 0.1 }, 0.35)
-            .from(copies[0].querySelector(".hero__text"), { y: 20, autoAlpha: 0, duration: 1.1, ease: "expo.out" }, 0.6)
+            .from(copies[0].querySelectorAll(".hero__text, .hero__cta"), { y: 20, autoAlpha: 0, duration: 1.1, ease: "expo.out", stagger: 0.1 }, 0.6)
             .from(q(".hero__seg"), { scaleY: 0, duration: 1.1, ease: "expo.out", stagger: 0.1 }, 0.5);
         }
         startTimer();
@@ -258,7 +258,7 @@ export default function Hero() {
             {h.slides.map((s, i) => {
               const Tag = i === 0 ? "h1" : "p";
               return (
-                <div className="hero__slide" key={i} aria-hidden={active !== i}>
+                <div className="hero__slide" key={i} aria-hidden={active !== i} inert={active !== i}>
                   {/* The brand bar runs along the title only; the text lines up with the title. */}
                   <div className="hero__head">
                     <span className="hero__bar" aria-hidden />
@@ -271,6 +271,19 @@ export default function Hero() {
                     </Tag>
                   </div>
                   <p className="hero__text">{s.text}</p>
+                  {/* The secondary action: the text link, as "Find a doctor" in Find care. */}
+                  <div className="hero__cta">
+                    <a
+                      href={s.cta.href}
+                      className="tlink"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        scrollTo(s.cta.href, { duration: 1.4 });
+                      }}
+                    >
+                      {s.cta.label}
+                    </a>
+                  </div>
                 </div>
               );
             })}

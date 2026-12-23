@@ -5,7 +5,7 @@ import { gsap, useGSAP, ScrollTrigger, MOTION_OK, DESKTOP } from "@/lib/gsap";
 import { createSteps } from "@/lib/steps";
 import { BCI_URL } from "@/lib/content";
 import { useSite } from "./SiteContext";
-import { BrandLabel, Cta, Lines } from "./ui";
+import { BrandLabel, Cta } from "./ui";
 
 const W = 1600;
 const H = 300;
@@ -32,21 +32,26 @@ function ecgPath(beats = BEATS) {
   return `${d} L${W} ${BASE}`;
 }
 const D = ecgPath();
+/** Where each beat's R peak sits, as a share of the line's width: the clickable spikes. */
+const PEAKS = Array.from({ length: BEATS }, (_, b) => ((b * W) / BEATS + (W / BEATS) * 0.28 + 82) / W);
 const fmt = (v: number) => Math.round(v).toLocaleString("en-US");
 
 /**
  * Heart Center. It opens on its name in red, beating, set around the section's
  * heartbeat line: "Heart" above it, flown in from the start side, "Center"
  * below it, from the end side. The line is the stats' own and never moves. The
- * first scroll sends the words back out the way they came while the content
- * takes its place; after that, each scroll — one gesture, however hard — draws
+ * first scroll sends the words on through, out the far side (each keeps the
+ * direction it came in with), while the content takes its place; after that, each scroll — one gesture, however hard — draws
  * one more heartbeat, then stops while the figure counts to the next statistic.
+ * Each statistic brings its own headline and text: the whole block changes
+ * with it, only the section's label stays.
  */
 export default function Heart() {
   const { t, rtl, scrollTo } = useSite();
   const h = t.heart;
   const n = h.stats.length;
   const root = useRef<HTMLElement>(null);
+  const goStat = useRef<(k: number) => void>(() => {});
 
   useGSAP(
     () => {
@@ -61,6 +66,14 @@ export default function Heart() {
         const num = q<HTMLElement>(".heart__num-value")[0];
         const labels = q<HTMLElement>(".heart__label .mask__in");
         const cta = q<HTMLElement>(".heart__bottom .cta")[0];
+        const spikes = q<HTMLButtonElement>(".heart__spike");
+        // Per-statistic copy. The opening timeline owns the outer line masks of
+        // copy 0 and the texts' wrapper; the swaps below own only the inner
+        // lines and the individual texts, so the two never fight.
+        const heads = q<HTMLElement>(".heart__head");
+        const lns = heads.map((hd) => hd.querySelectorAll<HTMLElement>(".heart__ln"));
+        const texts = q<HTMLElement>(".heart__text");
+        let copy = 0;
         const len = trace.getTotalLength();
         const ecg = { p: 0 };
         const count = { v: 0 };
@@ -88,12 +101,30 @@ export default function Heart() {
         gsap.set(trace, { strokeDasharray: len });
         gsap.set(tip, { strokeDasharray: `${TIP} ${len + TIP}` });
         gsap.set(labels, { yPercent: 110 });
+        gsap.set(heads, { visibility: "visible" });
+        lns.forEach((l, i) => gsap.set(l, { yPercent: i ? 112 : 0 }));
+        gsap.set(texts, { autoAlpha: (i: number) => (i ? 0 : 1) });
+
+        /** Swaps the headline and text from copy `a` to copy `b`. */
+        const swapCopy = (a: number, b: number, delay = 0) => {
+          if (a === b) return;
+          const up = b > a;
+          gsap.to(lns[a], { yPercent: up ? -112 : 112, duration: 0.45, delay, ease: "power3.in", stagger: 0.04, overwrite: true });
+          gsap.fromTo(lns[b], { yPercent: up ? 112 : -112 }, { yPercent: 0, duration: 1, delay: delay + 0.4, ease: "expo.out", stagger: 0.08, overwrite: true });
+          gsap.to(texts[a], { autoAlpha: 0, y: up ? -14 : 14, duration: 0.4, delay, ease: "power2.in", overwrite: true });
+          gsap.fromTo(texts[b], { autoAlpha: 0, y: up ? 18 : -18 }, { autoAlpha: 1, y: 0, duration: 0.9, delay: delay + 0.5, ease: "expo.out", overwrite: true });
+          heads.forEach((hd, i) => hd.toggleAttribute("aria-hidden", i !== b));
+          copy = b;
+        };
         drawEcg();
         num.textContent = "0";
 
         /** One heartbeat, then the figure and its name. */
         const stat = (k: number, delay = 0) => {
           const up = k > shown;
+          // The headline and text follow the figure; on the opening beat copy 0
+          // is already rising with the section, so only a jump past it swaps.
+          swapCopy(copy, k, shown < 0 ? delay + 0.9 : delay);
           gsap.to(ecg, { p: (k + 1) / n, duration: 1.3, delay, ease: "power2.inOut", onUpdate: drawEcg, overwrite: true });
           gsap.to(count, {
             v: h.stats[k].value,
@@ -109,6 +140,7 @@ export default function Heart() {
             else gsap.set(l, { yPercent: 110 });
           });
           shown = k;
+          spikes.forEach((s, i) => (i === k ? s.setAttribute("aria-current", "true") : s.removeAttribute("aria-current")));
         };
 
         // The name flies in as the section arrives ("Heart" from the start side,
@@ -118,16 +150,17 @@ export default function Heart() {
           .fromTo(q(".heart__word--a"), { x: off(-1), autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 1.3, ease: "expo.out" }, 0)
           .fromTo(q(".heart__word--b"), { x: off(1), autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 1.3, ease: "expo.out" }, 0.1);
 
-        // The first scroll: the words leave the way they came while the content
-        // takes its place around the same line; then the line starts to beat.
+        // The first scroll: the words fly on through and out the far side ("Heart"
+        // carries on toward the end side, "Center" toward the start side) while
+        // the content takes its place around the same line; then the line beats.
         const swap = gsap
           .timeline({ paused: true })
-          .to(q(".heart__word--a .heart__word-mid"), { x: off(-1), autoAlpha: 0, duration: 0.8, ease: "power3.in" }, 0)
-          .to(q(".heart__word--b .heart__word-mid"), { x: off(1), autoAlpha: 0, duration: 0.8, ease: "power3.in" }, 0.05)
+          .to(q(".heart__word--a .heart__word-mid"), { x: off(1), autoAlpha: 0, duration: 0.8, ease: "power3.in" }, 0)
+          .to(q(".heart__word--b .heart__word-mid"), { x: off(-1), autoAlpha: 0, duration: 0.8, ease: "power3.in" }, 0.05)
           .fromTo(q(".heart__top .bl__bar"), { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: "expo.out", immediateRender: true }, 0.55)
           .fromTo(q(".heart__top .bl__text"), { xPercent: rtl ? 105 : -105 }, { xPercent: 0, duration: 0.8, ease: "expo.out", immediateRender: true }, 0.65)
-          .fromTo(q(".heart__top .mask__in"), { yPercent: 112 }, { yPercent: 0, duration: 1.1, ease: "expo.out", stagger: 0.09, immediateRender: true }, 0.65)
-          .fromTo(q(".heart__text"), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 1, ease: "expo.out", immediateRender: true }, 0.8)
+          .fromTo(q(".heart__head--0 .mask__in"), { yPercent: 112 }, { yPercent: 0, duration: 1.1, ease: "expo.out", stagger: 0.09, immediateRender: true }, 0.65)
+          .fromTo(q(".heart__texts"), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 1, ease: "expo.out", immediateRender: true }, 0.8)
           .fromTo(q(".heart__num, .heart__caption"), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1, ease: "expo.out", stagger: 0.08, immediateRender: true }, 0.8)
           .call(() => cta.classList.add("is-in"), [], 1.05);
 
@@ -139,6 +172,18 @@ export default function Heart() {
           gsap.to(count, { v: 0, duration: 0.5, overwrite: true, onUpdate: () => (num.textContent = fmt(count.v)) });
           gsap.to(labels, { yPercent: 110, duration: 0.3, overwrite: true });
           shown = -1;
+          spikes.forEach((s) => s.removeAttribute("aria-current"));
+          // Leave copy 0 ready for the next opening: the current copy slides out
+          // now, copy 0 is put back once the closing has hidden its masks.
+          if (copy !== 0) {
+            const was = copy;
+            gsap.to(lns[was], { yPercent: 112, duration: 0.4, ease: "power3.in", overwrite: true });
+            gsap.to(texts[was], { autoAlpha: 0, duration: 0.3, overwrite: true });
+            gsap.set(lns[0], { yPercent: 0, delay: 1.1 });
+            gsap.set(texts[0], { autoAlpha: 1, y: 0, delay: 1.1 });
+            heads.forEach((hd, i) => hd.toggleAttribute("aria-hidden", i !== 0));
+            copy = 0;
+          }
         };
 
         const steps = createSteps({
@@ -154,7 +199,10 @@ export default function Heart() {
             } else stat(i - 1);
           },
         });
+        // A spike on the line takes you to its statistic.
+        goStat.current = (k) => steps.go(k + 1);
         return () => {
+          goStat.current = () => {};
           steps.kill();
           swap.kill();
           ScrollTrigger.removeEventListener("refresh", align);
@@ -207,17 +255,50 @@ export default function Heart() {
               <BrandLabel tone="red" index="03" reveal={false}>
                 {h.eyebrow}
               </BrandLabel>
-              <Lines lines={h.lines} as="h3" className="h2" reveal={false} />
+              {/* One headline per statistic, stacked in one cell; small screens show the first. */}
+              <div className="heart__heads">
+                {h.stats.map((s, k) => (
+                  <h3 className={`h2 heart__head heart__head--${k}`} key={s.label} aria-hidden={k ? true : undefined}>
+                    {s.lines.map((l, i) => (
+                      <span className="mask" key={i}>
+                        <span className="mask__in">
+                          <span className="heart__ln">{l}</span>
+                        </span>
+                      </span>
+                    ))}
+                  </h3>
+                ))}
+              </div>
             </div>
-            <p className="heart__text">{h.text}</p>
+            <div className="heart__texts">
+              {h.stats.map((s, k) => (
+                <p className="heart__text" key={s.label} aria-hidden={k ? true : undefined}>
+                  {s.text}
+                </p>
+              ))}
+            </div>
           </header>
 
-          <div className="heart__ecg" aria-hidden>
-            <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none">
+          <div className="heart__ecg">
+            <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden>
               <path d={D} className="heart__ghost" />
               <path d={D} className="heart__trace" />
               <path d={D} className="heart__tip" />
             </svg>
+            {/* Desktop: each spike is a way to its statistic. */}
+            <div className="heart__spikes">
+              {h.stats.map((s, k) => (
+                <button
+                  type="button"
+                  className="heart__spike"
+                  key={s.label}
+                  style={{ insetInlineStart: `${PEAKS[k] * 100}%` }}
+                  aria-label={`${h.spike}: ${s.label}`}
+                  title={s.label}
+                  onClick={() => goStat.current(k)}
+                />
+              ))}
+            </div>
           </div>
 
           <div className="heart__bottom">
@@ -250,7 +331,7 @@ export default function Heart() {
                 </li>
               ))}
             </ul>
-            <Cta href={BCI_URL} target="_blank" rel="noopener noreferrer" tone="red" reveal="manual">
+            <Cta href={BCI_URL} target="_blank" rel="noopener noreferrer" tone="red" reveal="manual" aria-label={t.nav.bciTitle}>
               {h.cta}
             </Cta>
           </div>

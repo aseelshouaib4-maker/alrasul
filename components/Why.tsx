@@ -197,15 +197,18 @@ export default function Why() {
             <span className="mask">
               <span className="mask__in">{w.lead}</span>
             </span>
-            <span className="mask">
-              <span className="mask__in">{w.brand}</span>
-            </span>
-            {/* The question mark is drawn to the letters' own weight; its point is the green circle. */}
-            <span className="why__mark" aria-hidden>
-              <svg className="why__hook" viewBox="0 0 100 122" fill="none">
-                <path d="M14 42A36 36 0 1 1 73.5 69.3C61 80 50 84 50 104V122" pathLength={1} />
-              </svg>
-              <span className="why__dot" />
+            {/* The name and its question mark never part across a line break. */}
+            <span className="why__tail">
+              <span className="mask">
+                <span className="mask__in">{w.brand}</span>
+              </span>
+              {/* The question mark is drawn to the letters' own weight; its point is the green circle. */}
+              <span className="why__mark" aria-hidden>
+                <svg className="why__hook" viewBox="0 0 100 122" fill="none">
+                  <path d="M14 42A36 36 0 1 1 73.5 69.3C61 80 50 84 50 104V122" pathLength={1} />
+                </svg>
+                <span className="why__dot" />
+              </span>
             </span>
           </h2>
         </div>

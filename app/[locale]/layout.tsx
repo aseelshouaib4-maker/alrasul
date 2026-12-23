@@ -22,6 +22,8 @@ const kufi = Noto_Kufi_Arabic({
   display: "swap",
 });
 
+const PALETTE_SCRIPT = `try{var d=document.documentElement.dataset;if(localStorage.getItem("rah-palette")==="alt")d.palette="alt"}catch(e){}`;
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -45,7 +47,11 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return (
-    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${kufi.variable} is-loading`}>
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${kufi.variable} is-loading`} suppressHydrationWarning>
+      <head>
+        {/* The colour scheme chosen with the palette switch, applied before the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: PALETTE_SCRIPT }} />
+      </head>
       <body>{children}</body>
     </html>
   );

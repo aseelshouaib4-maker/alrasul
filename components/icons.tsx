@@ -114,6 +114,14 @@ const PATHS = {
     </>
   ),
   droplet: <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7z" />,
+  file: (
+    <>
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+      <path d="M16 13H8" />
+      <path d="M16 17H8" />
+    </>
+  ),
   close: <path d="M18 6 6 18M6 6l12 12" />,
   /* The guide's department library (pages 63–65), redrawn at 24 / 1.25. */
   // Emergency: the star of life with a heartbeat through it.

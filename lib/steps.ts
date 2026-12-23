@@ -256,5 +256,10 @@ export function createSteps({ trigger, steps, stepVh = 55, onStep, scrollTo }: S
       events.forEach((e) => window.removeEventListener(e, release));
     },
   });
-  return st;
+  /** Jump straight to a state (a click), gliding the page to its resting position. */
+  const go = (i: number) => {
+    set(i);
+    glide(Math.max(0, Math.min(last, i)));
+  };
+  return Object.assign(st, { go });
 }

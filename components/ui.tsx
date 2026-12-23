@@ -142,11 +142,11 @@ export function Cta({ children, size = "md", tone = "dark", className, reveal = 
 }
 
 /**
- * RAH logo, cut from the brand sheet (public/brand). Raster for now —
- * swap the src for the official SVG when available.
+ * RAH logo: vector, converted from the official Illustrator file (RAH logo.pdf,
+ * page 2) and cropped to the artwork's full bounds so nothing is clipped.
  */
 export function LogoMark({ height = 40, full = false, className }: { height?: number; full?: boolean; className?: string }) {
-  const [src, w, h] = full ? ["/brand/rah-lockup.png", 892, 316] : ["/brand/rah-mark.png", 397, 316];
+  const [src, w, h] = full ? ["/brand/rah-lockup.svg", 503, 207] : ["/brand/rah-mark.svg", 215, 207];
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img src={src} width={Math.round((w / h) * height)} height={height} alt="" aria-hidden className={`logo ${className ?? ""}`} />

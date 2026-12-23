@@ -14,7 +14,12 @@ import Why from "./Why";
 import Heart from "./Heart";
 import Achievements from "./Achievements";
 import News from "./News";
+import Portal from "./Portal";
 import Contact from "./Contact";
+import PaletteSwitch from "./PaletteSwitch";
+
+/** The patient portal section is parked until it is redesigned. */
+const SHOW_PORTAL = false;
 
 function Page() {
   const root = useRef<HTMLElement>(null);
@@ -35,8 +40,10 @@ function Page() {
         <News />
         <Achievements />
         <Finder />
+        {SHOW_PORTAL && <Portal />}
         <Contact />
       </div>
+      <PaletteSwitch />
     </main>
   );
 }
