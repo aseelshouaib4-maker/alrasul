@@ -10,8 +10,9 @@ export const fmt = (v: number) => Math.round(v).toLocaleString("en-US");
 
 /**
  * The site's one reveal language, shared by every page. Each effect is set off
- * once, when its element comes into view, and then plays at its own speed: the
- * scroll triggers it, it does not follow the scroll (L-006). Only continuous
+ * when its element comes into view, then plays at its own speed: the scroll
+ * triggers it, it does not follow the scroll (L-006). Scroll back up past an
+ * element and it goes back out, so it plays again on the way down (L-067). Only continuous
  * travel (photos drifting in their frames, graphics at depth) is scrubbed.
  *
  *   data-lines     masked lines rise from behind their own edge (homepage titles)
@@ -69,7 +70,7 @@ export function useReveals(scope: RefObject<HTMLElement | null>, enabled = true)
                 duration: 1.15,
                 ease: "expo.out",
                 stagger: 0.045,
-                scrollTrigger: { trigger: el, start: "top 88%", once: true },
+                scrollTrigger: { trigger: el, start: "top 88%", toggleActions: replay },
               }),
           });
         });
@@ -88,7 +89,7 @@ export function useReveals(scope: RefObject<HTMLElement | null>, enabled = true)
                   duration: 0.7,
                   ease: "power2.out",
                   stagger: { amount: Math.min(1.4, self.words.length * 0.03) },
-                  scrollTrigger: { trigger: el, start: "top 84%", once: true },
+                  scrollTrigger: { trigger: el, start: "top 84%", toggleActions: replay },
                 },
               ),
           });
@@ -107,7 +108,7 @@ export function useReveals(scope: RefObject<HTMLElement | null>, enabled = true)
                 duration: 1.2,
                 ease: "expo.out",
                 stagger: 0.06,
-                scrollTrigger: { trigger: el, start: "top 86%", once: true },
+                scrollTrigger: { trigger: el, start: "top 86%", toggleActions: replay },
               }),
           });
         });
@@ -124,7 +125,7 @@ export function useReveals(scope: RefObject<HTMLElement | null>, enabled = true)
               const near = rtl ? "right center" : "left center";
               const far = rtl ? "left center" : "right center";
               gsap.set(self.words, { autoAlpha: 0 });
-              const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 78%", once: true } });
+              const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 78%", toggleActions: replay } });
               self.lines.forEach((line, i) => {
                 const bar = document.createElement("span");
                 bar.className = "sw__bar";
@@ -146,7 +147,7 @@ export function useReveals(scope: RefObject<HTMLElement | null>, enabled = true)
             duration: 1,
             ease: "expo.out",
             delay: Number(el.dataset.close || 0.55),
-            scrollTrigger: { trigger: el, start: "top 94%", once: true },
+            scrollTrigger: { trigger: el, start: "top 94%", toggleActions: replay },
           });
         });
 
@@ -215,7 +216,7 @@ export function useReveals(scope: RefObject<HTMLElement | null>, enabled = true)
             ease: "power3.out",
             delay: Number(el.dataset.delay || 0),
             onUpdate: () => (el.textContent = fmt(n.v)),
-            scrollTrigger: { trigger: el, start: "top 88%", once: true },
+            scrollTrigger: { trigger: el, start: "top 88%", toggleActions: replay },
           });
         });
 

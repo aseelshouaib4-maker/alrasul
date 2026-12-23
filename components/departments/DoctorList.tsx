@@ -1,0 +1,241 @@
+"use client";
+
+import { useId, useMemo, useRef, useState } from "react";
+import { countOf, departmentsDictionaries, DEPARTMENTS } from "@/lib/departments";
+import { plain, type Doctor } from "@/lib/directory";
+import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
+import { getLenis } from "@/lib/lenis";
+import { DOCTOR_ZOOM, FIND_DOCTOR } from "@/lib/testImages";
+import { useSite } from "../SiteContext";
+import { Cta, Photo } from "../ui";
+import { Icon } from "../icons";
+import { SecHead } from "../about/parts";
+import { Filter, motionOk, useFlipList, useListReveal } from "../media/parts";
+
+/** How many doctors show before "Show all". */
+const FIRST = 8;
+/** Up to this many specialties are chips; more are a list to pick from. */
+const CHIPS = 7;
+/** The guide's frame colours, in turn from card to card. */
+const FRAMES = ["yellow", "navy", "green", "turquoise"];
+
+/** Where a doctor's photo is not in yet: the guide's plain figure. */
+const Outline = () => (
+  <svg className="doc__none" viewBox="0 0 200 250" preserveAspectRatio="xMidYMax slice" aria-hidden>
+    <circle cx="100" cy="72" r="35" />
+    <path d="M38 250v-68a62 62 0 0 1 124 0v68Z" />
+  </svg>
+);
+
+/**
+ * One doctor, as the guide sets its people: the portrait inside a thin frame,
+ * the ink rising from the foot, and on it the years of experience, the name and
+ * the specialty. The whole card leads to booking.
+ */
+function Card({ d, frame }: { d: Doctor; frame: string }) {
+  const { locale } = useSite();
+  const t = departmentsDictionaries[locale].find;
+  const near = DOCTOR_ZOOM[d.photo ?? ""];
+  return (
+    <li className="doc" data-flip-id={d.id}>
+      <a className="doc__card" href={`/${locale}#book`} style={{ "--frame": `var(--${frame})`, "--zoom": near?.zoom, "--from": near?.from } as React.CSSProperties}>
+        <span className="doc__pic">{d.photo ? <Photo src={d.photo} sizes="(max-width: 699px) 50vw, 25vw" /> : <Outline />}</span>
+        <span className="doc__body">
+          <strong className="doc__name">{d.name}</strong>
+          <span className="doc__role">{d.roles.join(locale === "ar" ? "، " : ", ")}</span>
+          {d.years && <span className="doc__years">{countOf("years", d.years, locale)}</span>}
+          <span className="sr-only">{t.book}</span>
+        </span>
+      </a>
+    </li>
+  );
+}
+
+/**
+ * The opening of Find a doctor: the title and the search on the light tint, a
+ * doctor standing at the far side among the site's own graphics (the turquoise
+ * block, the thin navy frame, the dot field, as in the homepage's Find care),
+ * and the hospital's figures on a white strip cut into its foot.
+ */
+function Panel({ doctors, specialties, children }: { doctors: number; specialties: number; children: React.ReactNode }) {
+  const { locale, rtl, ready } = useSite();
+  const t = departmentsDictionaries[locale].find;
+  const root = useRef<HTMLDivElement>(null);
+  const clip = useId();
+  const [x, y, w, h] = FIND_DOCTOR.box.split(" ").map(Number);
+
+  useGSAP(
+    () => {
+      if (!ready) return;
+      gsap.matchMedia().add(MOTION_OK, () => {
+        const q = gsap.utils.selector(root);
+        const side = rtl ? -1 : 1;
+        gsap
+          .timeline({ scrollTrigger: { trigger: root.current, start: "top 65%", toggleActions: "play none none reverse" }, defaults: { ease: "expo.out", duration: 1.2 } })
+          .from(q(".fd__block"), { scaleY: 0, transformOrigin: "50% 100%", ease: "expo.inOut", duration: 1.1 }, 0)
+          .from(q(".fd__who"), { yPercent: 12, autoAlpha: 0 }, 0.5)
+          .from(q(".fd__frame"), { x: 40 * side, autoAlpha: 0 }, 0.7)
+          .from(q(".fd__dots"), { autoAlpha: 0 }, 0.9);
+      });
+    },
+    { scope: root, dependencies: [ready, rtl], revertOnUpdate: true },
+  );
+
+  return (
+    <div className="fd" ref={root}>
+      <div className="fd__copy">
+        <SecHead index="02" label={t.eyebrow} lines={t.lines} />
+        {children}
+      </div>
+      <div className="fd__art" aria-hidden>
+        <span className="fd__dots" />
+        <span className="fd__block" />
+        <span className="fd__frame" />
+        <svg className="fd__who" viewBox={`${x} ${y} ${w} ${h}`}>
+          <clipPath id={clip}>
+            <path d={FIND_DOCTOR.outline} />
+          </clipPath>
+          <image href={FIND_DOCTOR.src} width="1600" height="1067" clipPath={`url(#${clip})`} />
+        </svg>
+      </div>
+      <dl className="fd__stats">
+        {(
+          [
+            [doctors, t.stats.doctors],
+            [specialties, t.stats.specialties],
+            [DEPARTMENTS.length, t.stats.departments],
+          ] as const
+        ).map(([n, label]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{n}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+/**
+ * Doctors as cards, with the way to narrow them that suits how many there are:
+ * a few specialties are chips; a long list gets a search by name and a list of
+ * specialties, and Find a doctor (`search`) sets that search in its own opening. When the list changes, the cards that stay slide to their new
+ * places and the new ones rise in.
+ */
+export function DoctorList({ doctors, specialties, search = false }: { doctors: Doctor[]; /** in the order to show them */ specialties?: string[]; search?: boolean }) {
+  const { locale } = useSite();
+  const t = departmentsDictionaries[locale].find;
+  const root = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  const [q, setQ] = useState("");
+  const [role, setRole] = useState("");
+  const [all, setAll] = useState(false);
+
+  const roles = useMemo(() => (specialties?.length ? specialties : [...new Set(doctors.flatMap((d) => d.roles))]), [doctors, specialties]);
+  const sorted = useMemo(() => [...roles].sort((a, b) => a.localeCompare(b, locale)), [roles, locale]);
+  const chips = !search && roles.length <= CHIPS;
+
+  const words = plain(q).trim().split(/\s+/).filter(Boolean);
+  const found = doctors.filter((d) => {
+    const text = plain(`${d.name} ${d.roles.join(" ")}`);
+    return (!role || d.roles.includes(role)) && words.every((w) => text.includes(w));
+  });
+  const shown = all ? found : found.slice(0, FIRST);
+
+  const key = shown.map((d) => d.id).join();
+  const change = useFlipList(list, key);
+  useListReveal(root, ".doc", key);
+
+  const pick = (r: string) =>
+    change(() => {
+      setRole(r);
+      setAll(false);
+    });
+  const type = (v: string) =>
+    change(() => {
+      setQ(v);
+      setAll(false);
+    });
+  // After "Show all", the focus goes to the first doctor it brought.
+  const showAll = () => {
+    change(() => setAll(true));
+    requestAnimationFrame(() => list.current?.children[FIRST]?.querySelector("a")?.focus({ preventScroll: true }));
+  };
+  // The list narrows as you type; the button (or Enter) goes down to it.
+  const go = (e: React.FormEvent) => {
+    e.preventDefault();
+    const el = list.current!;
+    const offset = -(document.querySelector<HTMLElement>(".nav")?.offsetHeight ?? 0) - 40;
+    const lenis = getLenis();
+    if (lenis) lenis.scrollTo(el, { offset, immediate: !motionOk() });
+    else window.scrollTo({ top: el.getBoundingClientRect().top + scrollY + offset });
+  };
+
+  const form = (
+    <form className="docs__find" role="search" aria-label={t.eyebrow} onSubmit={go}>
+      <label className="docs__field">
+        <Icon name="search" size={20} />
+        <input type="search" value={q} onChange={(e) => type(e.target.value)} placeholder={t.search} aria-label={t.search} />
+      </label>
+      <label className="docs__field">
+        <select value={role} onChange={(e) => pick(e.target.value)} aria-label={t.specialty}>
+          <option value="">{t.all}</option>
+          {sorted.map((r) => (
+            <option key={r}>{r}</option>
+          ))}
+        </select>
+        <Icon name="chevron-down" size={18} />
+      </label>
+      <Cta type="submit" reveal="none">
+        {t.go}
+      </Cta>
+    </form>
+  );
+
+  return (
+    <div ref={root} className={search ? "docs docs--search" : "docs"}>
+      {search ? (
+        <Panel doctors={doctors.length} specialties={roles.length}>
+          {form}
+        </Panel>
+      ) : !chips ? (
+        form
+      ) : (
+        roles.length > 1 && (
+          <div className="docs__bar">
+            <Filter label={t.specialty} value={role} options={[{ key: "", label: t.allShort }, ...roles.map((r) => ({ key: r, label: r }))]} onChange={pick} />
+          </div>
+        )
+      )}
+      <p className={found.length ? "sr-only" : "docs__none"} role="status">
+        {found.length ? countOf("doctors", found.length, locale) : t.none}
+      </p>
+
+      <ul className="docs__grid" ref={list}>
+        {shown.map((d) => (
+          <Card key={d.id} d={d} frame={FRAMES[doctors.indexOf(d) % FRAMES.length]} />
+        ))}
+      </ul>
+
+      {!found.length && (
+        <button
+          type="button"
+          className="tlink docs__reset"
+          onClick={() => {
+            setQ("");
+            setRole("");
+          }}
+        >
+          {t.clear}
+        </button>
+      )}
+      {shown.length < found.length && (
+        <p className="docs__more">
+          <button type="button" className="tlink" onClick={showAll}>
+            {t.showAll} ({found.length})
+          </button>
+        </p>
+      )}
+    </div>
+  );
+}

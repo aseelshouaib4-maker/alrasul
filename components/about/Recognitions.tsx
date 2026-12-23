@@ -7,10 +7,10 @@ import { CERTIFICATE_IMAGES } from "@/lib/testImages";
 import { getLenis } from "@/lib/lenis";
 import { useSite } from "../SiteContext";
 import { Icon } from "../icons";
-import { Banner, SecHead, useAbout } from "./parts";
+import { SecHead, useAbout } from "./parts";
 
 /**
- * The wall: certificates hung at different heights, as in a gallery, each in a
+ * 05 · Recognitions opens on its numbered header and the wall: certificates hung at different heights, as in a gallery, each in a
  * plain rectangle with its label under it. Each floats at its own depth. Any
  * one opens large in a dialog (Escape or the close button returns focus).
  */
@@ -29,8 +29,8 @@ function Wall() {
   const close = () => dialog.current?.close();
 
   return (
-    <section className="wall sec">
-      <SecHead label={w.eyebrow} lines={w.lines} />
+    <section className="wall sec" id="recognitions">
+      <SecHead index="05" label={a.chapters[4].title} lines={w.lines} lead={a.recognitions.lead} />
       <ul className="wall__row">
         {w.items.map((it, i) => (
           <li className="wall__item" key={it.title} data-depth={[0.2, 0.7, 0.35, 0.9][i]}>
@@ -91,7 +91,7 @@ function Index() {
       mm.add(MOTION_OK, () => {
         gsap.utils.toArray<HTMLElement>(".rix__group", root.current).forEach((g) => {
           gsap
-            .timeline({ scrollTrigger: { trigger: g, start: "top 82%", once: true } })
+            .timeline({ scrollTrigger: { trigger: g, start: "top 82%", toggleActions: "play none none reverse" } })
             .from(g.querySelector(".rix__rule"), { scaleX: 0, duration: 1.3, ease: "expo.inOut" })
             .from(g.querySelectorAll(".rix__digit"), { yPercent: 115, duration: 1.1, ease: "expo.out", stagger: 0.08 }, 0.2)
             .from(g.querySelectorAll(".rix__line"), { scaleX: 0, duration: 1.1, ease: "expo.inOut", stagger: 0.12 }, 0.35)
@@ -139,11 +139,10 @@ function Index() {
   );
 }
 
+/** 05 · Recognitions: the certificates on the wall, then every recognition year by year. */
 export default function Recognitions() {
-  const r = useAbout().recognitions;
   return (
     <>
-      <Banner index={4} lines={r.title} lead={r.lead} />
       <Wall />
       <Index />
     </>

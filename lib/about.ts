@@ -1,5 +1,5 @@
 /**
- * About us: the six chapters from the signed site map (General info, Mission /
+ * About us: one page, in the six sections of the signed site map (General info, Mission /
  * Vision, RAH in Numbers, Heart Center Brief, Recognitions, Quality & Patient
  * Safety), in English and Arabic.
  *
@@ -10,13 +10,9 @@
  */
 import type { Locale } from "./content";
 
-export type ChapterSlug = "" | "mission-vision" | "in-numbers" | "heart-center" | "recognitions" | "quality-safety";
-
-/** Chapter order; "" is the About landing (General info). */
-export const CHAPTERS: ChapterSlug[] = ["", "mission-vision", "in-numbers", "heart-center", "recognitions", "quality-safety"];
-export const SUBPAGES = CHAPTERS.filter((c): c is Exclude<ChapterSlug, ""> => c !== "");
-
-export const chapterHref = (locale: Locale, slug: ChapterSlug) => `/${locale}/about${slug ? `/${slug}` : ""}`;
+/** The page's six sections, in order; each id is the anchor the nav's About menu points at. */
+export const SECTIONS = ["who", "mission", "numbers", "heart-center", "recognitions", "quality"] as const;
+export type SectionId = (typeof SECTIONS)[number];
 
 const en = {
   common: {
@@ -30,23 +26,22 @@ const en = {
     view: "View certificate",
   },
   chapters: [
-    { title: "Who we are", blurb: "A general hospital in Beirut, with over 30 specialties under one roof." },
-    { title: "Mission & vision", blurb: "Why we are here, where we are heading and the values we work by." },
-    { title: "RAH in numbers", blurb: "A year of care at RAH, counted." },
-    { title: "Heart Center", blurb: "One cardiac team, from prevention to rehabilitation." },
-    { title: "Recognitions", blurb: "Accreditations and awards earned by our teams." },
-    { title: "Quality & patient safety", blurb: "How we keep every patient safe, every day." },
+    { title: "Who we are" },
+    { title: "Mission & vision" },
+    { title: "RAH in numbers" },
+    { title: "Heart Center" },
+    { title: "Recognitions" },
+    { title: "Quality & patient safety" },
   ],
 
   overview: {
     title: ["A hospital", "built around people."],
     lead: "A general hospital in Beirut, caring for families from the city and from across Lebanon.",
     brief: {
-      eyebrow: "In brief",
       text: "Al-Rassoul Al-Aazam Hospital is a general hospital on Airport Road in Beirut. Over 30 specialties, a 24-hour emergency department and a dedicated Heart Center work side by side, so families find the care they need in one place, close to home.",
     },
     story: {
-      eyebrow: "Who we are",
+      eyebrow: "Our story",
       lines: ["One hospital,", "many specialties."],
       text: [
         "Patients come to us for a first consultation, a scan, an operation or an emergency at three in the morning. Whatever brings them, they meet teams who know each other and work as one.",
@@ -94,8 +89,6 @@ const en = {
     title: ["A year of care,", "counted."],
     lead: "Behind every figure is a patient, a family and a team. These are the figures from our last full year.",
     glance: {
-      eyebrow: "At a glance",
-      lines: ["The hospital", "in six figures."],
       items: [
         { value: 30, prefix: "", suffix: "+", label: "medical specialties" },
         { value: 120, prefix: "", suffix: "+", label: "consultant physicians" },
@@ -134,8 +127,6 @@ const en = {
     title: ["Every heartbeat,", "one team."],
     lead: "From prevention and diagnosis to catheterization, surgery and rehabilitation, our cardiac team follows each patient through the full journey.",
     center: {
-      eyebrow: "In brief",
-      lines: ["A center devoted", "to every heartbeat."],
       items: [
         {
           name: "One team",
@@ -157,15 +148,12 @@ const en = {
         { name: "Rehabilitation", text: "Supervised exercise and follow-up, back to daily life." },
       ],
     },
-    stats: { eyebrow: "A year at the Heart Center" },
-    cta: "Visit the Heart Center website",
+    cta: "Visit BCI",
   },
 
   recognitions: {
-    title: ["Recognized for", "the care we give."],
     lead: "Accreditations and awards are outside checks on our work. Each one is earned by a team, and kept by holding the standard.",
     wall: {
-      eyebrow: "Certificates",
       lines: ["On the wall,", "and in the work."],
       items: [
         { year: "2026", title: "Patient safety accreditation", body: "National accreditation" },
@@ -206,10 +194,8 @@ const en = {
   },
 
   quality: {
-    title: ["Safe care,", "every single time."],
     lead: "Quality is not a department. It is how every team works: checked every day, and improved every year.",
     goals: {
-      eyebrow: "Patient safety goals",
       lines: ["Six goals", "we check daily."],
       items: [
         { name: "Identify patients correctly", text: "Two identifiers, your full name and date of birth, before every medicine, test or procedure." },
@@ -248,23 +234,22 @@ const ar: AboutDict = {
     view: "عرض الشهادة",
   },
   chapters: [
-    { title: "من نحن", blurb: "مستشفى عام في بيروت، يضم أكثر من 30 اختصاصًا تحت سقف واحد." },
-    { title: "الرسالة والرؤية", blurb: "لماذا نحن هنا، وإلى أين نمضي، والقيم التي نعمل بها." },
-    { title: "الرسول الأعظم بالأرقام", blurb: "عام من الرعاية في الرسول الأعظم، بالأرقام." },
-    { title: "مركز القلب", blurb: "فريق قلب واحد، من الوقاية حتى التأهيل." },
-    { title: "التقديرات والشهادات", blurb: "اعتمادات وجوائز نالتها فرقنا." },
-    { title: "الجودة وسلامة المرضى", blurb: "كيف نحافظ على سلامة كل مريض، كل يوم." },
+    { title: "من نحن" },
+    { title: "الرسالة والرؤية" },
+    { title: "الرسول الأعظم بالأرقام" },
+    { title: "مركز القلب" },
+    { title: "التقديرات والشهادات" },
+    { title: "الجودة وسلامة المرضى" },
   ],
 
   overview: {
     title: ["مستشفى", "يتمحور حول الإنسان."],
     lead: "مستشفى عام في بيروت، يرعى العائلات من المدينة ومن مختلف المناطق اللبنانية.",
     brief: {
-      eyebrow: "باختصار",
       text: "مستشفى الرسول الأعظم مستشفى عام على طريق المطار في بيروت. أكثر من 30 اختصاصًا، وقسم طوارئ على مدار الساعة، ومركز متخصّص للقلب تعمل جنبًا إلى جنب، لتجد العائلات الرعاية التي تحتاجها في مكان واحد، قريبًا من منازلها.",
     },
     story: {
-      eyebrow: "من نحن",
+      eyebrow: "قصتنا",
       lines: ["مستشفى واحد،", "واختصاصات عديدة."],
       text: [
         "يأتينا المرضى لاستشارة أولى، أو صورة شعاعية، أو عملية جراحية، أو حالة طارئة عند الثالثة فجرًا. وأيًّا كان سبب قدومهم، يلتقون بفرق تعرف بعضها وتعمل كفريق واحد.",
@@ -312,8 +297,6 @@ const ar: AboutDict = {
     title: ["عام من الرعاية،", "بالأرقام."],
     lead: "خلف كل رقم مريض وعائلة وفريق. هذه أرقام آخر عام كامل لدينا.",
     glance: {
-      eyebrow: "لمحة سريعة",
-      lines: ["المستشفى", "في ستة أرقام."],
       items: [
         { value: 30, prefix: "+", suffix: "", label: "اختصاصًا طبيًا" },
         { value: 120, prefix: "+", suffix: "", label: "طبيبًا استشاريًا" },
@@ -352,8 +335,6 @@ const ar: AboutDict = {
     title: ["كل نبضة،", "فريق واحد."],
     lead: "من الوقاية والتشخيص إلى القسطرة والجراحة والتأهيل، يرافق فريق القلب كل مريض في رحلته الكاملة.",
     center: {
-      eyebrow: "باختصار",
-      lines: ["مركز مكرّس", "لكل نبضة قلب."],
       items: [
         {
           name: "فريق واحد",
@@ -375,15 +356,12 @@ const ar: AboutDict = {
         { name: "التأهيل", text: "تمارين بإشراف طبي ومتابعة، حتى العودة إلى الحياة اليومية." },
       ],
     },
-    stats: { eyebrow: "عام في مركز القلب" },
-    cta: "زوروا موقع مركز القلب",
+    cta: "زيارة BCI",
   },
 
   recognitions: {
-    title: ["تقدير لرعاية", "نقدّمها كل يوم."],
     lead: "الاعتمادات والجوائز تقييمات خارجية لعملنا. كلٌّ منها ثمرة جهد فريق، ونحافظ عليه بالحفاظ على المعايير.",
     wall: {
-      eyebrow: "الشهادات",
       lines: ["على الجدار،", "وفي العمل."],
       items: [
         { year: "2026", title: "اعتماد سلامة المرضى", body: "اعتماد وطني" },
@@ -424,10 +402,8 @@ const ar: AboutDict = {
   },
 
   quality: {
-    title: ["رعاية آمنة،", "في كل مرة."],
     lead: "الجودة ليست قسمًا، بل طريقة عمل كل فريق: تُراجَع كل يوم، وتتحسّن كل عام.",
     goals: {
-      eyebrow: "أهداف سلامة المرضى",
       lines: ["ستة أهداف", "نراجعها يوميًا."],
       items: [
         { name: "التعرّف الصحيح إلى المريض", text: "معرِّفان اثنان، الاسم الكامل وتاريخ الميلاد، قبل كل دواء أو فحص أو إجراء." },

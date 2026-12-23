@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { SHOW_ACHIEVEMENTS } from "@/lib/content";
 import { CERTIFICATE_IMAGES } from "@/lib/testImages";
 import { useSite } from "./SiteContext";
 import { BrandLabel, Cta, Lines } from "./ui";
@@ -13,7 +14,8 @@ import { BrandLabel, Cta, Lines } from "./ui";
  * focusing a row brings its certificate up.
  */
 export default function Achievements() {
-  const { t } = useSite();
+  const { t, href } = useSite();
+  const page = SHOW_ACHIEVEMENTS ? href("/achievements") : "#";
   const a = t.achievements;
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
@@ -44,7 +46,7 @@ export default function Achievements() {
           <BrandLabel index="05">{a.eyebrow}</BrandLabel>
           <Lines lines={a.lines} className="h2" />
         </div>
-        <Cta href="#">{a.all}</Cta>
+        <Cta href={page}>{a.all}</Cta>
       </header>
 
       <div className="ach__grid">
@@ -68,7 +70,7 @@ export default function Achievements() {
           {a.items.map((it, i) => (
             <li key={it.title} data-reveal="end">
               <a
-                href="#"
+                href={page}
                 className="ach__row"
                 aria-current={active === i ? "true" : undefined}
                 onPointerEnter={() => show(i)}

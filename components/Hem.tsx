@@ -23,8 +23,8 @@ const waveShape = (shift: number, gain: number) =>
   );
 
 // The earlier flowing edge, held still: a white front and a turquoise layer just behind it.
-const FRONT = waveShape(0, 0.92);
-const BACK = waveShape(0.9, 1.12);
+export const FRONT = waveShape(0, 0.92);
+export const BACK = waveShape(0.9, 1.12);
 
 /**
  * The page's top edge as it rises over the fixed hero: the wave, held still.

@@ -127,15 +127,20 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
         .fromTo(".menu__link .mask__in", { yPercent: 110 }, { yPercent: 0, duration: 0.9, ease: "expo.out", stagger: 0.05 }, 0.3)
         .fromTo(".menu__foot > *", { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, ease: "expo.out", stagger: 0.06 }, 0.5);
     } else {
-      menuTl.current = gsap
-        .timeline()
-        .to(el, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.6, ease: "expo.inOut" })
-        .set(el, { visibility: "hidden" });
+      menuTl.current = gsap.timeline().to(el, { clipPath: "inset(0% 0% 100% 0%)", duration: 0.6, ease: "expo.inOut" }).set(el, { visibility: "hidden" });
     }
   });
 
   // Page links (and every link off the homepage) are followed as they are; on the homepage, anchors glide.
   const go = (e: React.MouseEvent, href: string) => {
+    // A section of the page already open ("/about#mission" while on About us): glide to it, no reload.
+    const [path, hash] = href.split("#");
+    if (hash && path.startsWith("/") && location.pathname.replace(/\/$/, "") === `/${locale}${path}`) {
+      e.preventDefault();
+      if (menuOpen) toggleMenu(false);
+      setTimeout(() => scrollTo(`#${hash}`), menuOpen ? 400 : 0);
+      return;
+    }
     if (href.startsWith("/") || (!home && href !== "#")) {
       if (menuOpen) toggleMenu(false);
       return;
@@ -197,11 +202,7 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
                       <ul>
                         {it.children.map((c) => (
                           <li key={c.label}>
-                            <a
-                              href={href(c.href)}
-                              onClick={(e) => go(e, c.href)}
-                              aria-current={!home && href(c.href) === pathname ? "page" : undefined}
-                            >
+                            <a href={href(c.href)} onClick={(e) => go(e, c.href)} aria-current={!home && href(c.href) === pathname ? "page" : undefined}>
                               {c.label}
                             </a>
                           </li>
@@ -240,9 +241,6 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
                 {langs}
               </ul>
             </div>
-            <a className="nav__icon" href="#" aria-label={t.nav.account} title={t.nav.account}>
-              <Icon name="user" size={18} />
-            </a>
             <Cta href={href("#book")} size="sm" reveal="none" className="nav__book" onClick={book}>
               {t.nav.book}
             </Cta>
@@ -315,10 +313,6 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
           <ul className="menu__langs" aria-label={t.nav.language}>
             {langs}
           </ul>
-          <a className="menu__account" href="#">
-            <Icon name="user" size={18} />
-            {t.nav.account}
-          </a>
           <Cta href={href("#book")} reveal="none" onClick={book}>
             {t.nav.book}
           </Cta>

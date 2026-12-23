@@ -5,7 +5,7 @@ import { gsap, useGSAP, ScrollTrigger, MOTION_OK, DESKTOP } from "@/lib/gsap";
 import { ABOUT_IMAGES } from "@/lib/testImages";
 import { fmt } from "../motion";
 import { BrandLabel, Photo } from "../ui";
-import { Banner, pad, SecHead, useAbout } from "./parts";
+import { pad, SecHead, useAbout } from "./parts";
 
 /** A figure that counts up once. Screen readers get the final figure, never the count. */
 export function Figure({ value, prefix = "", suffix = "", label, delay = 0 }: { value: number; prefix?: string; suffix?: string; label: string; delay?: number }) {
@@ -30,12 +30,13 @@ export function Figure({ value, prefix = "", suffix = "", label, delay = 0 }: { 
   );
 }
 
-/** At a glance: two photos float at different depths beside a staggered field of six figures. */
+/** 03 · RAH in numbers opens at a glance: two photos float at different depths beside its header and a staggered field of six figures. */
 function Glance() {
-  const g = useAbout().numbers.glance;
+  const a = useAbout();
+  const n = a.numbers;
   const [big, small] = ABOUT_IMAGES.numbers.glance;
   return (
-    <section className="gl sec" data-lean-area="">
+    <section className="gl sec" id="numbers" data-lean-area="">
       <div className="gl__media" aria-hidden>
         <div className="gl__big" data-depth="0.2">
           <div className="gl__photo" data-wipe="" data-parallax="">
@@ -52,9 +53,9 @@ function Glance() {
         </span>
       </div>
       <div className="gl__main">
-        <SecHead label={g.eyebrow} lines={g.lines} />
+        <SecHead index="03" label={a.chapters[2].title} lines={n.title} lead={n.lead} />
         <ul className="gl__figs">
-          {g.items.map((f, i) => (
+          {n.glance.items.map((f, i) => (
             <li className="gl__fig" key={f.label} data-reveal="">
               <Figure {...f} delay={(i % 2) * 0.12} />
             </li>
@@ -208,7 +209,7 @@ function People() {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
         gsap
-          .timeline({ scrollTrigger: { trigger: root.current, start: "top 72%", once: true } })
+          .timeline({ scrollTrigger: { trigger: root.current, start: "top 72%", toggleActions: "play none none reverse" } })
           .fromTo(".pv__frame", { clipPath: "inset(9% 7% 9% 7%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.6, ease: "expo.inOut" })
           .from(".pv__zoom", { scale: 1.22, duration: 2.4, ease: "expo.out" }, 0)
           .from(".pv .bl", { autoAlpha: 0, y: 16, duration: 0.9, ease: "expo.out" }, 0.7)
@@ -260,11 +261,10 @@ function People() {
   );
 }
 
+/** 03 · RAH in numbers: the hospital at a glance, a year on the dial, and the people behind it. */
 export default function Numbers() {
-  const n = useAbout().numbers;
   return (
     <>
-      <Banner index={2} lines={n.title} lead={n.lead} />
       <Glance />
       <Dial />
       <People />

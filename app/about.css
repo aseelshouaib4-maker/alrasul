@@ -1,11 +1,11 @@
 /* ==========================================================================
-   About us — the six chapters (components/about)
-   Built from the guide's elements: the brand line (green bar), the closing
-   line under a title (P-03), the thin frame over a photo (P-04), the expert
-   profile's slim block and dot field (P-05), and the plain white information
-   card. Text that sits in front of a photo always sits on a
-   solid white panel, so it reads at full contrast.
-   Tokens, buttons, labels and the footer come from globals.css.
+   About us — one page in six numbered sections (components/about)
+   Set in the homepage's language: numbered brand labels, ink titles, the
+   thin frame over a photo (P-04), dot fields, figures with turquoise signs,
+   thin rules, square corners and the one bar width (--dash). Text that sits
+   in front of a photo always sits on a solid panel or the dark veil, so it
+   reads at full contrast. Tokens, buttons, labels and the footer come from
+   globals.css.
    ========================================================================== */
 .sr-only {
   position: absolute;
@@ -55,9 +55,9 @@
 }
 .cur__bar {
   display: block;
-  width: 4.5px;
+  width: var(--dash);
   height: clamp(72px, 12vh, 117px);
-  background: var(--green);
+  background: var(--turquoise);
   transform-origin: top;
 }
 @keyframes cur-failsafe {
@@ -99,20 +99,6 @@
 }
 
 /* The closing line (P-03): a short bar drawn out under a title. */
-.cl {
-  display: block;
-  width: clamp(64.8px, 7vw, 108px);
-  height: 4.5px;
-  margin-top: clamp(19.8px, 2.4vw, 32.4px);
-  background: var(--turquoise);
-  transform-origin: var(--start) center;
-}
-.cl--red {
-  background: var(--red);
-}
-.cl--green {
-  background: var(--green);
-}
 
 .ab-head {
   display: flex;
@@ -122,9 +108,38 @@
   gap: 28.8px;
   margin-bottom: clamp(43.2px, 6vw, 86.4px);
 }
+/* A section's opening header: the title, and its lead at the far end, level
+   with the title's foot (the homepage's Heart Center header). */
+.ab-head:has(.ab-head__lead) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 21.6px clamp(21.6px, 6vw, 86.4px);
+}
+.ab-head__lead {
+  justify-self: end;
+  max-width: 30rem;
+  font-size: var(--fs-body);
+  color: var(--ink-2);
+}
+/* Beside the glance photos the header has a narrow column: the lead goes under the title. */
+.gl .ab-head:has(.ab-head__lead) {
+  grid-template-columns: 1fr;
+}
+.gl .ab-head__lead {
+  justify-self: start;
+}
+@media (max-width: 899px) {
+  .ab-head:has(.ab-head__lead) {
+    grid-template-columns: 1fr;
+  }
+  .ab-head__lead {
+    justify-self: start;
+  }
+}
 
 /* --------------------------------------------------------------------------
-   A chapter's banner: its photograph across the screen, the title centred on it
+   The page's banner: its photograph across the screen, the title centred on it
    -------------------------------------------------------------------------- */
 .bn {
   position: relative;
@@ -200,14 +215,10 @@
 .bn__crumbs [aria-current] {
   color: var(--white);
 }
-.bn__grid {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: clamp(14.4px, 1.8vw, 25.2px);
-}
+/* All white, as in the homepage's hero (L-052). */
 .bn__title {
   max-width: 16ch;
+  margin-top: clamp(14.4px, 1.8vw, 25.2px);
   font-size: clamp(2.5rem, 5vw, 5rem);
   font-weight: 600;
   line-height: 1.08;
@@ -222,29 +233,13 @@
 .pv__line {
   display: block;
 }
-/* The accent on the last line only (L-016): turquoise, or the Heart Center's red. */
-.bn__line:last-child:not(:first-child) {
-  color: var(--turquoise);
-}
-.bn--red .bn__line:last-child:not(:first-child) {
-  color: var(--red);
-}
 .bn__w,
 .pv__w {
   display: inline-block;
 }
-.bn__side {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.bn .bn__cl {
-  margin-top: clamp(18px, 2vw, 27px);
-  transform-origin: center;
-}
 .bn__lead {
   max-width: 36rem;
-  margin-top: 16.2px;
+  margin-top: clamp(18px, 2vw, 27px);
   font-size: clamp(1rem, 1.2vw, 1.1875rem);
   line-height: 1.65;
   color: rgba(255, 255, 255, 0.92);
@@ -623,9 +618,6 @@
   line-height: 1.7;
   letter-spacing: 0;
 }
-.fc .fc__cl {
-  margin-top: 0;
-}
 @media (max-width: 899px) {
   .fc__row {
     grid-template-columns: 1fr;
@@ -655,18 +647,8 @@
 }
 .vals__item {
   position: relative;
-  padding-inline-start: 18px;
-  border-inline-start: 1px solid var(--line);
-}
-.vals__item::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  inset-inline-start: -2.75px;
-  width: 4.5px;
-  height: 2.2em;
-  background: var(--green);
-  font-size: clamp(1.3rem, 1.8vw, 1.7rem);
+  padding-top: 16.2px;
+  border-top: 1px solid var(--line);
 }
 .vals__name {
   font-size: clamp(1.3rem, 1.8vw, 1.7rem);
@@ -709,10 +691,9 @@
   display: inline-flex;
   align-items: baseline;
 }
-/* "+", "%", "/7": the secondary text colour, which keeps the figure at full contrast. */
+/* "+", "%", "/7": turquoise, as on the homepage's figures. */
 .fig__affix {
-  font-weight: 400;
-  color: var(--ink-2);
+  color: var(--turquoise);
 }
 .fig__label {
   margin-top: 12.6px;
@@ -998,6 +979,9 @@
 .pv .bl {
   color: var(--white);
 }
+.pv .bl__bar {
+  background: var(--turquoise);
+}
 .pv__title {
   margin-top: clamp(19.8px, 2.6vw, 36px);
   font-size: clamp(2.3rem, 4.6vw, 4.6rem);
@@ -1137,8 +1121,8 @@
   content: "";
   position: absolute;
   top: 50%;
-  inset-inline-start: -2.75px;
-  width: 4.5px;
+  inset-inline-start: calc(var(--dash) / -2);
+  width: var(--dash);
   height: 64px;
   margin-top: -32px;
   background: var(--red);
@@ -1211,6 +1195,9 @@
 }
 
 /* The journey, read in a row: a red number, and an arrow drawn out to the next step. */
+.jr__foot {
+  margin-top: clamp(43.2px, 5vw, 72px);
+}
 .jr__list {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1413,7 +1400,7 @@
 .wall__label {
   margin-top: 19.8px;
   padding-inline-start: 12.6px;
-  border-inline-start: 3.6px solid var(--green);
+  border-inline-start: var(--dash) solid var(--yellow);
 }
 .wall__year {
   font-size: 0.875rem;

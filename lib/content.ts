@@ -11,12 +11,63 @@ export type Locale = "en" | "ar";
 export const BCI_URL = "#";
 
 /**
- * The About us pages are hidden from visitors while the client reviews the
- * homepage. While false, every About link is a placeholder ("#") and the
- * /about addresses answer "not found". Set to true to bring them back.
+ * The About us page is hidden from visitors while the client reviews the
+ * homepage. While false, every About link is a placeholder ("#") and /about
+ * answers "not found". To preview it on your own machine, put
+ * NEXT_PUBLIC_SHOW_ABOUT=true in .env.local (never committed) and restart the
+ * dev server. To publish it, set this to true.
  */
-export const SHOW_ABOUT = false;
+export const SHOW_ABOUT = process.env.NEXT_PUBLIC_SHOW_ABOUT === "true";
 const about = (path: string) => (SHOW_ABOUT ? path : "#");
+
+/**
+ * The Departments page, hidden the same way until the client has seen it:
+ * preview it with NEXT_PUBLIC_SHOW_DEPARTMENTS=true in .env.local. While it is
+ * hidden, its links keep pointing at the homepage's services.
+ */
+export const SHOW_DEPARTMENTS = process.env.NEXT_PUBLIC_SHOW_DEPARTMENTS === "true";
+const dep = (path: string, hidden = "#services") => (SHOW_DEPARTMENTS ? path : hidden);
+
+/**
+ * The Media pages (overview, News, Scientific articles, Videos, Podcasts),
+ * hidden the same way: preview them with NEXT_PUBLIC_SHOW_MEDIA=true in
+ * .env.local. While hidden, Media links keep pointing at the homepage's news.
+ */
+export const SHOW_MEDIA = process.env.NEXT_PUBLIC_SHOW_MEDIA === "true";
+const media = (path: string, hidden = "#news") => (SHOW_MEDIA ? path : hidden);
+
+/**
+ * The Achievements page, hidden the same way: preview it with
+ * NEXT_PUBLIC_SHOW_ACHIEVEMENTS=true in .env.local. While hidden, its links
+ * keep pointing at the homepage's achievements.
+ */
+export const SHOW_ACHIEVEMENTS = process.env.NEXT_PUBLIC_SHOW_ACHIEVEMENTS === "true";
+const ach = (path: string) => (SHOW_ACHIEVEMENTS ? path : "#achievements");
+
+/**
+ * The Contact and Careers pages, hidden the same way: preview them with
+ * NEXT_PUBLIC_SHOW_CONTACT=true and NEXT_PUBLIC_SHOW_CAREERS=true in
+ * .env.local. While hidden, Contact links keep pointing at the homepage's
+ * contact section and Careers stays a link still to be made.
+ */
+export const SHOW_CONTACT = process.env.NEXT_PUBLIC_SHOW_CONTACT === "true";
+export const SHOW_CAREERS = process.env.NEXT_PUBLIC_SHOW_CAREERS === "true";
+const con = SHOW_CONTACT ? "/contact" : "#contact";
+const car = SHOW_CAREERS ? "/careers" : "#";
+
+/**
+ * The Patient portal page, hidden the same way: preview it with
+ * NEXT_PUBLIC_SHOW_PORTAL=true in .env.local. While hidden, its links are
+ * still to be made. Logging in is a preview: nothing is sent or checked.
+ */
+export const SHOW_PORTAL = process.env.NEXT_PUBLIC_SHOW_PORTAL === "true";
+const por = SHOW_PORTAL ? "/portal" : "#";
+
+/**
+ * The doctors page, hidden the same way: preview it with
+ * NEXT_PUBLIC_SHOW_DOCTORS=true in .env.local. Its doctors are placeholders.
+ */
+export const SHOW_DOCTORS = process.env.NEXT_PUBLIC_SHOW_DOCTORS === "true";
 
 const LANGUAGES: { code: Locale; label: string }[] = [
   { code: "en", label: "English" },
@@ -40,55 +91,98 @@ const en = {
     languages: LANGUAGES,
     bci: "BCI",
     bciTitle: "BCI website",
-    account: "Patient portal",
     items: [
       { label: "Home", href: "#top", children: [] },
       {
         label: "About",
         href: about("/about"),
         children: [
-          { label: "Who we are", href: about("/about") },
-          { label: "Mission & vision", href: about("/about/mission-vision") },
-          { label: "RAH in numbers", href: about("/about/in-numbers") },
-          { label: "Heart Center", href: about("/about/heart-center") },
-          { label: "Recognitions", href: about("/about/recognitions") },
-          { label: "Quality & patient safety", href: about("/about/quality-safety") },
+          { label: "Who we are", href: about("/about#who") },
+          { label: "Mission & vision", href: about("/about#mission") },
+          { label: "RAH in numbers", href: about("/about#numbers") },
+          { label: "Heart Center", href: about("/about#heart-center") },
+          { label: "Recognitions", href: about("/about#recognitions") },
+          { label: "Quality & patient safety", href: about("/about#quality") },
         ],
       },
       {
         label: "Departments",
-        href: "#services",
+        href: dep("/departments"),
         children: [
-          { label: "Emergency", href: "#services" },
+          { label: "Emergency", href: dep("/departments/emergency") },
           { label: "Heart Center", href: "#heart" },
-          { label: "Maternity", href: "#services" },
-          { label: "Diagnostics", href: "#services" },
-          { label: "Surgery", href: "#services" },
-          { label: "Find a doctor", href: "#" },
+          { label: "Maternity", href: dep("/departments/obstetrics") },
+          { label: "Diagnostics", href: dep("/departments/diagnostics") },
+          { label: "Surgery", href: dep("/departments/operations") },
+          { label: "Find a doctor", href: dep("/departments#find-doctor", "#") },
         ],
       },
-      {
-        label: "Patients & visitors",
-        href: "#",
-        children: [
-          { label: "Before your visit", href: "#" },
-          { label: "Visiting hours", href: "#" },
-          { label: "Insurance & coverage", href: "#" },
-          { label: "Directions & parking", href: "#contact" },
-          { label: "Patient Portal", href: "#" },
-        ],
-      },
+      ...(SHOW_ACHIEVEMENTS
+        ? [
+            {
+              label: "Achievements",
+              href: "/achievements",
+              children: [
+                { label: "All achievements", href: "/achievements#all" },
+                { label: "Statistics", href: "/achievements#statistics" },
+                { label: "Recognitions", href: "/achievements#recognitions" },
+              ],
+            },
+          ]
+        : []),
       {
         label: "Media",
-        href: "#news",
+        href: media("/media"),
         children: [
-          { label: "News", href: "#news" },
-          { label: "Scientific articles", href: "#news" },
-          { label: "Videos", href: "#news" },
-          { label: "Podcasts", href: "#news" },
+          { label: "News", href: media("/media/news") },
+          { label: "Scientific articles", href: media("/media/articles") },
+          { label: "Videos", href: media("/media/videos") },
+          { label: "Blogs & leaflets", href: media("/media#leaflets") },
+          { label: "Podcasts", href: media("/media/podcasts") },
+          { label: "Health topics", href: media("/media#topics") },
         ],
       },
-      { label: "Contact", href: "#contact", children: [] },
+      // None of its pages is built yet: once Contact is out (map, parking, visiting), this item waits for them.
+      ...(SHOW_CONTACT
+        ? []
+        : [
+            {
+              label: "Patients & visitors",
+              href: "#",
+              children: [
+                { label: "Before your visit", href: "#" },
+                { label: "Visiting hours", href: "#" },
+                { label: "Insurance & coverage", href: "#" },
+                { label: "Directions & parking", href: "#contact" },
+                { label: "Patient Portal", href: por },
+              ],
+            },
+          ]),
+      ...(SHOW_CAREERS
+        ? [
+            {
+              label: "Careers",
+              href: "/careers",
+              children: [
+                { label: "Available vacancies", href: "/careers#vacancies" },
+                { label: "Career form", href: "/careers/apply" },
+              ],
+            },
+          ]
+        : []),
+      {
+        label: "Contact",
+        href: con,
+        children: SHOW_CONTACT
+          ? [
+              { label: "Contact info", href: "/contact#info" },
+              { label: "Map", href: "/contact#map" },
+              { label: "Send a message", href: "/contact#message" },
+              { label: "FAQs", href: "/contact#faqs" },
+            ]
+          : [],
+      },
+      ...(SHOW_PORTAL ? [{ label: "Patient portal", href: por, children: [] }] : []),
     ],
   },
   hero: {
@@ -217,10 +311,10 @@ const en = {
   },
   footer: {
     groups: [
-      { title: "Hospital", links: [{ label: "About us", href: about("/about") }, { label: "Achievements", href: "#achievements" }, { label: "Departments", href: "#services" }, { label: "Careers", href: "#" }] },
-      { title: "Patients", links: [{ label: "Patient & Visitor Guide", href: "#" }, { label: "Find a doctor", href: "#" }, { label: "Request appointment", href: "#book" }, { label: "Insurance & coverage", href: "#" }] },
-      { title: "Media", links: [{ label: "News", href: "#news" }, { label: "Scientific articles", href: "#" }, { label: "Videos", href: "#" }, { label: "Podcasts", href: "#" }] },
-      { title: "Portals", links: [{ label: "Patient Portal", href: "#" }, { label: "Doctor Portal", href: "#" }, { label: "Devices", href: "#" }] },
+      { title: "Hospital", links: [{ label: "About us", href: about("/about") }, { label: "Achievements", href: ach("/achievements") }, { label: "Departments", href: dep("/departments") }, { label: "Careers", href: car }, { label: "Contact us", href: con }] },
+      { title: "Patients", links: [{ label: "Patient & Visitor Guide", href: "#" }, { label: "Find a doctor", href: dep("/departments#find-doctor", "#") }, { label: "Request appointment", href: "#book" }, { label: "Insurance & coverage", href: "#" }] },
+      { title: "Media", links: [{ label: "News", href: media("/media/news") }, { label: "Scientific articles", href: media("/media/articles", "#") }, { label: "Videos", href: media("/media/videos", "#") }, { label: "Podcasts", href: media("/media/podcasts", "#") }] },
+      { title: "Portals", links: [{ label: "Patient Portal", href: por }, { label: "Doctor Portal", href: "#" }, { label: "Devices", href: "#" }] },
     ],
     site: "www.alrassoul.org",
     phone: "01 456 456",
@@ -247,55 +341,98 @@ const ar: Dict = {
     languages: LANGUAGES,
     bci: "BCI",
     bciTitle: "موقع BCI",
-    account: "بوابة المريض",
     items: [
       { label: "الرئيسية", href: "#top", children: [] },
       {
         label: "عن المستشفى",
         href: about("/about"),
         children: [
-          { label: "من نحن", href: about("/about") },
-          { label: "الرسالة والرؤية", href: about("/about/mission-vision") },
-          { label: "الرسول الأعظم بالأرقام", href: about("/about/in-numbers") },
-          { label: "مركز القلب", href: about("/about/heart-center") },
-          { label: "التقديرات والشهادات", href: about("/about/recognitions") },
-          { label: "الجودة وسلامة المرضى", href: about("/about/quality-safety") },
+          { label: "من نحن", href: about("/about#who") },
+          { label: "الرسالة والرؤية", href: about("/about#mission") },
+          { label: "الرسول الأعظم بالأرقام", href: about("/about#numbers") },
+          { label: "مركز القلب", href: about("/about#heart-center") },
+          { label: "التقديرات والشهادات", href: about("/about#recognitions") },
+          { label: "الجودة وسلامة المرضى", href: about("/about#quality") },
         ],
       },
       {
         label: "الأقسام الطبية",
-        href: "#services",
+        href: dep("/departments"),
         children: [
-          { label: "الطوارئ", href: "#services" },
+          { label: "الطوارئ", href: dep("/departments/emergency") },
           { label: "مركز القلب", href: "#heart" },
-          { label: "الأمومة", href: "#services" },
-          { label: "التشخيص", href: "#services" },
-          { label: "الجراحة", href: "#services" },
-          { label: "ابحث عن طبيب", href: "#" },
+          { label: "الأمومة", href: dep("/departments/obstetrics") },
+          { label: "التشخيص", href: dep("/departments/diagnostics") },
+          { label: "الجراحة", href: dep("/departments/operations") },
+          { label: "ابحث عن طبيب", href: dep("/departments#find-doctor", "#") },
         ],
       },
-      {
-        label: "المرضى والزوار",
-        href: "#",
-        children: [
-          { label: "قبل زيارتك", href: "#" },
-          { label: "مواعيد الزيارة", href: "#" },
-          { label: "التأمين والتغطية", href: "#" },
-          { label: "الاتجاهات والمواقف", href: "#contact" },
-          { label: "بوابة المرضى", href: "#" },
-        ],
-      },
+      ...(SHOW_ACHIEVEMENTS
+        ? [
+            {
+              label: "الإنجازات",
+              href: "/achievements",
+              children: [
+                { label: "جميع الإنجازات", href: "/achievements#all" },
+                { label: "الإحصاءات", href: "/achievements#statistics" },
+                { label: "التقديرات والشهادات", href: "/achievements#recognitions" },
+              ],
+            },
+          ]
+        : []),
       {
         label: "المركز الإعلامي",
-        href: "#news",
+        href: media("/media"),
         children: [
-          { label: "الأخبار", href: "#news" },
-          { label: "المقالات العلمية", href: "#news" },
-          { label: "الفيديو", href: "#news" },
-          { label: "البودكاست", href: "#news" },
+          { label: "الأخبار", href: media("/media/news") },
+          { label: "المقالات العلمية", href: media("/media/articles") },
+          { label: "الفيديو", href: media("/media/videos") },
+          { label: "المدونة والمنشورات", href: media("/media#leaflets") },
+          { label: "البودكاست", href: media("/media/podcasts") },
+          { label: "مواضيع صحية", href: media("/media#topics") },
         ],
       },
-      { label: "تواصل معنا", href: "#contact", children: [] },
+      // None of its pages is built yet: once Contact is out (map, parking, visiting), this item waits for them.
+      ...(SHOW_CONTACT
+        ? []
+        : [
+            {
+              label: "المرضى والزوار",
+              href: "#",
+              children: [
+                { label: "قبل زيارتك", href: "#" },
+                { label: "مواعيد الزيارة", href: "#" },
+                { label: "التأمين والتغطية", href: "#" },
+                { label: "الاتجاهات والمواقف", href: "#contact" },
+                { label: "بوابة المرضى", href: por },
+              ],
+            },
+          ]),
+      ...(SHOW_CAREERS
+        ? [
+            {
+              label: "الوظائف",
+              href: "/careers",
+              children: [
+                { label: "الوظائف المتاحة", href: "/careers#vacancies" },
+                { label: "طلب توظيف", href: "/careers/apply" },
+              ],
+            },
+          ]
+        : []),
+      {
+        label: "تواصل معنا",
+        href: con,
+        children: SHOW_CONTACT
+          ? [
+              { label: "معلومات التواصل", href: "/contact#info" },
+              { label: "الخريطة", href: "/contact#map" },
+              { label: "أرسلوا رسالة", href: "/contact#message" },
+              { label: "الأسئلة الشائعة", href: "/contact#faqs" },
+            ]
+          : [],
+      },
+      ...(SHOW_PORTAL ? [{ label: "بوابة المريض", href: por, children: [] }] : []),
     ],
   },
   hero: {
@@ -424,10 +561,10 @@ const ar: Dict = {
   },
   footer: {
     groups: [
-      { title: "المستشفى", links: [{ label: "من نحن", href: about("/about") }, { label: "الإنجازات", href: "#achievements" }, { label: "الأقسام", href: "#services" }, { label: "الوظائف", href: "#" }] },
-      { title: "المرضى", links: [{ label: "دليل المرضى والزوار", href: "#" }, { label: "ابحث عن طبيب", href: "#" }, { label: "طلب موعد", href: "#book" }, { label: "التأمين والتغطية", href: "#" }] },
-      { title: "الإعلام", links: [{ label: "الأخبار", href: "#news" }, { label: "المقالات العلمية", href: "#" }, { label: "الفيديو", href: "#" }, { label: "البودكاست", href: "#" }] },
-      { title: "البوابات", links: [{ label: "بوابة المرضى", href: "#" }, { label: "بوابة الأطباء", href: "#" }, { label: "الأجهزة", href: "#" }] },
+      { title: "المستشفى", links: [{ label: "من نحن", href: about("/about") }, { label: "الإنجازات", href: ach("/achievements") }, { label: "الأقسام", href: dep("/departments") }, { label: "الوظائف", href: car }, { label: "تواصل معنا", href: con }] },
+      { title: "المرضى", links: [{ label: "دليل المرضى والزوار", href: "#" }, { label: "ابحث عن طبيب", href: dep("/departments#find-doctor", "#") }, { label: "طلب موعد", href: "#book" }, { label: "التأمين والتغطية", href: "#" }] },
+      { title: "الإعلام", links: [{ label: "الأخبار", href: media("/media/news") }, { label: "المقالات العلمية", href: media("/media/articles", "#") }, { label: "الفيديو", href: media("/media/videos", "#") }, { label: "البودكاست", href: media("/media/podcasts", "#") }] },
+      { title: "البوابات", links: [{ label: "بوابة المرضى", href: por }, { label: "بوابة الأطباء", href: "#" }, { label: "الأجهزة", href: "#" }] },
     ],
     site: "www.alrassoul.org",
     phone: "01 456 456",

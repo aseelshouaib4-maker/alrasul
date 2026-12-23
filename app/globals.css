@@ -626,6 +626,49 @@ ol {
   align-items: center;
   gap: clamp(19.8px, 2.7vw, 41.4px);
 }
+/* With every page in the menu there are seven items: closer together, and on
+   smaller laptops without their chevrons, so they keep clear of the logo. */
+.nav__links > ul:has(> :nth-child(7)) {
+  gap: clamp(21.6px, 10vw - 118px, 41.4px);
+}
+@media (max-width: 1399px) {
+  .nav__links > ul:has(> :nth-child(7)) {
+    gap: clamp(18px, 5.5vw - 50px, 27px);
+  }
+  .nav__links > ul:has(> :nth-child(7)) .nav__chev {
+    display: none;
+  }
+}
+/* The Arabic words run longer, so it lasts a little further up. */
+@media (max-width: 1599px) {
+  [dir="rtl"] .nav__links > ul:has(> :nth-child(7)) {
+    gap: clamp(14.4px, 5.5vw - 54px, 27px);
+  }
+  [dir="rtl"] .nav__links > ul:has(> :nth-child(7)) .nav__chev {
+    display: none;
+  }
+}
+/* Eight, with the Patient portal: chevrons only from 1500px (Arabic 1600px),
+   and the space between the words follows what the logo and buttons leave. */
+.nav__links > ul:has(> :nth-child(8)) {
+  gap: clamp(25.2px, 12.5vw - 162px, 41.4px);
+}
+@media (max-width: 1499px) {
+  .nav__links > ul:has(> :nth-child(8)) {
+    gap: clamp(14.4px, 12.5vw - 145px, 27px);
+  }
+  .nav__links > ul:has(> :nth-child(8)) .nav__chev {
+    display: none;
+  }
+}
+[dir="rtl"] .nav__links > ul:has(> :nth-child(8)) {
+  gap: clamp(25.2px, 10vw - 128px, 41.4px);
+}
+@media (max-width: 1599px) {
+  [dir="rtl"] .nav__links > ul:has(> :nth-child(8)) {
+    gap: clamp(14.4px, 10vw - 116px, 27px);
+  }
+}
 .nav__item {
   position: relative;
 }
@@ -906,19 +949,19 @@ ol {
   gap: 7.2px;
   padding-block: 9px;
 }
-.menu__account {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding-block: 9px;
-  font-weight: 500;
-}
-
-@media (max-width: 1239px) {
+@media (max-width: 1279px) {
   .nav__links {
     display: none;
   }
   .nav__burger {
+    display: block;
+  }
+}
+@media (max-width: 1319px) {
+  [dir="rtl"] .nav__links {
+    display: none;
+  }
+  [dir="rtl"] .nav__burger {
     display: block;
   }
 }
@@ -2721,6 +2764,9 @@ main {
 .cform textarea:focus {
   border-color: var(--ink);
   box-shadow: 0 1px 0 var(--ink);
+}
+.cform [aria-invalid="true"] {
+  border-color: var(--red-text);
 }
 .cform .cta {
   justify-self: start;

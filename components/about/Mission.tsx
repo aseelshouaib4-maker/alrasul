@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { ABOUT_IMAGES } from "@/lib/testImages";
 import { BrandLabel, Photo } from "../ui";
-import { Banner, SecHead, useAbout } from "./parts";
+import { SecHead, useAbout } from "./parts";
 
 /**
- * Mission and vision as two cards, the second hung lower. The front is a photo
+ * 02 · Mission & vision opens on its numbered header, then the two cards, the second hung lower. The front is a photo
  * with the card's name; it turns over to the statement, set large on the
  * brand's information card (white). It turns on hover, on
  * keyboard focus, or on a tap (touch screens have no hover). Both faces stay
@@ -18,7 +18,8 @@ function Cards() {
   const [turned, setTurned] = useState(-1);
 
   return (
-    <section className="fc sec">
+    <section className="fc sec" id="mission">
+      <SecHead index="02" label={a.chapters[1].title} lines={m.title} lead={m.lead} />
       <ul className="fc__row">
         {m.statements.map((s, i) => (
           <li className="fc__item" key={s.eyebrow} data-reveal="">
@@ -48,7 +49,6 @@ function Cards() {
                     <BrandLabel reveal={false}>{s.eyebrow}</BrandLabel>
                   </div>
                   <p className="fc__text">{s.text}</p>
-                  <span className="cl fc__cl" aria-hidden />
                 </div>
               </div>
             </article>
@@ -80,11 +80,10 @@ function Values() {
   );
 }
 
+/** 02 · Mission & vision: the two statements, then the values. */
 export default function Mission() {
-  const m = useAbout().mission;
   return (
     <>
-      <Banner index={1} lines={m.title} lead={m.lead} />
       <Cards />
       <Values />
     </>

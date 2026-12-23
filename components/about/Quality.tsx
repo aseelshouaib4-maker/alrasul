@@ -6,10 +6,11 @@ import { ABOUT_IMAGES } from "@/lib/testImages";
 import { useSite } from "../SiteContext";
 import { Icon, type IconName } from "../icons";
 import { Cta, Photo } from "../ui";
-import { Banner, pad, SecHead, useAbout } from "./parts";
+import { pad, SecHead, useAbout } from "./parts";
 
 /**
- * The six safety goals as a deck of cards. Each card sticks just under the
+ * 06 · Quality & patient safety opens on its numbered header and the six
+ * safety goals as a deck of cards. Each card sticks just under the
  * header (CSS sticky: the page is never held) and the next one slides over
  * it; as a card arrives, the ones beneath step back (smaller, dimmer), so
  * the goals already passed stay visible as a stack. The step-back is a
@@ -17,7 +18,9 @@ import { Banner, pad, SecHead, useAbout } from "./parts";
  * Small screens: the cards one after another, without the stack.
  */
 function Goals() {
-  const g = useAbout().quality.goals;
+  const a = useAbout();
+  const q = a.quality;
+  const g = q.goals;
   const photos = ABOUT_IMAGES.quality;
   const root = useRef<HTMLElement>(null);
 
@@ -34,7 +37,7 @@ function Goals() {
         if (motion) {
           items.forEach((el) => {
             gsap
-              .timeline({ scrollTrigger: { trigger: el, start: "top 82%", once: true } })
+              .timeline({ scrollTrigger: { trigger: el, start: "top 82%", toggleActions: "play none none reverse" } })
               .from(el.querySelector(".sg__ph"), { clipPath: "inset(100% 0% 0% 0%)", duration: 1.2, ease: "expo.inOut" })
               .from(el.querySelector(".sg__ph .photo__in"), { scale: 1.25, duration: 1.6, ease: "expo.out" }, 0.2)
               .from(el.querySelectorAll(".sg__idx, .sg__name, .sg__text"), { autoAlpha: 0, y: 26, duration: 1, ease: "expo.out", stagger: 0.09 }, 0.25);
@@ -65,8 +68,8 @@ function Goals() {
   );
 
   return (
-    <section className="sg sec" ref={root}>
-      <SecHead label={g.eyebrow} lines={g.lines} />
+    <section className="sg sec" id="quality" ref={root}>
+      <SecHead index="06" label={a.chapters[5].title} lines={g.lines} lead={q.lead} />
       <ol className="sg__deck" style={{ "--n": g.items.length } as CSSProperties}>
         {g.items.map((it, i) => (
           <li className="sg__item" key={it.name} style={{ "--i": i } as CSSProperties}>
@@ -110,11 +113,10 @@ function Help() {
   );
 }
 
+/** 06 · Quality & patient safety: the six goals, then the patient's own part. */
 export default function Quality() {
-  const q = useAbout().quality;
   return (
     <>
-      <Banner index={5} lines={q.title} lead={q.lead} />
       <Goals />
       <Help />
     </>

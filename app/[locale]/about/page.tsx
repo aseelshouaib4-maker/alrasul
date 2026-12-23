@@ -16,5 +16,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const { locale } = await params;
   if (!SHOW_ABOUT || !isLocale(locale)) notFound();
-  return <AboutShell locale={locale} chapter="" />;
+  return <AboutShell locale={locale} />;
 }

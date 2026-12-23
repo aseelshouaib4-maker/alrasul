@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 import { HERO_IMAGES, NEWS_IMAGES } from "@/lib/testImages";
+import { SHOW_DEPARTMENTS, SHOW_DOCTORS } from "@/lib/content";
 import { useSite } from "./SiteContext";
 import { BrandLabel, Cta, Lines } from "./ui";
 
@@ -15,7 +16,7 @@ import { BrandLabel, Cta, Lines } from "./ui";
  * in order each time the section comes into view, then stay still.
  */
 export default function Finder() {
-  const { t, rtl } = useSite();
+  const { t, rtl, locale } = useSite();
   const f = t.finder;
   const root = useRef<HTMLElement>(null);
 
@@ -52,8 +53,8 @@ export default function Finder() {
             {f.text}
           </p>
           <div className="find__actions">
-            <Cta href="#services">{f.cta}</Cta>
-            <a href="#" className="tlink" data-reveal="">
+            <Cta href={SHOW_DEPARTMENTS ? `/${locale}/departments` : "#services"}>{f.cta}</Cta>
+            <a href={SHOW_DOCTORS ? `/${locale}/doctors` : "#"} className="tlink" data-reveal="">
               {f.link}
             </a>
           </div>

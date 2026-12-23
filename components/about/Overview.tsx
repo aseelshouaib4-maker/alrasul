@@ -2,19 +2,23 @@
 
 import { ABOUT_IMAGES } from "@/lib/testImages";
 import { BrandLabel, Photo } from "../ui";
-import { Banner, CloseLine, Title, useAbout, WallCard } from "./parts";
+import { Title, useAbout, WallCard } from "./parts";
 
 const IMG = ABOUT_IMAGES.overview;
 
 /**
- * The hospital in brief: a few lines set large. Each line is uncovered by the
- * brand's turquoise block as it crosses (data-sweep); the label waits beside it.
+ * 01 · Who we are opens on the hospital in brief: a few lines set large. Each
+ * line is uncovered by the brand's turquoise block as it crosses (data-sweep);
+ * the section's numbered label waits beside it.
  */
 function Brief() {
-  const b = useAbout().overview.brief;
+  const a = useAbout();
+  const b = a.overview.brief;
   return (
-    <section className="ov-brief sec">
-      <BrandLabel className="ov-brief__label">{b.eyebrow}</BrandLabel>
+    <section className="ov-brief sec" id="who">
+      <BrandLabel index="01" className="ov-brief__label">
+        {a.chapters[0].title}
+      </BrandLabel>
       <p className="ov-brief__text" data-sweep="">
         {b.text}
       </p>
@@ -32,7 +36,6 @@ function Story() {
         <div className="ov-story__panel">
           <BrandLabel>{s.eyebrow}</BrandLabel>
           <Title lines={s.lines} className="h2" />
-          <CloseLine />
           {s.text.map((p) => (
             <p className="ov-story__text" key={p} data-reveal="">
               {p}
@@ -94,11 +97,10 @@ function Message() {
   );
 }
 
+/** 01 · Who we are: the hospital in brief, its story, and the director's word. */
 export default function Overview() {
-  const o = useAbout().overview;
   return (
     <>
-      <Banner index={0} lines={o.title} lead={o.lead} />
       <Brief />
       <Story />
       <Message />

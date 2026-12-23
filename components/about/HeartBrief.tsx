@@ -4,20 +4,20 @@ import { useRef, useState } from "react";
 import { gsap, useGSAP, ScrollTrigger, MOTION_OK, DESKTOP } from "@/lib/gsap";
 import { BCI_URL } from "@/lib/content";
 import { ABOUT_IMAGES } from "@/lib/testImages";
-import { useSite } from "../SiteContext";
-import { fmt } from "../motion";
-import { BrandLabel, Cta, Photo } from "../ui";
-import { Banner, pad, SecHead, useAbout } from "./parts";
+import { Cta, Photo } from "../ui";
+import { pad, SecHead, useAbout } from "./parts";
 
 /**
- * The center in brief, one space at a time. On wide screens the photo stays in
+ * 04 · Heart Center opens on its numbered header, then the center one space at a time. On wide screens the photo stays in
  * view in its thin frame (CSS sticky: the page is never held) while the spaces
  * pass beside it; as each one reaches the middle of the screen its own photo
  * comes up over the last, out of a soft dim, and the hairline in the frame's
  * cut corner fills a little further. Small screens: each space with its photo.
  */
 function Center() {
-  const c = useAbout().heart.center;
+  const a = useAbout();
+  const h = a.heart;
+  const c = h.center;
   const imgs = ABOUT_IMAGES.heart.center;
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
@@ -60,8 +60,8 @@ function Center() {
   );
 
   return (
-    <section className="hc sec" ref={root}>
-      <SecHead label={c.eyebrow} lines={c.lines} tone="red" />
+    <section className="hc sec" id="heart-center" ref={root}>
+      <SecHead index="04" label={a.chapters[3].title} lines={h.title} lead={h.lead} tone="red" />
       <div className="hc__grid">
         <div className="hc__media" aria-hidden>
           <div className="hc__sticky">
@@ -120,7 +120,8 @@ function Arrow({ down }: { down?: boolean }) {
  * point down.
  */
 function Journey() {
-  const j = useAbout().heart.journey;
+  const a = useAbout();
+  const j = a.heart.journey;
   const root = useRef<HTMLElement>(null);
   const last = j.steps.length - 1;
 
@@ -131,7 +132,7 @@ function Journey() {
         if (!ctx.conditions!.motion) return;
         const wide = ctx.conditions!.wide;
         const back = document.documentElement.dir === "rtl" ? 8 : -8;
-        const tl = gsap.timeline({ scrollTrigger: { trigger: ".jr__list", start: "top 78%", once: true } });
+        const tl = gsap.timeline({ scrollTrigger: { trigger: ".jr__list", start: "top 78%", toggleActions: "play none none reverse" } });
         gsap.utils.toArray<HTMLElement>(".jr__step", root.current).forEach((step, i) => {
           tl.from(step.querySelectorAll(".jr__num, .jr__name, .jr__text"), { autoAlpha: 0, y: 22, duration: 0.7, ease: "expo.out", stagger: 0.08 }, i === 0 ? 0 : ">-0.1");
           const arrow = step.querySelector(wide ? ".jr__arrow" : ".jr__down");
@@ -163,38 +164,8 @@ function Journey() {
           </li>
         ))}
       </ol>
-    </section>
-  );
-}
-
-/** The year in figures, on the Heart Center's ink ground with the yellow bars it uses on the homepage. */
-function Stats() {
-  const { t } = useSite();
-  const a = useAbout();
-  const h = t.heart;
-  return (
-    <section className="hs">
-      <div className="hs__photo" data-parallax="" aria-hidden>
-        <Photo src={ABOUT_IMAGES.heart.stats} sizes="100vw" />
-      </div>
-      <div className="hs__in">
-        <BrandLabel tone="red">{a.heart.stats.eyebrow}</BrandLabel>
-        <ul className="hs__list">
-          {h.stats.map((s, i) => (
-            <li className="hs__row" key={s.label} data-reveal="">
-              <span className="hs__num">
-                <span aria-hidden data-count="" data-to={s.value} data-delay={i * 0.1}>
-                  {fmt(s.value)}
-                </span>
-                <span className="sr-only">{fmt(s.value)}</span>
-              </span>
-              <span className="hs__label">
-                {s.label} <span>{h.per}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-        <Cta href={BCI_URL} tone="light" target="_blank" rel="noopener noreferrer" aria-label={`${a.heart.cta} ${a.common.newTab}`}>
+      <div className="jr__foot">
+        <Cta href={BCI_URL} tone="red" target="_blank" rel="noopener noreferrer" aria-label={`${a.heart.cta} ${a.common.newTab}`}>
           {a.heart.cta}
         </Cta>
       </div>
@@ -202,14 +173,15 @@ function Stats() {
   );
 }
 
+/**
+ * 04 · Heart Center: its spaces, then the patient's five steps. Its figures
+ * live in the homepage's Heart Center, so they are not repeated here.
+ */
 export default function HeartBrief() {
-  const h = useAbout().heart;
   return (
     <>
-      <Banner index={3} lines={h.title} lead={h.lead} tone="red" />
       <Center />
       <Journey />
-      <Stats />
     </>
   );
 }
