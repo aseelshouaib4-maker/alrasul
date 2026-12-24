@@ -266,7 +266,7 @@ export const CAREERS_FOCUS: Record<string, string> = { "icu-nurse": "50% 0%", "l
 export const PORTAL_PHOTO = T.hospital;
 
 /**
- * Doctors page: one portrait per doctor, in the order of lib/ourDoctors.ts,
+ * One portrait per doctor, in the order of lib/ourDoctors.ts,
  * no face used twice, and none that the About page uses for someone else. Stand-ins (Unsplash, free licence), checked to load; the
  * third shows a small logo on the scrubs. Replace with the hospital's own portraits.
  */

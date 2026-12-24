@@ -10,7 +10,6 @@ import "../achievements.css";
 import "../contact.css";
 import "../careers.css";
 import "../portal.css";
-import "../doctors.css";
 import "../portfolio.css";
 
 // Brand typeface: Frutiger LT Arabic (licensed, not in the repo yet).

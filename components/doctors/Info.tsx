@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef } from "react";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 import { portfolioDictionaries, type Portfolio } from "@/lib/portfolio";
-import { doctorsDictionaries } from "@/lib/ourDoctors";
+import { departmentsDictionaries } from "@/lib/departments";
 import { DOCTOR_CUTS } from "@/lib/testImages";
 import { useSite } from "../SiteContext";
 import { BrandLabel, Cta } from "../ui";
@@ -72,7 +72,7 @@ export function Info({ p, onBook }: { p: Portfolio; onBook: (e: React.MouseEvent
               <a href={`/${locale}`}>{common.home}</a>
             </li>
             <li>
-              <a href={`/${locale}/doctors`}>{doctorsDictionaries[locale].title}</a>
+              <a href={`/${locale}/departments`}>{departmentsDictionaries[locale].title}</a>
             </li>
             <li>
               <span aria-current="page">{d.name}</span>

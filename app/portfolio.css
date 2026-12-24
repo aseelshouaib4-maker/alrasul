@@ -4,6 +4,23 @@
    (.pl, .rd, media.css); the form's fields are the Contact page's (.cform).
    Square corners (L-060, L-078), guide colours only.
    ========================================================================== */
+.drs__crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+.drs__crumbs li + li::before {
+  content: "/";
+  margin-inline: 0.6em;
+}
+.drs__crumbs a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.drs__crumbs [aria-current] {
+  color: var(--ink);
+}
 
 /* ---- From one section to the next --------------------------------------- */
 .pf__sheet {

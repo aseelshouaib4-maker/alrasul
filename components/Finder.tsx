@@ -4,7 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 import { FIND_IMAGES } from "@/lib/testImages";
-import { SHOW_DEPARTMENTS, SHOW_DOCTORS } from "@/lib/content";
+import { SHOW_DEPARTMENTS } from "@/lib/content";
 import { useSite } from "./SiteContext";
 import { BrandLabel, Cta, Lines } from "./ui";
 
@@ -54,7 +54,7 @@ export default function Finder() {
           </p>
           <div className="find__actions">
             <Cta href={SHOW_DEPARTMENTS ? `/${locale}/departments` : "#services"}>{f.cta}</Cta>
-            <a href={SHOW_DOCTORS ? `/${locale}/doctors` : "#"} className="tlink" data-reveal="">
+            <a href={SHOW_DEPARTMENTS ? `/${locale}/departments#find-doctor` : "#"} className="tlink" data-reveal="">
               {f.link}
             </a>
           </div>

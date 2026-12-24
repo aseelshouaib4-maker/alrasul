@@ -142,7 +142,7 @@ export function Appointment({ p, index, service, setService, ground }: { p: Port
               <Cta type="submit" reveal="none">
                 {t.submit}
               </Cta>
-              <a className="tlink" href={`/${locale}/doctors`}>
+              <a className="tlink" href={`/${locale}/departments#find-doctor`}>
                 {t.all}
               </a>
             </div>

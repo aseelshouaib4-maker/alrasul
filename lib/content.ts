@@ -66,7 +66,7 @@ export const SHOW_PORTAL = process.env.NEXT_PUBLIC_SHOW_PORTAL === "true";
 const por = SHOW_PORTAL ? "/portal" : "#";
 
 /**
- * The doctors page, hidden the same way: preview it with
+ * Each doctor's own page (there is no list page; Departments has Find a doctor), hidden the same way: preview it with
  * NEXT_PUBLIC_SHOW_DOCTORS=true in .env.local. Its doctors are placeholders.
  */
 export const SHOW_DOCTORS = process.env.NEXT_PUBLIC_SHOW_DOCTORS === "true";
