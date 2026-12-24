@@ -37,7 +37,7 @@
   --green: #70b947;
   --ink: #1c1a33; /* color.text.primary */
   --turquoise-deep: #2b9d9e;
-  --ground: #0d3435; /* dark sections and photo fades on the inner pages: deep teal, in place of the navy ink */
+  --ground: var(--ink); /* dark sections and photo fades on the inner pages: the guide's own dark, as on the homepage photos */
   /* Glass: one material for the navbar, its menus and the buttons. */
   --glass-blur: blur(18px) saturate(170%);
   --glass-light: rgba(255, 255, 255, 0.5); /* frosted white, mostly clear: the nav bar */
