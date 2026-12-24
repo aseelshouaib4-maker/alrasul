@@ -3,7 +3,7 @@
    and Podcasts. The banner and section headers are About us's (about.css);
    the brand bar, labels and the call to action come from globals.css.
    Square corners on every photo, block, tag and field (L-060); text never
-   sits on a photo (both but for the overview's news, after the client's reference); red only for the Heart Center (L-069); rails yellow (L-071).
+   sits on a photo (both but for the overview's news, after the client's reference); red only for the Heart Center (L-069); rails green (L-071).
    ========================================================================== */
 
 /* "All news" and the like, at the far end of a section's header. */
@@ -53,7 +53,7 @@
 .ncard__bar {
   flex: none;
   width: var(--dash);
-  background: var(--navy);
+  background: var(--green);
 }
 .ncard__date {
   display: flex;
@@ -279,7 +279,7 @@
 
 /* ---- On ink: the podcasts ------------------------------------------------ */
 .mvid {
-  background: var(--ink);
+  background: var(--ground);
   color: var(--white);
 }
 .mvid .bl {
@@ -589,11 +589,11 @@
   font-weight: 300;
   color: var(--ink-2);
 }
-/* What the search found: the guide's yellow under the words. */
+/* What the search found: green under the words. */
 .md mark {
   background: none;
   color: inherit;
-  box-shadow: inset 0 -0.34em var(--yellow);
+  box-shadow: inset 0 -0.34em var(--green);
 }
 @media (max-width: 899px) {
   .arow {
@@ -664,7 +664,7 @@
   justify-content: space-between;
   aspect-ratio: 127 / 164;
   overflow: hidden;
-  background: var(--ink);
+  background: var(--ground);
   color: var(--white);
   transition: opacity 0.6s ease;
 }
@@ -688,7 +688,7 @@
   content: "";
   position: absolute;
   inset: 34% 0 0;
-  background: linear-gradient(to top, rgba(28, 26, 51, 0.94) 12%, rgba(28, 26, 51, 0.62) 48%, transparent);
+  background: linear-gradient(to top, rgba(13, 52, 53, 0.94) 12%, rgba(13, 52, 53, 0.62) 48%, transparent);
 }
 .rl__top,
 .rl__foot {
@@ -716,7 +716,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(28, 26, 51, 0.72);
+  background: rgba(13, 52, 53, 0.72);
   font-variant-numeric: tabular-nums;
   transition:
     background-color 0.3s ease,
@@ -811,7 +811,7 @@
   container-type: inline-size;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: var(--ink);
+  background: var(--ground);
 }
 .vf__card > .photo,
 .vf__film {
@@ -831,7 +831,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: 42%;
-  background: linear-gradient(to bottom, rgba(28, 26, 51, 0.62), transparent);
+  background: linear-gradient(to bottom, rgba(13, 52, 53, 0.62), transparent);
   pointer-events: none;
 }
 .vf__logo {
@@ -966,7 +966,7 @@
   padding: 0;
   border: 0;
   overflow: hidden;
-  background: var(--ink);
+  background: var(--ground);
   color: var(--white);
 }
 .fs::backdrop {
@@ -976,7 +976,7 @@
   position: relative;
   width: 100%;
   height: 100%;
-  background: var(--ink);
+  background: var(--ground);
 }
 .fs__in[data-idle="true"] {
   cursor: none;
@@ -1001,7 +1001,7 @@
   position: absolute;
   inset: auto 0 0;
   padding: clamp(90px, 16vh, 180px) var(--gutter) clamp(18px, 3.4vh, 36px);
-  background: linear-gradient(to top, rgba(28, 26, 51, 0.92), rgba(28, 26, 51, 0.6) 55%, transparent);
+  background: linear-gradient(to top, rgba(13, 52, 53, 0.92), rgba(13, 52, 53, 0.6) 55%, transparent);
   pointer-events: none; /* the picture under it still takes the press */
 }
 .fs__foot :is(button, input) {
@@ -1026,7 +1026,7 @@
 }
 /* The line that fills as the film plays; its hold is much taller than it looks. */
 .fs__seek {
-  --rail: linear-gradient(to right, var(--yellow) var(--p, 0%), rgba(255, 255, 255, 0.36) 0);
+  --rail: linear-gradient(to right, var(--green) var(--p, 0%), rgba(255, 255, 255, 0.36) 0);
   display: block;
   width: 100%;
   height: 28px;
@@ -1247,7 +1247,7 @@
   transition: clip-path 3s linear;
 }
 
-/* The cover: the brand's ink ground, the logo, the name in white beside the turquoise bar, a wave, and the yellow frame offset behind. */
+/* The cover: the brand's ink ground, the logo, the name in white beside the turquoise bar, a wave, and the green frame offset behind. */
 .pcover {
   position: relative;
   width: 92%;
@@ -1256,7 +1256,7 @@
 .pcover__frame {
   position: absolute;
   inset: 0;
-  border: 1.5px solid var(--yellow);
+  border: 1.5px solid var(--green);
   translate: 7% 7%;
 }
 [dir="rtl"] .pcover__frame {
@@ -1270,7 +1270,7 @@
   justify-content: space-between;
   padding: 9%;
   overflow: hidden;
-  background: var(--ink);
+  background: var(--ground);
   color: var(--white);
 }
 .pcover__logo {
@@ -1456,7 +1456,7 @@
   align-items: flex-end;
   min-height: clamp(396px, 38vw, 612px);
   overflow: hidden;
-  background: linear-gradient(var(--tint) 75%, var(--ink) 75%);
+  background: linear-gradient(var(--tint) 75%, var(--ground) 75%);
   color: var(--white);
 }
 /* It stops short of the foot, so what it shows stands clear of the band. */
@@ -1486,7 +1486,7 @@
   align-items: flex-start;
   width: 100%;
   padding: clamp(18px, 2vw, 32.4px);
-  background: rgba(28, 26, 51, 0.68);
+  background: rgba(13, 52, 53, 0.68);
   backdrop-filter: blur(18px);
 }
 .nw__link,
@@ -1684,7 +1684,7 @@
   scale: 1.05;
 }
 .ap:is(:hover, :has(:focus-visible)) .ap__go {
-  background: var(--ink);
+  background: var(--ground);
   color: var(--white);
 }
 .ap:is(:hover, :has(:focus-visible)) .ap__go svg:first-child {
@@ -2128,7 +2128,7 @@
   inset-block: 18px;
   inset-inline-start: 0;
   width: 2px;
-  background: var(--yellow);
+  background: var(--green);
   transform: scaleY(0);
   transform-origin: top;
   transition: transform 0.7s var(--ease);
@@ -2356,7 +2356,7 @@
   font-size: 0.9375rem;
   font-weight: 600;
 }
-/* The contents keep you company; the yellow rail marks the part on screen. */
+/* The contents keep you company; the green rail marks the part on screen. */
 .dt__toc,
 .dt__side {
   position: sticky;
@@ -2390,7 +2390,7 @@
   background: var(--line);
 }
 .dt__toc button::after {
-  background: var(--yellow);
+  background: var(--green);
   transform: scaleY(0);
   transform-origin: top;
   transition: transform 0.6s var(--ease);
@@ -2517,7 +2517,7 @@
   position: relative;
   display: block;
   padding: clamp(50.4px, 6vw, 93.6px) var(--gutter);
-  background: var(--ink);
+  background: var(--ground);
   color: var(--white);
   isolation: isolate;
   transition: color 0.5s ease;

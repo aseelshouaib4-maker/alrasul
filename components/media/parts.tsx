@@ -37,7 +37,7 @@ export const FIELD_TONES: Record<Field, string> = {
   heart: "red",
   emergency: "turquoise",
   children: "green",
-  diagnostics: "yellow",
+  diagnostics: "turquoise-deep",
   medicine: "turquoise",
   surgery: "turquoise",
 };
@@ -267,7 +267,7 @@ export function Wave({ seed, n = 56, className }: { seed: number; n?: number; cl
 /* ---------------------------------------------------------------------------
    The podcast's cover, drawn from the brand's own elements on ink (or on
    white, where the section itself is ink): the logo, the name beside the brand
-   bar, a wave, and the thin yellow frame offset behind it as on the homepage's
+   bar, a wave, and the thin green frame offset behind it as on the homepage's
    Featured services (L-065).
    ------------------------------------------------------------------------- */
 export function Cover({ name, light = false }: { name: string; light?: boolean }) {
@@ -359,7 +359,7 @@ export function Press({ index }: { index: string }) {
   );
 }
 
-/** Marks every match of the search in a text (yellow underline, the guide's highlight colour). */
+/** Marks every match of the search in a text (green underline, the guide's highlight colour). */
 export function Marked({ text, query }: { text: string; query: string }) {
   const q = query.trim();
   if (!q) return text;

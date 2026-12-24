@@ -41,7 +41,7 @@
   background: none;
 }
 .pf .mpod > .pf__ground {
-  background: var(--ink);
+  background: var(--ground);
 }
 .pf__ground[data-way="strips"] {
   display: grid;

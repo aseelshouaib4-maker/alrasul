@@ -31,7 +31,7 @@ export type Series = "guides" | "inside" | "doctors";
 export type Video = { slug: string; series: Series; title: string; text: string; length: string; date: string };
 
 export type Blog = { slug: string; topic: string; title: string; text: string; by: string; date: string; minutes: number };
-export type LeafletTone = "turquoise" | "green" | "yellow" | "ink" | "tint";
+export type LeafletTone = "turquoise" | "green" | "deep" | "ink" | "tint";
 /** A patient leaflet to download; `icon` is its line drawing on the cover. */
 export type Leaflet = { slug: string; tone: LeafletTone; icon: string; title: string; text: string; pages: number; size: string };
 
@@ -140,7 +140,7 @@ const en = {
       },
       {
         slug: "your-medicines",
-        tone: "yellow",
+        tone: "deep",
         icon: "pill",
         title: "Taking your medicines",
         text: "A weekly chart to fill in, and what to do if you miss a dose.",
@@ -868,7 +868,7 @@ const ar: MediaDict = {
         pages: 8,
         size: "620 KB",
       },
-      { slug: "your-medicines", tone: "yellow", icon: "pill", title: "تناول أدويتك", text: "جدول أسبوعي تملؤه، وماذا تفعل إذا فاتتك جرعة.", pages: 2, size: "210 KB" },
+      { slug: "your-medicines", tone: "deep", icon: "pill", title: "تناول أدويتك", text: "جدول أسبوعي تملؤه، وماذا تفعل إذا فاتتك جرعة.", pages: 2, size: "210 KB" },
       {
         slug: "heart-at-home",
         tone: "ink",

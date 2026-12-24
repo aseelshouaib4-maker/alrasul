@@ -264,7 +264,7 @@
   top: -5%;
   inset-inline: -5% 41%;
   bottom: 38%;
-  border: 1.5px solid var(--navy);
+  border: 1.5px solid var(--green);
   pointer-events: none;
 }
 .lgn__dots {
@@ -791,7 +791,7 @@
   place-items: center;
   width: 22.2px;
   height: 100%;
-  background: var(--ink);
+  background: var(--ground);
   color: var(--white);
   transition: transform 0.45s var(--ease);
 }
@@ -878,7 +878,7 @@
 }
 .ppb--ink {
   border-color: var(--ink);
-  background: var(--ink);
+  background: var(--ground);
   color: var(--white);
 }
 .ppb--ink:hover {
@@ -938,9 +938,9 @@
   color: #1e7a3e;
 }
 .badge[data-tone="wait"] {
-  border-color: #f3dfaa;
-  background: #fff5dc;
-  color: #855600;
+  border-color: rgba(71, 190, 191, 0.45);
+  background: var(--tint);
+  color: #176667;
 }
 
 /* The rail: the file's places, and log out at the foot. */
@@ -1268,10 +1268,10 @@
   --tone: var(--green);
 }
 .tl > li[data-kind="scan"] {
-  --tone: #e2b100;
+  --tone: var(--turquoise-deep);
 }
 .tl > li[data-kind="therapy"] {
-  --tone: #6366f1;
+  --tone: var(--ink-2);
 }
 .tl__date {
   margin-bottom: 6px;
@@ -1606,10 +1606,10 @@
 }
 .res[data-off] {
   font-weight: 600;
-  color: #855600;
+  color: #176667;
 }
 .res[data-off] .ico {
-  color: #855600;
+  color: #176667;
 }
 .ppc__all {
   display: inline-flex;
@@ -1821,12 +1821,12 @@
   color: #3f7a1f;
 }
 .ap > li[data-kind="scan"] .ap__date {
-  background: #fbf6dc;
-  color: #7a6300;
+  background: #d3ebeb;
+  color: #176667;
 }
 .ap > li[data-kind="therapy"] .ap__date {
-  background: #eeefff;
-  color: #4446c2;
+  background: #eeeef1;
+  color: var(--ink-2);
 }
 .ap__main,
 .ap__meta {
@@ -1924,12 +1924,12 @@
   color: #3f7a1f;
 }
 .vrow__ico[data-kind="scan"] {
-  background: #fbf6dc;
-  color: #7a6300;
+  background: #d3ebeb;
+  color: #176667;
 }
 .vrow__ico[data-kind="therapy"] {
-  background: #eeefff;
-  color: #4446c2;
+  background: #eeeef1;
+  color: var(--ink-2);
 }
 .vrow__main {
   display: flex;
@@ -2075,7 +2075,7 @@
   transform: translate(-50%, -50%);
 }
 .rd li:not([data-st="ok"]) .rd__mark {
-  background: #b26b00;
+  background: var(--turquoise-deep);
 }
 .rd__foot {
   font-size: 0.75rem;
@@ -2089,7 +2089,7 @@
   color: #1e7a3e;
 }
 .rd li:not([data-st="ok"]) .rd__st {
-  color: #855600;
+  color: #176667;
 }
 
 /* A document, previewed as a page. */

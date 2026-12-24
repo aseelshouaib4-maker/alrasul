@@ -14,7 +14,7 @@ import { motionOk } from "../media/parts";
  * The frame every page before the file shares (log in, create account, the
  * first-time details): the form on the start side; beside it, past the
  * homepage's wave stood on end (Hem), the hospital's photo in a white mount
- * with Find care's turquoise block, navy outline and dots.
+ * with Find care's turquoise block, green outline and dots.
  */
 export function Frame({ back, top, wide, children }: { back?: () => void; top?: ReactNode; wide?: boolean; children: ReactNode }) {
   const { locale, rtl, ready } = useSite();

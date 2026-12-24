@@ -9,67 +9,42 @@ export type Locale = "en" | "ar";
 
 /** Beirut Cardiac Institution (BCI) website. TODO: replace with the real address. */
 export const BCI_URL = "#";
-/** The patient portal (results, reports). TODO: replace with the real address. */
-export const PORTAL_URL = "#";
 
 /**
- * The About us page is hidden from visitors while the client reviews the
- * homepage. While false, every About link is a placeholder ("#") and /about
- * answers "not found". To preview it on your own machine, put
- * NEXT_PUBLIC_SHOW_ABOUT=true in .env.local (never committed) and restart the
- * dev server. To publish it, set this to true.
+ * The inner pages are on, so the whole site can be reviewed on the live link.
+ * Each can be taken off again on its own by building with, for example,
+ * NEXT_PUBLIC_SHOW_ABOUT=false: its address then answers "not found" and its
+ * links fall back to the homepage's sections.
  */
-export const SHOW_ABOUT = process.env.NEXT_PUBLIC_SHOW_ABOUT === "true";
+export const SHOW_ABOUT = process.env.NEXT_PUBLIC_SHOW_ABOUT !== "false";
 const about = (path: string) => (SHOW_ABOUT ? path : "#");
 
-/**
- * The Departments page, hidden the same way until the client has seen it:
- * preview it with NEXT_PUBLIC_SHOW_DEPARTMENTS=true in .env.local. While it is
- * hidden, its links keep pointing at the homepage's services.
- */
-export const SHOW_DEPARTMENTS = process.env.NEXT_PUBLIC_SHOW_DEPARTMENTS === "true";
+/** Departments. */
+export const SHOW_DEPARTMENTS = process.env.NEXT_PUBLIC_SHOW_DEPARTMENTS !== "false";
 const dep = (path: string, hidden = "#services") => (SHOW_DEPARTMENTS ? path : hidden);
 
-/**
- * The Media pages (overview, News, Scientific articles, Videos, Podcasts),
- * hidden the same way: preview them with NEXT_PUBLIC_SHOW_MEDIA=true in
- * .env.local. While hidden, Media links keep pointing at the homepage's news.
- */
-export const SHOW_MEDIA = process.env.NEXT_PUBLIC_SHOW_MEDIA === "true";
+/** Media: overview, News, Scientific articles, Videos, Podcasts. */
+export const SHOW_MEDIA = process.env.NEXT_PUBLIC_SHOW_MEDIA !== "false";
 const media = (path: string, hidden = "#news") => (SHOW_MEDIA ? path : hidden);
 
-/**
- * The Achievements page, hidden the same way: preview it with
- * NEXT_PUBLIC_SHOW_ACHIEVEMENTS=true in .env.local. While hidden, its links
- * keep pointing at the homepage's achievements.
- */
-export const SHOW_ACHIEVEMENTS = process.env.NEXT_PUBLIC_SHOW_ACHIEVEMENTS === "true";
+/** Achievements. */
+export const SHOW_ACHIEVEMENTS = process.env.NEXT_PUBLIC_SHOW_ACHIEVEMENTS !== "false";
 const ach = (path: string) => (SHOW_ACHIEVEMENTS ? path : "#achievements");
 
-/**
- * The Contact and Careers pages, hidden the same way: preview them with
- * NEXT_PUBLIC_SHOW_CONTACT=true and NEXT_PUBLIC_SHOW_CAREERS=true in
- * .env.local. While hidden, Contact links keep pointing at the homepage's
- * contact section and Careers stays a link still to be made.
- */
-export const SHOW_CONTACT = process.env.NEXT_PUBLIC_SHOW_CONTACT === "true";
-export const SHOW_CAREERS = process.env.NEXT_PUBLIC_SHOW_CAREERS === "true";
+/** Contact and Careers. */
+export const SHOW_CONTACT = process.env.NEXT_PUBLIC_SHOW_CONTACT !== "false";
+export const SHOW_CAREERS = process.env.NEXT_PUBLIC_SHOW_CAREERS !== "false";
 const con = SHOW_CONTACT ? "/contact" : "#contact";
 const car = SHOW_CAREERS ? "/careers" : "#";
 
-/**
- * The Patient portal page, hidden the same way: preview it with
- * NEXT_PUBLIC_SHOW_PORTAL=true in .env.local. While hidden, its links are
- * still to be made. Logging in is a preview: nothing is sent or checked.
- */
-export const SHOW_PORTAL = process.env.NEXT_PUBLIC_SHOW_PORTAL === "true";
+/** Patient portal. Logging in is a preview: nothing is sent or checked. */
+export const SHOW_PORTAL = process.env.NEXT_PUBLIC_SHOW_PORTAL !== "false";
 const por = SHOW_PORTAL ? "/portal" : "#";
+/** The navbar's patient portal icon. */
+export const PORTAL_URL = por;
 
-/**
- * Each doctor's own page (there is no list page; Departments has Find a doctor), hidden the same way: preview it with
- * NEXT_PUBLIC_SHOW_DOCTORS=true in .env.local. Its doctors are placeholders.
- */
-export const SHOW_DOCTORS = process.env.NEXT_PUBLIC_SHOW_DOCTORS === "true";
+/** Each doctor's own page. There is no list page; Departments has Find a doctor. */
+export const SHOW_DOCTORS = process.env.NEXT_PUBLIC_SHOW_DOCTORS !== "false";
 
 /**
  * Made-up years, achievements, languages and clinic days on the doctors' cards
@@ -101,98 +76,13 @@ const en = {
     languages: LANGUAGES,
     bci: "Beirut Cardiac Institution",
     bciTitle: "Beirut Cardiac Institution website (opens in a new tab)",
+    account: "Patient portal",
     items: [
-      { label: "Home", href: "#top", children: [] },
-      {
-        label: "About",
-        href: about("/about"),
-        children: [
-          { label: "Who we are", href: about("/about#who") },
-          { label: "Mission & vision", href: about("/about#mission") },
-          { label: "RAH in numbers", href: about("/about#numbers") },
-          { label: "Heart Center", href: about("/about#heart-center") },
-          { label: "Recognitions", href: about("/about#recognitions") },
-          { label: "Quality & patient safety", href: about("/about#quality") },
-        ],
-      },
-      {
-        label: "Departments",
-        href: dep("/departments"),
-        children: [
-          { label: "Emergency", href: dep("/departments/emergency") },
-          { label: "Heart Center", href: "#heart" },
-          { label: "Maternity", href: dep("/departments/obstetrics") },
-          { label: "Diagnostics", href: dep("/departments/diagnostics") },
-          { label: "Surgery", href: dep("/departments/operations") },
-          { label: "Find a doctor", href: dep("/departments#find-doctor", "#") },
-        ],
-      },
-      ...(SHOW_ACHIEVEMENTS
-        ? [
-            {
-              label: "Achievements",
-              href: "/achievements",
-              children: [
-                { label: "All achievements", href: "/achievements#all" },
-                { label: "Statistics", href: "/achievements#statistics" },
-                { label: "Recognitions", href: "/achievements#recognitions" },
-              ],
-            },
-          ]
-        : []),
-      {
-        label: "Media",
-        href: media("/media"),
-        children: [
-          { label: "News", href: media("/media/news") },
-          { label: "Scientific articles", href: media("/media/articles") },
-          { label: "Videos", href: media("/media/videos") },
-          { label: "Blogs & leaflets", href: media("/media#leaflets") },
-          { label: "Podcasts", href: media("/media/podcasts") },
-          { label: "Health topics", href: media("/media#topics") },
-        ],
-      },
-      // None of its pages is built yet: once Contact is out (map, parking, visiting), this item waits for them.
-      ...(SHOW_CONTACT
-        ? []
-        : [
-            {
-              label: "Patients & visitors",
-              href: "#",
-              children: [
-                { label: "Before your visit", href: "#" },
-                { label: "Visiting hours", href: "#" },
-                { label: "Insurance & coverage", href: "#" },
-                { label: "Directions & parking", href: "#contact" },
-                { label: "Patient Portal", href: por },
-              ],
-            },
-          ]),
-      ...(SHOW_CAREERS
-        ? [
-            {
-              label: "Careers",
-              href: "/careers",
-              children: [
-                { label: "Available vacancies", href: "/careers#vacancies" },
-                { label: "Career form", href: "/careers/apply" },
-              ],
-            },
-          ]
-        : []),
-      {
-        label: "Contact",
-        href: con,
-        children: SHOW_CONTACT
-          ? [
-              { label: "Contact info", href: "/contact#info" },
-              { label: "Map", href: "/contact#map" },
-              { label: "Send a message", href: "/contact#message" },
-              { label: "FAQs", href: "/contact#faqs" },
-            ]
-          : [],
-      },
-      ...(SHOW_PORTAL ? [{ label: "Patient portal", href: por, children: [] }] : []),
+      { label: "Home", href: "#top" },
+      { label: "About", href: about("/about") },
+      { label: "Departments", href: dep("/departments") },
+      { label: "Media", href: media("/media") },
+      { label: "Contact", href: con },
     ],
   },
   hero: {
@@ -297,11 +187,6 @@ const en = {
       { tag: "Video", date: "15 Oct 2026", title: "Inside our neonatal intensive care unit" },
     ],
   },
-  palette: {
-    label: "Site colours",
-    guide: "Brand guide",
-    alt: "Teal & green",
-  },
   portal: {
     eyebrow: "Patient portal",
     lines: ["Your results,", "ready when you are."],
@@ -369,98 +254,13 @@ const ar: Dict = {
     languages: LANGUAGES,
     bci: "مركز بيروت للقلب",
     bciTitle: "موقع مركز بيروت للقلب (يفتح في نافذة جديدة)",
+    account: "بوابة المريض",
     items: [
-      { label: "الرئيسية", href: "#top", children: [] },
-      {
-        label: "عن المستشفى",
-        href: about("/about"),
-        children: [
-          { label: "من نحن", href: about("/about#who") },
-          { label: "الرسالة والرؤية", href: about("/about#mission") },
-          { label: "الرسول الأعظم بالأرقام", href: about("/about#numbers") },
-          { label: "مركز القلب", href: about("/about#heart-center") },
-          { label: "التقديرات والشهادات", href: about("/about#recognitions") },
-          { label: "الجودة وسلامة المرضى", href: about("/about#quality") },
-        ],
-      },
-      {
-        label: "الأقسام الطبية",
-        href: dep("/departments"),
-        children: [
-          { label: "الطوارئ", href: dep("/departments/emergency") },
-          { label: "مركز القلب", href: "#heart" },
-          { label: "الأمومة", href: dep("/departments/obstetrics") },
-          { label: "التشخيص", href: dep("/departments/diagnostics") },
-          { label: "الجراحة", href: dep("/departments/operations") },
-          { label: "ابحث عن طبيب", href: dep("/departments#find-doctor", "#") },
-        ],
-      },
-      ...(SHOW_ACHIEVEMENTS
-        ? [
-            {
-              label: "الإنجازات",
-              href: "/achievements",
-              children: [
-                { label: "جميع الإنجازات", href: "/achievements#all" },
-                { label: "الإحصاءات", href: "/achievements#statistics" },
-                { label: "التقديرات والشهادات", href: "/achievements#recognitions" },
-              ],
-            },
-          ]
-        : []),
-      {
-        label: "المركز الإعلامي",
-        href: media("/media"),
-        children: [
-          { label: "الأخبار", href: media("/media/news") },
-          { label: "المقالات العلمية", href: media("/media/articles") },
-          { label: "الفيديو", href: media("/media/videos") },
-          { label: "المدونة والمنشورات", href: media("/media#leaflets") },
-          { label: "البودكاست", href: media("/media/podcasts") },
-          { label: "مواضيع صحية", href: media("/media#topics") },
-        ],
-      },
-      // None of its pages is built yet: once Contact is out (map, parking, visiting), this item waits for them.
-      ...(SHOW_CONTACT
-        ? []
-        : [
-            {
-              label: "المرضى والزوار",
-              href: "#",
-              children: [
-                { label: "قبل زيارتك", href: "#" },
-                { label: "مواعيد الزيارة", href: "#" },
-                { label: "التأمين والتغطية", href: "#" },
-                { label: "الاتجاهات والمواقف", href: "#contact" },
-                { label: "بوابة المرضى", href: por },
-              ],
-            },
-          ]),
-      ...(SHOW_CAREERS
-        ? [
-            {
-              label: "الوظائف",
-              href: "/careers",
-              children: [
-                { label: "الوظائف المتاحة", href: "/careers#vacancies" },
-                { label: "طلب توظيف", href: "/careers/apply" },
-              ],
-            },
-          ]
-        : []),
-      {
-        label: "تواصل معنا",
-        href: con,
-        children: SHOW_CONTACT
-          ? [
-              { label: "معلومات التواصل", href: "/contact#info" },
-              { label: "الخريطة", href: "/contact#map" },
-              { label: "أرسلوا رسالة", href: "/contact#message" },
-              { label: "الأسئلة الشائعة", href: "/contact#faqs" },
-            ]
-          : [],
-      },
-      ...(SHOW_PORTAL ? [{ label: "بوابة المريض", href: por, children: [] }] : []),
+      { label: "الرئيسية", href: "#top" },
+      { label: "عن المستشفى", href: about("/about") },
+      { label: "الأقسام الطبية", href: dep("/departments") },
+      { label: "المركز الإعلامي", href: media("/media") },
+      { label: "تواصل معنا", href: con },
     ],
   },
   hero: {
@@ -564,11 +364,6 @@ const ar: Dict = {
       { tag: "بودكاست", date: "28 تشرين الأول 2026", title: "الحلقة 12: النوم وصحة القلب" },
       { tag: "فيديو", date: "15 تشرين الأول 2026", title: "جولة داخل وحدة العناية المركزة لحديثي الولادة" },
     ],
-  },
-  palette: {
-    label: "ألوان الموقع",
-    guide: "ألوان الدليل",
-    alt: "فيروزي وأخضر",
   },
   portal: {
     eyebrow: "بوابة المرضى",

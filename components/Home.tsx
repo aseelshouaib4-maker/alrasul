@@ -16,7 +16,6 @@ import Achievements from "./Achievements";
 import News from "./News";
 import Portal from "./Portal";
 import Contact from "./Contact";
-import PaletteSwitch from "./PaletteSwitch";
 
 /** The patient portal section is parked until it is redesigned. */
 const SHOW_PORTAL = false;
@@ -43,7 +42,6 @@ function Page() {
         {SHOW_PORTAL && <Portal />}
         <Contact />
       </div>
-      <PaletteSwitch />
     </main>
   );
 }

@@ -88,7 +88,7 @@ export function SecHead({
   label,
   lines,
   lead,
-  tone = "navy",
+  tone = "green",
   className,
   children,
 }: {
@@ -96,7 +96,7 @@ export function SecHead({
   label: string;
   lines: string[];
   lead?: string;
-  tone?: "navy" | "red";
+  tone?: "green" | "red";
   className?: string;
   children?: React.ReactNode;
 }) {
