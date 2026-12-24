@@ -722,3 +722,10 @@ Wanted: "this is the landing page and navbar, not the one she has"
 Cause: nobody asked
 Weight: stated as a rule
 Pictures: none
+
+## L-091 · 2026-12-24
+Rule: The navbar has no dropdowns. Every item is one plain link to its page; what the dropdowns held is reached from those pages and the footer. "Patients & visitors" leads to the Contact page's FAQs until it has a page of its own.
+Wanted: "regarding the nvabar, remove the dropdowns"
+Cause: client taste
+Weight: once
+Pictures: none

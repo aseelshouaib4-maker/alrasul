@@ -35,6 +35,8 @@ const ach = (path: string) => (SHOW_ACHIEVEMENTS ? path : "#achievements");
 export const SHOW_CONTACT = process.env.NEXT_PUBLIC_SHOW_CONTACT !== "false";
 export const SHOW_CAREERS = process.env.NEXT_PUBLIC_SHOW_CAREERS !== "false";
 const con = SHOW_CONTACT ? "/contact" : "#contact";
+/** Patients & visitors has no page of its own yet: the FAQs cover visiting hours, insurance, parking and what to bring. */
+const vis = SHOW_CONTACT ? "/contact#faqs" : "#";
 const car = SHOW_CAREERS ? "/careers" : "#";
 
 /** Patient portal. Logging in is a preview: nothing is sent or checked. */
@@ -78,53 +80,12 @@ const en = {
     bciTitle: "Beirut Cardiac Institution website (opens in a new tab)",
     account: "Patient portal",
     items: [
-      { label: "Home", href: "#top", children: [] },
-      {
-        label: "About",
-        href: about("/about"),
-        children: [
-          { label: "Who we are", href: about("/about") },
-          { label: "Mission & vision", href: about("/about#mission") },
-          { label: "RAH in numbers", href: about("/about#numbers") },
-          { label: "Heart Center", href: about("/about#heart-center") },
-          { label: "Recognitions", href: about("/about#recognitions") },
-          { label: "Quality & patient safety", href: about("/about#quality") },
-        ],
-      },
-      {
-        label: "Departments",
-        href: dep("/departments"),
-        children: [
-          { label: "Emergency", href: dep("/departments/emergency") },
-          { label: "Heart Center", href: "#heart" },
-          { label: "Maternity", href: dep("/departments/obstetrics") },
-          { label: "Diagnostics", href: dep("/departments/diagnostics") },
-          { label: "Surgery", href: dep("/departments/operations") },
-          { label: "Find a doctor", href: dep("/departments#find-doctor", "#") },
-        ],
-      },
-      {
-        label: "Patients & visitors",
-        href: "#",
-        children: [
-          { label: "Before your visit", href: "#" },
-          { label: "Visiting hours", href: "#" },
-          { label: "Insurance & coverage", href: "#" },
-          { label: "Directions & parking", href: con },
-          { label: "Patient Portal", href: por },
-        ],
-      },
-      {
-        label: "Media",
-        href: media("/media"),
-        children: [
-          { label: "News", href: media("/media/news") },
-          { label: "Scientific articles", href: media("/media/articles") },
-          { label: "Videos", href: media("/media/videos") },
-          { label: "Podcasts", href: media("/media/podcasts") },
-        ],
-      },
-      { label: "Contact", href: con, children: [] },
+      { label: "Home", href: "#top" },
+      { label: "About", href: about("/about") },
+      { label: "Departments", href: dep("/departments") },
+      { label: "Patients & visitors", href: vis },
+      { label: "Media", href: media("/media") },
+      { label: "Contact", href: con },
     ],
   },
   hero: {
@@ -298,53 +259,12 @@ const ar: Dict = {
     bciTitle: "موقع مركز بيروت للقلب (يفتح في نافذة جديدة)",
     account: "بوابة المريض",
     items: [
-      { label: "الرئيسية", href: "#top", children: [] },
-      {
-        label: "عن المستشفى",
-        href: about("/about"),
-        children: [
-          { label: "من نحن", href: about("/about") },
-          { label: "الرسالة والرؤية", href: about("/about#mission") },
-          { label: "الرسول الأعظم بالأرقام", href: about("/about#numbers") },
-          { label: "مركز القلب", href: about("/about#heart-center") },
-          { label: "التقديرات والشهادات", href: about("/about#recognitions") },
-          { label: "الجودة وسلامة المرضى", href: about("/about#quality") },
-        ],
-      },
-      {
-        label: "الأقسام الطبية",
-        href: dep("/departments"),
-        children: [
-          { label: "الطوارئ", href: dep("/departments/emergency") },
-          { label: "مركز القلب", href: "#heart" },
-          { label: "الأمومة", href: dep("/departments/obstetrics") },
-          { label: "التشخيص", href: dep("/departments/diagnostics") },
-          { label: "الجراحة", href: dep("/departments/operations") },
-          { label: "ابحث عن طبيب", href: dep("/departments#find-doctor", "#") },
-        ],
-      },
-      {
-        label: "المرضى والزوار",
-        href: "#",
-        children: [
-          { label: "قبل زيارتك", href: "#" },
-          { label: "مواعيد الزيارة", href: "#" },
-          { label: "التأمين والتغطية", href: "#" },
-          { label: "الاتجاهات والمواقف", href: con },
-          { label: "بوابة المرضى", href: por },
-        ],
-      },
-      {
-        label: "المركز الإعلامي",
-        href: media("/media"),
-        children: [
-          { label: "الأخبار", href: media("/media/news") },
-          { label: "المقالات العلمية", href: media("/media/articles") },
-          { label: "الفيديو", href: media("/media/videos") },
-          { label: "البودكاست", href: media("/media/podcasts") },
-        ],
-      },
-      { label: "تواصل معنا", href: con, children: [] },
+      { label: "الرئيسية", href: "#top" },
+      { label: "عن المستشفى", href: about("/about") },
+      { label: "الأقسام الطبية", href: dep("/departments") },
+      { label: "المرضى والزوار", href: vis },
+      { label: "المركز الإعلامي", href: media("/media") },
+      { label: "تواصل معنا", href: con },
     ],
   },
   hero: {

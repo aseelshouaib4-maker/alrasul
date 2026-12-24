@@ -194,29 +194,10 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
                     className="nav__link"
                     href={href(it.href)}
                     aria-current={(home || current) && active === i ? "true" : undefined}
-                    aria-haspopup={it.children.length ? "true" : undefined}
                     onClick={(e) => go(e, it.href)}
                   >
                     {it.label}
-                    {it.children.length > 0 && <Icon name="chevron-down" size={13} className="nav__chev" />}
                   </a>
-                  {it.children.length > 0 && (
-                    <div className="nav__drop">
-                      <ul>
-                        {it.children.map((c) => (
-                          <li key={c.label}>
-                            <a
-                              href={href(c.href)}
-                              onClick={(e) => go(e, c.href)}
-                              aria-current={!home && href(c.href) === pathname ? "page" : undefined}
-                            >
-                              {c.label}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
                 </li>
               ))}
             </ul>

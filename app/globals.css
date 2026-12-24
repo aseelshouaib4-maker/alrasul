@@ -624,9 +624,6 @@ ol {
   align-items: center;
   gap: clamp(16.2px, 2.2vw, 41.4px);
 }
-.nav__item {
-  position: relative;
-}
 .nav__link {
   position: relative;
   display: inline-flex;
@@ -654,31 +651,6 @@ ol {
 .nav__link[aria-current="true"]::after {
   transform: scaleX(1);
 }
-.nav__chev {
-  opacity: 0.7;
-  transition: transform 0.4s var(--ease);
-}
-.nav__item:hover .nav__chev,
-.nav__item:focus-within .nav__chev {
-  transform: rotate(180deg);
-}
-.nav__drop {
-  position: absolute;
-  top: calc(100% - 10.8px);
-  inset-inline-start: -19.8px;
-  min-width: 225px;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(7.2px);
-  transition: opacity 0.3s ease, transform 0.5s var(--ease), visibility 0.3s;
-}
-.nav__item:hover .nav__drop,
-.nav__item:focus-within .nav__drop {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-}
-.nav__drop ul,
 .nav__lang-pop {
   padding: 7.2px;
   background: rgba(255, 255, 255, 0.74);
@@ -687,7 +659,6 @@ ol {
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
 }
-.nav__drop a,
 .nav__lang-pop a {
   display: flex;
   align-items: center;
@@ -696,9 +667,8 @@ ol {
   font-size: 0.9375rem;
   transition: background-color 0.25s ease, padding 0.5s var(--ease);
 }
-.nav__drop a:hover,
-.nav__drop a:focus-visible,
-.nav__lang-pop a:hover {
+.nav__lang-pop a:hover,
+.nav__lang-pop a:focus-visible {
   background: rgba(71, 190, 191, 0.16);
   padding-inline-start: 18px;
 }
@@ -2946,7 +2916,6 @@ main {
 @media (prefers-reduced-transparency: reduce) {
   .nav[data-scrolled="true"]::before,
   .nav[data-open]::before,
-  .nav__drop ul,
   .nav__lang-pop,
   .nav__search {
     background-color: var(--white);
