@@ -724,8 +724,15 @@ Weight: stated as a rule
 Pictures: none
 
 ## L-091 · 2026-12-24
-Rule: The navbar has no dropdowns. Every item is one plain link to its page; what the dropdowns held is reached from those pages and the footer. "Patients & visitors" leads to the Contact page's FAQs until it has a page of its own.
+Rule: The navbar has no dropdowns. Every item is one plain link to its page; what the dropdowns held is reached from those pages and the footer.
 Wanted: "regarding the nvabar, remove the dropdowns"
+Cause: client taste
+Weight: once
+Pictures: none
+
+## L-092 · 2026-12-24
+Rule: The navbar is Home, About, Departments, Media, Contact. No "Patients & visitors" item (replaces the list in L-090).
+Wanted: "remove the patient and visitors from the navbar"
 Cause: client taste
 Weight: once
 Pictures: none

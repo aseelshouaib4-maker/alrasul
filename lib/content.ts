@@ -35,8 +35,6 @@ const ach = (path: string) => (SHOW_ACHIEVEMENTS ? path : "#achievements");
 export const SHOW_CONTACT = process.env.NEXT_PUBLIC_SHOW_CONTACT !== "false";
 export const SHOW_CAREERS = process.env.NEXT_PUBLIC_SHOW_CAREERS !== "false";
 const con = SHOW_CONTACT ? "/contact" : "#contact";
-/** Patients & visitors has no page of its own yet: the FAQs cover visiting hours, insurance, parking and what to bring. */
-const vis = SHOW_CONTACT ? "/contact#faqs" : "#";
 const car = SHOW_CAREERS ? "/careers" : "#";
 
 /** Patient portal. Logging in is a preview: nothing is sent or checked. */
@@ -83,7 +81,6 @@ const en = {
       { label: "Home", href: "#top" },
       { label: "About", href: about("/about") },
       { label: "Departments", href: dep("/departments") },
-      { label: "Patients & visitors", href: vis },
       { label: "Media", href: media("/media") },
       { label: "Contact", href: con },
     ],
@@ -262,7 +259,6 @@ const ar: Dict = {
       { label: "الرئيسية", href: "#top" },
       { label: "عن المستشفى", href: about("/about") },
       { label: "الأقسام الطبية", href: dep("/departments") },
-      { label: "المرضى والزوار", href: vis },
       { label: "المركز الإعلامي", href: media("/media") },
       { label: "تواصل معنا", href: con },
     ],
