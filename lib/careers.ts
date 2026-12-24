@@ -1,5 +1,4 @@
 import type { Locale } from "./content";
-import type { IconName } from "@/components/icons";
 import type { ArtName } from "@/components/careers/art";
 
 /**
@@ -13,14 +12,13 @@ export type Field = (typeof FIELDS)[number];
 
 type Loc = { title: string; dept: string; line: string; needs: string; hours: string };
 /** `posted`: year-month-day. `urgent`: the hospital needs it most; it takes the large card at the head of the list. */
-type Raw = { slug: string; field: Field; icon: IconName; part?: boolean; posted: string; urgent?: boolean; en: Loc; ar: Loc };
-export type Vacancy = Loc & { slug: string; field: Field; icon: IconName; part: boolean; posted: string; date: string; urgent: boolean };
+type Raw = { slug: string; field: Field; part?: boolean; posted: string; urgent?: boolean; en: Loc; ar: Loc };
+export type Vacancy = Loc & { slug: string; field: Field; part: boolean; posted: string; date: string; urgent: boolean };
 
 const LIST: Raw[] = [
   {
     slug: "icu-nurse",
     field: "nursing",
-    icon: "activity",
     posted: "2026-12-20",
     urgent: true,
     en: {
@@ -41,7 +39,6 @@ const LIST: Raw[] = [
   {
     slug: "pharmacist",
     field: "medical",
-    icon: "pill",
     posted: "2026-12-16",
     part: true,
     en: { title: "Clinical pharmacist", dept: "Pharmacy", line: "Check every prescription and advise the wards.", needs: "Pharmacy licence", hours: "Mornings" },
@@ -50,7 +47,6 @@ const LIST: Raw[] = [
   {
     slug: "er-physician",
     field: "medical",
-    icon: "siren",
     posted: "2026-12-18",
     en: { title: "Emergency physician", dept: "Emergency", line: "Lead triage and treatment in a 24-hour department.", needs: "Board certified", hours: "Day and night shifts" },
     ar: { title: "طبيب/ة طوارئ", dept: "الطوارئ", line: "قيادة الفرز والعلاج في قسم يعمل على مدار الساعة.", needs: "شهادة اختصاص", hours: "مناوبات نهارية وليلية" },
@@ -58,7 +54,6 @@ const LIST: Raw[] = [
   {
     slug: "lab-tech",
     field: "technical",
-    icon: "flask",
     posted: "2026-12-09",
     part: true,
     en: { title: "Laboratory technologist", dept: "Laboratory", line: "Turn samples into results doctors can rely on.", needs: "Laboratory sciences degree", hours: "Evenings" },
@@ -67,7 +62,6 @@ const LIST: Raw[] = [
   {
     slug: "admissions",
     field: "admin",
-    icon: "clipboard",
     posted: "2026-12-14",
     en: {
       title: "Admissions officer",
@@ -81,7 +75,6 @@ const LIST: Raw[] = [
   {
     slug: "midwife",
     field: "nursing",
-    icon: "baby",
     posted: "2026-12-11",
     en: { title: "Midwife", dept: "Maternity", line: "Stay with families from the first hours to going home.", needs: "Midwifery degree", hours: "Rotating shifts" },
     ar: { title: "قابلة قانونية", dept: "الأمومة", line: "مرافقة العائلات من الساعات الأولى حتى العودة إلى المنزل.", needs: "إجازة في القبالة", hours: "مناوبات متغيّرة" },
@@ -89,7 +82,6 @@ const LIST: Raw[] = [
   {
     slug: "biomedical",
     field: "technical",
-    icon: "monitor",
     posted: "2026-11-30",
     en: {
       title: "Biomedical engineer",
@@ -103,7 +95,6 @@ const LIST: Raw[] = [
   {
     slug: "radiology-tech",
     field: "technical",
-    icon: "xray",
     posted: "2026-12-04",
     en: { title: "Radiology technologist", dept: "Diagnostics", line: "Run the CT and MRI rooms and keep patients at ease.", needs: "Radiology licence", hours: "Day shifts" },
     ar: { title: "فنّي/ة أشعة", dept: "التشخيص", line: "تشغيل غرف التصوير الطبقي والرنين وطمأنة المرضى.", needs: "إجازة في الأشعة", hours: "مناوبات نهارية" },
@@ -120,7 +111,7 @@ const day = (iso: string, l: Locale) => {
 };
 
 export const vacancies = (l: Locale): Vacancy[] =>
-  LIST.map((x) => ({ slug: x.slug, field: x.field, icon: x.icon, part: !!x.part, posted: x.posted, date: day(x.posted, l), urgent: !!x.urgent, ...x[l] }));
+  LIST.map((x) => ({ slug: x.slug, field: x.field, part: !!x.part, posted: x.posted, date: day(x.posted, l), urgent: !!x.urgent, ...x[l] }));
 
 /* ---------------------------------------------------------------------------
    The application. Its questions are those of the hospital's own form
@@ -395,7 +386,7 @@ const en = {
     type: "Contract",
     apply: "Apply",
     close: "Close",
-    view: "View job",
+    view: "View more",
     layout: "Layout",
     grid: "Two per row",
     list: "One per row",
@@ -471,7 +462,7 @@ const ar: typeof en = {
     type: "العقد",
     apply: "تقديم",
     close: "إغلاق",
-    view: "عرض الوظيفة",
+    view: "عرض المزيد",
     layout: "طريقة العرض",
     grid: "وظيفتان في الصف",
     list: "وظيفة في الصف",

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { careersDictionaries, FIELDS, type Field, type Vacancy } from "@/lib/careers";
-import { CAREERS_FOCUS, CAREERS_IMAGES, CAREERS_TALL } from "@/lib/testImages";
+import { CAREERS_FOCUS, CAREERS_IMAGES } from "@/lib/testImages";
 import { getLenis } from "@/lib/lenis";
 import { useSite } from "../SiteContext";
 import { Cta, Photo } from "../ui";
@@ -11,7 +11,6 @@ import { Icon } from "../icons";
 import { SecHead } from "../about/parts";
 import { motionOk, useFlipList, useListReveal } from "../media/parts";
 import { travel } from "../departments/parts";
-import { Art } from "./art";
 
 /**
  * An open position, slid in over the page: what it is, and the way to apply. A
@@ -105,41 +104,33 @@ type Sort = "new" | "old" | "name";
 type View = "grid" | "list";
 
 /**
- * A position on its card. Every line of words starts on one edge: department
- * and date, name, a line about the work, "View job". The far edge holds the
- * department's icon at the head and the terms at the foot.
+ * A position on its card, in words only: department and date, the name, a line
+ * about the work, then the terms at the foot and the button at the far end. The
+ * name is the real button and covers the card, so "View more" is only drawn.
  */
 function Card({ x, top, onOpen }: { x: Vacancy; top?: boolean; onOpen: () => void }) {
   const { locale } = useSite();
   const t = careersDictionaries[locale].jobs;
   return (
     <article className={top ? "jc jc--top" : "jc"}>
-      <div className="jc__ph" style={{ "--at": CAREERS_FOCUS[x.slug], "--tall": CAREERS_TALL[x.slug] } as React.CSSProperties} aria-hidden>
-        <Photo src={CAREERS_IMAGES[x.slug]} sizes={top ? "(max-width: 699px) 100vw, 40vw" : "(max-width: 599px) 100vw, 240px"} />
-      </div>
-      <div className="jc__body">
-        <div className="jc__by">
-          <p className="jc__facts">
-            <b>{x.dept}</b>
-            <time dateTime={x.posted}>{x.date}</time>
-          </p>
-          <Icon name={x.icon} size={top ? 44 : 30} stroke={1.5} />
-        </div>
-        <h3>
-          <button type="button" aria-haspopup="dialog" onClick={onOpen}>
-            {x.title}
-          </button>
-        </h3>
-        <p className="jc__line">{x.line}</p>
-        <div className="jc__foot">
-          <span className="jc__go" aria-hidden>
-            {t.view}
-          </span>
-          <p className="jc__facts">
-            <span>{x.part ? t.part : t.full}</span>
-            <span>{x.hours}</span>
-          </p>
-        </div>
+      <p className="jc__facts">
+        <b>{x.dept}</b>
+        <time dateTime={x.posted}>{x.date}</time>
+      </p>
+      <h3>
+        <button type="button" aria-haspopup="dialog" onClick={onOpen}>
+          {x.title}
+        </button>
+      </h3>
+      <p className="jc__line">{x.line}</p>
+      <div className="jc__foot">
+        <p className="jc__facts">
+          <span>{x.part ? t.part : t.full}</span>
+          <span>{x.hours}</span>
+        </p>
+        <span className="jc__go" aria-hidden>
+          {t.view}
+        </span>
       </div>
     </article>
   );
@@ -216,25 +207,17 @@ export function Roles({ items }: { items: Vacancy[] }) {
         ))}
         <li key="other">
           <article className="jc">
-            <div className="jc__ph jc__ph--art" aria-hidden>
-              <Art name="form" />
-            </div>
-            <div className="jc__body">
-              <div className="jc__by">
-                <p className="jc__facts">
-                  <b>{t.otherDept}</b>
-                </p>
-                <Icon name="file-text" size={30} stroke={1.5} />
-              </div>
-              <h3>
-                <a href={`/${locale}/careers/apply`}>{t.other}</a>
-              </h3>
-              <p className="jc__line">{t.otherText}</p>
-              <div className="jc__foot">
-                <span className="jc__go" aria-hidden>
-                  {t.otherView}
-                </span>
-              </div>
+            <p className="jc__facts">
+              <b>{t.otherDept}</b>
+            </p>
+            <h3>
+              <a href={`/${locale}/careers/apply`}>{t.other}</a>
+            </h3>
+            <p className="jc__line">{t.otherText}</p>
+            <div className="jc__foot">
+              <span className="jc__go" aria-hidden>
+                {t.otherView}
+              </span>
             </div>
           </article>
         </li>
