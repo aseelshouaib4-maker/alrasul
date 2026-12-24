@@ -7,7 +7,8 @@
 const T = "var(--turquoise)";
 const D = "var(--turquoise-deep)";
 const G = "var(--green)";
-const Y = "var(--yellow)";
+/** The light second tone: green, thinned with white. */
+const Y = "color-mix(in srgb, var(--green) 55%, var(--white))";
 const K = "var(--ink)";
 const L = "var(--tint)";
 const W = "var(--white)";

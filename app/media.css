@@ -3,7 +3,7 @@
    and Podcasts. The banner and section headers are About us's (about.css);
    the brand bar, labels and the call to action come from globals.css.
    Square corners on every photo, block, tag and field (L-060); text never
-   sits on a photo (both but for the overview's news, after the client's reference); red only for the Heart Center (L-069); rails yellow (L-071).
+   sits on a photo (both but for the overview's news, after the client's reference); red only for the Heart Center (L-069); rails green (L-071).
    ========================================================================== */
 
 /* "All news" and the like, at the far end of a section's header. */
@@ -53,7 +53,7 @@
 .ncard__bar {
   flex: none;
   width: var(--dash);
-  background: var(--navy);
+  background: var(--green);
 }
 .ncard__date {
   display: flex;
@@ -282,7 +282,7 @@
 
 /* ---- The screening room (videos), on ink -------------------------------- */
 .mvid {
-  background: var(--ink);
+  background: var(--ground);
   color: var(--white);
 }
 .mvid .bl {
@@ -307,7 +307,7 @@
 .th__screen {
   position: relative;
   aspect-ratio: 16 / 9;
-  background: var(--ink);
+  background: var(--ground);
 }
 .th__slide {
   position: absolute;
@@ -393,7 +393,7 @@
 .th__now-bar {
   flex: none;
   width: var(--dash);
-  background: var(--yellow);
+  background: var(--green);
 }
 .th__title {
   margin-top: 12.6px;
@@ -446,14 +446,14 @@
   text-align: start;
   cursor: pointer;
 }
-/* The film on screen: the yellow rail beside it (L-071). */
+/* The film on screen: the green rail beside it (L-071). */
 .th__item::before {
   content: "";
   position: absolute;
   inset-block: 12.6px;
   inset-inline-start: 0;
   width: 2px;
-  background: var(--yellow);
+  background: var(--green);
   transform: scaleY(0);
   transform-origin: top;
   transition: transform 0.7s var(--ease);
@@ -794,11 +794,11 @@
   font-weight: 300;
   color: var(--ink-2);
 }
-/* What the search found: the guide's yellow under the words. */
+/* What the search found: green under the words. */
 .md mark {
   background: none;
   color: inherit;
-  box-shadow: inset 0 -0.34em var(--yellow);
+  box-shadow: inset 0 -0.34em var(--green);
 }
 @media (max-width: 899px) {
   .arow {
@@ -935,7 +935,7 @@
   transition: clip-path 3s linear;
 }
 
-/* The cover: the brand's ink ground, the logo, the name in white beside the turquoise bar, a wave, and the yellow frame offset behind. */
+/* The cover: the brand's ink ground, the logo, the name in white beside the turquoise bar, a wave, and the green frame offset behind. */
 .pcover {
   position: relative;
   width: 92%;
@@ -944,7 +944,7 @@
 .pcover__frame {
   position: absolute;
   inset: 0;
-  border: 1.5px solid var(--yellow);
+  border: 1.5px solid var(--green);
   translate: 7% 7%;
 }
 [dir="rtl"] .pcover__frame {
@@ -958,7 +958,7 @@
   justify-content: space-between;
   padding: 9%;
   overflow: hidden;
-  background: var(--ink);
+  background: var(--ground);
   color: var(--white);
 }
 .pcover__logo {
@@ -1143,7 +1143,7 @@
   min-height: clamp(396px, 38vw, 612px);
   overflow: hidden;
   border-radius: var(--round);
-  background: linear-gradient(var(--tint) 75%, var(--ink) 75%);
+  background: linear-gradient(var(--tint) 75%, var(--ground) 75%);
   color: var(--white);
 }
 /* It stops short of the foot, so what it shows stands clear of the band. */
@@ -1163,7 +1163,7 @@
   align-items: flex-start;
   width: 100%;
   padding: clamp(18px, 2vw, 32.4px);
-  background: rgba(28, 26, 51, 0.68);
+  background: rgba(13, 52, 53, 0.68);
   backdrop-filter: blur(18px);
 }
 .nw__cat {
@@ -1552,11 +1552,11 @@
 .leaf[data-cover="green"] .leaf__body {
   background: var(--green);
 }
-.leaf[data-cover="yellow"] .leaf__body {
-  background: var(--yellow);
+.leaf[data-cover="deep"] .leaf__body {
+  background: var(--turquoise-deep);
 }
 .leaf[data-cover="ink"] .leaf__body {
-  background: var(--ink);
+  background: var(--ground);
   color: var(--white);
 }
 .leaf[data-cover="tint"] .leaf__body {
@@ -1707,7 +1707,7 @@
   inset-block: 18px;
   inset-inline-start: 0;
   width: 2px;
-  background: var(--yellow);
+  background: var(--green);
   transform: scaleY(0);
   transform-origin: top;
   transition: transform 0.7s var(--ease);
@@ -1935,7 +1935,7 @@
   font-size: 0.9375rem;
   font-weight: 600;
 }
-/* The contents keep you company; the yellow rail marks the part on screen. */
+/* The contents keep you company; the green rail marks the part on screen. */
 .dt__toc,
 .dt__side {
   position: sticky;
@@ -1969,7 +1969,7 @@
   background: var(--line);
 }
 .dt__toc button::after {
-  background: var(--yellow);
+  background: var(--green);
   transform: scaleY(0);
   transform-origin: top;
   transition: transform 0.6s var(--ease);
@@ -2096,7 +2096,7 @@
   position: relative;
   display: block;
   padding: clamp(50.4px, 6vw, 93.6px) var(--gutter);
-  background: var(--ink);
+  background: var(--ground);
   color: var(--white);
   isolation: isolate;
   transition: color 0.5s ease;

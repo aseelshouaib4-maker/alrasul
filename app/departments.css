@@ -105,7 +105,7 @@
 .dep__shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(28, 26, 51, 0.94) 0%, rgba(28, 26, 51, 0.74) 28%, rgba(28, 26, 51, 0.12) 66%, rgba(28, 26, 51, 0) 100%);
+  background: linear-gradient(to top, rgba(13, 52, 53, 0.94) 0%, rgba(13, 52, 53, 0.74) 28%, rgba(13, 52, 53, 0.12) 66%, rgba(13, 52, 53, 0) 100%);
 }
 .dep__foot {
   display: flex;
@@ -245,7 +245,7 @@
   inset-inline-end: -1.5%;
   width: 62%;
   height: 72%;
-  border: 1.5px solid var(--navy);
+  border: 1.5px solid var(--green);
 }
 .fd__dots {
   top: 13%;
@@ -403,7 +403,7 @@
   position: absolute;
   z-index: -1;
   inset: 32% 0 0;
-  background: linear-gradient(to top, rgba(28, 26, 51, 0.95) 0%, rgba(28, 26, 51, 0.8) 34%, rgba(28, 26, 51, 0) 100%);
+  background: linear-gradient(to top, rgba(13, 52, 53, 0.95) 0%, rgba(13, 52, 53, 0.8) 34%, rgba(13, 52, 53, 0) 100%);
 }
 .doc__card::after {
   content: "";
@@ -507,7 +507,7 @@
   --c: var(--green);
 }
 .srv:nth-child(3n) {
-  --c: var(--yellow);
+  --c: var(--turquoise-deep);
 }
 /* The drawing over the card's start corner, the words at the foot. */
 .srv__card {

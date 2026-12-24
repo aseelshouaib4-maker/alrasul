@@ -707,3 +707,18 @@ Wanted: "i dont want the spikes … to be diamonds. dont put any indictor.. they
 Cause: added decoration the line didn't need
 Weight: once
 Pictures: none
+
+## L-089 · 2026-12-24
+Rule: Teal and green only, on every page. No yellow and no navy: the --yellow and --navy tokens and the review colour switch are gone. Green takes the brand bars, frames, rails and fills; deep teal (--turquoise-deep) the nav underline and any third tone; dark sections on the inner pages stand on deep teal (--ground), not the navy-looking ink. Ink stays for text. Red stays with the Heart Center and BCI.
+Wanted: "the client decided to have the green and teal only as colors, and to rmeove any yellow, navy colors"
+Cause: client taste (settles L-085; replaces the yellow and navy in L-063, L-065, L-071, L-081)
+Weight: stated as a rule
+Pictures: none
+
+## L-090 · 2026-12-24
+Rule: The homepage and the navbar are the approved ones on every page: Home, About, Departments, Patients & visitors, Media, Contact, and the patient portal icon. New pages are linked from this menu, the footer and the homepage's sections; they do not add items to the bar.
+Wrong: the inner pages' branch added Achievements, Careers and Patient portal to the bar and dropped the portal icon.
+Wanted: "this is the landing page and navbar, not the one she has"
+Cause: nobody asked
+Weight: stated as a rule
+Pictures: none

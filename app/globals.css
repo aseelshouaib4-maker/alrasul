@@ -15,14 +15,15 @@
 
 /* ==========================================================================
    Tokens — from the RAH design system v1.3
-   Colour   Turquoise leads, green supports, yellow is a point of detail.
-            Navy is used sparingly: the brand dashes and the nav underline.
+   Colour   Turquoise and green only (client, 2026-12-24): the guide's green
+            and green are not used anywhere. Turquoise leads, green takes the
+            brand dashes, frames and fills, deep teal the nav underline.
             The call to action stays turquoise. Red belongs to the Heart
             Center and the BCI link only.
    Dashes   The guide's bars run vertically beside titles (section labels, the
             hero message, list markers). Every one is the same width (--dash),
             slim, as in the guide's heading sample. The nav marks the section
-            in view with a thin navy line under the whole word.
+            in view with a thin deep teal line under the whole word.
    Type     Titles are SemiBold. Reading text is Regular; Light is kept for
             a few quiet lines. One variable font carries every weight.
    Shape    Brand graphics (bars, boxes, frames, panels) are square-cornered,
@@ -34,10 +35,9 @@
 :root {
   --turquoise: #47bebf;
   --green: #70b947;
-  --yellow: #e7e016;
-  --navy: #3200ff; /* color.secondary.navy: dashes and underlines only */
   --ink: #1c1a33; /* color.text.primary */
   --turquoise-deep: #2b9d9e;
+  --ground: #0d3435; /* dark sections and photo fades on the inner pages: deep teal, in place of the navy ink */
   /* Glass: one material for the navbar, its menus and the buttons. */
   --glass-blur: blur(18px) saturate(170%);
   --glass-light: rgba(255, 255, 255, 0.5); /* frosted white, mostly clear: the nav bar */
@@ -76,21 +76,6 @@
   --dir: 1;
   --start: left;
   --end: right;
-}
-/* The palette switch's second scheme: no yellow, no navy. Green takes the
-   yellow's places (hero and news fills, frames, the Heart Center's bars) and
-   deep teal the navy's (label bars and numbers, the nav underline). */
-html[data-palette="alt"] {
-  --yellow: var(--green);
-  --navy: var(--turquoise-deep);
-}
-/* In teal and green, the section labels (bar and number) and Find care's
-   frame are green; the nav underline stays deep teal. */
-html[data-palette="alt"] :is(.bl:not(.bl--red) .bl__bar, .find__frame) {
-  --navy: var(--green);
-}
-html[data-palette="alt"] .bl:not(.bl--red) .bl__idx {
-  color: var(--green);
 }
 [dir="rtl"] {
   --dir: -1;
@@ -217,7 +202,7 @@ ol {
 }
 
 /* Section label: the brand's vertical bar beside the number and the name, as
-   the guide runs its bars along its titles. Navy, as thick as the guide's dash. */
+   the guide runs its bars along its titles. Green, as thick as the guide's dash. */
 .bl {
   display: flex;
   align-items: stretch;
@@ -234,7 +219,7 @@ ol {
   flex: none;
   width: var(--dash);
   margin-block: -0.32em;
-  background: var(--navy);
+  background: var(--green);
   transform-origin: top;
 }
 .bl--red .bl__bar {
@@ -250,7 +235,7 @@ ol {
 .bl__idx {
   margin-inline-end: 0.8em;
   font-weight: 600;
-  color: var(--navy);
+  color: var(--green);
   font-variant-numeric: tabular-nums;
 }
 .bl--red .bl__idx {
@@ -639,49 +624,6 @@ ol {
   align-items: center;
   gap: clamp(16.2px, 2.2vw, 41.4px);
 }
-/* With every page in the menu there are seven items: closer together, and on
-   smaller laptops without their chevrons, so they keep clear of the logo. */
-.nav__links > ul:has(> :nth-child(7)) {
-  gap: clamp(21.6px, 10vw - 118px, 41.4px);
-}
-@media (max-width: 1399px) {
-  .nav__links > ul:has(> :nth-child(7)) {
-    gap: clamp(18px, 5.5vw - 50px, 27px);
-  }
-  .nav__links > ul:has(> :nth-child(7)) .nav__chev {
-    display: none;
-  }
-}
-/* The Arabic words run longer, so it lasts a little further up. */
-@media (max-width: 1599px) {
-  [dir="rtl"] .nav__links > ul:has(> :nth-child(7)) {
-    gap: clamp(14.4px, 5.5vw - 54px, 27px);
-  }
-  [dir="rtl"] .nav__links > ul:has(> :nth-child(7)) .nav__chev {
-    display: none;
-  }
-}
-/* Eight, with the Patient portal: chevrons only from 1500px (Arabic 1600px),
-   and the space between the words follows what the logo and buttons leave. */
-.nav__links > ul:has(> :nth-child(8)) {
-  gap: clamp(25.2px, 12.5vw - 162px, 41.4px);
-}
-@media (max-width: 1499px) {
-  .nav__links > ul:has(> :nth-child(8)) {
-    gap: clamp(14.4px, 12.5vw - 145px, 27px);
-  }
-  .nav__links > ul:has(> :nth-child(8)) .nav__chev {
-    display: none;
-  }
-}
-[dir="rtl"] .nav__links > ul:has(> :nth-child(8)) {
-  gap: clamp(25.2px, 10vw - 128px, 41.4px);
-}
-@media (max-width: 1599px) {
-  [dir="rtl"] .nav__links > ul:has(> :nth-child(8)) {
-    gap: clamp(14.4px, 10vw - 116px, 27px);
-  }
-}
 .nav__item {
   position: relative;
 }
@@ -695,14 +637,14 @@ ol {
   font-weight: 500;
   white-space: nowrap;
 }
-/* A thin (2px) navy line under the whole word, for the section in view, set well below the letters. */
+/* A thin (2px) deep teal line under the whole word, for the section in view, set well below the letters. */
 .nav__link::after {
   content: "";
   position: absolute;
   inset-inline: 0;
   bottom: 13px; /* a clear gap under the letters */
   height: 2px;
-  background: var(--navy);
+  background: var(--turquoise-deep);
   transform: scaleX(0);
   transform-origin: var(--start) center;
   transition: transform 0.5s var(--ease);
@@ -999,19 +941,19 @@ ol {
   gap: 7.2px;
   padding-block: 9px;
 }
-@media (max-width: 1279px) {
+.menu__account {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding-block: 9px;
+  font-weight: 500;
+}
+
+@media (max-width: 1239px) {
   .nav__links {
     display: none;
   }
   .nav__burger {
-    display: block;
-  }
-}
-@media (max-width: 1319px) {
-  [dir="rtl"] .nav__links {
-    display: none;
-  }
-  [dir="rtl"] .nav__burger {
     display: block;
   }
 }
@@ -1086,7 +1028,7 @@ ol {
     linear-gradient(to left, rgba(28, 26, 51, 0.82) 0%, rgba(28, 26, 51, 0.55) 34%, rgba(28, 26, 51, 0) 66%, rgba(28, 26, 51, 0.3) 100%);
 }
 
-/* The side strip: one hairline dash per slide, each filling in yellow over its slide's time. */
+/* The side strip: one hairline dash per slide, each filling in green over its slide's time. */
 .hero__strip {
   position: absolute;
   z-index: 6;
@@ -1119,7 +1061,7 @@ ol {
 .hero__seg-fill {
   position: absolute;
   inset: 0;
-  background: var(--yellow);
+  background: var(--green);
   transform: scaleY(0);
   transform-origin: top;
 }
@@ -1780,7 +1722,7 @@ main {
     height: 43.4%;
     background: var(--turquoise);
   }
-  /* Over the photo: a thin yellow frame of the same size, shifted toward the
+  /* Over the photo: a thin green frame of the same size, shifted toward the
      list and down, so it crosses the picture's edges. */
   .svc__outline {
     position: absolute;
@@ -1788,7 +1730,7 @@ main {
     inset-inline-start: -5%;
     width: 100.8%;
     height: 100.8%;
-    border: 1.5px solid var(--yellow);
+    border: 1.5px solid var(--green);
     pointer-events: none;
   }
   /* The guide's dot field, peeking out from behind the photo's lower start corner. */
@@ -1807,7 +1749,7 @@ main {
    Find care — a short prompt and two photos in white mounts (Figma 9:254)
    On the light tint, just before Contact. The large portrait sits high on the
    far side with a turquoise block behind it; the smaller one overlaps its
-   lower start corner, and a thin navy frame crosses over both. A grey dot
+   lower start corner, and a thin green frame crosses over both. A grey dot
    field bleeds off the screen's far edge. Every position is a share of the
    art's own box (484 × 482 in the design), so it scales as one picture.
    ========================================================================== */
@@ -1891,7 +1833,7 @@ main {
   inset-inline-start: 0.44%;
   width: 54.55%;
   height: 68.05%;
-  border: 1.5px solid var(--navy);
+  border: 1.5px solid var(--green);
   pointer-events: none;
 }
 .find__dots {
@@ -2361,12 +2303,12 @@ main {
   gap: 27px 36px;
   min-width: min(100%, 288px);
 }
-/* From the guide's "voice" poster: a small yellow bar beside the name. */
+/* From the guide's "voice" poster: a small green bar beside the name. */
 .heart__row {
   display: flex;
   flex-direction: column;
   padding-inline-start: 14.4px;
-  border-inline-start: var(--dash) solid var(--yellow);
+  border-inline-start: var(--dash) solid var(--green);
 }
 .heart__row-num {
   font-size: clamp(2.4rem, 6vw, 4.5rem);
@@ -2480,7 +2422,7 @@ main {
   }
   .heart__caption {
     padding-inline-start: 16.2px;
-    border-inline-start: var(--dash) solid var(--yellow);
+    border-inline-start: var(--dash) solid var(--green);
   }
   .heart__labels {
     display: grid;
@@ -2681,7 +2623,7 @@ main {
 .news__tick-fill {
   position: absolute;
   inset: 0;
-  background: var(--yellow); /* as the hero's strip */
+  background: var(--green); /* as the hero's strip */
   transform: scaleY(0);
   transform-origin: top;
 }
@@ -3098,90 +3040,5 @@ main {
 @media (max-width: 899px) {
   .portal__grid {
     grid-template-columns: 1fr;
-  }
-}
-
-/* ==========================================================================
-   Review switch — the guide's colours or the teal and green set
-   (components/PaletteSwitch.tsx)
-   ========================================================================== */
-.palette {
-  position: fixed;
-  inset-block-end: 18px;
-  inset-inline-end: 18px;
-  z-index: 48; /* under the nav and its menu */
-  display: grid;
-  grid-template-columns: auto auto auto;
-  gap: 7.2px 10.8px;
-  padding: 9px 12.6px;
-  background: var(--glass-light-up);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  box-shadow: var(--nav-shadow);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--ink-2);
-}
-.palette__row {
-  display: contents;
-}
-.palette__row > :first-child {
-  justify-self: end;
-}
-.palette__opt {
-  align-self: center;
-  transition: color 0.3s ease;
-}
-.palette__opt.is-on {
-  color: var(--ink);
-}
-.palette__switch {
-  position: relative;
-  flex: none;
-  width: 36px;
-  height: 18px;
-  padding: 0;
-  border: 0;
-  background: var(--ink-2);
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
-/* the colour switch's track shows the scheme it is on */
-.palette__switch--palette {
-  background: linear-gradient(90deg, var(--turquoise) 0 50%, var(--yellow) 50% 100%);
-}
-.palette__switch[aria-checked="true"] {
-  background-color: var(--turquoise-deep);
-}
-.palette__switch--palette[aria-checked="true"] {
-  background: linear-gradient(90deg, var(--turquoise) 0 50%, var(--green) 50% 100%);
-}
-.palette__thumb {
-  position: absolute;
-  inset-block: 3px;
-  inset-inline-start: 3px;
-  width: 12px;
-  background: var(--white);
-  box-shadow: 0 1px 3px rgba(28, 26, 51, 0.3);
-  transition: transform 0.35s var(--ease);
-}
-.palette__switch[aria-checked="true"] .palette__thumb {
-  transform: translateX(calc(18px * var(--dir)));
-}
-.palette__switch:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-}
-@media (max-width: 559px) {
-  .palette {
-    inset-block-end: 12px;
-    inset-inline-end: 12px;
-    padding: 7.2px 9px;
-    font-size: 0.6875rem;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .palette__thumb {
-    transition: none;
   }
 }

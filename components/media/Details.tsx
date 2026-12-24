@@ -86,7 +86,7 @@ function Share({ title }: { title: string }) {
  * The details page for a story, an article or a blog post. The title opens it
  * on white; a story's photo then runs the width of the page, and an article,
  * which has none, opens on its summary instead. Beside the text, the contents
- * follow along, the yellow rail (L-071) marking the part you are reading.
+ * follow along, the green rail (L-071) marking the part you are reading.
  */
 function Body({ kind, slug }: { kind: DetailKind; slug: string }) {
   const root = useRef<HTMLElement>(null);

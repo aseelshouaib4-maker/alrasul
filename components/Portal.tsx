@@ -11,7 +11,7 @@ import { Icon, type IconName } from "./icons";
  * an index in the same ruled-row form as the achievements list.
  */
 export default function Portal() {
-  const { t } = useSite();
+  const { t, href } = useSite();
   const p = t.portal;
 
   return (
@@ -24,7 +24,7 @@ export default function Portal() {
             {p.text}
           </p>
           <div className="portal__act" data-reveal="">
-            <Cta href={PORTAL_URL} target="_blank" rel="noopener noreferrer">
+            <Cta href={href(PORTAL_URL)}>
               {p.cta}
             </Cta>
             <p className="portal__note">{p.note}</p>

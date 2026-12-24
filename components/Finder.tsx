@@ -12,7 +12,7 @@ import { BrandLabel, Cta, Lines } from "./ui";
  * A short prompt to the departments page, laid out as in Figma (node 9:254):
  * two portraits in white mounts, the large one high on the far side with a
  * turquoise block behind it, the small one over its lower start corner, a thin
- * navy frame across both and a dot field bleeding off the far edge. They arrive
+ * green frame across both and a dot field bleeding off the far edge. They arrive
  * in order each time the section comes into view, then stay still.
  */
 export default function Finder() {

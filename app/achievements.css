@@ -10,7 +10,7 @@
   --cat: var(--turquoise);
 }
 .av [data-cat="award"] {
-  --cat: var(--yellow);
+  --cat: var(--turquoise-deep);
 }
 .av [data-cat="first"] {
   --cat: var(--green);
@@ -151,7 +151,7 @@
   font-size: clamp(3.5rem, 7.4vw, 7.25rem);
   font-weight: 700;
   letter-spacing: -0.04em;
-  color: var(--navy); /* the guide's numbers are navy on white (p. 10) */
+  color: var(--turquoise-deep);
 }
 .av-tl__rail {
   --p: 0;
@@ -169,7 +169,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--yellow);
+  background: var(--green);
   transform: scaleX(var(--p));
   transform-origin: var(--start) center;
 }
@@ -224,7 +224,7 @@
 
 /* ---- 02 Statistics: the wall of blocks, on ink --------------------------- */
 .av-st {
-  background: var(--ink);
+  background: var(--ground);
   color: var(--white);
 }
 .av-st .bl {
@@ -252,7 +252,7 @@
   font-size: clamp(8rem, 20vw, 19rem);
   font-weight: 700;
   letter-spacing: -0.05em;
-  color: var(--yellow);
+  color: var(--green);
 }
 .av-st__what {
   margin-top: 10.8px;
@@ -342,7 +342,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--ink);
+  background: var(--ground);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.35s ease;
@@ -544,7 +544,7 @@
   inset-inline: 0;
   bottom: 0;
   height: 2px;
-  background: var(--navy);
+  background: var(--turquoise-deep);
   transform: scaleX(0);
   transform-origin: var(--start) center;
   transition: transform 0.4s var(--ease);

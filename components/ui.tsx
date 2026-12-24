@@ -28,13 +28,13 @@ export function Lines({ lines, as = "h2", className, reveal = true }: LinesProps
 /**
  * Section label built on the brand line: the guide's vertical bar beside the
  * section's number and name (the guide runs its bars along its titles). The
- * bar is navy and as thick as the guide's dash. `reveal` lets the global
+ * bar is green and as thick as the guide's dash. `reveal` lets the global
  * scroll reveal draw the bar and slide the words out from behind it.
  */
 export function BrandLabel({
   children,
   index,
-  tone = "navy",
+  tone = "green",
   as = "p",
   reveal = true,
   className,
@@ -42,7 +42,7 @@ export function BrandLabel({
   children: React.ReactNode;
   /** the section's number, e.g. "01" */
   index?: string;
-  tone?: "navy" | "red";
+  tone?: "green" | "red";
   as?: "p" | "h2" | "h3";
   reveal?: boolean;
   className?: string;

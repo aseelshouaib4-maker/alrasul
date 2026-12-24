@@ -16,7 +16,7 @@ type Focus = { cat?: Category; year?: number } | null;
  * 02 · Statistics: one block for each achievement, built up like a wall. The
  * blocks stand by category, and fly into the years they were earned in when
  * asked. Point at a category or a column and the rest step back while the big
- * figure (the guide's Number pattern, v1.3 page 58: yellow, what it counts,
+ * figure (the guide's Number pattern, v1.3 page 58: green, what it counts,
  * the period) rolls to that part's own count. A block names its achievement,
  * and choosing it goes to that one in the timeline above.
  */

@@ -153,7 +153,7 @@ export default function Services() {
 
         <div className="svc__media">
           {/* A 3:4 portrait; a turquoise block behind its top corner and a thin
-              yellow frame laid over it, offset toward the list and down. */}
+              green frame laid over it, offset toward the list and down. */}
           <div className="svc__pic">
             <span className="svc__dots" aria-hidden />
             <span className="svc__block" aria-hidden />

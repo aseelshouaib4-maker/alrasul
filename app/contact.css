@@ -18,7 +18,7 @@
   --tone: var(--green);
 }
 .rch__ways li:nth-child(3) {
-  --tone: var(--yellow);
+  --tone: var(--turquoise-deep);
 }
 .rch__way {
   position: relative;
@@ -279,7 +279,7 @@
   content: "";
   position: absolute;
   inset: 8px 0;
-  background: var(--ink);
+  background: var(--ground);
   transition: transform 0.5s var(--ease);
 }
 .faq__sign::after {

@@ -16,7 +16,7 @@ import { Roll } from "./Roll";
  * the guide's Achievement pattern (v1.3, page 20): a block of colour rising
  * from behind the photo's corner, then a band along its foot, taking turns.
  * The colour is the category's, the same as in the statistics. Above it, the year
- * rolls as you go, and the rail (yellow, L-071) shows how far along you are.
+ * rolls as you go, and the rail (green, L-071) shows how far along you are.
  * The strip is an ordinary sideways scroller, so touch, trackpad and the
  * arrow keys all work; the mouse can also drag it.
  */

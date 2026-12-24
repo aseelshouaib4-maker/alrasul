@@ -287,7 +287,7 @@ export function BlogsLeaflets({ leaf, setLeaf }: { leaf: number; setLeaf: (i: nu
 /* ===========================================================================
    Overview 04 · Recent podcasts: a player and the episodes beside it, on ink.
    Choose an episode and the wave reshapes itself, bar by bar, into that
-   episode's own, while its title rises in. The yellow rail marks it (L-071).
+   episode's own, while its title rises in. The green rail marks it (L-071).
    =========================================================================== */
 /** `only` (episode numbers, in order), `head` and `ground` are for the same section on a doctor's page. */
 export function Player({ only, head, ground }: { only?: number[]; head?: Head; ground?: React.ReactNode } = {}) {

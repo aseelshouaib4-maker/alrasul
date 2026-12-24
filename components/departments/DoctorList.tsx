@@ -18,7 +18,7 @@ const FIRST = 8;
 /** Up to this many specialties are chips; more are a list to pick from. */
 const CHIPS = 7;
 /** The guide's frame colours, in turn from card to card. */
-const FRAMES = ["yellow", "navy", "green", "turquoise"];
+const FRAMES = ["green", "turquoise-deep", "turquoise"];
 
 /** Where a doctor's photo is not in yet: the guide's plain figure. */
 export const Outline = () => (
@@ -59,7 +59,7 @@ function Card({ d, frame }: { d: Doctor; frame: string }) {
 /**
  * The opening of Find a doctor: the title and the search on the light tint, a
  * doctor standing at the far side among the site's own graphics (the turquoise
- * block, the thin navy frame, the dot field, as in the homepage's Find care),
+ * block, the thin green frame, the dot field, as in the homepage's Find care),
  * and the hospital's figures on a white strip cut into its foot.
  */
 function Panel({ doctors, specialties, children }: { doctors: number; specialties: number; children: React.ReactNode }) {
