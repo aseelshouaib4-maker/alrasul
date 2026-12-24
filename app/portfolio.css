@@ -1,0 +1,438 @@
+/* ==========================================================================
+   A doctor's page (components/doctors/PortfolioShell). Info is set as Find a
+   doctor is (.fd, departments.css); Podcasts and Articles are the Media page's
+   (.pl, .rd, media.css); the form's fields are the Contact page's (.cform).
+   Square corners (L-060, L-078), guide colours only.
+   ========================================================================== */
+
+/* ---- From one section to the next --------------------------------------- */
+.pf__sheet {
+  position: relative;
+  z-index: 1;
+  background: var(--white);
+}
+.pf .sec {
+  position: relative;
+  isolation: isolate;
+}
+.pf__ground {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+.pf .mpod {
+  background: none;
+}
+.pf .mpod > .pf__ground {
+  background: var(--ink);
+}
+.pf__ground[data-way="strips"] {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+/* Each reaches a little under the next one, so no seam shows between them. */
+.pf__ground[data-way="strips"] > span {
+  margin-inline-end: -3px;
+  background: var(--tint);
+}
+.pf__ground[data-way="strips"] > span:last-child {
+  margin-inline-end: 0;
+}
+
+/* ---- 01 Info ------------------------------------------------------------- */
+.pi {
+  position: sticky;
+  top: var(--hold, 0px);
+  min-height: min(100svh, 860px);
+}
+.pi .fd__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: calc(var(--nav-clear) + clamp(18px, 4svh, 43.2px));
+}
+.pi .drs__crumbs {
+  margin-bottom: auto;
+  padding-bottom: clamp(28.8px, 6svh, 64.8px);
+}
+/* A name only the other language lists reads its own way, but keeps to the page's side. */
+.pi .h2 {
+  text-align: var(--start);
+}
+.pi__role {
+  margin-top: 10.8px;
+  color: var(--ink-2);
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+}
+.pi .cta {
+  margin-top: clamp(25.2px, 3.6svh, 39.6px);
+}
+.pi .fd__copy > div:last-child {
+  margin-bottom: auto;
+}
+.pi .fd__art {
+  margin-top: var(--nav-clear);
+}
+.pi .fd__who {
+  width: auto;
+  max-width: 116%;
+  height: 90%;
+  aspect-ratio: auto;
+}
+.pi .pi__none {
+  height: 76%;
+  aspect-ratio: 4 / 5;
+}
+.pi__none > .doc__none {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--white);
+}
+.pi .fd__stats {
+  grid-template-columns: repeat(4, auto);
+  align-items: end;
+  max-width: none;
+}
+.pi .fd__stats dd {
+  display: flex;
+  align-items: flex-end;
+  min-height: 2.2rem;
+  font-size: clamp(1.0625rem, 1.35vw, 1.3125rem);
+  line-height: 1.35;
+}
+.pi .fd__stats [data-big] dd {
+  font-size: clamp(1.75rem, 2.6vw, 2.625rem);
+  line-height: 1;
+}
+.pi .fd__stats dt {
+  margin-top: 3.6px;
+  font-size: 0.9375rem;
+}
+
+/* ---- 02 Achievements ------------------------------------------------------ */
+.ms {
+  position: relative;
+}
+.ms__row {
+  --gap: clamp(9px, 1vw, 16.2px);
+  --thin: clamp(160px, 17cqw, 252px);
+  --pad: clamp(18px, 1.7vw, 28.8px);
+  --apart: clamp(21.6px, 3vw, 57.6px); /* the title from the text beside it */
+  --wide: calc(100cqw - (var(--thin) + var(--gap)) * (var(--n) - 1));
+  container-type: inline-size;
+  display: flex;
+  gap: var(--gap);
+  height: clamp(340px, 28vw, 450px);
+}
+.ms__one {
+  flex: 0 0 var(--thin);
+  overflow: hidden;
+  cursor: pointer;
+  transition: flex-basis 0.95s var(--ease);
+}
+.ms__one[data-on="true"] {
+  flex-basis: var(--wide);
+  cursor: default;
+}
+.ms__in {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  padding: var(--pad);
+  background: var(--tint);
+  transition: background-color 0.6s ease;
+}
+.ms__one:not([data-on="true"]):hover .ms__in {
+  background: color-mix(in srgb, var(--turquoise) 26%, var(--white));
+}
+.ms__one[data-on="true"] .ms__in {
+  background: var(--turquoise);
+}
+.ms__year {
+  font-size: clamp(1.75rem, 2.6vw, 2.625rem);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  transform-origin: var(--start) top;
+  transition: transform 0.95s var(--ease);
+}
+.ms__one[data-on="true"] .ms__year {
+  transform: scale(1.7);
+}
+/* The title keeps the width of a narrow panel, open or not, so its lines never break anew as the panel widens. */
+.ms__foot {
+  display: grid;
+  grid-template-columns: calc(var(--thin) - var(--pad) * 2) minmax(0, 1fr);
+  align-items: end;
+  column-gap: var(--apart);
+}
+.ms__kind {
+  font-size: 0.9375rem;
+}
+.ms__title {
+  margin-top: 5.4px;
+  font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+/* Room for two lines (three where the panels are narrower), so the titles all begin on one line. */
+.ms__title button {
+  display: flex;
+  align-items: flex-start;
+  min-height: 2.6em;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: inherit;
+}
+.ms__title button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 5.4px;
+}
+.ms__text {
+  align-self: start;
+  width: min(26rem, var(--wide) - var(--thin) - var(--apart) - var(--pad));
+  margin-top: calc(0.9375rem * 1.6 + 5.4px);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 18px;
+  transition:
+    opacity 0.2s ease,
+    translate 0s 0.2s,
+    visibility 0s 0.2s;
+}
+.ms__one[data-on="true"] .ms__text {
+  opacity: 1;
+  visibility: visible;
+  translate: none;
+  transition:
+    opacity 0.6s ease 0.35s,
+    translate 0.9s var(--ease) 0.35s;
+}
+/* Half over the row's edge, level with its middle, clear of the words above and below. */
+.ms__go {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  translate: 0 -50%;
+  border-color: transparent;
+  box-shadow: 0 10px 24px -12px rgba(28, 26, 51, 0.45);
+}
+.ms__go[data-side="start"] {
+  inset-inline-start: -26px;
+}
+.ms__go[data-side="end"] {
+  inset-inline-end: -26px;
+}
+.ms__go:disabled {
+  opacity: 1;
+}
+.ms__go:disabled .ico {
+  opacity: 0.35;
+}
+
+/* ---- 04 Services --------------------------------------------------------- */
+.of__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14.4px, 1.6vw, 27px);
+  padding-top: 43.2px;
+}
+.of__card {
+  --art: clamp(93.6px, 8vw, 129.6px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--art) * 0.62 + 18px) clamp(21.6px, 2.2vw, 36px) clamp(21.6px, 2vw, 32.4px);
+  background: var(--white);
+}
+.of__art {
+  position: absolute;
+  top: calc(var(--art) * -0.42);
+  inset-inline-start: clamp(18px, 1.9vw, 32.4px);
+  width: var(--art);
+  height: var(--art);
+  overflow: visible;
+}
+.of__text {
+  flex: 1;
+  color: var(--ink-2);
+  font-size: clamp(1.0625rem, 1.25vw, 1.1875rem);
+  line-height: 1.6;
+}
+.of__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14.4px;
+  margin-top: clamp(25.2px, 2.6vw, 39.6px);
+  padding-top: clamp(16.2px, 1.6vw, 23.4px);
+  border-top: 1px solid var(--line);
+}
+.of__name {
+  font-size: clamp(1.125rem, 1.4vw, 1.3125rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.of__kind {
+  margin-top: 1.8px;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+.of__book {
+  flex: none;
+}
+
+/* ---- 05 Articles: the Media page's, on white here, as Services above it has the tint; the sheet takes the tint instead. */
+.pf .mhub-art {
+  background: var(--white);
+}
+.pf :is(.rd__sheet, .rd__stack, .rd__paper) {
+  background: var(--tint);
+}
+
+/* ---- 06 Book Appointment -------------------------------------------------- */
+.apt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  background: var(--white);
+}
+.apt__side {
+  position: relative;
+  isolation: isolate;
+  padding-block: clamp(64.8px, 7vw, 115.2px);
+  padding-inline: var(--gutter) clamp(28.8px, 4vw, 72px);
+}
+.apt__side > .pf__ground {
+  background: var(--turquoise);
+}
+.apt__side .ab-head {
+  margin-bottom: clamp(36px, 4.6vw, 72px);
+}
+.apt__name {
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.apt__days {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 14.4px;
+}
+.apt__form {
+  align-self: center;
+  padding-block: clamp(50.4px, 6vw, 100.8px);
+  padding-inline: clamp(28.8px, 6vw, 108px) var(--gutter);
+}
+.apt__form .cform {
+  gap: clamp(28.8px, 3vw, 43.2px) clamp(25.2px, 2.6vw, 43.2px);
+  margin-top: 0;
+}
+.apt .af--role .bw__field {
+  padding-bottom: 10.8px;
+}
+.apt__acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28.8px;
+}
+.apt__acts .cta {
+  margin-top: 0;
+}
+
+@media (max-width: 1279px) {
+  .ms__title button {
+    min-height: 3.9em;
+  }
+}
+@media (max-width: 1099px) {
+  .pi .fd__stats {
+    column-gap: 28.8px;
+  }
+  .of__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 64.8px;
+  }
+  .ms__row {
+    --thin: 15.5cqw;
+    --pad: 14.4px;
+  }
+}
+@media (max-width: 899px) {
+  /* The panels are a list: every one open, nothing to press. */
+  .ms__go {
+    display: none;
+  }
+  .ms__row {
+    flex-direction: column;
+    height: auto;
+  }
+  .ms .ms__one {
+    flex: none;
+    cursor: default;
+  }
+  .ms .ms__one .ms__in {
+    display: grid;
+    grid-template-columns: 5.4rem minmax(0, 1fr);
+    gap: 18px;
+    padding: 21.6px 18px;
+    background: var(--tint);
+  }
+  .ms .ms__one .ms__year {
+    font-size: 1.5rem;
+    transform: none;
+  }
+  .ms__foot {
+    display: block;
+  }
+  .ms__title button {
+    min-height: 0;
+  }
+  .ms .ms__one .ms__text {
+    width: auto;
+    margin-top: 7.2px;
+    opacity: 1;
+    visibility: visible;
+    translate: none;
+  }
+  .pi {
+    min-height: 0;
+  }
+  .pi .fd__art {
+    margin-top: 0;
+  }
+  .apt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .apt__side,
+  .apt__form {
+    padding-inline: var(--gutter);
+  }
+}
+@media (max-width: 599px) {
+  .pi .fd__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 21.6px 18px;
+  }
+  .apt__form .cform {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ms__one,
+  .ms__in,
+  .ms__year,
+  .ms__one .ms__text {
+    transition: none;
+  }
+}

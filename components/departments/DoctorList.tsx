@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useMemo, useRef, useState } from "react";
+import { SHOW_DOCTORS } from "@/lib/content";
 import { countOf, departmentsDictionaries, DEPARTMENTS } from "@/lib/departments";
 import { plain, type Doctor } from "@/lib/directory";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
@@ -20,7 +21,7 @@ const CHIPS = 7;
 const FRAMES = ["yellow", "navy", "green", "turquoise"];
 
 /** Where a doctor's photo is not in yet: the guide's plain figure. */
-const Outline = () => (
+export const Outline = () => (
   <svg className="doc__none" viewBox="0 0 200 250" preserveAspectRatio="xMidYMax slice" aria-hidden>
     <circle cx="100" cy="72" r="35" />
     <path d="M38 250v-68a62 62 0 0 1 124 0v68Z" />
@@ -30,7 +31,7 @@ const Outline = () => (
 /**
  * One doctor, as the guide sets its people: the portrait inside a thin frame,
  * the ink rising from the foot, and on it the years of experience, the name and
- * the specialty. The whole card leads to booking.
+ * the specialty. The whole card leads to the doctor's own page.
  */
 function Card({ d, frame }: { d: Doctor; frame: string }) {
   const { locale } = useSite();
@@ -38,13 +39,17 @@ function Card({ d, frame }: { d: Doctor; frame: string }) {
   const near = DOCTOR_ZOOM[d.photo ?? ""];
   return (
     <li className="doc" data-flip-id={d.id}>
-      <a className="doc__card" href={`/${locale}#book`} style={{ "--frame": `var(--${frame})`, "--zoom": near?.zoom, "--from": near?.from } as React.CSSProperties}>
+      <a
+        className="doc__card"
+        href={SHOW_DOCTORS ? `/${locale}/doctors/${d.slug}` : `/${locale}#book`}
+        style={{ "--frame": `var(--${frame})`, "--zoom": near?.zoom, "--from": near?.from } as React.CSSProperties}
+      >
         <span className="doc__pic">{d.photo ? <Photo src={d.photo} sizes="(max-width: 699px) 50vw, 25vw" /> : <Outline />}</span>
         <span className="doc__body">
           <strong className="doc__name">{d.name}</strong>
           <span className="doc__role">{d.roles.join(locale === "ar" ? "، " : ", ")}</span>
           {d.years && <span className="doc__years">{countOf("years", d.years, locale)}</span>}
-          <span className="sr-only">{t.book}</span>
+          <span className="sr-only">{SHOW_DOCTORS ? t.open : t.book}</span>
         </span>
       </a>
     </li>

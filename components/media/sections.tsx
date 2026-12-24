@@ -11,6 +11,7 @@ import { SecHead } from "../about/parts";
 import { Cover, FIELD_TONES, NewsCard, Wave, motionOk, pad, useDetailHref, useMedia, useMediaHref } from "./parts";
 
 const replay = "play none none reverse";
+type Head = { index: string; label: string; lines: string[] };
 
 /* ===========================================================================
    Overview 01 · News: the newest story on one large photo, its headline on a
@@ -88,17 +89,19 @@ export function NewsPanels() {
    you can read what a study found before opening it. The sheet repeats what
    the list links to, so it is kept from screen readers; phones show the list.
    =========================================================================== */
-export function Reader() {
+/** `only` (slugs, in order), `head` and `ground` are for the same section on a doctor's page. */
+export function Reader({ only, head, ground }: { only?: string[]; head?: Head; ground?: React.ReactNode } = {}) {
   const m = useMedia();
   const a = m.articles;
   const href = useMediaHref();
   const detail = useDetailHref();
   const [on, setOn] = useState(0);
-  const items = a.items.slice(0, 5);
+  const items = only ? only.map((s) => a.items.find((it) => it.slug === s)!) : a.items.slice(0, 5);
 
   return (
     <section className="sec mhub-art" id="articles">
-      <SecHead index="02" label={m.hub.articles.eyebrow} lines={m.hub.articles.lines}>
+      {ground}
+      <SecHead index={head?.index ?? "02"} label={head?.label ?? m.hub.articles.eyebrow} lines={head?.lines ?? m.hub.articles.lines}>
         <a className="tlink mall" href={href("articles")} data-reveal="">
           {m.hub.articles.all}
         </a>
@@ -286,13 +289,14 @@ export function BlogsLeaflets({ leaf, setLeaf }: { leaf: number; setLeaf: (i: nu
    Choose an episode and the wave reshapes itself, bar by bar, into that
    episode's own, while its title rises in. The yellow rail marks it (L-071).
    =========================================================================== */
-export function Player() {
+/** `only` (episode numbers, in order), `head` and `ground` are for the same section on a doctor's page. */
+export function Player({ only, head, ground }: { only?: number[]; head?: Head; ground?: React.ReactNode } = {}) {
   const m = useMedia();
   const p = m.podcasts;
   const href = useMediaHref();
   const root = useRef<HTMLDivElement>(null);
   const seen = useRef(false);
-  const items = p.items.slice(0, 5);
+  const items = only ? only.map((n) => p.items.find((ep) => ep.n === n)!) : p.items.slice(0, 5);
   const [at, setAt] = useState(0);
   const cur = items[at];
 
@@ -307,7 +311,8 @@ export function Player() {
 
   return (
     <section className="sec mvid mpod" id="podcasts">
-      <SecHead index="04" label={m.hub.podcasts.eyebrow} lines={m.hub.podcasts.lines}>
+      {ground}
+      <SecHead index={head?.index ?? "04"} label={head?.label ?? m.hub.podcasts.eyebrow} lines={head?.lines ?? m.hub.podcasts.lines}>
         <a className="tlink mall" href={href("podcasts")} data-reveal="">
           {m.hub.podcasts.all}
         </a>

@@ -41,7 +41,7 @@ const en = {
   filter: "Specialty",
   all: "All",
   groups: { heart: "Heart", surgery: "Surgery", women: "Women & children", medicine: "Internal medicine" } as Record<Group, string>,
-  book: "Book a visit",
+  open: "View profile",
 };
 export type DoctorsDict = typeof en;
 
@@ -53,7 +53,7 @@ const ar: DoctorsDict = {
   filter: "الاختصاص",
   all: "الكل",
   groups: { heart: "القلب", surgery: "الجراحة", women: "المرأة والطفل", medicine: "الطب الداخلي" },
-  book: "احجز زيارة",
+  open: "عرض الملف",
 };
 
 export const doctorsDictionaries: Record<Locale, DoctorsDict> = { en, ar };

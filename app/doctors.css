@@ -49,7 +49,6 @@
 }
 .dr[data-on="true"] {
   flex-grow: 5;
-  cursor: default;
 }
 .drs__row[data-moved] .dr {
   animation: dr-in 0.8s var(--ease) backwards;

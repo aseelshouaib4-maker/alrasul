@@ -71,6 +71,14 @@ const por = SHOW_PORTAL ? "/portal" : "#";
  */
 export const SHOW_DOCTORS = process.env.NEXT_PUBLIC_SHOW_DOCTORS === "true";
 
+/**
+ * Made-up years, achievements, languages and clinic days on the doctors' cards
+ * and pages, so the layout can be judged. They show while developing. The
+ * doctors are real people, so on the live site they stay out unless a review
+ * copy is built with NEXT_PUBLIC_SHOW_SAMPLES=true.
+ */
+export const SHOW_SAMPLES = process.env.NODE_ENV === "development" || process.env.NEXT_PUBLIC_SHOW_SAMPLES === "true";
+
 const LANGUAGES: { code: Locale; label: string }[] = [
   { code: "en", label: "English" },
   { code: "ar", label: "العربية" },

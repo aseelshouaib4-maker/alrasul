@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
+import { slugOf } from "@/lib/directory";
 import { GROUPS, doctorsDictionaries, doctorsOf, type Group } from "@/lib/ourDoctors";
 import { useSite } from "../SiteContext";
 import { BrandLabel, Cta } from "../ui";
@@ -12,11 +14,14 @@ import { Filter } from "../media/parts";
  * Meet the doctors: a row of portraits side by side, one open. Point at one
  * (or tap it, or reach it with the keyboard) and it widens while the last one
  * narrows. Under each photo, never on it, sits its name: upright in the narrow
- * ones, and with the specialty and a way to book in the open one. On a phone
+ * ones, and with the specialty and the way to the doctor's own page in the open one;
+ * a click anywhere on the open one goes there too. On a phone
  * the row becomes a list of names, the open one with its photo.
  */
 export function Meet() {
-  const { locale, href, ready } = useSite();
+  const { locale, ready } = useSite();
+  const router = useRouter();
+  const page = (name: string) => `/${locale}/doctors/${slugOf(name)}`;
   const t = doctorsDictionaries[locale];
   const common = useAbout().common;
   const all = useMemo(() => doctorsOf(locale), [locale]);
@@ -81,7 +86,12 @@ export function Meet() {
               data-on={is}
               style={{ "--i": i } as React.CSSProperties}
               onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(d.id)}
-              onClick={() => setOpen(d.id)}
+              // A mouse goes straight to the page (it opened the portrait on the way); a tap opens a closed one first; the keyboard has the link itself.
+              onClick={(e) => {
+                const mouse = (e.nativeEvent as PointerEvent).pointerType === "mouse";
+                if ((mouse || is) && e.detail && !(e.target as Element).closest("a")) router.push(page(d.name));
+                else setOpen(d.id);
+              }}
             >
               <span className="dr__photo">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -95,8 +105,8 @@ export function Meet() {
                 </h2>
                 <div className="dr__more" id={`dr-${d.id}`}>
                   <p className="dr__role">{d.role}</p>
-                  <Cta href={href("#book")} reveal="none" size="sm" tone="light" tabIndex={is ? undefined : -1}>
-                    {t.book}
+                  <Cta href={page(d.name)} reveal="none" size="sm" tone="light" tabIndex={is ? undefined : -1}>
+                    {t.open}
                   </Cta>
                 </div>
               </div>

@@ -55,16 +55,19 @@ export function Title({
   as: Tag = "h2",
   className,
   effect = "split",
+  dir,
 }: {
   lines: string[];
   as?: "h1" | "h2" | "h3" | "p";
   className?: string;
   /** split: words rise out of their line; blur: words come into focus */
   effect?: "split" | "blur";
+  /** when the text may be in the other language */
+  dir?: "ltr" | "rtl";
 }) {
   const data = effect === "blur" ? { "data-blur": "" } : { "data-split": "" };
   return (
-    <Tag className={className} {...data}>
+    <Tag className={className} dir={dir} {...data}>
       {lines.map((l, i) => (
         <Fragment key={i}>
           {i > 0 && <br />}

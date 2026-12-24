@@ -1273,7 +1273,8 @@
 }
 
 /* ---- Overview 02: articles, a list beside a sheet of paper ------------- */
-.rd {
+/* Scoped: the patient portal has a .rd of its own. */
+.mhub-art .rd {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(36px, 5vw, 86.4px);
@@ -1437,7 +1438,7 @@
   }
 }
 @media (max-width: 899px) {
-  .rd {
+  .mhub-art .rd {
     grid-template-columns: minmax(0, 1fr);
   }
   .rd__desk {
