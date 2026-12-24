@@ -11,54 +11,32 @@ import Footer from "../Footer";
 import { BrandLabel, Cta } from "../ui";
 import { Icon } from "../icons";
 import { Curtain, PageBanner, SecHead, Title } from "../about/parts";
-import {
-  Cover,
-  EpisodeRow,
-  FIELD_TONES,
-  Filter,
-  Marked,
-  NewsCard,
-  Press,
-  SERIES_ICONS,
-  Theatre,
-  pad,
-  useFlipList,
-  useListReveal,
-  useDetailHref,
-  useMedia,
-  type MediaTab,
-} from "./parts";
-import { BlogsLeaflets, NewsPanels, Player, Reader, Topics } from "./sections";
+import { Cover, EpisodeRow, FIELD_TONES, Filter, Marked, NewsCard, Press, SERIES_ICONS, pad, useFlipList, useListReveal, useDetailHref, useMedia, type MediaTab } from "./parts";
+import { Films } from "./Films";
+import { Reel } from "./Reel";
+import { Advice, ArticleCards, LeadStories, NewsPanels, Player, Topics } from "./sections";
 
 /* ===========================================================================
-   Overview (/media): news, articles, blogs and leaflets, recent podcasts and
+   Overview (/media): news, videos, articles, the blog, recent podcasts and
    health topics, each in a form of its own (sections.tsx).
    =========================================================================== */
 function Overview() {
-  const { scrollTo } = useSite();
   const scope = useRef<HTMLDivElement>(null);
-  const [leaf, setLeaf] = useState(0);
   useListReveal(scope, "[data-item]", "overview");
   return (
     <div ref={scope}>
       <NewsPanels />
-      <Reader />
-      <BlogsLeaflets leaf={leaf} setLeaf={setLeaf} />
+      <Videos index="02" id="videos" all />
+      <ArticleCards />
+      <Advice />
       <Player />
-      {/* a topic's leaflet: bring it to the front of the hand and go to it */}
-      <Topics
-        openLeaflet={(i) => {
-          setLeaf(i);
-          const fan = document.querySelector(".fan");
-          if (fan) scrollTo(fan.getBoundingClientRect().top + scrollY - 144);
-        }}
-      />
+      <Topics />
     </div>
   );
 }
 
 /* ===========================================================================
-   News (/media/news): the featured story, then every other story, filtered by
+   News (/media/news): the newest stories taking turns, then every story, filtered by
    what it is about, six at a time.
    =========================================================================== */
 const NEWS_STEP = 6;
@@ -68,8 +46,7 @@ function NewsPage() {
   const n = m.news;
   const [cat, setCat] = useState<NewsCat | "all">("all");
   const [shown, setShown] = useState(NEWS_STEP);
-  const [feature, ...others] = n.items;
-  const list = useMemo(() => others.filter((it) => cat === "all" || it.cat === cat), [others, cat]);
+  const list = useMemo(() => n.items.filter((it) => cat === "all" || it.cat === cat), [n, cat]);
   const visible = list.slice(0, shown);
   const grid = useRef<HTMLUListElement>(null);
   const scope = useRef<HTMLElement>(null);
@@ -77,15 +54,20 @@ function NewsPage() {
   const change = useFlipList(grid, `${cat}-${shown}`);
   useListReveal(scope, "[data-item]", `${cat}-${shown}`);
 
-  const cats = (["hospital", "heart", "community", "events"] as NewsCat[]).filter((c) => others.some((it) => it.cat === c));
+  const cats = (["hospital", "heart", "community", "events"] as NewsCat[]).filter((c) => n.items.some((it) => it.cat === c));
   const options = [
-    { key: "all" as const, label: m.common.all, n: others.length },
-    ...cats.map((c) => ({ key: c, label: n.cats[c], n: others.filter((it) => it.cat === c).length })),
+    { key: "all" as const, label: m.common.all, n: n.items.length },
+    ...cats.map((c) => ({ key: c, label: n.cats[c], n: n.items.filter((it) => it.cat === c).length })),
   ];
 
   const choose = (k: NewsCat | "all") => {
     if (k === cat) return;
-    const keep = new Set(others.filter((it) => k === "all" || it.cat === k).slice(0, NEWS_STEP).map((it) => it.slug));
+    const keep = new Set(
+      n.items
+        .filter((it) => k === "all" || it.cat === k)
+        .slice(0, NEWS_STEP)
+        .map((it) => it.slug),
+    );
     const leaving = Array.from(grid.current?.children ?? []).filter((li) => !keep.has((li as HTMLElement).dataset.slug!));
     change(() => {
       setCat(k);
@@ -107,7 +89,7 @@ function NewsPage() {
   return (
     <section className="sec mnews" id="all" ref={scope}>
       <div className="nfeat" data-item="">
-        <NewsCard item={feature} variant="feature" label={n.featured} sizes="(max-width: 899px) 100vw, 58vw" />
+        <LeadStories />
       </div>
 
       <div className="mnews__head">
@@ -242,29 +224,51 @@ function ArticlesPage() {
   );
 }
 
+/** The videos section has two designs: true, four framed cards beside each other (Films.tsx); false, the earlier row that scrolls sideways (Reel.tsx). */
+const FRAMED_VIDEOS: boolean = true;
+
+type VideosProps = { index: string; id: string; all?: boolean; jump?: React.RefObject<((slug: string) => void) | null> };
+const Videos = ({ all, jump, ...rest }: VideosProps) => (FRAMED_VIDEOS ? <Films {...rest} latest={all} play={jump} /> : <FilmRow {...rest} all={all} jump={jump} />);
+
+/** The films in their row, series by series, so the films of one stand together. */
+function FilmRow({ index, id, all, jump }: VideosProps) {
+  const v = useMedia().videos;
+  const { locale } = useSite();
+  const items = useMemo(() => (Object.keys(v.series) as Series[]).flatMap((s) => v.items.filter((it) => it.series === s)), [v]);
+  return (
+    <section className="sec mreel" id={id}>
+      <SecHead index={index} label={v.room.eyebrow} lines={v.room.lines}>
+        {all && (
+          <a className="tlink mall" href={`/${locale}/media/videos`} data-reveal="">
+            {v.all}
+          </a>
+        )}
+      </SecHead>
+      <Reel items={items} jump={jump} />
+    </section>
+  );
+}
+
 /* ===========================================================================
-   Videos (/media/videos): the screening room with every film, and the three
-   series, each of which can set the room to its own films.
+   Videos (/media/videos): the films, and the three series, each of which
+   leads to its own first film.
    =========================================================================== */
 function VideosPage() {
   const m = useMedia();
   const v = m.videos;
   const { scrollTo } = useSite();
-  const [series, setSeries] = useState<Series | "all">("all");
-  const items = v.items.filter((it) => series === "all" || it.series === series);
   const all = Object.keys(v.series) as Series[];
-  const options = [{ key: "all" as const, label: m.common.all, n: v.items.length }, ...all.map((s) => ({ key: s, label: v.series[s].name, n: v.items.filter((it) => it.series === s).length }))];
+  const jump = useRef<((slug: string) => void) | null>(null);
   const pick = (s: Series) => {
-    setSeries(s);
-    scrollTo("#room");
+    jump.current?.(v.items.find((it) => it.series === s)!.slug);
+    if (FRAMED_VIDEOS) return; // it opens the film itself
+    const row = document.querySelector(".reel")!.getBoundingClientRect();
+    scrollTo(row.top + window.scrollY - Math.max(90, (window.innerHeight - row.height) / 2)); // the whole row in view
   };
 
   return (
     <>
-      <section className="sec mvid" id="room">
-        <SecHead index="01" label={v.room.eyebrow} lines={v.room.lines} />
-        <Theatre items={items} filter={<Filter label={v.seriesHead.eyebrow} options={options} value={series} onChange={setSeries} tone="dark" />} />
-      </section>
+      <Videos index="01" id="room" jump={jump} />
 
       <section className="sec mser" id="series">
         <SecHead index="02" label={v.seriesHead.eyebrow} lines={v.seriesHead.lines} />
@@ -360,7 +364,7 @@ function PodcastsPage() {
 /* ===========================================================================
    The page: banner, the page's own sections, the press office.
    =========================================================================== */
-const PRESS_INDEX: Record<MediaTab, string> = { overview: "06", news: "02", articles: "02", videos: "03", podcasts: "03" };
+const PRESS_INDEX: Record<MediaTab, string> = { overview: "07", news: "02", articles: "02", videos: "03", podcasts: "03" };
 
 function Body({ page }: { page: MediaTab }) {
   const root = useRef<HTMLElement>(null);

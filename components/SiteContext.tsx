@@ -19,16 +19,36 @@ type SiteCtx = {
   scrollTo: (target: number | string, opts?: { immediate?: boolean; duration?: number; onComplete?: () => void }) => void;
 };
 
+/**
+ * Where you were on each page of this visit, so Back returns to the same place
+ * and not to the top. Back comes in two ways: the page loads again (the browser
+ * says so), or it changes in place (a popstate just before).
+ */
+const spot = () => `scroll:${location.pathname}${location.search}`;
+let loaded = false;
+let popped: string | null = null;
+if (typeof window !== "undefined") addEventListener("popstate", () => (popped = spot()));
+
+function placeToReturnTo() {
+  const reloaded = !loaded && (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type === "back_forward";
+  const back = reloaded || popped === spot();
+  loaded = true;
+  popped = null;
+  return back ? Number(sessionStorage.getItem(spot())) || 0 : 0;
+}
+
 const Ctx = createContext<SiteCtx | null>(null);
 
 export function SiteProvider({ locale, home = false, children }: { locale: Locale; home?: boolean; children: React.ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
   const [ready, setReady] = useState(false);
+  const returnTo = useRef<number | null>(null);
 
   // Smooth scrolling, driven by GSAP's ticker so Lenis and ScrollTrigger stay in lockstep.
   useEffect(() => {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    window.scrollTo(0, 0);
+    returnTo.current ??= placeToReturnTo();
+    window.scrollTo(0, returnTo.current);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const lenis = new Lenis({ lerp: LERP });
@@ -54,14 +74,38 @@ export function SiteProvider({ locale, home = false, children }: { locale: Local
     if (ready) {
       html.classList.remove("is-loading");
       lenisRef.current?.start();
-      document.fonts?.ready.then(() => ScrollTrigger.refresh());
+      const back = returnTo.current;
+      document.fonts?.ready.then(() => {
+        ScrollTrigger.refresh();
+        // The page has its full height now: settle on the exact place, behind the curtain.
+        if (back) {
+          window.scrollTo(0, back);
+          lenisRef.current?.scrollTo(back, { immediate: true, force: true });
+        }
+      });
       // Arriving from another page on an anchor ("/en#news"): glide to it once the page is ready.
       const hash = location.hash;
-      if (hash.length > 1 && document.getElementById(hash.slice(1))) setTimeout(() => scrollTo(hash, { duration: 1.4 }), 450);
+      if (!back && hash.length > 1 && document.getElementById(hash.slice(1))) setTimeout(() => scrollTo(hash, { duration: 1.4 }), 450);
     } else {
       html.classList.add("is-loading");
       lenisRef.current?.stop();
     }
+  }, [ready]);
+
+  // Keep the place for the way back, from the moment the page can be scrolled.
+  useEffect(() => {
+    if (!ready) return;
+    const key = spot();
+    let y = returnTo.current || window.scrollY;
+    const track = () => (y = window.scrollY);
+    const save = () => sessionStorage.setItem(key, String(Math.round(y)));
+    window.addEventListener("scroll", track, { passive: true });
+    window.addEventListener("pagehide", save);
+    return () => {
+      window.removeEventListener("scroll", track);
+      window.removeEventListener("pagehide", save);
+      save();
+    };
   }, [ready]);
 
   const scrollTo = useCallback(

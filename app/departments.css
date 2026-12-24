@@ -155,6 +155,121 @@
   }
 }
 
+/* ---- 01 All departments, one object each -------------------------------- */
+
+.dob {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(12px, 1.25vw, 21.6px);
+}
+.dob__item {
+  grid-column: span 2;
+}
+/* Two left over in the last row share it. */
+.dob__item:nth-child(3n + 1):nth-last-child(2),
+.dob__item:nth-child(3n + 1):nth-last-child(2) + .dob__item {
+  grid-column: span 3;
+}
+.dob__card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 52fr 48fr;
+  align-items: center;
+  height: clamp(174px, 13.6vw, 240px);
+  overflow: hidden;
+  background: var(--tint);
+  color: var(--ink);
+}
+.dob__ph {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+}
+.dob__ph > .photo {
+  position: absolute;
+  inset: 1px;
+  scale: var(--zoom, 1);
+  transform-origin: var(--end) 50%;
+  transition: transform 1.2s var(--ease);
+}
+/* The object stands on the side reading starts from, in both languages. */
+.dob__ph .photo__img {
+  object-position: var(--at, 50% 50%) !important;
+  scale: var(--dir) 1;
+}
+.dob__ph[data-flip] .photo__img {
+  scale: calc(var(--dir) * -1) 1;
+}
+/* The grounds come from many photos: the guide's turquoise draws them together, and the words get a clear side to stand on. */
+.dob__ph::before,
+.dob__ph::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: -1px;
+}
+.dob__ph::before {
+  background: var(--turquoise);
+  mix-blend-mode: color;
+  opacity: 0.2;
+}
+.dob__ph::after {
+  background: linear-gradient(to var(--end), transparent 34%, var(--tint) 56%);
+}
+.dob__card:is(:hover, :focus-visible) .dob__ph > .photo {
+  transform: scale(1.06);
+}
+.dob__words {
+  grid-column: 2;
+  padding-inline-end: clamp(14.4px, 1.5vw, 25.2px);
+}
+.dob__name {
+  font-size: clamp(1.25rem, 1.7vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+[dir="rtl"] .dob__name {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.dob__n {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 1.8px;
+  margin-top: 9px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.dob__n span + span {
+  margin-inline-start: 9px;
+  padding-inline-start: 9px;
+  border-inline-start: 1px solid;
+}
+@media (max-width: 1023px) {
+  .dob__item,
+  .dob__item:nth-child(3n + 1):nth-last-child(2),
+  .dob__item:nth-child(3n + 1):nth-last-child(2) + .dob__item {
+    grid-column: span 3;
+  }
+  .dob__card {
+    height: clamp(162px, 21vw, 220px);
+  }
+}
+@media (max-width: 599px) {
+  .dob__item,
+  .dob__item:nth-child(3n + 1):nth-last-child(2),
+  .dob__item:nth-child(3n + 1):nth-last-child(2) + .dob__item {
+    grid-column: 1 / -1;
+  }
+  .dob__card {
+    height: 40vw;
+  }
+}
+
 /* ---- 02 Find a doctor --------------------------------------------------- */
 
 .fdoc {
@@ -702,6 +817,20 @@
 [dir="rtl"] .dh__waves {
   scale: -1 1;
 }
+/* The foot in straight blocks: lower than the waves, and it leaves the words' side clear. */
+.dh[data-stepped] {
+  --wave: clamp(60px, 8.6vw, 148px);
+  background: var(--tint);
+}
+/* The page laps the foot by a pixel, so no hairline shows between them. */
+.dh[data-stepped] + * {
+  position: relative;
+  margin-top: -1px;
+  background: var(--white);
+}
+.dh[data-stepped] .dh__fade {
+  bottom: 0;
+}
 .dh + .sec {
   padding-top: clamp(43.2px, 5vw, 79.2px);
 }
@@ -851,6 +980,29 @@
   }
   .dh__waves path:nth-child(3) {
     animation-delay: 0.54s;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dh__steps rect {
+    transform-box: fill-box;
+    transform-origin: 100% 100%;
+    animation: dept-step-up 0.9s var(--ease) 0.75s backwards;
+  }
+  .dh__steps rect:nth-child(2) {
+    animation: dept-step-out 0.9s var(--ease) 0.95s backwards;
+  }
+  .dh__steps rect:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+}
+@keyframes dept-step-up {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes dept-step-out {
+  from {
+    transform: scaleX(0);
   }
 }
 @keyframes dept-wave {

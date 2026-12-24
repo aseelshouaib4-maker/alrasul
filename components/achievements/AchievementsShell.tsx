@@ -37,6 +37,11 @@ function Body() {
             const head = root.current!.querySelector("#all .ab-head")!;
             scrollTo(head.getBoundingClientRect().bottom + window.scrollY - 60, { duration: 1.2 });
           }}
+          onCategory={(c) => {
+            setCat(c);
+            // To the choices, so it is clear which one is on.
+            scrollTo(root.current!.querySelector("#all .ab-head")!.getBoundingClientRect().top + window.scrollY - 100, { duration: 1.2 });
+          }}
         />
         <Recognitions items={items} />
       </main>

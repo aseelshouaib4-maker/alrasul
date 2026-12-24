@@ -1,32 +1,107 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
-import { gsap, useGSAP, ScrollTrigger, MOTION_OK } from "@/lib/gsap";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Flip } from "gsap/Flip";
+import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 import type { TopicRef } from "@/lib/media";
-import { MEDIA_IMAGES } from "@/lib/testImages";
+import { BLOG_FOCUS, MEDIA_IMAGES } from "@/lib/testImages";
 import { useSite } from "../SiteContext";
 import { Cta, LogoMark, Photo } from "../ui";
 import { Icon, type IconName } from "../icons";
 import { SecHead } from "../about/parts";
-import { Cover, FIELD_TONES, NewsCard, Wave, motionOk, pad, useDetailHref, useMedia, useMediaHref } from "./parts";
+import { Cover, FIELD_TONES, Wave, motionOk, pad, useDetailHref, useMedia, useMediaHref } from "./parts";
 
 const replay = "play none none reverse";
 type Head = { index: string; label: string; lines: string[] };
 
+const STORY_S = 5;
+
+/**
+ * Turns to the next story five seconds after each one appears, whatever the
+ * mouse is doing. It waits only while the stories are off screen or their tab
+ * is hidden, and while the keyboard's focus is on one, so Enter opens the story
+ * that was read out.
+ */
+function useTurns(el: React.RefObject<HTMLElement | null>, at: number, next: () => void) {
+  const { ready } = useSite();
+  const timer = useRef<gsap.core.Tween | null>(null);
+  const hold = useRef({ away: true, hidden: false, focus: false });
+  const turn = useRef(next);
+  useEffect(() => {
+    turn.current = next;
+  });
+
+  useEffect(() => {
+    const box = el.current!;
+    const wait = (why: keyof typeof hold.current, on: boolean) => {
+      hold.current[why] = on;
+      timer.current?.paused(Object.values(hold.current).some(Boolean));
+    };
+    const seen = new IntersectionObserver(([e]) => wait("away", !e.isIntersecting), { threshold: 0.25 });
+    seen.observe(box);
+    const tab = () => wait("hidden", document.hidden);
+    const focus = (e: FocusEvent) => wait("focus", (e.target as Element).matches(":focus-visible"));
+    const blur = () => wait("focus", false);
+    document.addEventListener("visibilitychange", tab);
+    box.addEventListener("focusin", focus);
+    box.addEventListener("focusout", blur);
+    return () => {
+      seen.disconnect();
+      document.removeEventListener("visibilitychange", tab);
+      box.removeEventListener("focusin", focus);
+      box.removeEventListener("focusout", blur);
+    };
+  }, [el]);
+
+  useEffect(() => {
+    if (!ready) return;
+    timer.current = gsap.delayedCall(STORY_S, () => turn.current());
+    timer.current.paused(Object.values(hold.current).some(Boolean));
+    return () => void timer.current?.kill();
+  }, [at, ready]);
+}
+
+/** The next story's photo slides in over the last one, from `side` (1 right, -1 left). */
+function slidePhoto(root: HTMLElement, sel: string, was: number, at: number, side: number) {
+  const shots = gsap.utils.toArray<HTMLElement>(sel, root);
+  gsap.set(shots, { zIndex: (i: number) => (i === at ? 2 : i === was ? 1 : 0) });
+  if (!motionOk()) return;
+  gsap.fromTo(
+    shots[at],
+    { clipPath: side < 0 ? "inset(0% 100% 0% 0%)" : "inset(0% 0% 0% 100%)" },
+    { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "expo.inOut", overwrite: true },
+  );
+  gsap.fromTo(shots[at].querySelector(".photo"), { xPercent: 24 * side }, { xPercent: 0, duration: 1.3, ease: "expo.inOut", overwrite: true });
+  gsap.fromTo(shots[was].querySelector(".photo"), { xPercent: 0 }, { xPercent: -14 * side, duration: 1.1, ease: "expo.inOut", overwrite: true, clearProps: "transform" });
+}
+
 /* ===========================================================================
    Overview 01 · News: the newest story on one large photo, its headline on a
-   frosted band across the foot, and the four before it in a list beside it,
-   each a small photo with its headline and date. The list is as tall as the
-   photo: first line with first line, last with last.
+   frosted band across the foot, and the four after it in a list beside it. Every
+   five seconds the first of the list moves onto the large photo, sliding in
+   from the list's side, and the one it replaces joins the list's end.
    =========================================================================== */
 export function NewsPanels() {
   const m = useMedia();
   const n = m.news;
   const href = useMediaHref();
   const detail = useDetailHref();
-  const { ready } = useSite();
+  const { ready, rtl } = useSite();
   const root = useRef<HTMLElement>(null);
-  const [lead, ...rest] = n.items.slice(0, 5);
+  const items = n.items.slice(0, 5);
+  const [at, setAt] = useState(0);
+  const shown = useRef(0);
+  const bandH = useRef(0);
+  const flip = useRef<Flip.FlipState | null>(null);
+  const lead = items[at];
+  // the list in reading order; the story on the large photo waits at its end, unseen
+  const queue = items.map((_, i) => items[(at + 1 + i) % items.length]);
+
+  useTurns(root, at, () => {
+    bandH.current = root.current!.querySelector<HTMLElement>(".nw__band")!.offsetHeight;
+    if (motionOk()) flip.current = Flip.getState(root.current!.querySelectorAll(".nw__item"));
+    setAt((at + 1) % items.length);
+  });
 
   useGSAP(
     () => {
@@ -35,14 +110,35 @@ export function NewsPanels() {
       mm.add(MOTION_OK, () => {
         gsap
           .timeline({ scrollTrigger: { trigger: ".nw", start: "top 80%", toggleActions: replay }, defaults: { ease: "expo.out" } })
-          .from(".nw__lead", { clipPath: "inset(100% 0% 0% 0% round 24px)", duration: 1.2, ease: "expo.inOut" }, 0)
-          .from(".nw__lead .photo__in", { scale: 1.25, duration: 1.8 }, 0.2)
+          .from(".nw__lead", { clipPath: "inset(100% 0% 0% 0%)", duration: 1.2, ease: "expo.inOut" }, 0)
+          .from(".nw__shots", { scale: 1.2, duration: 1.8 }, 0.2)
           .from(".nw__band", { yPercent: 100, duration: 1.1 }, 0.75)
-          .from(".nw__more > h3, .nw__item", { y: 36, opacity: 0, duration: 1, stagger: 0.09 }, 0.45);
+          .from(".nw__more > h3, .nw__more > ul", { y: 36, opacity: 0, duration: 1, stagger: 0.12 }, 0.45);
       });
     },
     { scope: root, dependencies: [ready] },
   );
+
+  useLayoutEffect(() => {
+    if (shown.current === at) return;
+    const q = gsap.utils.selector(root);
+    const side = rtl ? -1 : 1; // the list's side
+    slidePhoto(root.current!, ".nw__shot", shown.current, at, side);
+    shown.current = at;
+    if (!motionOk()) return;
+    gsap.fromTo(q(".nw__band > *"), { x: 56 * side, opacity: 0 }, { x: 0, opacity: 1, duration: 0.9, delay: 0.45, ease: "expo.out", stagger: 0.07, overwrite: true });
+    const band = q<HTMLElement>(".nw__band")[0];
+    gsap.fromTo(band, { height: bandH.current }, { height: band.offsetHeight, duration: 0.8, ease: "expo.inOut", clearProps: "height" });
+    if (flip.current)
+      Flip.from(flip.current, {
+        targets: q(".nw__item"),
+        duration: 0.9,
+        ease: "expo.inOut",
+        simple: true,
+        onEnter: (els) => gsap.fromTo(els, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.9, delay: 0.35, ease: "expo.out" }),
+      });
+    flip.current = null;
+  }, [at, rtl]);
 
   return (
     <section className="sec mhub-news" id="news" ref={root}>
@@ -52,19 +148,29 @@ export function NewsPanels() {
         </a>
       </SecHead>
       <div className="nw">
-        <a className="nw__lead" href={detail("news", lead.slug)}>
-          <Photo src={MEDIA_IMAGES.news[lead.slug]} sizes="(max-width: 899px) 100vw, 62vw" />
+        <div className="nw__lead">
+          <div className="nw__shots" aria-hidden>
+            {items.map((it, i) => (
+              <div key={it.slug} className="nw__shot" style={{ zIndex: i === 0 ? 1 : 0 }}>
+                <Photo src={MEDIA_IMAGES.news[it.slug]} sizes="(max-width: 899px) 100vw, 62vw" />
+              </div>
+            ))}
+          </div>
           <div className="nw__band">
             <span className="nw__cat">{n.cats[lead.cat]}</span>
-            <h3 className="nw__title">{lead.title}</h3>
+            <h3 className="nw__title" id="nw-title">
+              {lead.title}
+            </h3>
             <span className="nw__date">{lead.date}</span>
           </div>
-        </a>
+          {/* Over the whole frame, and apart from the words: they move, and would take the link's area with them. */}
+          <a className="nw__link" href={detail("news", lead.slug)} aria-labelledby="nw-title" />
+        </div>
         <div className="nw__more">
           <h3>{m.hub.news.more}</h3>
           <ul>
-            {rest.map((it) => (
-              <li key={it.slug} className="nw__item">
+            {queue.map((it) => (
+              <li key={it.slug} className="nw__item" hidden={it === lead}>
                 <span className="nw__ph" aria-hidden>
                   <Photo src={MEDIA_IMAGES.news[it.slug]} sizes="140px" />
                 </span>
@@ -84,24 +190,152 @@ export function NewsPanels() {
 }
 
 /* ===========================================================================
-   Overview 02 · Articles: a list of titles beside a sheet of paper. Point at
+   The News page's opening story: the four newest take turns, five seconds
+   each. The next photo slides in over the last and the words follow it.
+   =========================================================================== */
+export function LeadStories() {
+  const n = useMedia().news;
+  const detail = useDetailHref();
+  const { rtl } = useSite();
+  const root = useRef<HTMLElement>(null);
+  const items = n.items.slice(0, 4);
+  const [at, setAt] = useState(0);
+  const shown = useRef(0);
+  const cur = items[at];
+  useTurns(root, at, () => setAt((at + 1) % items.length));
+
+  useLayoutEffect(() => {
+    if (shown.current === at) return;
+    slidePhoto(root.current!, ".lead__shot", shown.current, at, rtl ? -1 : 1);
+    if (motionOk())
+      gsap.fromTo(
+        root.current!.querySelectorAll(".ncard__body > :not(.ncard__label)"),
+        { x: rtl ? -56 : 56, opacity: 0 },
+        { x: 0, opacity: 1, duration: 0.9, delay: 0.4, ease: "expo.out", stagger: 0.07, overwrite: true },
+      );
+    shown.current = at;
+  }, [at, rtl]);
+
+  return (
+    <article className="ncard ncard--feature lead" ref={root}>
+      <div className="ncard__ph" aria-hidden>
+        {items.map((it, i) => (
+          <div key={it.slug} className="lead__shot" style={{ zIndex: i === 0 ? 1 : 0 }}>
+            <Photo src={MEDIA_IMAGES.news[it.slug]} sizes="(max-width: 899px) 100vw, 58vw" />
+          </div>
+        ))}
+      </div>
+      <div className="ncard__body">
+        <p className="ncard__label">
+          <span className="ncard__bar" aria-hidden />
+          {n.featured}
+        </p>
+        <p className="ncard__date">
+          <Icon name="calendar" size={16} />
+          {cur.date}
+        </p>
+        <h2 className="ncard__title" id="lead-title">
+          {cur.title}
+        </h2>
+        <p className="ncard__text">{cur.text}</p>
+      </div>
+      <a className="nw__link" href={detail("news", cur.slug)} aria-labelledby="lead-title" />
+    </article>
+  );
+}
+
+/* ===========================================================================
+   Overview 03 · Articles: three picture cards. Each photo has its corner cut
+   away for a square arrow; point at a card and the arrow turns from turquoise
+   to ink while a new one runs in behind it.
+   =========================================================================== */
+export function ArticleCards() {
+  const m = useMedia();
+  const a = m.articles;
+  const href = useMediaHref();
+  const detail = useDetailHref();
+  const { ready } = useSite();
+  const root = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      if (!ready) return;
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        gsap.utils.toArray<HTMLElement>(".ap", root.current).forEach((el, i) => {
+          const q = gsap.utils.selector(el);
+          gsap
+            .timeline({
+              scrollTrigger: { trigger: el, start: "top 82%", toggleActions: replay },
+              delay: matchMedia("(min-width: 900px)").matches ? i * 0.14 : 0,
+              defaults: { ease: "expo.out" },
+            })
+            .from(q(".ap__ph > .photo"), { clipPath: "inset(100% 0% 0% 0%)", duration: 1.1, ease: "expo.inOut" }, 0)
+            .from(q(".ap__cut"), { scale: 0, duration: 0.8, ease: "back.out(1.6)" }, 0.8)
+            .from(q(".ap__title, .ap__text"), { y: 26, opacity: 0, duration: 0.9, stagger: 0.07 }, 0.65);
+        });
+      });
+    },
+    { scope: root, dependencies: [ready] },
+  );
+
+  return (
+    <section className="sec mhub-art" id="articles" ref={root}>
+      <SecHead index="03" label={m.hub.articles.eyebrow} lines={m.hub.articles.lines} />
+      <ul className="aps">
+        {a.items.slice(0, 3).map((it) => (
+          <li key={it.slug}>
+            <article className="ap">
+              <div className="ap__ph" aria-hidden>
+                <Photo src={MEDIA_IMAGES.articles[it.slug]} sizes="(max-width: 899px) 100vw, 31vw" />
+                <span className="ap__cut">
+                  <span className="ap__go">
+                    <Arrow />
+                    <Arrow />
+                  </span>
+                </span>
+              </div>
+              <h3 className="ap__title" id={`ap-${it.slug}`}>
+                {it.title.split(": ")[0]}
+              </h3>
+              <p className="ap__text">{it.line}</p>
+              <a className="ap__link" href={detail("articles", it.slug)} aria-labelledby={`ap-${it.slug}`} />
+            </article>
+          </li>
+        ))}
+      </ul>
+      <div className="aps__all">
+        <Cta href={href("articles")}>{m.hub.articles.all}</Cta>
+      </div>
+    </section>
+  );
+}
+
+/** The site's arrow (as on the departments' cards). */
+const Arrow = () => (
+  <svg viewBox="0 0 24 24" aria-hidden>
+    <path d="M3 12h18M14 5l7 7-7 7" />
+  </svg>
+);
+
+/* ===========================================================================
+   Articles on a doctor's page: a list of titles beside a sheet of paper. Point at
    a title and its page is laid over the last one, with the summary on it, so
    you can read what a study found before opening it. The sheet repeats what
    the list links to, so it is kept from screen readers; phones show the list.
    =========================================================================== */
-/** `only` (slugs, in order), `head` and `ground` are for the same section on a doctor's page. */
-export function Reader({ only, head, ground }: { only?: string[]; head?: Head; ground?: React.ReactNode } = {}) {
+export function Reader({ only, head, ground }: { only: string[]; head: Head; ground?: React.ReactNode }) {
   const m = useMedia();
   const a = m.articles;
   const href = useMediaHref();
   const detail = useDetailHref();
   const [on, setOn] = useState(0);
-  const items = only ? only.map((s) => a.items.find((it) => it.slug === s)!) : a.items.slice(0, 5);
+  const items = only.map((s) => a.items.find((it) => it.slug === s)!);
 
   return (
     <section className="sec mhub-art" id="articles">
       {ground}
-      <SecHead index={head?.index ?? "02"} label={head?.label ?? m.hub.articles.eyebrow} lines={head?.lines ?? m.hub.articles.lines}>
+      <SecHead index={head.index} label={head.label} lines={head.lines}>
         <a className="tlink mall" href={href("articles")} data-reveal="">
           {m.hub.articles.all}
         </a>
@@ -162,130 +396,88 @@ export function Reader({ only, head, ground }: { only?: string[]; head?: Head; g
 }
 
 /* ===========================================================================
-   Overview 03 · Blogs and leaflets. Beside the blog, the leaflets are held
-   out like a hand of cards: they fan open as the section arrives, and the one
-   you choose comes to the front while the rest shuffle behind it. The covers
-   are drawn from the brand's colours, bar, logo and line icons.
+   Overview 04 · The blog: four numbered cards in a row, one open and the
+   others narrow, as in the client's reference. The open one stands taller,
+   with its photo, a large title and one line about it. Point at a card and it
+   opens; choose it and the post opens. A finger's first tap opens a narrow
+   card, the second goes to the post. On a phone all four stand open.
    =========================================================================== */
-function Fan({ at, setAt }: { at: number; setAt: (i: number) => void }) {
+const ADVICE_ICONS: IconName[] = ["message", "hand", "clock", "map-pin"];
+
+export function Advice() {
   const m = useMedia();
-  const l = m.leaflets;
+  const h = m.hub.blogs;
+  const detail = useDetailHref();
   const { ready } = useSite();
-  const root = useRef<HTMLDivElement>(null);
-  const n = l.items.length;
-  const half = Math.floor(n / 2);
-  const cur = l.items[at];
+  const root = useRef<HTMLElement>(null);
+  const [on, setOn] = useState(1);
+  const byTouch = useRef(false);
 
   useGSAP(
     () => {
       if (!ready) return;
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
-        const el = root.current!;
-        el.dataset.open = "false";
-        ScrollTrigger.create({ trigger: el, start: "top 68%", onEnter: () => (el.dataset.open = "true"), onLeaveBack: () => (el.dataset.open = "false") });
-        return () => (el.dataset.open = "true");
+        gsap.from(".adv > li", {
+          y: 90,
+          opacity: 0,
+          duration: 1.1,
+          ease: "expo.out",
+          stagger: 0.1,
+          scrollTrigger: { trigger: ".adv", start: "top 80%", toggleActions: replay },
+        });
       });
     },
     { scope: root, dependencies: [ready] },
   );
 
-  useLayoutEffect(() => {
-    if (!motionOk() || !root.current?.dataset.seen) {
-      if (root.current) root.current.dataset.seen = "1";
-      return;
-    }
-    gsap.fromTo(root.current.querySelectorAll(".fan__info > *"), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "expo.out", stagger: 0.06, overwrite: true });
-  }, [at]);
-
   return (
-    <div className="fan" ref={root} data-open="true">
-      <div className="fan__stage" role="group" aria-label={l.hint}>
-        {l.items.map((it, i) => {
-          const k = ((((i - at + half) % n) + n) % n) - half; // its place in the hand: 0 is the front
-          return (
-            <button
-              key={it.slug}
-              type="button"
-              className="leaf"
-              data-cover={it.tone}
-              aria-pressed={i === at}
-              aria-label={it.title}
-              onClick={() => setAt(i)}
-              style={{ "--k": k, "--a": Math.abs(k), zIndex: n - Math.abs(k) } as React.CSSProperties}
-            >
-              <span className="leaf__top">
-                <LogoMark height={22} />
-              </span>
-              <span className="leaf__body">
-                <Icon name={it.icon as IconName} size={56} stroke={1} />
-                <span className="leaf__title">
-                  <span className="leaf__bar" />
-                  <span>{it.title}</span>
+    <section className="sec mhub-adv" id="leaflets" ref={root}>
+      <SecHead index="04" label={h.eyebrow} lines={h.lines} />
+      <div className="adv__room">
+        <ul className="adv">
+          {m.blogs.items.map((b, i) => (
+            <li key={b.slug} data-on={i === on}>
+              <a
+                className="adv__card"
+                href={detail("blogs", b.slug)}
+                aria-label={b.title}
+                aria-describedby={`adv-${i}`}
+                onPointerDown={(e) => (byTouch.current = e.pointerType !== "mouse")}
+                onPointerEnter={(e) => e.pointerType === "mouse" && setOn(i)}
+                onFocus={(e) => e.target.matches(":focus-visible") && setOn(i)}
+                onClick={(e) => {
+                  if (!byTouch.current || i === on || !matchMedia("(min-width: 900px)").matches) return;
+                  e.preventDefault();
+                  setOn(i);
+                }}
+              >
+                <span className="adv__shut" aria-hidden>
+                  <span className="adv__n">{pad(i + 1)}.</span>
+                  <Icon name={ADVICE_ICONS[i]} size={26} stroke={1.5} />
+                  <span className="adv__name">{b.title}</span>
                 </span>
-              </span>
-            </button>
-          );
-        })}
-      </div>
-      <div className="fan__foot">
-        <div className="fan__info" aria-live="polite">
-          <h4 className="fan__title">{cur.title}</h4>
-          <p className="fan__text">{cur.text}</p>
-          <p className="fan__meta">
-            <bdi>PDF</bdi> · <bdi>{l.pages(cur.pages)}</bdi> · <bdi>{cur.size}</bdi>
-          </p>
-        </div>
-        <div className="fan__acts">
-          <Cta href="#" size="sm" reveal="none" aria-label={`${l.download}: ${cur.title}`}>
-            {l.download}
-          </Cta>
-          <span className="fan__arrows">
-            <button type="button" className="srv__btn" aria-label={l.prev} onClick={() => setAt((at - 1 + n) % n)}>
-              <Icon name="chevron-left" size={22} />
-            </button>
-            <button type="button" className="srv__btn" aria-label={l.next} onClick={() => setAt((at + 1) % n)}>
-              <Icon name="chevron-right" size={22} />
-            </button>
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function BlogsLeaflets({ leaf, setLeaf }: { leaf: number; setLeaf: (i: number) => void }) {
-  const m = useMedia();
-  const h = m.hub.blogs;
-  const [first, ...rest] = m.blogs.items;
-  return (
-    <section className="sec mbl" id="leaflets">
-      <SecHead index="03" label={h.eyebrow} lines={h.lines} />
-      <div className="mbl__grid">
-        <div className="mbl__blogs">
-          <h3 className="mbl__label">{m.blogs.label}</h3>
-          <div data-item="">
-            <NewsCard item={first} kind="blogs" sizes="(max-width: 899px) 100vw, 48vw" />
-          </div>
-          <ul className="mbl__rows">
-            {rest.map((b) => (
-              <li key={b.slug} data-item="">
-                <NewsCard item={b} kind="blogs" variant="row" sizes="(max-width: 899px) 34vw, 12vw" />
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="mbl__leaflets">
-          <h3 className="mbl__label">{m.leaflets.label}</h3>
-          <Fan at={leaf} setAt={setLeaf} />
-        </div>
+                <span className="adv__open">
+                  <span className="adv__ph" aria-hidden style={{ "--at": BLOG_FOCUS[b.slug] } as React.CSSProperties}>
+                    <Photo src={MEDIA_IMAGES.blogs[b.slug]} sizes="(max-width: 899px) 100vw, 36vw" />
+                  </span>
+                  <Icon name={ADVICE_ICONS[i]} size={28} stroke={1.5} />
+                  <span className="adv__title">{b.title}</span>
+                  <span className="adv__text" id={`adv-${i}`}>
+                    {b.text}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
 }
 
 /* ===========================================================================
-   Overview 04 · Recent podcasts: a player and the episodes beside it, on ink.
+   Overview 05 · Recent podcasts: a player and the episodes beside it, on ink.
    Choose an episode and the wave reshapes itself, bar by bar, into that
    episode's own, while its title rises in. The yellow rail marks it (L-071).
    =========================================================================== */
@@ -312,7 +504,7 @@ export function Player({ only, head, ground }: { only?: number[]; head?: Head; g
   return (
     <section className="sec mvid mpod" id="podcasts">
       {ground}
-      <SecHead index={head?.index ?? "04"} label={head?.label ?? m.hub.podcasts.eyebrow} lines={head?.lines ?? m.hub.podcasts.lines}>
+      <SecHead index={head?.index ?? "05"} label={head?.label ?? m.hub.podcasts.eyebrow} lines={head?.lines ?? m.hub.podcasts.lines}>
         <a className="tlink mall" href={href("podcasts")} data-reveal="">
           {m.hub.podcasts.all}
         </a>
@@ -364,25 +556,27 @@ export function Player({ only, head, ground }: { only?: number[]; head?: Head; g
 }
 
 /* ===========================================================================
-   Overview 05 · Health topics: the subjects set large, running on like a
+   Overview 06 · Health topics: the subjects set large, running on like a
    line of text. Point at one and the others step back; choose it and the
    panel gathers what there is on it, whatever its kind.
    =========================================================================== */
-const KIND_ICONS: Record<TopicRef["kind"], IconName> = { articles: "file-text", blogs: "message", news: "newspaper", podcasts: "mic", leaflets: "clipboard" };
+const KIND_ICONS: Record<OpenRef["kind"], IconName> = { articles: "file-text", blogs: "message", news: "newspaper", podcasts: "mic" };
+type OpenRef = Exclude<TopicRef, { kind: "leaflets" }>;
 
-export function Topics({ openLeaflet }: { openLeaflet: (i: number) => void }) {
+export function Topics() {
   const m = useMedia();
   const t = m.topics;
+  // The leaflets wait for their files; until then a topic lists only what opens.
+  const topics = t.items.map((it) => ({ ...it, refs: it.refs.filter((r): r is OpenRef => r.kind !== "leaflets") }));
   const href = useMediaHref();
   const detail = useDetailHref();
   const root = useRef<HTMLDivElement>(null);
   const seen = useRef(false);
   const [at, setAt] = useState(0);
-  const cur = t.items[at];
+  const cur = topics[at];
 
-  const resolve = (r: TopicRef) => {
+  const resolve = (r: OpenRef) => {
     if (r.kind === "podcasts") return { title: m.podcasts.items.find((e) => e.n === r.n)!.title, href: `${href("podcasts")}#ep-${r.n}` };
-    if (r.kind === "leaflets") return { title: m.leaflets.items.find((l) => l.slug === r.slug)!.title, href: "#leaflets" };
     return { title: m[r.kind].items.find((x) => x.slug === r.slug)!.title, href: detail(r.kind, r.slug) };
   };
 
@@ -406,10 +600,10 @@ export function Topics({ openLeaflet }: { openLeaflet: (i: number) => void }) {
 
   return (
     <section className="sec mtp" id="topics">
-      <SecHead index="05" label={m.hub.topics.eyebrow} lines={m.hub.topics.lines} lead={t.hint} />
+      <SecHead index="06" label={m.hub.topics.eyebrow} lines={m.hub.topics.lines} lead={t.hint} />
       <div className="tp" ref={root}>
         <ul className="tp__list">
-          {t.items.map((it, i) => (
+          {topics.map((it, i) => (
             <li key={it.slug} data-reveal="">
               <button type="button" className="tp__btn" aria-pressed={i === at} onClick={() => setAt(i)}>
                 {it.name}
@@ -429,15 +623,7 @@ export function Topics({ openLeaflet }: { openLeaflet: (i: number) => void }) {
               const x = resolve(r);
               return (
                 <li key={r.kind + x.title}>
-                  <a
-                    className="tp__ref"
-                    href={x.href}
-                    onClick={(e) => {
-                      if (r.kind !== "leaflets") return;
-                      e.preventDefault();
-                      openLeaflet(m.leaflets.items.findIndex((l) => l.slug === r.slug));
-                    }}
-                  >
+                  <a className="tp__ref" href={x.href}>
                     <Icon name={KIND_ICONS[r.kind]} size={22} />
                     <span>
                       <span className="tp__kind">{t.kinds[r.kind]}</span>

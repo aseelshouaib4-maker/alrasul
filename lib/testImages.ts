@@ -113,6 +113,33 @@ export const DEPARTMENT_IMAGES = {
   physiotherapy: unsplash("1649751361457-01d3a696c7e6"), // a therapist working on a patient's leg
   hospitalization: A.ward,
 } as const;
+/**
+ * The department cards: one object on a plain ground per department, chosen on
+ * magnific.com (formerly Freepik; none of them AI-made). Stand-ins at the size
+ * the site itself shows (740 px): its free licence asks for a credit line, and
+ * the full-size files come with an account there.
+ * `flip` turns a picture whose object is on the right, so that the object is on
+ * the side reading starts from; `zoom` draws the object closer to its side.
+ * All of them have a light ground, so the cards read as one set.
+ */
+const magnific = (name: string) => `https://img.magnific.com/free-photo/${name}.jpg?w=740&q=80`;
+export type CardPicture = { src: string; flip?: boolean; zoom?: number; at?: string };
+export const DEPARTMENT_CARDS: Record<Exclude<keyof typeof DEPARTMENT_IMAGES, "banner">, CardPicture> = {
+  emergency: { src: magnific("bandages-cotton-bud-sticking-plaster-sterile-gauze-syringe-white-background_23-2147883682"), flip: true, at: "50% 62%" },
+  outpatient: { src: magnific("medical-stethoscope-white_53876-95353"), zoom: 1.12, at: "50% 40%" },
+  pediatrics: { src: magnific("teddy-bear-lies-alone-snow_169016-18101"), flip: true, zoom: 1.32 },
+  obstetrics: { src: magnific("baby-clothes_1220-4292"), at: "50% 60%" },
+  neonatal: { src: magnific("baby-elementson-light-blue-background_1220-4300"), flip: true, at: "50% 40%" },
+  "intensive-care": { src: magnific("coronarius-patient-with-pulse-oximeter_53876-160579") },
+  operations: { src: magnific("handsome-young-doctor-portrait_1328-3153"), zoom: 1.4 },
+  transplant: { src: magnific("world-mental-health-day-doctor-s-hand-holding-green-ribbon_1150-28338"), at: "50% 45%" },
+  imaging: { src: magnific("doctor-holding-by-hands-scan-after-ultrasound-diagnostic_7502-9564"), flip: true, zoom: 1.12, at: "50% 38%" },
+  laboratory: { src: magnific("minimalistic-science-banner-with-sample_23-2149431086") },
+  diagnostics: { src: magnific("top-view-tensiometer-checking-blood-pressure_23-2150456099") },
+  dialysis: { src: magnific("small-syringe-with-brown-liquid-gray-surface_114579-75359"), flip: true, zoom: 1.6 },
+  physiotherapy: { src: magnific("fitness-equipment-objects-arrangement_23-2149089401"), flip: true, at: "50% 8%" },
+  hospitalization: { src: magnific("pillow-bed_1203-3055") },
+};
 /** Which part of the photo a department's card shows, where the middle is not the best of it. */
 export const DEPARTMENT_FOCUS: Record<string, string> = { pediatrics: "50% 12%", neonatal: "50% 0%", "intensive-care": "50% 30%" };
 /** The same on the department's own page, which shows the top of the photo unless it is listed here. */
@@ -133,8 +160,7 @@ export const FIND_DOCTOR = {
 /**
  * Media pages: one photo per story and per film, each showing what the item is
  * about, and none used for two items (L-031). A story or film keeps its photo
- * on every Media page it appears on. Articles and podcast episodes are set in
- * type, and the podcast's cover is drawn from the brand's own elements.
+ * on every Media page it appears on. Podcast episodes are set in type, and the podcast's cover is drawn from the brand's own elements.
  */
 export const MEDIA_IMAGES = {
   banner: {
@@ -158,22 +184,40 @@ export const MEDIA_IMAGES = {
     "day-surgery-milestone": T.surgery,
     "pharmacy-24h": A.pharmacist,
   } as Record<string, string>,
+  /** The articles on the Media page, in RAH's own photos. */
+  articles: {
+    "door-to-balloon": R.cathLab,
+    "triage-study": R.emergency,
+    "neonatal-jaundice": R.maternity,
+  } as Record<string, string>,
+  /** The blog, in RAH's own photos too. */
   blogs: {
-    "questions-for-your-doctor": A.elderCare,
-    "caring-at-home": A.hands,
-    "night-shift": A.nurse,
-    "first-time-visitor": A.lobby,
+    "questions-for-your-doctor": R.diagnostics,
+    "caring-at-home": R.cardiology,
+    "night-shift": R.team,
+    "first-time-visitor": R.building,
   } as Record<string, string>,
-  videos: {
-    "inside-nicu": T.newborn,
-    "before-surgery": A.emptyTheatre,
-    "heart-attack-signs": A.elderCare,
-    "mri-prep": T.scanner,
-    "diabetes-habits": A.director,
-    "emergency-day": T.emergency,
-    "safe-theatre": A.theatre,
-    "icu-visit": A.ward,
-  } as Record<string, string>,
+};
+
+/** Stand-in clips for the Videos page, streamed from Mixkit, each with its own first frame, until RAH's films arrive. */
+const clip = (id: number) => ({ src: `https://assets.mixkit.co/videos/${id}/${id}-720.mp4`, still: `https://assets.mixkit.co/videos/${id}/${id}-thumb-720-0.jpg` });
+export const TEST_CLIPS: Record<string, { src: string; still: string }> = {
+  "inside-nicu": clip(4753),
+  "before-surgery": clip(29933),
+  "heart-attack-signs": clip(49226),
+  "mri-prep": clip(22934),
+  "diabetes-habits": clip(5820),
+  "emergency-day": clip(4766),
+  "safe-theatre": clip(33774),
+  "icu-visit": clip(6415),
+};
+
+/** The height of each upright blog photo that shows in a wide crop. */
+export const BLOG_FOCUS: Record<string, string> = {
+  "questions-for-your-doctor": "54%",
+  "caring-at-home": "24%",
+  "night-shift": "48%",
+  "first-time-visitor": "70%",
 };
 
 /** Achievements page: the banner, then one photo per achievement (L-031). The brand guide asks for RAH's own photos here, not stock. */

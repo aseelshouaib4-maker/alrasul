@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef } from "react";
 import { Flip } from "gsap/Flip";
 import { gsap, useGSAP, ScrollTrigger, MOTION_OK } from "@/lib/gsap";
 import { mediaDictionaries, type DetailKind, type Episode, type Field, type MediaPage, type Series, type Video } from "@/lib/media";
@@ -321,96 +321,6 @@ export function EpisodeRow({ ep }: { ep: Episode }) {
       </div>
       <Wave seed={ep.n} n={44} className="ep__wave" />
     </article>
-  );
-}
-
-/* ---------------------------------------------------------------------------
-   The screening room (Videos): one large screen and a playlist beside it, on
-   ink. Choose a film and its picture wipes across the screen from the
-   leading edge while the last one draws back, its title rises into the
-   caption under the screen, and the yellow rail (L-071) marks it in the list.
-   The play button sits on the screen's edge, half on the picture, like the
-   departments' icon squares; the caption is never laid over the picture.
-   ------------------------------------------------------------------------- */
-export function Theatre({ items, filter }: { items: Video[]; filter?: React.ReactNode }) {
-  const m = useMedia();
-  const v = m.videos;
-  const { rtl } = useSite();
-  const root = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(items[0]?.slug);
-  const shown = items.some((it) => it.slug === active) ? active : items[0]?.slug;
-  const cur = items.find((it) => it.slug === shown) ?? items[0];
-  const prev = useRef(shown);
-
-  // A new film: wipe its picture in over the last one and roll the caption.
-  useLayoutEffect(() => {
-    const was = prev.current;
-    prev.current = shown;
-    if (was === shown || !motionOk() || !root.current) return;
-    const q = gsap.utils.selector(root);
-    const next = q<HTMLElement>(`.th__slide[data-slug="${shown}"]`)[0];
-    const last = q<HTMLElement>(`.th__slide[data-slug="${was}"]`)[0];
-    if (!next) return;
-    gsap.set(q(".th__slide"), { zIndex: 0 });
-    if (last) gsap.set(last, { zIndex: 1 });
-    gsap.set(next, { zIndex: 2 });
-    gsap.fromTo(next, { clipPath: rtl ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "expo.inOut", overwrite: true });
-    gsap.fromTo(next.querySelector(".photo__in"), { scale: 1.18, xPercent: rtl ? -6 : 6 }, { scale: 1, xPercent: 0, duration: 1.6, ease: "expo.out", overwrite: true });
-    if (last) gsap.fromTo(last.querySelector(".photo__in"), { scale: 1 }, { scale: 1.08, xPercent: rtl ? 4 : -4, duration: 1.1, ease: "power2.in", overwrite: true });
-    gsap.fromTo(q(".th__cap > *"), { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.9, delay: 0.35, ease: "expo.out", stagger: 0.07, overwrite: true });
-    gsap.fromTo(q(".th__play"), { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, delay: 0.55, ease: "back.out(1.6)", overwrite: true });
-  }, [shown, rtl]);
-
-  if (!cur) return null;
-  return (
-    <div className="th" ref={root}>
-      <div className="th__stage">
-        <div className="th__frame">
-          <div className="th__screen" data-wipe="">
-            {items.map((it) => (
-              <div key={it.slug} className="th__slide" data-slug={it.slug} data-active={it.slug === shown}>
-                <Photo src={MEDIA_IMAGES.videos[it.slug]} sizes="(max-width: 899px) 100vw, 60vw" />
-              </div>
-            ))}
-          </div>
-          <a className="th__play" href="#" aria-label={`${v.watch}: ${cur.title}`}>
-            <Icon name="play" size={30} />
-          </a>
-        </div>
-        <div className="th__cap" aria-live="polite">
-          <p className="th__now">
-            <span className="th__now-bar" aria-hidden />
-            {v.now} · {v.series[cur.series].name} · {cur.length}
-          </p>
-          <h3 className="th__title">{cur.title}</h3>
-          <p className="th__text">{cur.text}</p>
-        </div>
-      </div>
-
-      <div className="th__side">
-        {filter}
-        <p className="th__head">
-          {v.playlist} · {items.length} {v.films}
-        </p>
-        <ol className="th__list" data-lenis-prevent="">
-          {items.map((it, i) => (
-            <li key={it.slug}>
-              <button type="button" className="th__item" aria-pressed={it.slug === shown} onClick={() => setActive(it.slug)}>
-                <span className="th__thumb">
-                  <Photo src={MEDIA_IMAGES.videos[it.slug]} sizes="160px" />
-                </span>
-                <span className="th__meta">
-                  <span className="th__idx">
-                    {pad(i + 1)} · {it.length}
-                  </span>
-                  <span className="th__name">{it.title}</span>
-                </span>
-              </button>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </div>
   );
 }
 

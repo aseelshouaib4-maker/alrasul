@@ -1,4 +1,5 @@
 import type { Locale } from "./content";
+import { aboutDictionaries } from "./about";
 import { DEPARTMENTS } from "./doctors";
 import type { DepartmentSlug } from "./departments";
 
@@ -7,7 +8,7 @@ import type { DepartmentSlug } from "./departments";
  * PLACEHOLDER content, to be replaced with RAH's own documented ones: the
  * brand guide (v1.3, pages 20 and 58) publishes no achievement or figure
  * without a source. Each is credited to a team, never to one person (page 60).
- * The statistics are counted from this list, so they can never disagree with it.
+ * The statistics count them from this list, so they can never disagree with it.
  */
 export const CATEGORIES = ["cert", "award", "first", "research"] as const;
 export type Category = (typeof CATEGORIES)[number];
@@ -73,16 +74,46 @@ export const RECOGNITIONS: { slug: string; cert: number; services: ServiceNode[]
 
 export const achievements = (l: Locale): Achievement[] => LIST.map((a) => ({ slug: a.slug, cat: a.cat, year: a.year, title: a[l][0], team: a[l][1] }));
 
-export const specialties = (l: Locale) =>
-  SPECIALTIES.map(({ key, icon }) => ({ key, icon, name: DEPARTMENTS.find((x) => x.en === key)![l] }));
+export const specialties = (l: Locale) => SPECIALTIES.map(({ key, icon }) => ({ key, icon, name: DEPARTMENTS.find((x) => x.en === key)![l] }));
+
+/** The hospital's own figures on the statistics board. PLACEHOLDER like the About page's, and read from there so the two always agree. */
+export function boardFigures(l: Locale) {
+  const { glance, year, people } = aboutDictionaries[l].numbers;
+  return {
+    satisfaction: glance.items[5].value,
+    doctors: glance.items[1].value,
+    nurses: people.items[1].value,
+    /** the last full year the volumes are for */
+    year: { of: 2025, items: year.items },
+  };
+}
 
 const en = {
   title: "Achievements",
   banner: { title: ["Earned", "together."], lead: "Every one belongs to a team." },
   cats: { all: "All", cert: "Certificates", award: "Awards", first: "Medical firsts", research: "Research" },
   all: { label: "All achievements", lines: ["Every step", "forward."], filter: "Category", strip: "Achievements, newest first", prev: "Previous", next: "Next" },
-  stats: { label: "Statistics", lines: ["Count", "them."], unit: "achievements", by: "Arrange by", cat: "By category", year: "By year", go: "Show" },
-  rec: { label: "Recognitions & certifications", lines: ["Who is", "behind each."], services: "Services", doctors: "Doctors", enlarge: "Enlarge certificate", certificate: "Certificate", close: "Close" },
+  stats: {
+    label: "Statistics",
+    lines: ["Our work,", "in numbers."],
+    all: "Achievements",
+    fresh: "New in",
+    happy: "Patient satisfaction",
+    last: "Last full year",
+    team: "Doctors and nurses",
+    doctors: "Doctors",
+    nurses: "Nurses",
+    go: "Show",
+  },
+  rec: {
+    label: "Recognitions & certifications",
+    lines: ["Who is", "behind each."],
+    services: "Services",
+    doctors: "Doctors",
+    enlarge: "Enlarge certificate",
+    certificate: "Certificate",
+    close: "Close",
+  },
 };
 
 const ar: typeof en = {
@@ -90,8 +121,27 @@ const ar: typeof en = {
   banner: { title: ["إنجازات", "نصنعها معًا."], lead: "كل إنجاز ثمرة عمل فريق." },
   cats: { all: "الكل", cert: "شهادات", award: "جوائز", first: "إنجازات طبية أولى", research: "أبحاث" },
   all: { label: "جميع الإنجازات", lines: ["خطوة", "بعد خطوة."], filter: "الفئة", strip: "الإنجازات من الأحدث إلى الأقدم", prev: "السابق", next: "التالي" },
-  stats: { label: "إحصاءات", lines: ["إنجازاتنا", "بالأرقام."], unit: "إنجازًا", by: "الترتيب", cat: "حسب الفئة", year: "حسب السنة", go: "عرض" },
-  rec: { label: "التقديرات والشهادات", lines: ["من يقف", "خلف كل شهادة."], services: "الخدمات", doctors: "الأطباء", enlarge: "تكبير الشهادة", certificate: "شهادة", close: "إغلاق" },
+  stats: {
+    label: "إحصاءات",
+    lines: ["عملنا", "بالأرقام."],
+    all: "الإنجازات",
+    fresh: "إنجازات عام",
+    happy: "رضا المرضى",
+    last: "آخر سنة كاملة",
+    team: "الأطباء والممرضون",
+    doctors: "الأطباء",
+    nurses: "الممرضون",
+    go: "عرض",
+  },
+  rec: {
+    label: "التقديرات والشهادات",
+    lines: ["من يقف", "خلف كل شهادة."],
+    services: "الخدمات",
+    doctors: "الأطباء",
+    enlarge: "تكبير الشهادة",
+    certificate: "شهادة",
+    close: "إغلاق",
+  },
 };
 
 export const achievementsDictionaries: Record<Locale, typeof en> = { en, ar };

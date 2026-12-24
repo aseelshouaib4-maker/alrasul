@@ -15,7 +15,17 @@ export type NewsCat = "hospital" | "heart" | "community" | "events";
 export type NewsItem = { slug: string; cat: NewsCat; date: string; title: string; text: string };
 
 export type Field = "heart" | "emergency" | "children" | "diagnostics" | "medicine" | "surgery";
-export type Article = { slug: string; field: Field; kind: string; title: string; abstract: string; by: string; date: string; minutes: number };
+export type Article = {
+  slug: string;
+  field: Field;
+  kind: string;
+  title: string;
+  /** one short line, for the picture cards */ line: string;
+  abstract: string;
+  by: string;
+  date: string;
+  minutes: number;
+};
 
 export type Series = "guides" | "inside" | "doctors";
 export type Video = { slug: string; series: Series; title: string; text: string; length: string; date: string };
@@ -59,7 +69,7 @@ const en = {
     banner: { title: ["Stories, research", "and voices."], lead: "News from the hospital, research by our teams, and videos and podcasts that explain care in plain words." },
     news: { eyebrow: "Latest news", lines: ["What's new", "at RAH."], all: "All news", more: "Latest posts" },
     articles: { eyebrow: "Scientific articles", lines: ["Research from", "our teams."], all: "All articles" },
-    blogs: { eyebrow: "Blogs & leaflets", lines: ["Advice to read", "and to keep."] },
+    blogs: { eyebrow: "Our blog", lines: ["Advice to read", "and to keep."] },
     podcasts: { eyebrow: "Recent podcasts", lines: ["Listen to", "our doctors."], all: "All episodes" },
     topics: { eyebrow: "Health topics", lines: ["Start with what", "matters to you."] },
     readArticle: "Read the article",
@@ -108,11 +118,7 @@ const en = {
   },
   leaflets: {
     label: "Patient leaflets",
-    hint: "Choose a leaflet",
-    prev: "Previous leaflet",
-    next: "Next leaflet",
     download: "Download PDF",
-    pages: (n: number) => `${n} pages`,
     items: [
       {
         slug: "before-surgery",
@@ -486,6 +492,7 @@ const en = {
         field: "heart",
         kind: "Original study",
         title: "Door-to-balloon time after a regional heart-attack network: five years of data",
+        line: "Ambulances that call ahead save 23 minutes.",
         abstract:
           "We compared treatment times for 2,140 heart-attack patients before and after ambulances began sending ECGs ahead. The median time to open the artery fell by 23 minutes.",
         by: "Heart Center research team",
@@ -497,6 +504,7 @@ const en = {
         field: "emergency",
         kind: "Original study",
         title: "Five-level triage and waiting times in a busy urban emergency department",
+        line: "The sickest patients are now seen sooner.",
         abstract: "A year of visits before and after a five-level triage scale shows the sickest patients seen sooner, with no longer waits for the rest.",
         by: "Emergency medicine team",
         date: "Oct 2026",
@@ -507,6 +515,7 @@ const en = {
         field: "children",
         kind: "Clinical review",
         title: "Treating jaundice in newborns at home: who is safe to go home early?",
+        line: "Who can go home early, and what to watch for.",
         abstract: "A review of guidance and our own follow-up calls, with a simple checklist for parents and the signs that mean coming back.",
         by: "Neonatal unit",
         date: "Oct 2026",
@@ -517,6 +526,7 @@ const en = {
         field: "diagnostics",
         kind: "Technical note",
         title: "Lower-dose CT for kidney stones: image quality at half the radiation",
+        line: "Clear images with half the radiation.",
         abstract: "Reading 300 scans side by side, radiologists found stones as reliably on low-dose settings, with half the dose for the patient.",
         by: "Radiology and imaging",
         date: "Sep 2026",
@@ -527,6 +537,7 @@ const en = {
         field: "medicine",
         kind: "Original study",
         title: "A nurse-led diabetes clinic and blood sugar control after one year",
+        line: "Regular nurse visits lower blood sugar.",
         abstract: "Patients who saw a diabetes nurse every three months lowered their average blood sugar more than those followed by usual visits.",
         by: "Internal medicine",
         date: "Aug 2026",
@@ -537,6 +548,7 @@ const en = {
         field: "heart",
         kind: "Case report",
         title: "Replacing a heart valve without open surgery in an 86-year-old patient",
+        line: "A new valve, without open surgery.",
         abstract: "How the heart team chose a catheter-based valve for a patient too frail for surgery, and her recovery over the first six months.",
         by: "Heart Center",
         date: "Jul 2026",
@@ -547,6 +559,7 @@ const en = {
         field: "surgery",
         kind: "Quality report",
         title: "Two years of the surgical safety checklist: what changed in theatre",
+        line: "A short pause that makes surgery safer.",
         abstract: "Audits of 9,800 operations show fewer delays and fewer missed antibiotics since every team began pausing before each procedure.",
         by: "Surgery and anaesthesia",
         date: "Jun 2026",
@@ -557,6 +570,7 @@ const en = {
         field: "emergency",
         kind: "Quality report",
         title: "Spotting sepsis early: a one-hour treatment bundle in practice",
+        line: "Antibiotics on time for 86% of patients.",
         abstract: "A screening tool at triage and a one-hour bundle raised the share of patients given antibiotics in time from 58 to 86 percent.",
         by: "Emergency medicine team",
         date: "May 2026",
@@ -567,6 +581,7 @@ const en = {
         field: "children",
         kind: "Original study",
         title: "Anaemia in pregnancy: screening and iron treatment in our clinics",
+        line: "One in four women had low iron.",
         abstract: "One in four women screened at the first visit had low iron; most reached normal levels by delivery with tablets and follow-up.",
         by: "Women's health clinics",
         date: "Apr 2026",
@@ -579,11 +594,18 @@ const en = {
       title: ["Care, explained", "on screen."],
       lead: "Short films that show you around the hospital, help you prepare for a visit, and let our doctors explain common conditions.",
     },
-    room: { eyebrow: "Screening room", lines: ["Choose a film,", "press play."] },
+    room: { eyebrow: "Our videos", lines: ["See inside."] },
     watch: "Watch video",
+    all: "All videos",
     watchSeries: "Watch the series",
-    playlist: "Playlist",
-    now: "Now showing",
+    play: "Play",
+    pause: "Pause",
+    prev: "Previous video",
+    next: "Next video",
+    close: "Close video",
+    seek: "Place in the video",
+    full: "Fill the whole screen",
+    unfull: "Leave whole screen",
     seriesHead: { eyebrow: "Series", lines: ["Three series,", "one purpose."] },
     series: {
       guides: { name: "Patient guides", text: "What to expect, what to bring and how to prepare, before a test, a stay or an operation." },
@@ -778,9 +800,14 @@ const ar: MediaDict = {
   },
   hub: {
     banner: { title: ["قصص وأبحاث", "وأصوات."], lead: "أخبار المستشفى، وأبحاث فرقنا، وفيديوهات وحلقات بودكاست تشرح الرعاية بكلمات بسيطة." },
-    news: { eyebrow: "أحدث الأخبار", lines: ["الجديد في", "المستشفى."], all: "كل الأخبار", more: "آخر المنشورات" },
+    news: {
+      eyebrow: "أحدث الأخبار",
+      lines: ["الجديد في", "المستشفى."],
+      all: "كل الأخبار",
+      more: "آخر المنشورات",
+    },
     articles: { eyebrow: "المقالات العلمية", lines: ["أبحاث من", "فرقنا."], all: "كل المقالات" },
-    blogs: { eyebrow: "المدونة والمنشورات", lines: ["نصائح تقرأها", "وتحتفظ بها."] },
+    blogs: { eyebrow: "المدونة", lines: ["نصائح تقرأها", "وتحتفظ بها."] },
     podcasts: { eyebrow: "أحدث حلقات البودكاست", lines: ["استمع إلى", "أطبائنا."], all: "كل الحلقات" },
     topics: { eyebrow: "مواضيع صحية", lines: ["ابدأ بما", "يهمّك."] },
     readArticle: "اقرأ المقال",
@@ -829,11 +856,7 @@ const ar: MediaDict = {
   },
   leaflets: {
     label: "منشورات المرضى",
-    hint: "اختر منشورًا",
-    prev: "المنشور السابق",
-    next: "المنشور التالي",
     download: "تنزيل PDF",
-    pages: (n: number) => (n === 2 ? "صفحتان" : `${n} ${n > 10 ? "صفحة" : "صفحات"}`),
     items: [
       { slug: "before-surgery", tone: "turquoise", icon: "scalpel", title: "قبل العملية", text: "الصيام والأدوية وما تحضره ومن يرافقك.", pages: 4, size: "380 KB" },
       {
@@ -1172,6 +1195,7 @@ const ar: MediaDict = {
         field: "heart",
         kind: "دراسة أصلية",
         title: "زمن فتح الشريان بعد إنشاء شبكة إقليمية للنوبات القلبية: بيانات خمس سنوات",
+        line: "إبلاغ المستشفى مسبقًا يوفّر 23 دقيقة.",
         abstract: "قارنّا أزمنة العلاج لـ 2,140 مريضًا قبل أن تبدأ سيارات الإسعاف بإرسال تخطيط القلب مسبقًا وبعده. انخفض الوقت الوسيط لفتح الشريان 23 دقيقة.",
         by: "فريق أبحاث مركز القلب",
         date: "تشرين الثاني 2026",
@@ -1182,6 +1206,7 @@ const ar: MediaDict = {
         field: "emergency",
         kind: "دراسة أصلية",
         title: "الفرز بخمسة مستويات وأوقات الانتظار في قسم طوارئ مزدحم",
+        line: "الحالات الأخطر تُعالَج أسرع.",
         abstract: "سنة من الزيارات قبل اعتماد سلم فرز من خمسة مستويات وبعده تُظهر أن الحالات الأخطر تُعالَج أسرع، من دون إطالة انتظار البقية.",
         by: "فريق طب الطوارئ",
         date: "تشرين الأول 2026",
@@ -1192,6 +1217,7 @@ const ar: MediaDict = {
         field: "children",
         kind: "مراجعة سريرية",
         title: "علاج يرقان حديثي الولادة في المنزل: من يمكنه الخروج مبكرًا بأمان؟",
+        line: "متى يعود الطفل إلى المنزل، وما الذي تراقبه.",
         abstract: "مراجعة للإرشادات ولاتصالات المتابعة لدينا، مع قائمة بسيطة للأهل والعلامات التي تستدعي العودة.",
         by: "وحدة حديثي الولادة",
         date: "تشرين الأول 2026",
@@ -1202,6 +1228,7 @@ const ar: MediaDict = {
         field: "diagnostics",
         kind: "ملاحظة تقنية",
         title: "تصوير مقطعي بجرعة منخفضة لحصى الكلى: جودة الصورة بنصف الإشعاع",
+        line: "صور واضحة بنصف الإشعاع.",
         abstract: "بقراءة 300 صورة جنبًا إلى جنب، وجد أطباء الأشعة الحصى بالدقة نفسها بالجرعة المنخفضة، بنصف الإشعاع على المريض.",
         by: "الأشعة والتصوير",
         date: "أيلول 2026",
@@ -1212,6 +1239,7 @@ const ar: MediaDict = {
         field: "medicine",
         kind: "دراسة أصلية",
         title: "عيادة سكري يقودها التمريض وضبط السكر بعد سنة",
+        line: "زيارات التمريض المنتظمة تخفّض السكر.",
         abstract: "المرضى الذين راجعوا ممرضة السكري كل ثلاثة أشهر خفّضوا معدل السكر أكثر من الذين تابعوا بالزيارات المعتادة.",
         by: "الطب الداخلي",
         date: "آب 2026",
@@ -1222,6 +1250,7 @@ const ar: MediaDict = {
         field: "heart",
         kind: "تقرير حالة",
         title: "استبدال صمام القلب من دون جراحة مفتوحة لمريضة في السادسة والثمانين",
+        line: "صمام جديد من دون جراحة مفتوحة.",
         abstract: "كيف اختار فريق القلب صمامًا عبر القسطرة لمريضة لا تحتمل الجراحة، وتعافيها خلال الأشهر الستة الأولى.",
         by: "مركز القلب",
         date: "تموز 2026",
@@ -1232,6 +1261,7 @@ const ar: MediaDict = {
         field: "surgery",
         kind: "تقرير جودة",
         title: "سنتان من قائمة السلامة الجراحية: ما الذي تغيّر في غرفة العمليات",
+        line: "وقفة قصيرة تجعل الجراحة أكثر أمانًا.",
         abstract: "تُظهر مراجعة 9,800 عملية تأخيرات أقل ومضادات حيوية فائتة أقل منذ بدأت كل الفرق بالتوقف قبل كل إجراء.",
         by: "الجراحة والتخدير",
         date: "حزيران 2026",
@@ -1242,6 +1272,7 @@ const ar: MediaDict = {
         field: "emergency",
         kind: "تقرير جودة",
         title: "اكتشاف الإنتان مبكرًا: حزمة علاج الساعة الأولى في الممارسة",
+        line: "المضاد الحيوي في وقته لـ 86% من المرضى.",
         abstract: "أداة فحص عند الفرز وحزمة الساعة الأولى رفعتا نسبة من تلقوا المضاد الحيوي في الوقت من 58 إلى 86 بالمئة.",
         by: "فريق طب الطوارئ",
         date: "أيار 2026",
@@ -1252,6 +1283,7 @@ const ar: MediaDict = {
         field: "children",
         kind: "دراسة أصلية",
         title: "فقر الدم أثناء الحمل: الفحص والعلاج بالحديد في عياداتنا",
+        line: "امرأة من كل أربع لديها نقص في الحديد.",
         abstract: "امرأة من كل أربع فُحصت في الزيارة الأولى كان لديها نقص في الحديد؛ وبلغت معظمهن المستوى الطبيعي قبل الولادة بالأقراص والمتابعة.",
         by: "عيادات صحة المرأة",
         date: "نيسان 2026",
@@ -1261,11 +1293,18 @@ const ar: MediaDict = {
   },
   videos: {
     banner: { title: ["الرعاية،", "على الشاشة."], lead: "أفلام قصيرة تأخذك في جولة داخل المستشفى، وتساعدك على الاستعداد لزيارتك، ويشرح فيها أطباؤنا الحالات الشائعة." },
-    room: { eyebrow: "قاعة العرض", lines: ["اختر فيلمًا،", "واضغط تشغيل."] },
+    room: { eyebrow: "أفلامنا", lines: ["شاهد عن قرب."] },
     watch: "شاهد الفيديو",
+    all: "كل الفيديوهات",
     watchSeries: "شاهد السلسلة",
-    playlist: "قائمة التشغيل",
-    now: "يُعرض الآن",
+    play: "تشغيل",
+    pause: "إيقاف",
+    prev: "الفيديو السابق",
+    next: "الفيديو التالي",
+    close: "إغلاق الفيديو",
+    seek: "موضع التشغيل",
+    full: "ملء الشاشة",
+    unfull: "إنهاء ملء الشاشة",
     seriesHead: { eyebrow: "السلاسل", lines: ["ثلاث سلاسل،", "وهدف واحد."] },
     series: {
       guides: { name: "دليل المريض", text: "ماذا تتوقع وماذا تحضر وكيف تستعد، قبل فحص أو إقامة أو عملية." },

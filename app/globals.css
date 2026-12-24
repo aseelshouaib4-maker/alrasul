@@ -664,11 +664,11 @@ ol {
 /* Eight, with the Patient portal: chevrons only from 1500px (Arabic 1600px),
    and the space between the words follows what the logo and buttons leave. */
 .nav__links > ul:has(> :nth-child(8)) {
-  gap: clamp(25.2px, 12.5vw - 162px, 41.4px);
+  gap: clamp(21.6px, 12.5vw - 166px, 41.4px);
 }
 @media (max-width: 1499px) {
   .nav__links > ul:has(> :nth-child(8)) {
-    gap: clamp(14.4px, 12.5vw - 145px, 27px);
+    gap: clamp(10.8px, 12.5vw - 151px, 27px);
   }
   .nav__links > ul:has(> :nth-child(8)) .nav__chev {
     display: none;

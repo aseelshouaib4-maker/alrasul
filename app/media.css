@@ -153,9 +153,6 @@
 }
 
 /* ---- Article cards: white, set in type (details page) ---------------- */
-.mhub-art {
-  background: var(--tint);
-}
 .acards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -280,7 +277,7 @@
   }
 }
 
-/* ---- The screening room (videos), on ink -------------------------------- */
+/* ---- On ink: the podcasts ------------------------------------------------ */
 .mvid {
   background: var(--ink);
   color: var(--white);
@@ -294,227 +291,6 @@
 .mvid .bl__idx {
   color: var(--turquoise);
 }
-.th {
-  --pl: clamp(61.2px, 5.2vw, 79.2px); /* the play square */
-  display: grid;
-  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
-  gap: clamp(28.8px, 3.6vw, 57.6px);
-  align-items: start;
-}
-.th__frame {
-  position: relative;
-}
-.th__screen {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  background: var(--ink);
-}
-.th__slide {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-.th__slide[data-active="true"] {
-  z-index: 2;
-}
-.th__slide > .photo {
-  position: absolute;
-  inset: 0;
-}
-/* Play: a square on the screen's lower edge, half on the picture (as the departments' icons sit on theirs). */
-.th__play {
-  position: absolute;
-  z-index: 5;
-  bottom: calc(var(--pl) / -2);
-  inset-inline-start: clamp(21.6px, 2.4vw, 36px);
-  display: grid;
-  place-items: center;
-  width: var(--pl);
-  height: var(--pl);
-  border-radius: var(--r);
-  background: var(--turquoise);
-  color: var(--ink);
-  isolation: isolate;
-  overflow: visible;
-}
-.th__play::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: var(--turquoise-deep);
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform 0.5s var(--ease);
-}
-.th__play::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1.5px solid var(--turquoise);
-  border-radius: calc(var(--r) + 4px);
-  opacity: 0;
-  transition:
-    inset 0.6s var(--ease),
-    opacity 0.4s ease;
-}
-.th__play .ico {
-  translate: 2px 0;
-  transition: scale 0.5s var(--ease);
-}
-[dir="rtl"] .th__play .ico {
-  translate: 2px 0; /* the play sign points the same way in both languages */
-}
-.th__play:is(:hover, :focus-visible)::before {
-  transform: scaleY(1);
-}
-.th__play:is(:hover, :focus-visible)::after {
-  inset: -9px;
-  opacity: 1;
-}
-.th__play:hover .ico {
-  scale: 1.12;
-}
-.th__play:focus-visible {
-  outline: none;
-}
-.th__cap {
-  padding-top: calc(var(--pl) / 2 + 21.6px);
-}
-.th__now {
-  display: flex;
-  align-items: stretch;
-  gap: 10.8px;
-  font-size: 0.8125rem;
-  font-weight: 300;
-  color: rgba(255, 255, 255, 0.78);
-}
-.th__now-bar {
-  flex: none;
-  width: var(--dash);
-  background: var(--yellow);
-}
-.th__title {
-  margin-top: 12.6px;
-  font-size: clamp(1.375rem, 2vw, 1.875rem);
-  font-weight: 600;
-  line-height: 1.25;
-}
-[dir="rtl"] .th__title {
-  line-height: 1.4;
-}
-.th__text {
-  max-width: 40rem;
-  margin-top: 10.8px;
-  font-weight: 300;
-  color: rgba(255, 255, 255, 0.78);
-}
-.th__side {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  min-width: 0;
-}
-.th__head {
-  padding-bottom: 12.6px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-  font-size: 0.8125rem;
-  color: rgba(255, 255, 255, 0.72);
-}
-.th__list {
-  display: flex;
-  flex-direction: column;
-  max-height: min(70vh, 576px);
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.26) transparent;
-}
-.th__item {
-  position: relative;
-  display: grid;
-  grid-template-columns: clamp(97.2px, 8.4vw, 129.6px) minmax(0, 1fr);
-  gap: 16.2px;
-  align-items: center;
-  width: 100%;
-  padding: 12.6px 0;
-  padding-inline-start: 18px;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  text-align: start;
-  cursor: pointer;
-}
-/* The film on screen: the yellow rail beside it (L-071). */
-.th__item::before {
-  content: "";
-  position: absolute;
-  inset-block: 12.6px;
-  inset-inline-start: 0;
-  width: 2px;
-  background: var(--yellow);
-  transform: scaleY(0);
-  transform-origin: top;
-  transition: transform 0.7s var(--ease);
-}
-.th__item[aria-pressed="true"]::before {
-  transform: scaleY(1);
-}
-.th__item:focus-visible {
-  outline: 2px solid var(--turquoise);
-  outline-offset: -2px;
-}
-.th__thumb {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.08);
-}
-.th__thumb .photo__img {
-  opacity: 0.55;
-  transition:
-    opacity 0.4s ease,
-    transform 0.8s var(--ease);
-}
-.th__item:is(:hover, [aria-pressed="true"]) .th__thumb .photo__img {
-  opacity: 1;
-}
-.th__item:hover .th__thumb .photo__img {
-  transform: scale(1.08);
-}
-.th__meta {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.th__idx {
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.62);
-  font-variant-numeric: tabular-nums;
-}
-.th__name {
-  font-size: 0.9375rem;
-  font-weight: 500;
-  line-height: 1.35;
-  color: rgba(255, 255, 255, 0.78);
-  transition: color 0.4s ease;
-}
-[dir="rtl"] .th__name {
-  line-height: 1.5;
-}
-.th__item:is(:hover, [aria-pressed="true"]) .th__name {
-  color: var(--white);
-}
-@media (max-width: 899px) {
-  .th {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .th__list {
-    max-height: none;
-  }
-}
-
 /* ---- Filter: square choices, one turquoise block sliding to the chosen one */
 .mfilter {
   position: relative;
@@ -584,6 +360,25 @@
 /* ---- News page ------------------------------------------------------------ */
 .nfeat {
   margin-bottom: var(--sec-y);
+}
+.lead {
+  position: relative;
+}
+.lead .ncard__ph {
+  position: relative;
+}
+.lead__shot {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.lead__shot > .photo {
+  position: absolute;
+  inset: 0;
+}
+/* Room for the longest of them, so the page below keeps still. */
+.lead .ncard__body {
+  min-height: 19rem;
 }
 .mnews__head {
   display: flex;
@@ -812,6 +607,523 @@
   }
   .msearch {
     flex-basis: 100%;
+  }
+}
+
+/* ---- The films: a row of tall cards that scrolls sideways --------------- */
+.mreel {
+  padding-inline: 0; /* the row runs from one edge of the screen to the other */
+  overflow-x: clip;
+}
+.mreel > .ab-head {
+  flex-direction: column;
+  align-items: center;
+  margin-inline: var(--gutter);
+  text-align: center;
+}
+.mreel > .ab-head .bl {
+  justify-content: center;
+}
+.mreel > .ab-head .mall {
+  align-self: center;
+}
+.reel {
+  --card: clamp(252px, 24vw, 432px);
+  --gap: clamp(10.8px, 1.8vw, 28.8px);
+  position: relative;
+}
+.reel__row {
+  display: flex;
+  gap: var(--gap);
+  padding-inline: calc((100% - var(--card)) / 2); /* so the first and the last can stand in the middle too */
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+}
+.reel__row::-webkit-scrollbar {
+  display: none;
+}
+.reel__row[data-drag] {
+  scroll-snap-type: none;
+}
+.reel__row[data-drag="held"],
+.reel__row[data-drag="held"] .rl__hit {
+  cursor: grabbing;
+}
+.rl {
+  flex: none;
+  width: var(--card);
+  scroll-snap-align: center;
+}
+.rl__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  aspect-ratio: 127 / 164;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--white);
+  transition: opacity 0.6s ease;
+}
+.rl__card[data-far="true"] {
+  opacity: 0.4;
+}
+.rl__card > .photo,
+.rl__film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.rl__film {
+  object-fit: cover;
+  opacity: 0; /* until its first frame is up */
+  transition: opacity 0.5s ease;
+}
+/* The words stand on ink that fades up into the picture. */
+.rl__card::after {
+  content: "";
+  position: absolute;
+  inset: 34% 0 0;
+  background: linear-gradient(to top, rgba(28, 26, 51, 0.94) 12%, rgba(28, 26, 51, 0.62) 48%, transparent);
+}
+.rl__top,
+.rl__foot {
+  position: relative;
+  z-index: 1;
+}
+.rl__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(12.6px, 1.2vw, 18px);
+}
+.rl__tag,
+.rl__len {
+  padding: 4.5px 10.8px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.rl__tag {
+  background: var(--white);
+  color: var(--ink);
+}
+.rl__len {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(28, 26, 51, 0.72);
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+.rl__len .ico {
+  fill: currentColor;
+}
+.rl__card:hover .rl__len {
+  background: var(--turquoise);
+  color: var(--ink);
+}
+.rl__foot {
+  padding: clamp(16.2px, 1.6vw, 25.2px);
+}
+.rl__title {
+  font-size: clamp(1.1875rem, 1.6vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+[dir="rtl"] .rl__title {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.rl__hit {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.rl__hit:focus-visible {
+  outline: 3px solid var(--turquoise);
+  outline-offset: -6px;
+}
+/* The arrows straddle the outer edges of the three cards in view. */
+.reel__go {
+  position: absolute;
+  z-index: 3;
+  inset-block: 0;
+  margin-block: auto;
+}
+.reel__go[data-side="start"] {
+  inset-inline-start: calc(50% - 1.5 * var(--card) - var(--gap) - 26px);
+}
+.reel__go[data-side="end"] {
+  inset-inline-end: calc(50% - 1.5 * var(--card) - var(--gap) - 26px);
+}
+.reel__go:disabled {
+  visibility: hidden;
+}
+@media (max-width: 899px) {
+  .reel {
+    --card: min(72vw, 330px);
+  }
+  .reel__go[data-side="start"] {
+    inset-inline-start: calc(50% - var(--card) / 2 - 26px);
+  }
+  .reel__go[data-side="end"] {
+    inset-inline-end: calc(50% - var(--card) / 2 - 26px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rl__card,
+  .rl__film {
+    transition: none;
+  }
+}
+
+/* ---- The films, four beside each other, framed as in the brand guide ----- */
+/* The ground ends halfway down the first row, so the films stand across the seam. */
+.vf {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14.4px, 1.5vw, 25.2px);
+}
+.vf::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(-1 * var(--gutter)) calc(-1 * var(--sec-y) - 1px);
+  background: linear-gradient(to bottom, transparent min(50%, 15vw), var(--white) 0);
+}
+.vf__card {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--ink);
+}
+.vf__card > .photo,
+.vf__film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.vf__film {
+  object-fit: cover;
+  opacity: 0; /* until its first frame is up */
+  transition: opacity 0.5s ease;
+}
+/* A little shade in the logo's corner, so it reads on any picture. */
+.vf__card::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 42%;
+  background: linear-gradient(to bottom, rgba(28, 26, 51, 0.62), transparent);
+  pointer-events: none;
+}
+.vf__logo {
+  position: absolute;
+  z-index: 1;
+  top: 7cqw;
+  inset-inline-end: 7cqw;
+  width: 37cqw;
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+/* The guide's safe line, there while a film is pointed at. */
+.vf__safe {
+  position: absolute;
+  z-index: 1;
+  inset: 3.6cqw;
+  border: 1.5px dashed rgba(255, 255, 255, 0.8);
+  opacity: 0;
+  scale: 1.03;
+  transition:
+    opacity 0.4s ease,
+    scale 0.7s var(--ease);
+}
+.vf__card:is(:hover, :focus-within) .vf__safe {
+  opacity: 1;
+  scale: 1;
+}
+.vf__plate {
+  position: absolute;
+  z-index: 1;
+  inset-block-end: 7cqw;
+  inset-inline: 7cqw;
+  display: flex;
+}
+.vf__bar {
+  z-index: 1;
+  flex: none;
+  width: 6px;
+  margin-inline-end: -1px; /* no sliver of picture between the bar and the plate */
+  background: var(--turquoise);
+  transform-origin: top;
+}
+.vf__name {
+  --shut: 0%;
+  flex: 1;
+  padding: 12.6px 14.4px;
+  background: var(--white);
+  color: var(--ink);
+  clip-path: inset(0 var(--shut) 0 0);
+}
+[dir="rtl"] .vf__name {
+  clip-path: inset(0 0 0 var(--shut));
+}
+.vf__name h3 {
+  display: grid;
+  align-items: center;
+  min-height: 2.7em; /* two lines, so the plates beside each other match */
+  font-size: clamp(1rem, 1.15vw, 1.1875rem);
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.vf__name p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 6px;
+  margin-top: 5.4px;
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.vf__name .ico {
+  fill: currentColor;
+  color: var(--turquoise-deep);
+}
+.vf__hit {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.vf__hit:focus-visible {
+  outline: 3px solid var(--turquoise);
+  outline-offset: -4px;
+}
+@media (max-width: 1099px) {
+  .vf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .vf::before {
+    background: linear-gradient(to bottom, transparent 28vw, var(--white) 0);
+  }
+}
+@media (max-width: 599px) {
+  .vf {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vf__card {
+    aspect-ratio: 16 / 11;
+  }
+  .vf__name {
+    padding: 9px 12.6px;
+  }
+  .vf__name h3 {
+    min-height: 0;
+  }
+  .vf__logo {
+    width: 27cqw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vf__safe,
+  .vf__film {
+    transition: none;
+  }
+}
+
+/* ---- A film, full screen: the picture edge to edge, its words and controls
+   along the foot, which step away while it plays ---------------------------- */
+.fs {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--white);
+}
+.fs::backdrop {
+  background: none;
+}
+.fs__in {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+}
+.fs__in[data-idle="true"] {
+  cursor: none;
+}
+.fs__film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* On a laptop or desktop window it fills to the edges; on a phone it shows whole. */
+@media (min-aspect-ratio: 8 / 5) and (max-aspect-ratio: 9 / 4) {
+  .fs__film {
+    object-fit: cover;
+  }
+}
+.fs__foot {
+  transition: opacity 0.45s ease;
+}
+.fs__foot {
+  position: absolute;
+  inset: auto 0 0;
+  padding: clamp(90px, 16vh, 180px) var(--gutter) clamp(18px, 3.4vh, 36px);
+  background: linear-gradient(to top, rgba(28, 26, 51, 0.92), rgba(28, 26, 51, 0.6) 55%, transparent);
+  pointer-events: none; /* the picture under it still takes the press */
+}
+.fs__foot :is(button, input) {
+  pointer-events: auto;
+}
+.fs__series {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.fs__title {
+  max-width: 26em;
+  margin-top: 4.5px;
+  font-size: clamp(1.375rem, 2.5vw, 2.375rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+[dir="rtl"] .fs__title {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+/* The line that fills as the film plays; its hold is much taller than it looks. */
+.fs__seek {
+  --rail: linear-gradient(to right, var(--yellow) var(--p, 0%), rgba(255, 255, 255, 0.36) 0);
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin: clamp(9px, 1.6vh, 18px) 0 clamp(4.5px, 0.8vh, 9px);
+  appearance: none;
+  background: var(--rail) center / 100% 4px no-repeat;
+  cursor: pointer;
+}
+.fs__seek::-webkit-slider-thumb {
+  appearance: none;
+  width: 6px;
+  height: 18px;
+  border: 0;
+  border-radius: 0;
+  background: var(--white);
+}
+.fs__seek::-moz-range-thumb {
+  width: 6px;
+  height: 18px;
+  border: 0;
+  border-radius: 0;
+  background: var(--white);
+}
+.fs__bar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.fs__time {
+  margin-inline: 9px;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+.fs__time + .fs__b {
+  margin-inline-start: auto;
+}
+.fs__b,
+.fs__x {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r);
+  background: none;
+  color: var(--white);
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+.fs__b--play,
+.fs__x {
+  background: var(--white);
+  color: var(--ink);
+}
+.fs__b--play .ico {
+  fill: currentColor;
+}
+.fs__b[data-turn] .ico:dir(rtl) {
+  scale: -1 1;
+}
+.fs__b:hover:not(:disabled),
+.fs__x:hover {
+  background: var(--turquoise);
+  color: var(--ink);
+}
+.fs__b:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.fs__x {
+  position: absolute;
+  z-index: 1;
+  top: clamp(16.2px, 3.4vh, 36px);
+  inset-inline-end: var(--gutter);
+  transition:
+    background-color 0.3s ease,
+    opacity 0.45s ease;
+}
+/* Out of sight, but still holding the keyboard's place. */
+.fs__in[data-idle="true"] :is(.fs__x, .fs__foot) {
+  opacity: 0;
+}
+.fs__in[data-idle="true"] :is(button, input) {
+  pointer-events: none;
+}
+.fs :focus-visible {
+  outline: 3px solid var(--turquoise);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fs__x,
+  .fs__foot {
+    transition: none;
   }
 }
 
@@ -1129,9 +1441,11 @@
 }
 
 /* ---- Overview 01: news, one large story and the four before it ---------- */
-/* Rounded corners and a headline on the photo, as the client's reference has them. */
+/* The grounds take turns down the page: tint, white, tint, ink. */
+.mhub-news {
+  background: var(--tint);
+}
 .nw {
-  --round: clamp(16.2px, 1.6vw, 25.2px);
   display: grid;
   grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
   gap: clamp(25.2px, 3vw, 50.4px);
@@ -1142,22 +1456,31 @@
   align-items: flex-end;
   min-height: clamp(396px, 38vw, 612px);
   overflow: hidden;
-  border-radius: var(--round);
   background: linear-gradient(var(--tint) 75%, var(--ink) 75%);
   color: var(--white);
 }
 /* It stops short of the foot, so what it shows stands clear of the band. */
-.nw__lead > .photo {
+.nw__shots {
   position: absolute;
   inset: 0 0 16%;
-  transition: transform 1.2s var(--ease);
 }
-.nw__lead:hover > .photo {
-  transform: scale(1.04);
+.nw__shot,
+.nw__shot > .photo {
+  position: absolute;
+  inset: 0;
+}
+.nw__shot {
+  overflow: hidden;
+}
+.nw__shot .photo__img {
+  transition: scale 1.2s var(--ease);
+}
+.nw__lead:hover .photo__img {
+  scale: 1.04;
 }
 /* The photo shows through the band, blurred; the ink over it keeps white words readable on any picture. */
 .nw__band {
-  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1166,9 +1489,18 @@
   background: rgba(28, 26, 51, 0.68);
   backdrop-filter: blur(18px);
 }
+.nw__link,
+.ap__link {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+}
+:is(.nw__link, .ap__link):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 5px;
+}
 .nw__cat {
   padding: 4.5px 14.4px;
-  border-radius: 18px;
   background: var(--white);
   color: var(--ink);
   font-size: 0.875rem;
@@ -1215,11 +1547,13 @@
   gap: clamp(14.4px, 1.3vw, 21.6px);
   align-items: center;
 }
+.nw__item[hidden] {
+  display: none;
+}
 .nw__ph {
   position: relative;
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: calc(var(--round) * 0.7);
   background: var(--tint);
 }
 .nw__ph > .photo {
@@ -1239,7 +1573,6 @@
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: calc(var(--round) * 0.7);
 }
 .nw__item:hover h4 a {
   text-decoration: underline 1.5px;
@@ -1272,7 +1605,268 @@
   }
 }
 
-/* ---- Overview 02: articles, a list beside a sheet of paper ------------- */
+/* ---- Overview 02: articles, three picture cards ------------------------ */
+.aps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(21.6px, 2.4vw, 39.6px);
+}
+.ap {
+  position: relative;
+}
+.ap__ph {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+}
+.ap__ph > .photo {
+  position: absolute;
+  inset: 0;
+}
+.ap__ph .photo__img {
+  transition: scale 1.2s var(--ease);
+}
+/* The corner cut out of the photo, in the section's own ground, and the arrow in it. */
+.ap__cut {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  padding-block-start: 12px;
+  padding-inline-start: 12px;
+  background: var(--white);
+  transform-origin: var(--end) bottom;
+}
+.ap__go {
+  position: relative;
+  display: block;
+  width: clamp(54px, 4.8vw, 75.6px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--turquoise);
+  color: var(--ink);
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+.ap__go svg {
+  position: absolute;
+  inset: 29%;
+  transition: translate 0.6s var(--ease);
+}
+.ap__go svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+[dir="rtl"] .ap__go svg {
+  scale: -1 1;
+}
+/* the second arrow waits outside, on the start side */
+.ap__go svg:first-child {
+  translate: calc(var(--dir) * -260%) 0;
+}
+.ap__title {
+  margin-top: clamp(16.2px, 1.5vw, 23.4px);
+  font-size: clamp(1.1875rem, 1.5vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.ap__text {
+  margin-top: 7.2px;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+.ap:is(:hover, :has(:focus-visible)) .photo__img {
+  scale: 1.05;
+}
+.ap:is(:hover, :has(:focus-visible)) .ap__go {
+  background: var(--ink);
+  color: var(--white);
+}
+.ap:is(:hover, :has(:focus-visible)) .ap__go svg:first-child {
+  translate: 0 0;
+}
+.ap:is(:hover, :has(:focus-visible)) .ap__go svg:last-child {
+  translate: calc(var(--dir) * 260%) 0;
+}
+.aps__all {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(39.6px, 4.2vw, 64.8px);
+}
+@media (max-width: 899px) {
+  .aps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 43.2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ap :is(.photo__img, svg) {
+    transition: none;
+  }
+}
+
+/* ---- Overview 03: the blog, four numbered cards, one of them open ------- */
+.mhub-adv {
+  background: var(--tint);
+}
+.adv__room {
+  container-type: inline-size;
+}
+.adv {
+  --gap: clamp(9px, 1vw, 16.2px);
+  --thin: calc((100cqw - 3 * var(--gap)) / 4.9);
+  --wide: calc(var(--thin) * 1.9);
+  --tall: clamp(468px, 37vw, 576px);
+  display: flex;
+  gap: var(--gap);
+  align-items: center;
+  height: var(--tall);
+}
+.adv > li {
+  flex: none;
+  width: var(--thin);
+  height: 74%;
+  transition:
+    width 0.8s var(--ease),
+    height 0.8s var(--ease);
+}
+.adv > li[data-on="true"] {
+  width: var(--wide);
+  height: 100%;
+}
+.adv__card {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  background: var(--white);
+  color: var(--ink);
+}
+.adv__card:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+/* Both faces keep their own width, so no line breaks anew while a card opens. */
+.adv__shut,
+.adv__open {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  display: flex;
+  flex-direction: column;
+  transition: opacity 0.35s ease;
+}
+.adv__shut {
+  width: var(--thin);
+  padding: clamp(18px, 1.8vw, 28.8px);
+  transition-delay: 0.25s;
+}
+.adv__open {
+  width: var(--wide);
+  padding: 0 clamp(21.6px, 2.4vw, 36px) clamp(21.6px, 2.4vw, 36px);
+  opacity: 0;
+}
+[data-on="true"] > .adv__card > .adv__shut {
+  opacity: 0;
+  transition-delay: 0s;
+}
+[data-on="true"] > .adv__card > .adv__open {
+  opacity: 1;
+  transition-delay: 0.15s;
+}
+.adv__n {
+  margin-bottom: auto;
+  color: rgba(28, 26, 51, 0.16);
+  font-size: clamp(2.5rem, 3.9vw, 3.75rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+/* Three lines for every title, so the icons stand on one line. */
+.adv__name {
+  min-height: 4.2em;
+  margin-top: 14.4px;
+  font-size: clamp(0.9375rem, 1.2vw, 1.125rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.adv__ph {
+  position: relative;
+  flex: none;
+  height: 44%;
+  margin: 7.2px calc(7.2px - clamp(21.6px, 2.4vw, 36px)) clamp(18px, 1.8vw, 27px);
+  overflow: hidden;
+}
+.adv__ph > .photo {
+  position: absolute;
+  inset: 0;
+}
+.adv__ph .photo__img {
+  object-position: 50% var(--at) !important; /* this crop is wider than the photo's usual one, set inline */
+}
+.adv__title {
+  margin-top: clamp(10.8px, 1.1vw, 16.2px);
+  font-size: clamp(1.375rem, 2.1vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+[dir="rtl"] .adv__title {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+.adv__text {
+  display: -webkit-box;
+  margin-top: auto;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+/* A phone: one under the other, all open. */
+@media (max-width: 899px) {
+  .adv {
+    flex-direction: column;
+    gap: 14.4px;
+    height: auto;
+  }
+  .adv > li,
+  .adv > li[data-on="true"] {
+    width: 100%;
+    height: auto;
+  }
+  .adv__shut {
+    display: none;
+  }
+  .adv__open {
+    position: static;
+    width: 100%;
+    opacity: 1;
+  }
+  .adv__ph {
+    height: clamp(180px, 46vw, 360px);
+  }
+  .adv__text {
+    margin-top: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .adv > li,
+  .adv__shut,
+  .adv__open {
+    transition: none;
+  }
+}
+
+/* ---- Articles on a doctor's page: a list beside a sheet of paper -------- */
 /* Scoped: the patient portal has a .rd of its own. */
 .mhub-art .rd {
   display: grid;
@@ -1443,179 +2037,6 @@
   }
   .rd__desk {
     display: none;
-  }
-}
-
-/* ---- Overview 03: blogs, and the leaflets held out like a hand of cards  */
-.mbl__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-  gap: clamp(36px, 5vw, 86.4px);
-}
-.mbl__label {
-  margin-bottom: 21.6px;
-  font-size: var(--fs-label);
-  font-weight: 600;
-}
-.mbl__blogs .ncard--grid .ncard__ph {
-  aspect-ratio: 2 / 1;
-}
-.mbl__rows {
-  margin-top: clamp(28.8px, 2.6vw, 39.6px);
-}
-.mbl__rows > li {
-  padding-block: 18px;
-  border-top: 1px solid var(--line);
-}
-.mbl__rows .ncard--row {
-  grid-template-columns: 24% minmax(0, 1fr);
-}
-.mbl__leaflets {
-  display: flex;
-  flex-direction: column;
-  padding: clamp(25.2px, 2.6vw, 43.2px);
-  background: var(--tint);
-}
-.fan {
-  --open: 1;
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 28.8px;
-}
-.fan[data-open="false"] {
-  --open: 0;
-}
-.fan__stage {
-  container-type: size; /* the covers are sized to the room the panel has */
-  position: relative;
-  flex: 1 0 auto;
-  height: clamp(342px, 31vw, 468px); /* a height of its own, so the covers can be measured against it */
-  margin-inline: calc(-1 * clamp(25.2px, 2.6vw, 43.2px));
-  overflow: hidden;
-}
-.leaf {
-  --w: min(48cqw, 51cqh, 324px);
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: flex;
-  flex-direction: column;
-  width: var(--w);
-  aspect-ratio: 5 / 7;
-  margin-top: calc(var(--w) * -0.7);
-  margin-left: calc(var(--w) / -2);
-  padding: 0;
-  border: 0;
-  background: var(--white);
-  color: var(--ink);
-  font: inherit;
-  text-align: start;
-  cursor: pointer;
-  box-shadow: 0 18px 30px -22px rgba(28, 26, 51, 0.6);
-  transform-origin: 50% 120%;
-  transform: rotate(calc(var(--k) * var(--dir) * var(--open) * 13deg)) scale(calc(1 - var(--a) * 0.05));
-  transition:
-    transform 0.95s var(--ease),
-    translate 0.6s var(--ease);
-}
-.leaf:hover:not([aria-pressed="true"]) {
-  translate: 0 -10px;
-}
-.leaf:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-}
-.leaf__top {
-  display: flex;
-  align-items: center;
-  height: 17%;
-  padding-inline: 9%;
-}
-.leaf__top .logo {
-  width: auto;
-  height: calc(var(--w) * 0.11);
-}
-.leaf__body .ico {
-  width: calc(var(--w) * 0.3);
-  height: calc(var(--w) * 0.3);
-}
-.leaf__body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 10% 9%;
-  background: var(--turquoise);
-}
-.leaf[data-cover="green"] .leaf__body {
-  background: var(--green);
-}
-.leaf[data-cover="yellow"] .leaf__body {
-  background: var(--yellow);
-}
-.leaf[data-cover="ink"] .leaf__body {
-  background: var(--ink);
-  color: var(--white);
-}
-.leaf[data-cover="tint"] .leaf__body {
-  background: var(--tint);
-}
-.leaf__title {
-  display: flex;
-  gap: 9px;
-  font-size: calc(var(--w) * 0.092);
-  font-weight: 600;
-  line-height: 1.2;
-}
-[dir="rtl"] .leaf__title {
-  line-height: 1.35;
-}
-.leaf__bar {
-  flex: none;
-  width: 3pt;
-  background: currentColor;
-}
-.leaf[data-cover="ink"] .leaf__bar {
-  background: var(--turquoise);
-}
-.fan__title {
-  font-size: clamp(1.25rem, 1.5vw, 1.4375rem);
-  font-weight: 600;
-}
-.fan__text {
-  min-height: 3.2em;
-  margin-top: 5.4px;
-  color: var(--ink-2);
-}
-.fan__meta {
-  margin-top: 5.4px;
-  font-size: 0.8125rem;
-  color: var(--ink-2);
-}
-.fan__acts {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14.4px;
-  margin-top: 21.6px;
-}
-.fan__arrows {
-  display: flex;
-  gap: 9px;
-}
-.fan__arrows .srv__btn {
-  width: 44px;
-  height: 44px;
-}
-@media (max-width: 899px) {
-  .mbl__grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .mbl__rows .ncard--row {
-    grid-template-columns: 34% minmax(0, 1fr);
   }
 }
 
@@ -2208,9 +2629,6 @@
   .ncard .photo__img,
   .acard,
   .acard::before,
-  .th__play::before,
-  .th__play::after,
-  .th__thumb .photo__img,
   .arow::before,
   .ep::before,
   .arow__title,

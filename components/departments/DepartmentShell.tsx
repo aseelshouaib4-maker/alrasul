@@ -15,12 +15,31 @@ import { DoctorList } from "./DoctorList";
 import { Services } from "./Services";
 import { Go, land, useCarry } from "./parts";
 
+/** The foot of the opening has two designs: true, the page steps up under the photo in straight blocks; false, the earlier waves. */
+const STEPPED_FOOT: boolean = true;
+
+/** What joins the opening to the page under it. */
+const Foot = () =>
+  STEPPED_FOOT ? (
+    <svg className="dh__waves dh__steps" viewBox="0 0 28 3" preserveAspectRatio="none" aria-hidden>
+      <rect fill="var(--green)" x="24" y="0" width="4" height="1.6" />
+      <rect fill="var(--turquoise)" x="15" y="1.2" width="9" height="0.4" />
+      <rect fill="var(--white)" x="15" y="1.55" width="13" height="1.6" />
+    </svg>
+  ) : (
+    <svg className="dh__waves" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden>
+      <path fill="var(--turquoise)" d="M0 44C150 2 330 8 520 70S880 196 1080 204S1330 214 1440 206V252H0Z" />
+      <path fill="var(--green)" d="M0 176C130 160 240 84 400 86S700 168 900 204S1200 236 1440 240V252H0Z" />
+      <path fill="var(--white)" d="M0 128C150 184 320 196 520 170S860 178 1040 160S1310 62 1440 56V252H0Z" />
+    </svg>
+  );
+
 /**
  * How a department opens: not the inner pages' banner but a scene of its own.
  * Its photo fades into the guide's light tint, its name stands on the clear
- * side with the two things to do next, and the brand's waves carry the page on
- * into the doctors. The photo has just grown out of the card that was clicked;
- * the words and the waves come in by CSS, from the page's first moment.
+ * side with the two things to do next, and at its foot the page steps up under
+ * the photo, in the brand's two colours. The photo has just grown out of the card that was clicked;
+ * the words and the foot come in by CSS, from the page's first moment.
  */
 function Opening({ dept, doctors }: { dept: Department; doctors: boolean }) {
   const { locale } = useSite();
@@ -29,7 +48,7 @@ function Opening({ dept, doctors }: { dept: Department; doctors: boolean }) {
   const urgent = dept.slug === "emergency";
 
   return (
-    <section className="dh">
+    <section className="dh" data-stepped={STEPPED_FOOT || undefined}>
       <div className="dh__photo" style={{ "--at": OPENING_FOCUS[dept.slug] } as React.CSSProperties} aria-hidden>
         <div className="dh__fade">
           <Photo src={DEPARTMENT_IMAGES[dept.slug]} sizes="(max-width: 899px) 100vw, 75vw" priority />
@@ -57,11 +76,7 @@ function Opening({ dept, doctors }: { dept: Department; doctors: boolean }) {
           </Cta>
         </div>
       </div>
-      <svg className="dh__waves" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden>
-        <path fill="var(--turquoise)" d="M0 44C150 2 330 8 520 70S880 196 1080 204S1330 214 1440 206V252H0Z" />
-        <path fill="var(--green)" d="M0 176C130 160 240 84 400 86S700 168 900 204S1200 236 1440 240V252H0Z" />
-        <path fill="var(--white)" d="M0 128C150 184 320 196 520 170S860 178 1040 160S1310 62 1440 56V252H0Z" />
-      </svg>
+      <Foot />
     </section>
   );
 }

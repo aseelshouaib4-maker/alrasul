@@ -198,6 +198,9 @@ const PATHS = {
       <rect x="9" y="2" width="6" height="13" rx="3" />
     </>
   ),
+  expand: <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />,
+  shrink: <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" />,
+  pause: <path d="M8.5 5v14M15.5 5v14" />,
   play: <path d="M6 4.6a1.5 1.5 0 0 1 2.3-1.3l11 7.4a1.5 1.5 0 0 1 0 2.6l-11 7.4A1.5 1.5 0 0 1 6 19.4Z" />,
   clock: (
     <>

@@ -132,7 +132,7 @@ function Body({ kind, slug }: { kind: DetailKind; slug: string }) {
                   <a href={`/${locale}`}>{m.common.home}</a>
                 </li>
                 <li>
-                  <a href={`/${locale}/media`}>{m.title}</a>
+                  <a href={`/${locale}/media#${kind === "blogs" ? "leaflets" : kind}`}>{m.title}</a>
                 </li>
                 <li>
                   <a href={e.parent.href}>{e.parent.label}</a>
