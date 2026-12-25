@@ -173,6 +173,9 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
     </li>
   ));
 
+  // The menu has room for every page; the bar keeps to the approved five.
+  const pages = [...t.nav.items.slice(0, -1), ...t.nav.more, ...t.nav.items.slice(-1), { label: t.nav.account, href: PORTAL_URL }];
+
   return (
     <>
       <header className="nav" ref={hdr} data-open={open || undefined} data-scrolled={solid ? "true" : undefined}>
@@ -279,7 +282,7 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
 
       <div className="menu" id="site-menu" ref={menu} aria-hidden={!menuOpen}>
         <nav className="menu__nav" aria-label={t.nav.menu}>
-          {t.nav.items.map((l) => (
+          {pages.map((l) => (
             <a key={l.label} className="menu__link" href={href(l.href)} onClick={(e) => go(e, l.href)}>
               <span className="mask">
                 <span className="mask__in">{l.label}</span>
@@ -304,10 +307,6 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
           <ul className="menu__langs" aria-label={t.nav.language}>
             {langs}
           </ul>
-          <a className="menu__account" href={href(PORTAL_URL)}>
-            <Icon name="user" size={18} />
-            {t.nav.account}
-          </a>
           <Cta href={href("#book")} reveal="none" onClick={book}>
             {t.nav.book}
           </Cta>

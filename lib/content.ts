@@ -84,6 +84,11 @@ const en = {
       { label: "Media", href: media("/media") },
       { label: "Contact", href: con },
     ],
+    /** Not in the bar (L-092); the menu lists them too, before Contact, so every page can be found. */
+    more: [
+      { label: "Achievements", href: ach("/achievements") },
+      { label: "Careers", href: car },
+    ],
   },
   hero: {
     text: "Over 30 specialties, a 24-hour emergency department and a dedicated Heart Center. Choose a department and a day, and we'll call you to confirm the time.",
@@ -261,6 +266,10 @@ const ar: Dict = {
       { label: "الأقسام الطبية", href: dep("/departments") },
       { label: "المركز الإعلامي", href: media("/media") },
       { label: "تواصل معنا", href: con },
+    ],
+    more: [
+      { label: "الإنجازات", href: ach("/achievements") },
+      { label: "الوظائف", href: car },
     ],
   },
   hero: {

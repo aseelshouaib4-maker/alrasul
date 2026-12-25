@@ -911,13 +911,6 @@ ol {
   gap: 7.2px;
   padding-block: 9px;
 }
-.menu__account {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding-block: 9px;
-  font-weight: 500;
-}
 
 @media (max-width: 1239px) {
   .nav__links {
