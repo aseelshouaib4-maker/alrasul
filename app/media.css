@@ -688,7 +688,7 @@
   content: "";
   position: absolute;
   inset: 34% 0 0;
-  background: linear-gradient(to top, rgba(28, 26, 51, 0.94) 12%, rgba(28, 26, 51, 0.62) 48%, transparent);
+  background: linear-gradient(to top, rgba(13, 52, 53, 0.94) 12%, rgba(13, 52, 53, 0.62) 48%, transparent);
 }
 .rl__top,
 .rl__foot {
@@ -716,7 +716,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(28, 26, 51, 0.72);
+  background: rgba(13, 52, 53, 0.72);
   font-variant-numeric: tabular-nums;
   transition:
     background-color 0.3s ease,
@@ -831,7 +831,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: 42%;
-  background: linear-gradient(to bottom, rgba(28, 26, 51, 0.62), transparent);
+  background: linear-gradient(to bottom, rgba(13, 52, 53, 0.62), transparent);
   pointer-events: none;
 }
 .vf__logo {
@@ -1001,7 +1001,7 @@
   position: absolute;
   inset: auto 0 0;
   padding: clamp(90px, 16vh, 180px) var(--gutter) clamp(18px, 3.4vh, 36px);
-  background: linear-gradient(to top, rgba(28, 26, 51, 0.92), rgba(28, 26, 51, 0.6) 55%, transparent);
+  background: linear-gradient(to top, rgba(13, 52, 53, 0.92), rgba(13, 52, 53, 0.6) 55%, transparent);
   pointer-events: none; /* the picture under it still takes the press */
 }
 .fs__foot :is(button, input) {
@@ -1486,7 +1486,7 @@
   align-items: flex-start;
   width: 100%;
   padding: clamp(18px, 2vw, 32.4px);
-  background: rgba(28, 26, 51, 0.68);
+  background: rgba(13, 52, 53, 0.68);
   backdrop-filter: blur(18px);
 }
 .nw__link,

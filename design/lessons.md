@@ -736,3 +736,16 @@ Wanted: "remove the patient and visitors from the navbar"
 Cause: client taste
 Weight: once
 Pictures: none
+
+## L-093 · 2026-12-26
+Rule: The client's signed sitemap (22 Oct 2026) decides which pages and sections exist. Every link in the footer stands for something in it; dead links outside it ("Patient & Visitor Guide", "Insurance & coverage") are removed.
+Cause: rule missing
+Weight: stated as a rule
+Pictures: none
+
+## L-094 · 2026-12-26
+Rule: Dark sections, banners and photo fades on the inner pages use --ground (deep teal), never ink: ink reads as navy on large areas (L-089).
+Wrong: the inner pages went back to ink on 2026-12-25.
+Cause: systemic
+Weight: second time
+Pictures: none
