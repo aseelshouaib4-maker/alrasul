@@ -1139,7 +1139,7 @@
   background: var(--white);
 }
 .fg__tag[aria-pressed="true"] {
-  background: var(--ink);
+  background: var(--ground);
   color: var(--white);
 }
 @media (max-width: 899px) {
