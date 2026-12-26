@@ -78,17 +78,16 @@ const en = {
     bci: "Beirut Cardiac Institution",
     bciTitle: "Beirut Cardiac Institution website (opens in a new tab)",
     account: "Patient portal",
+    /** The bar and the menu list all eight pages: asked for by Aseel on 2026-12-25 and again on 2026-12-26, in place of the five of L-092 and L-095. Agree on it together before changing it. */
     items: [
       { label: "Home", href: "#top" },
       { label: "About", href: about("/about") },
       { label: "Departments", href: dep("/departments") },
       { label: "Media", href: media("/media") },
-      { label: "Contact", href: con },
-    ],
-    /** Not in the bar (L-092); the menu lists them too, before Contact, so every page can be found. */
-    more: [
       { label: "Achievements", href: ach("/achievements") },
       { label: "Careers", href: car },
+      { label: "Contact", href: con },
+      { label: "Patient portal", href: por },
     ],
   },
   hero: {
@@ -266,11 +265,10 @@ const ar: Dict = {
       { label: "عن المستشفى", href: about("/about") },
       { label: "الأقسام الطبية", href: dep("/departments") },
       { label: "المركز الإعلامي", href: media("/media") },
-      { label: "تواصل معنا", href: con },
-    ],
-    more: [
       { label: "الإنجازات", href: ach("/achievements") },
       { label: "الوظائف", href: car },
+      { label: "تواصل معنا", href: con },
+      { label: "بوابة المريض", href: por },
     ],
   },
   hero: {

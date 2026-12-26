@@ -619,12 +619,11 @@ ol {
 }
 .nav__links {
   margin-inline-start: auto;
-  padding-inline: 21.6px 14.4px; /* never touching the logo or the tools */
 }
 .nav__links > ul {
   display: flex;
   align-items: center;
-  gap: clamp(16.2px, 2.2vw, 41.4px);
+  gap: clamp(14.4px, 9.8vw - 115px, 36px); /* eight pages: the space the logo and the buttons leave, shared out evenly */
 }
 .nav__link {
   position: relative;
@@ -713,15 +712,12 @@ ol {
 [dir="rtl"] .nav__tools > .nav__bci .cta__roll {
   width: 5.4em;
 }
-/* Arabic labels run longer: on narrower desktops the links sit a little closer. */
+/* On narrower desktops the links are a little smaller and closer. */
 @media (max-width: 1399px) {
-  [dir="rtl"] .nav__links {
-    padding-inline: 14.4px 7.2px;
+  .nav__links > ul {
+    gap: clamp(12.6px, 10vw - 114px, 27px);
   }
-  [dir="rtl"] .nav__links > ul {
-    gap: 1.1vw;
-  }
-  [dir="rtl"] .nav__link {
+  .nav__link {
     font-size: 0.875rem;
   }
 }
@@ -914,7 +910,13 @@ ol {
   padding-block: 9px;
 }
 
-@media (max-width: 1239px) {
+/* The bar names the patient portal; its icon stands in where the links are folded into the menu. */
+@media (min-width: 1280px) {
+  .nav__portal {
+    display: none;
+  }
+}
+@media (max-width: 1279px) {
   .nav__links {
     display: none;
   }

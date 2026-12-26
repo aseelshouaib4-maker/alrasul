@@ -173,9 +173,6 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
     </li>
   ));
 
-  // The menu has room for every page; the bar keeps to the approved five.
-  const pages = [...t.nav.items.slice(0, -1), ...t.nav.more, ...t.nav.items.slice(-1), { label: t.nav.account, href: PORTAL_URL }];
-
   return (
     <>
       <header className="nav" ref={hdr} data-open={open || undefined} data-scrolled={solid ? "true" : undefined}>
@@ -232,7 +229,7 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
                 {langs}
               </ul>
             </div>
-            <a className="nav__icon" href={href(PORTAL_URL)} aria-label={t.nav.account} title={t.nav.account}>
+            <a className="nav__icon nav__portal" href={href(PORTAL_URL)} aria-label={t.nav.account} title={t.nav.account}>
               <Icon name="user" size={18} />
             </a>
             <Cta href={href("#book")} size="sm" reveal="none" className="nav__book" onClick={book}>
@@ -282,7 +279,7 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
 
       <div className="menu" id="site-menu" ref={menu} aria-hidden={!menuOpen}>
         <nav className="menu__nav" aria-label={t.nav.menu}>
-          {pages.map((l) => (
+          {t.nav.items.map((l) => (
             <a key={l.label} className="menu__link" href={href(l.href)} onClick={(e) => go(e, l.href)}>
               <span className="mask">
                 <span className="mask__in">{l.label}</span>
