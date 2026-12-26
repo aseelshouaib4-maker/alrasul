@@ -385,6 +385,316 @@
   }
 }
 
+/* ---- 02 Open positions, as rows beside a photo (Openings) ---------------- */
+.op {
+  --cols: minmax(0, 0.38fr) minmax(0, 1fr);
+  --gap: clamp(10.8px, 1vw, 16.2px);
+  --row: clamp(117px, 9.6vw, 153px);
+}
+.op__head {
+  margin-bottom: clamp(21.6px, 2.4vw, 36px);
+}
+.op__head .mask + .mask {
+  color: color-mix(in srgb, var(--ink) 62%, var(--tint));
+}
+.op__grid {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: var(--gap);
+}
+/* As tall as three rows; it stays beside the list when all of it is open. */
+.op__photos {
+  position: relative;
+  overflow: hidden;
+  height: calc(3 * var(--row) + 2 * var(--gap));
+}
+.op__side {
+  position: sticky;
+  top: 99px;
+  align-self: start;
+}
+.op__ph {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.op__ph[data-on="true"] {
+  opacity: 1;
+}
+.op__ph .photo {
+  width: 100%;
+  height: 100%;
+}
+.op__ph .photo__img {
+  object-position: var(--at, 50% 50%) !important;
+}
+.op__list {
+  display: grid;
+  gap: var(--gap);
+}
+.op__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(76px, 7vw, 108px) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(18px, 3vw, 50.4px);
+  min-height: var(--row);
+  padding: clamp(12.6px, 1.2vw, 19.8px);
+  padding-inline-start: clamp(18px, 2.4vw, 39.6px);
+  background: var(--white);
+}
+.op__art {
+  width: 100%;
+}
+.op__row h3 {
+  font-size: clamp(1.1875rem, 1.45vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.op__row h3 :is(a, button) {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+/* All of the row is the button that is its name. */
+.op__row h3 :is(a, button)::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+.op__row h3 :is(a, button):focus-visible {
+  outline: 0;
+}
+.op__row h3 :is(a, button):focus-visible::after {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.op__row p {
+  margin-top: 5.4px;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+.op__go {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: clamp(54px, 5.6vw, 86.4px);
+  aspect-ratio: 1;
+  background: var(--tint);
+  color: var(--ink);
+  transition: background-color 0.35s ease;
+}
+.op__row:hover .op__go {
+  background: var(--turquoise);
+}
+/* At the far end, under the arrows. */
+.op__all.cta {
+  display: flex;
+  width: fit-content;
+  margin-inline-start: auto;
+  margin-top: clamp(18px, 2vw, 30.6px);
+}
+.op__new {
+  animation: op-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 60ms) backwards;
+}
+@keyframes op-in {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+@media (max-width: 899px) {
+  .op {
+    --cols: minmax(0, 1fr);
+    --row: 0px;
+  }
+  .op__side {
+    position: static;
+  }
+  .op__photos {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+}
+@media (max-width: 599px) {
+  .op__row {
+    grid-template-columns: 57.6px minmax(0, 1fr) auto;
+    column-gap: 14.4px;
+    padding: 16.2px 14.4px;
+  }
+  .op__go {
+    width: 39.6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .op__new {
+    animation: none;
+  }
+}
+
+/* The same list as one piece (LEAD): the photo in the
+   brand's own colour, the most needed position on ink and the rest in white. */
+.op--lead {
+  --cols: minmax(0, 1fr) minmax(0, 2fr);
+  --gap: 0px;
+  --row: clamp(108px, 9.4vw, 162px);
+  --photo: calc(4 * var(--row)); /* the first is two rows tall */
+}
+.op--lead .op__head .mask + .mask {
+  color: var(--ink);
+  font-weight: 300;
+}
+.op--lead .op__photos {
+  height: var(--photo);
+}
+.op--lead .op__ph .photo__img {
+  filter: grayscale(1) contrast(1.06);
+}
+.op--lead .op__photos::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--turquoise) 46%, var(--white));
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.op--lead .op__list li + li .op__row {
+  border-top: 1px solid var(--line);
+}
+/* The row pointed at takes two rows' height and turns light turquoise; the
+   others make room, so the block keeps its size and nothing under it moves.
+   The words stand on the row's foot and rise with it. */
+.op--lead .op__row {
+  --h: 1;
+  --foot: clamp(25.2px, 2.6vw, 45px);
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto;
+  height: calc(var(--row) * var(--h));
+  min-height: 0;
+  padding: clamp(18px, 2.3vw, 39.6px) clamp(18px, 2.6vw, 43.2px) var(--foot);
+  overflow: hidden;
+  transition:
+    height 0.7s var(--ease),
+    padding 0.7s var(--ease),
+    background-color 0.45s ease,
+    color 0.45s ease;
+}
+.op--lead .op__row > div,
+.op--lead .op__go {
+  grid-row: 2;
+}
+.op--lead .op__row h3 {
+  font-size: clamp(1.1875rem, 1.6vw, 1.625rem);
+  transition: font-size 0.7s var(--ease);
+}
+.op--lead .op__row p {
+  transition: color 0.45s ease;
+}
+.op--lead .op__go {
+  align-self: center;
+  width: auto;
+  aspect-ratio: auto;
+  background: none;
+  color: inherit;
+}
+.op--lead .op__row:hover .op__go {
+  background: none;
+}
+.op--lead .op__go .ico {
+  transition: translate 0.5s var(--ease);
+}
+[dir="rtl"] .op--lead .op__go .ico {
+  scale: -1 1;
+}
+.op--lead .op__row[data-at] .op__go .ico {
+  translate: calc(var(--dir) * 8px) 0;
+}
+.op--lead .op__row--dark {
+  background: var(--ground);
+  color: var(--white);
+}
+.op--lead .op__row--dark p {
+  color: var(--white);
+}
+.op--lead .op__row--dark :is(.op__go, .op__top) {
+  color: var(--turquoise);
+}
+.op__top {
+  position: absolute;
+  top: clamp(21.6px, 2.3vw, 39.6px);
+  inset-inline-start: clamp(18px, 2.6vw, 43.2px);
+  font-size: 1rem;
+  font-weight: 600;
+  transition:
+    opacity 0.35s ease,
+    color 0.45s ease;
+}
+/* Large: the row pointed at, or the most needed one while no other is. */
+.op--lead .op__row[data-at],
+.op--lead .op__list:not(:has([data-at])) .op__row--top {
+  --h: 2;
+}
+.op--lead .op__row[data-at] h3,
+.op--lead .op__list:not(:has([data-at])) .op__row--top h3 {
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+}
+.op--lead .op__list:has([data-at]) .op__row--top:not([data-at]) .op__top {
+  opacity: 0;
+}
+/* The most needed one is large already: it still grows a little. */
+.op--lead .op__list:not([data-all]) .op__row--top[data-at] {
+  --h: 2.2;
+}
+.op--lead .op__list:not([data-all]):has(.op__row--top[data-at]) .op__row:not([data-at]) {
+  --h: 0.9;
+  --foot: calc(clamp(25.2px, 2.6vw, 45px) - 0.05 * var(--row));
+}
+.op--lead .op__row[data-at] {
+  background: color-mix(in srgb, var(--turquoise) 48%, var(--white));
+  color: var(--ink);
+}
+.op--lead .op__row[data-at] :is(p, .op__top, .op__go) {
+  color: var(--ink);
+}
+.op--lead .op__row h3 :is(a, button):focus-visible::after {
+  outline-offset: -7px;
+}
+@media (max-width: 899px) {
+  .op--lead {
+    --cols: minmax(0, 1fr);
+    --row: 104.4px;
+  }
+  .op--lead .op__photos {
+    height: auto;
+  }
+  /* One under the other on a phone, each as tall as its words. */
+  .op--lead .op__row {
+    height: auto;
+    min-height: var(--row);
+    padding-block: 18px;
+  }
+  .op--lead .op__row--top {
+    min-height: calc(2 * var(--row));
+    padding-block: 64.8px 25.2px;
+  }
+  .op--lead .op__list .op__row.op__row--top h3 {
+    font-size: 1.5rem;
+  }
+  .op--lead .op__list .op__row:not(.op__row--top) h3 {
+    font-size: 1.1875rem;
+  }
+  .op--lead .op__list .op__row--top .op__top.op__top {
+    opacity: 1;
+  }
+}
+
 /* A position, slid in from the page's far edge. */
 .rs {
   position: fixed;
@@ -568,6 +878,94 @@
   }
   .how__card p {
     font-size: 0.9375rem;
+  }
+}
+
+/* The steps as a staircase (STAIRS): the title stands over the two low steps,
+   and each step is taller and deeper than the last, from light turquoise to ink. */
+.stair {
+  --tall: clamp(540px, min(48vw, 100svh - 126px), 756px);
+  display: grid;
+}
+.stair > * {
+  grid-area: 1 / 1;
+}
+.stair .ab-head {
+  align-self: start;
+  justify-self: start;
+  max-width: 50%;
+  margin: 0;
+}
+.stair__steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+}
+.stair__step {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10.8px;
+  height: calc(var(--tall) * (0.46 + 0.18 * var(--i)));
+  padding: clamp(14.4px, 1.6vw, 28.8px);
+  background: var(--tint);
+}
+.stair__step:nth-child(2) {
+  background: color-mix(in srgb, var(--turquoise) 48%, var(--white));
+}
+.stair__step:nth-child(3) {
+  background: var(--turquoise);
+}
+.stair__step:nth-child(4) {
+  background: var(--ground);
+  color: var(--white);
+}
+.stair__n {
+  display: block;
+  overflow: hidden;
+  font-size: clamp(3.25rem, 5.6vw, 6rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.stair__n > span {
+  display: block;
+}
+.stair__txt h3 {
+  font-size: clamp(1.25rem, 1.7vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.stair__txt .cta {
+  width: 100%;
+  margin-top: 14.4px;
+}
+/* On a phone the stairs lie on their side: each step a row, a little wider than the last. */
+@media (max-width: 899px) {
+  .stair > * {
+    grid-area: auto;
+  }
+  .stair .ab-head {
+    max-width: none;
+    margin-bottom: 28.8px;
+  }
+  .stair__steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stair__step {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 14.4px;
+    width: calc(82% + 6% * var(--i));
+    height: auto;
+    min-height: 108px;
+    padding: 18px;
+  }
+  .stair__n {
+    flex: none;
+    min-width: 1.2em;
   }
 }
 

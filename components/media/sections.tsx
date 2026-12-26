@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Flip } from "gsap/Flip";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 import type { TopicRef } from "@/lib/media";
-import { BLOG_FOCUS, MEDIA_IMAGES } from "@/lib/testImages";
+import { BLOG_FOCUS, MEDIA_IMAGES, TOPIC_IMAGES } from "@/lib/testImages";
 import { useSite } from "../SiteContext";
 import { Cta, LogoMark, Photo } from "../ui";
 import { Icon, type IconName } from "../icons";
@@ -247,8 +247,11 @@ export function LeadStories() {
 /* ===========================================================================
    Overview 03 · Articles: three picture cards. Each photo has its corner cut
    away for a square arrow; point at a card and the arrow turns from turquoise
-   to ink while a new one runs in behind it.
+   to light blue while a new one runs in behind it.
    =========================================================================== */
+/** Small cards close together, the title to their left (client, 2026-12-26). `false`: the large cards under the title. */
+const ARTICLES_SMALL: boolean = true;
+
 export function ArticleCards() {
   const m = useMedia();
   const a = m.articles;
@@ -281,31 +284,33 @@ export function ArticleCards() {
 
   return (
     <section className="sec mhub-art" id="articles" ref={root}>
-      <SecHead index="03" label={m.hub.articles.eyebrow} lines={m.hub.articles.lines} />
-      <ul className="aps">
-        {a.items.slice(0, 3).map((it) => (
-          <li key={it.slug}>
-            <article className="ap">
-              <div className="ap__ph" aria-hidden>
-                <Photo src={MEDIA_IMAGES.articles[it.slug]} sizes="(max-width: 899px) 100vw, 31vw" />
-                <span className="ap__cut">
-                  <span className="ap__go">
-                    <Arrow />
-                    <Arrow />
+      <div className={ARTICLES_SMALL ? "aps-in aps-in--small" : "aps-in"}>
+        <SecHead index="03" label={m.hub.articles.eyebrow} lines={m.hub.articles.lines} />
+        <ul className="aps">
+          {a.items.slice(0, 3).map((it) => (
+            <li key={it.slug}>
+              <article className="ap">
+                <div className="ap__ph" aria-hidden>
+                  <Photo src={MEDIA_IMAGES.articles[it.slug]} sizes="(max-width: 899px) 100vw, 31vw" />
+                  <span className="ap__cut">
+                    <span className="ap__go">
+                      <Arrow />
+                      <Arrow />
+                    </span>
                   </span>
-                </span>
-              </div>
-              <h3 className="ap__title" id={`ap-${it.slug}`}>
-                {it.title.split(": ")[0]}
-              </h3>
-              <p className="ap__text">{it.line}</p>
-              <a className="ap__link" href={detail("articles", it.slug)} aria-labelledby={`ap-${it.slug}`} />
-            </article>
-          </li>
-        ))}
-      </ul>
-      <div className="aps__all">
-        <Cta href={href("articles")}>{m.hub.articles.all}</Cta>
+                </div>
+                <h3 className="ap__title" id={`ap-${it.slug}`}>
+                  {it.title.split(": ")[0]}
+                </h3>
+                <p className="ap__text">{it.line}</p>
+                <a className="ap__link" href={detail("articles", it.slug)} aria-labelledby={`ap-${it.slug}`} />
+              </article>
+            </li>
+          ))}
+        </ul>
+        <div className="aps__all">
+          <Cta href={href("articles")}>{m.hub.articles.all}</Cta>
+        </div>
       </div>
     </section>
   );
@@ -396,7 +401,171 @@ export function Reader({ only, head, ground }: { only: string[]; head: Head; gro
 }
 
 /* ===========================================================================
-   Overview 04 · The blog: four numbered cards in a row, one open and the
+   Overview 04 · The blog, as four panels side by side (client, 2026-12-26):
+   one is open, its photo filling the panel under a black veil with the words
+   on it; the others are narrow and white. Point at a panel and it opens; leave,
+   and the first opens again. All of a panel is the link; a finger's first tap
+   opens a narrow one, the second goes to the post. On a phone all four stand
+   open, one under the other.
+   =========================================================================== */
+/** Which design the section wears. The two before it are kept: "block", one block with a wide photo; "row", four separate cards. */
+const ADVICE: "panels" | "block" | "row" = "panels" as "panels" | "block" | "row";
+
+export function Advice() {
+  return ADVICE === "panels" ? <AdvicePanels /> : ADVICE === "block" ? <AdviceBlock /> : <AdviceRow />;
+}
+
+function AdvicePanels() {
+  const m = useMedia();
+  const h = m.hub.blogs;
+  const detail = useDetailHref();
+  const { ready } = useSite();
+  const root = useRef<HTMLElement>(null);
+  const [on, setOn] = useState(0);
+  const byTouch = useRef(false);
+
+  useGSAP(
+    () => {
+      if (!ready) return;
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        gsap.from(".pn", {
+          clipPath: "inset(100% 0% 0% 0%)",
+          duration: 1.1,
+          ease: "expo.inOut",
+          stagger: 0.1,
+          scrollTrigger: { trigger: ".pns", start: "top 78%", toggleActions: replay },
+        });
+      });
+    },
+    { scope: root, dependencies: [ready] },
+  );
+
+  return (
+    <section className="sec mhub-adv" id="leaflets" ref={root}>
+      <SecHead index="04" label={h.eyebrow} lines={h.lines} />
+      <div className="pns__room">
+        <ul className="pns" onPointerLeave={(e) => e.pointerType === "mouse" && setOn(0)}>
+          {m.blogs.items.slice(0, 4).map((b, i) => (
+            <li className="pn" key={b.slug} data-on={i === on}>
+              <a
+                href={detail("blogs", b.slug)}
+                aria-label={b.title}
+                aria-describedby={`pn-${i}`}
+                onPointerDown={(e) => (byTouch.current = e.pointerType !== "mouse")}
+                onPointerEnter={(e) => e.pointerType === "mouse" && setOn(i)}
+                onFocus={(e) => e.target.matches(":focus-visible") && setOn(i)}
+                onClick={(e) => {
+                  if (!byTouch.current || i === on || !matchMedia("(min-width: 900px)").matches) return;
+                  e.preventDefault();
+                  setOn(i);
+                }}
+              >
+                <span className="pn__ph" aria-hidden data-high={b.slug === "first-time-visitor" ? "" : undefined} style={{ "--at": BLOG_FOCUS[b.slug] } as React.CSSProperties}>
+                  <Photo src={MEDIA_IMAGES.blogs[b.slug]} sizes="(max-width: 899px) 100vw, 48vw" />
+                </span>
+                <span className="pn__top" aria-hidden>
+                  <span className="pn__n">{pad(i + 1)}</span>
+                  <Icon name="arrow-right" size={28} stroke={1.5} />
+                </span>
+                <span className="pn__name" aria-hidden>
+                  {b.title}
+                </span>
+                <span className="pn__txt">
+                  <span className="pn__title">{b.title}</span>
+                  <span className="pn__line" id={`pn-${i}`}>
+                    {b.text}
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/* ===========================================================================
+   The design before · The blog, as one block (client, 2026-12-26): the first post
+   beside a wide photo, the other three under it. Point at a post and its photo
+   takes the place of the one showing, and the light turquoise moves to it;
+   leave, and the first post's come back. All of a card is the link. On a phone,
+   where nothing can be pointed at, each post carries its own photo.
+   =========================================================================== */
+function AdviceBlock() {
+  const m = useMedia();
+  const h = m.hub.blogs;
+  const detail = useDetailHref();
+  const { ready } = useSite();
+  const root = useRef<HTMLElement>(null);
+  const items = m.blogs.items.slice(0, 4);
+  const [on, setOn] = useState(0);
+
+  useGSAP(
+    () => {
+      if (!ready) return;
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        gsap
+          .timeline({ scrollTrigger: { trigger: ".tips", start: "top 78%", toggleActions: replay } })
+          .from(".tips__words", { clipPath: "inset(0% 0% 100% 0%)", duration: 1, ease: "expo.inOut" })
+          .from(".tips__photos", { clipPath: "inset(0% 0% 100% 0%)", duration: 1.1, ease: "expo.inOut" }, 0.12)
+          .from(".tips > li:not(:first-child)", { y: 60, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.1 }, 0.65);
+      });
+    },
+    { scope: root, dependencies: [ready] },
+  );
+
+  const photo = (slug: string, sizes: string) => <Photo src={MEDIA_IMAGES.blogs[slug]} sizes={sizes} />;
+
+  return (
+    <section className="sec mhub-adv" id="leaflets" ref={root}>
+      <SecHead index="04" label={h.eyebrow} lines={h.lines} />
+      <ul className="tips" onPointerLeave={() => setOn(0)}>
+        {items.map((b, i) => (
+          <li key={b.slug}>
+            <a
+              className={`tips__card ${i === 0 ? "tips__card--first" : ""}`}
+              href={detail("blogs", b.slug)}
+              data-on={i === on}
+              onPointerEnter={(e) => e.pointerType === "mouse" && setOn(i)}
+              onFocus={(e) => e.target.matches(":focus-visible") && setOn(i)}
+              onBlur={() => setOn(0)}
+            >
+              <span className="tips__words">
+                <span className="tips__n" aria-hidden>
+                  {pad(i + 1)}
+                </span>
+                <Icon name="arrow-right" size={28} stroke={1.5} />
+                <span className="tips__txt">
+                  <span className="tips__title">{b.title}</span>
+                  {i === 0 && <span className="tips__line">{b.text}</span>}
+                </span>
+              </span>
+              {i === 0 ? (
+                <span className="tips__photos" aria-hidden>
+                  {items.map((x, k) => (
+                    <span key={x.slug} className="tips__ph" data-on={k === on} style={{ "--at": BLOG_FOCUS[x.slug] } as React.CSSProperties}>
+                      {photo(x.slug, "(max-width: 899px) 100vw, 62vw")}
+                    </span>
+                  ))}
+                </span>
+              ) : (
+                <span className="tips__own" aria-hidden style={{ "--at": BLOG_FOCUS[b.slug] } as React.CSSProperties}>
+                  {photo(b.slug, "30vw")}
+                </span>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/* ===========================================================================
+   The first design · The blog: four numbered cards in a row, one open and the
    others narrow, as in the client's reference. The open one stands taller,
    with its photo, a large title and one line about it. Point at a card and it
    opens; choose it and the post opens. A finger's first tap opens a narrow
@@ -404,7 +573,7 @@ export function Reader({ only, head, ground }: { only: string[]; head: Head; gro
    =========================================================================== */
 const ADVICE_ICONS: IconName[] = ["message", "hand", "clock", "map-pin"];
 
-export function Advice() {
+function AdviceRow() {
   const m = useMedia();
   const h = m.hub.blogs;
   const detail = useDetailHref();
@@ -562,6 +731,8 @@ export function Player({ only, head, ground }: { only?: number[]; head?: Head; g
    =========================================================================== */
 const KIND_ICONS: Record<OpenRef["kind"], IconName> = { articles: "file-text", blogs: "message", news: "newspaper", podcasts: "mic" };
 type OpenRef = Exclude<TopicRef, { kind: "leaflets" }>;
+/** The topic's card opens with its photo, the name on it (client, 2026-12-26). `false`: the plain card with an icon. */
+const TOPIC_PHOTO: boolean = true;
 
 export function Topics() {
   const m = useMedia();
@@ -574,6 +745,16 @@ export function Topics() {
   const seen = useRef(false);
   const [at, setAt] = useState(0);
   const cur = topics[at];
+  // The photo that was showing stays under the new one while it comes in.
+  const [under, setUnder] = useState<number | null>(null);
+  const choose = (i: number) => {
+    if (i === at) return;
+    setUnder(at);
+    setAt(i);
+  };
+  const preload = (i: number) => {
+    if (TOPIC_PHOTO) new Image().src = TOPIC_IMAGES[topics[i].slug].src;
+  };
 
   const resolve = (r: OpenRef) => {
     if (r.kind === "podcasts") return { title: m.podcasts.items.find((e) => e.n === r.n)!.title, href: `${href("podcasts")}#ep-${r.n}` };
@@ -587,6 +768,16 @@ export function Topics() {
     }
     if (!motionOk()) return;
     const q = gsap.utils.selector(root);
+    if (TOPIC_PHOTO) {
+      gsap.fromTo(q(".tp__ph:last-of-type"), { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.9, ease: "expo.inOut" });
+      gsap.fromTo(q(".tp__ph:last-of-type .photo"), { scale: 1.12 }, { scale: 1, duration: 1.4, ease: "expo.out" });
+      gsap.fromTo(
+        q(".tp__name, .tp__text, .tp__refs > li"),
+        { y: 22, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.8, delay: 0.3, ease: "expo.out", stagger: 0.06, overwrite: true },
+      );
+      return;
+    }
     gsap.fromTo(q(".tp__icon"), { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7, ease: "expo.inOut", overwrite: true });
     const lines = q<SVGGeometryElement>(".tp__icon svg :is(path, rect, circle, ellipse)");
     const len = (_: number, el: SVGGeometryElement) => Math.max(el.getTotalLength(), 0.01);
@@ -601,11 +792,11 @@ export function Topics() {
   return (
     <section className="sec mtp" id="topics">
       <SecHead index="06" label={m.hub.topics.eyebrow} lines={m.hub.topics.lines} lead={t.hint} />
-      <div className="tp" ref={root}>
+      <div className={TOPIC_PHOTO ? "tp tp--photo" : "tp"} ref={root}>
         <ul className="tp__list">
           {topics.map((it, i) => (
             <li key={it.slug} data-reveal="">
-              <button type="button" className="tp__btn" aria-pressed={i === at} onClick={() => setAt(i)}>
+              <button type="button" className="tp__btn" aria-pressed={i === at} onClick={() => choose(i)} onPointerEnter={() => preload(i)} onFocus={() => preload(i)}>
                 {it.name}
                 <span className="tp__count">{it.refs.length}</span>
               </button>
@@ -613,11 +804,29 @@ export function Topics() {
           ))}
         </ul>
         <div className="tp__panel" aria-live="polite">
-          <span className="tp__icon" aria-hidden key={cur.slug}>
-            <Icon name={cur.icon as IconName} size={40} />
-          </span>
-          <h3 className="tp__name">{cur.name}</h3>
-          <p className="tp__text">{cur.text}</p>
+          {TOPIC_PHOTO ? (
+            <div className="tp__top">
+              {[under, at].map((i) => {
+                if (i === null) return null;
+                const pic = TOPIC_IMAGES[topics[i].slug];
+                return (
+                  <div className="tp__ph" key={topics[i].slug} style={{ "--at": pic.at } as React.CSSProperties} aria-hidden>
+                    <Photo src={pic.src} sizes="(max-width: 899px) 100vw, 40vw" />
+                  </div>
+                );
+              })}
+              <h3 className="tp__name">{cur.name}</h3>
+              <p className="tp__text">{cur.text}</p>
+            </div>
+          ) : (
+            <>
+              <span className="tp__icon" aria-hidden key={cur.slug}>
+                <Icon name={cur.icon as IconName} size={40} />
+              </span>
+              <h3 className="tp__name">{cur.name}</h3>
+              <p className="tp__text">{cur.text}</p>
+            </>
+          )}
           <ul className="tp__refs">
             {cur.refs.map((r) => {
               const x = resolve(r);
@@ -627,8 +836,9 @@ export function Topics() {
                     <Icon name={KIND_ICONS[r.kind]} size={22} />
                     <span>
                       <span className="tp__kind">{t.kinds[r.kind]}</span>
-                      {x.title}
+                      {TOPIC_PHOTO ? x.title.split(": ")[0] : x.title}
                     </span>
+                    {TOPIC_PHOTO && <Icon name="arrow-right" size={22} />}
                   </a>
                 </li>
               );

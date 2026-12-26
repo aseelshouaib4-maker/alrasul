@@ -199,6 +199,20 @@ export const MEDIA_IMAGES = {
   } as Record<string, string>,
 };
 
+/** Health topics: one photo each, none of them shown elsewhere on the Media page. `at` is the part to keep in view. */
+export const TOPIC_IMAGES: Record<string, { src: string; at?: string }> = {
+  heart: { src: unsplash("1530026405186-ed1f139313f8"), at: "50% 40%" }, // a model of the heart
+  diabetes: { src: unsplash("1512621776951-a57141f2eefd") }, // a bowl of vegetables
+  children: { src: DEPARTMENT_IMAGES.pediatrics, at: "50% 20%" },
+  women: { src: A.elderCare, at: "50% 20%" },
+  emergency: { src: unsplash("1554734867-bf3c00a49371"), at: "80% 60%" }, // an ambulance on its way
+  surgery: { src: A.theatre, at: "50% 60%" },
+  medicines: { src: A.pharmacist, at: "50% 30%" },
+  back: { src: DEPARTMENT_IMAGES.physiotherapy, at: "50% 30%" },
+  tests: { src: unsplash("1530497610245-94d3c16cda28"), at: "50% 26%" }, // an X-ray of a hand
+  carers: { src: A.hands },
+};
+
 /** Stand-in clips for the Videos page, streamed from Mixkit, each with its own first frame, until RAH's films arrive. */
 const clip = (id: number) => ({ src: `https://assets.mixkit.co/videos/${id}/${id}-720.mp4`, still: `https://assets.mixkit.co/videos/${id}/${id}-thumb-720-0.jpg` });
 export const TEST_CLIPS: Record<string, { src: string; still: string }> = {

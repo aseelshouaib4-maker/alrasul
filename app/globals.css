@@ -65,8 +65,10 @@
   --dash: 6px; /* the brand bar: one width for every bar beside a title, the hero's included (as in the guide's heading sample); whole pixels so it renders the same on any screen */
   --dash-sm: 3pt; /* the guide's heading bars */
   --sec-y: clamp(100.8px, 13vw, 187.2px); /* air above and below every section */
-  /* Corners: none, anywhere. Images, shapes, boxes and buttons are all square. */
+  /* Corners: none on images, shapes and boxes. Buttons have a small curve, as on
+     Find a doctor's Search (client, 2026-12-26); 0px makes them square again. */
   --r: 0px;
+  --r-btn: 5px;
   --r-img: 0px;
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -254,7 +256,7 @@ ol {
    It draws itself in the first time it comes into view (.is-in). No arrow. */
 .cta {
   --h: 48.6px;
-  --rad: 0px; /* square, like everything else */
+  --rad: var(--r-btn);
   --pane: var(--turquoise);
   --fill-hover: var(--turquoise-deep);
   --glow: rgba(255, 255, 255, 0.42);

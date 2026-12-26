@@ -71,7 +71,7 @@ function Opening({ dept, doctors }: { dept: Department; doctors: boolean }) {
           <Cta href={urgent ? `tel:${d.tel}` : `/${locale}#book`} reveal="none">
             {urgent ? d.page.call : d.find.book}
           </Cta>
-          <Cta href={doctors ? "#doctors" : "#services"} tone="light" reveal="none">
+          <Cta href={doctors ? "#doctors" : "#services"} reveal="none">
             {doctors ? d.page.ourDoctors : d.page.ourServices}
           </Cta>
         </div>

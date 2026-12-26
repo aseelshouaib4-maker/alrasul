@@ -97,13 +97,16 @@ function Message() {
   );
 }
 
-/** 01 · Who we are: the hospital in brief, its story, and the director's word. */
+/** The director's word was taken off the page (2026-12-26). `true` brings it back. */
+const SHOW_MESSAGE: boolean = false;
+
+/** 01 · Who we are: the hospital in brief, and its story. */
 export default function Overview() {
   return (
     <>
       <Brief />
       <Story />
-      <Message />
+      {SHOW_MESSAGE && <Message />}
     </>
   );
 }

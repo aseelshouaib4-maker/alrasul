@@ -12,7 +12,11 @@ import Footer from "../Footer";
 import { Curtain, PageBanner } from "../about/parts";
 import { Why } from "./Why";
 import { Roles } from "./Roles";
+import { Openings } from "./Openings";
 import { How } from "./How";
+
+/** The open positions as rows beside a photo. `false` brings back the previous design: one large card, then a grid with filters. */
+const JOBS_WITH_PHOTO = true;
 
 function Body() {
   const root = useRef<HTMLElement>(null);
@@ -48,7 +52,7 @@ function Body() {
         {/* The banner holds still and the page rises over it. */}
         <div className="cr__sheet">
           <Why />
-          <Roles items={items} />
+          {JOBS_WITH_PHOTO ? <Openings items={items} /> : <Roles items={items} />}
           <How />
         </div>
       </main>

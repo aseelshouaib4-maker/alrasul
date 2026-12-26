@@ -173,15 +173,18 @@ function Journey() {
   );
 }
 
+/** "The journey" was taken off the page, with its "Visit BCI" button (2026-12-26). `true` brings it back. */
+const SHOW_JOURNEY: boolean = false;
+
 /**
- * 04 · Heart Center: its spaces, then the patient's five steps. Its figures
+ * 04 · Heart Center: its spaces. Its figures
  * live in the homepage's Heart Center, so they are not repeated here.
  */
 export default function HeartBrief() {
   return (
     <>
       <Center />
-      <Journey />
+      {SHOW_JOURNEY && <Journey />}
     </>
   );
 }

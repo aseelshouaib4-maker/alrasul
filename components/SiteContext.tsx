@@ -29,9 +29,14 @@ let loaded = false;
 let popped: string | null = null;
 if (typeof window !== "undefined") addEventListener("popstate", () => (popped = spot()));
 
-function placeToReturnTo() {
+/** Whether this page was come back to. To be asked as the page mounts, before the place is taken up. */
+export function cameBack() {
   const reloaded = !loaded && (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type === "back_forward";
-  const back = reloaded || popped === spot();
+  return reloaded || popped === spot();
+}
+
+function placeToReturnTo() {
+  const back = cameBack();
   loaded = true;
   popped = null;
   return back ? Number(sessionStorage.getItem(spot())) || 0 : 0;

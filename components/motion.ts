@@ -28,7 +28,7 @@ export const fmt = (v: number) => Math.round(v).toLocaleString("en-US");
  *   data-lean      inside [data-lean-area], leans away from the pointer
  *   data-wipe      a frame opens from its leading edge
  *   data-reveal    flies in, in batches: up from below, or from the "start"/"end" side
- *   data-count     a figure counts up to its value (data-to)
+ *   data-count     a figure counts up to its value (data-to; data-start sets where it begins)
  *   data-cta       a call to action draws itself out (CSS)
  *
  * Words are never split into letters: Arabic letters join, and splitting them
@@ -216,7 +216,7 @@ export function useReveals(scope: RefObject<HTMLElement | null>, enabled = true)
             ease: "power3.out",
             delay: Number(el.dataset.delay || 0),
             onUpdate: () => (el.textContent = fmt(n.v)),
-            scrollTrigger: { trigger: el, start: "top 88%", toggleActions: replay },
+            scrollTrigger: { trigger: el, start: el.dataset.start || "top 88%", toggleActions: replay },
           });
         });
 

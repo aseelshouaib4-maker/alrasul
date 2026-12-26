@@ -1752,3 +1752,208 @@
     transition: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   The newer looks of three sections. Each has a one-line setting in its
+   component that brings the one above back: PAIR (Mission.tsx), BAND
+   (Numbers.tsx), BESIDE (Quality.tsx).
+   -------------------------------------------------------------------------- */
+/* Mission and vision as a pair: smaller, level and close together, in the
+   middle of the page. The statement fades in over the photo. */
+.fc--pair .fc__row {
+  max-width: clamp(640px, 62vw, 1080px);
+  margin-inline: auto;
+  gap: clamp(10.8px, 1vw, 16.2px);
+}
+.fc--pair .fc__item:nth-child(2) {
+  margin-top: 0;
+}
+.fc--pair .fc__card {
+  height: clamp(342px, 27vw, 477px);
+  overflow: hidden;
+  perspective: none;
+}
+.fc--pair .fc__card .fc__inner {
+  transform: none !important; /* over the turn, in either direction */
+}
+.fc--pair .fc__front .photo {
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fc--pair .fc__cap {
+  padding: clamp(19.8px, 2vw, 32.4px);
+}
+.fc--pair .fc__title {
+  font-size: clamp(1.625rem, 2.3vw, 2.375rem);
+}
+.fc--pair .fc__back {
+  inset: -1px; /* so no hairline of the photo shows round it */
+  padding: clamp(21.6px, 2.4vw, 39.6px);
+  background: var(--tint);
+  box-shadow: none;
+  opacity: 0;
+  transform: none;
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.fc--pair .fc__back > * {
+  transform: translateY(18px);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fc--pair .fc__text {
+  font-size: clamp(1.1875rem, 1.65vw, 1.6875rem);
+  line-height: 1.42;
+}
+[dir="rtl"] .fc--pair .fc__text {
+  line-height: 1.75;
+}
+.fc--pair .fc__card:is(:focus-visible, [data-turned]) .fc__back {
+  opacity: 1;
+}
+.fc--pair .fc__card:is(:focus-visible, [data-turned]) .fc__back > * {
+  transform: none;
+}
+.fc--pair .fc__card:is(:focus-visible, [data-turned]) .fc__front .photo {
+  transform: scale(1.06);
+}
+@media (hover: hover) {
+  .fc--pair .fc__card:hover .fc__back {
+    opacity: 1;
+  }
+  .fc--pair .fc__card:hover .fc__back > * {
+    transform: none;
+  }
+  .fc--pair .fc__card:hover .fc__front .photo {
+    transform: scale(1.06);
+  }
+}
+@media (max-width: 899px) {
+  .fc--pair .fc__row {
+    max-width: 540px;
+  }
+  .fc--pair .fc__card {
+    height: clamp(324px, 46svh, 414px);
+  }
+}
+
+/* The people's figures on one white band across the photo's foot, half over
+   its edge: the figure, and beside it what it counts. */
+.pv--band {
+  --half: clamp(58px, 4.7vw, 81px);
+  margin-bottom: calc(var(--sec-y) + var(--half));
+}
+.pv--band .pv__in {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(43.2px, 5vw, 86.4px);
+  padding-bottom: 0;
+}
+.pv--band .pv__cards {
+  gap: 0;
+  min-height: calc(2 * var(--half));
+  margin-bottom: calc(-1 * var(--half));
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+.pv--band .pv__card {
+  display: flex;
+  align-items: center;
+  gap: clamp(14.4px, 1.5vw, 25.2px);
+  margin-block: clamp(21.6px, 2vw, 32.4px);
+  padding: 0 clamp(21.6px, 3vw, 54px);
+  background: none;
+  box-shadow: none;
+}
+.pv--band .pv__card + .pv__card {
+  border-inline-start: 1px solid rgba(28, 26, 51, 0.16);
+}
+.pv--band .pv__card .fig__num {
+  font-size: clamp(2.5rem, 4.2vw, 4.25rem);
+}
+.pv--band .pv__card .fig__label {
+  max-width: 9em;
+  margin-top: 0;
+  font-size: clamp(1rem, 1.15vw, 1.1875rem);
+  line-height: 1.35;
+}
+@media (max-width: 899px) {
+  .pv--band .pv__card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7.2px;
+  }
+}
+@media (max-width: 599px) {
+  .pv--band .pv__card {
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+    margin: 0 21.6px;
+    padding: 18px 0;
+  }
+  .pv--band .pv__card .fig__num {
+    min-width: 7.4rem;
+  }
+  .pv--band .pv__card .fig__label {
+    max-width: none;
+  }
+  .pv--band .pv__card + .pv__card {
+    border-inline-start: 0;
+    border-top: 1px solid rgba(28, 26, 51, 0.16);
+  }
+}
+
+/* The patient's part: the title and its button at the side, the four habits
+   two by two beside them on the tint, each with a line drawing (helpArt.tsx). */
+.help--beside {
+  display: grid;
+  grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr);
+  gap: clamp(36px, 5vw, 86.4px);
+}
+.help--beside .ab-head {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 0;
+}
+/* The Arabic title is longer: a little smaller here, so it keeps to its two lines. */
+[dir="rtl"] .help--beside .ab-head h2 {
+  font-size: clamp(2rem, 3.2vw, 3.2rem);
+}
+.help--beside .help__list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10.8px, 1vw, 16.2px);
+}
+.help--beside .help__card {
+  min-height: clamp(234px, 19vw, 306px);
+  padding: clamp(21.6px, 2vw, 32.4px);
+  background: var(--tint);
+  box-shadow: none;
+}
+.help__art {
+  width: clamp(72px, 6.4vw, 99px);
+  margin-inline-start: -10.8px; /* the drawing's own margin, so its lines start with the words */
+}
+.help--beside .help__name {
+  margin-top: auto;
+  padding-top: 21.6px;
+  font-size: clamp(1.25rem, 1.5vw, 1.5rem);
+}
+@media (max-width: 1099px) {
+  .help--beside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .help--beside .ab-head {
+    gap: 25.2px;
+  }
+}
+@media (max-width: 559px) {
+  .help--beside .help__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .help--beside .help__card {
+    min-height: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fc--pair :is(.fc__back, .fc__back > *, .fc__front .photo) {
+    transition: none;
+  }
+}

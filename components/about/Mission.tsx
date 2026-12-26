@@ -6,6 +6,13 @@ import { BrandLabel, Photo } from "../ui";
 import { SecHead, useAbout } from "./parts";
 
 /**
+ * The two cards as a pair: smaller, level, close together in the middle of the
+ * page, and the statement fades in over the photo. `false` brings back the
+ * previous design: two large cards, one hung lower, that turn over.
+ */
+const PAIR: boolean = true;
+
+/**
  * 02 · Mission & vision opens on its numbered header, then the two cards, the second hung lower. The front is a photo
  * with the card's name; it turns over to the statement, set large on the
  * brand's information card (white). It turns on hover, on
@@ -18,7 +25,7 @@ function Cards() {
   const [turned, setTurned] = useState(-1);
 
   return (
-    <section className="fc sec" id="mission">
+    <section className={PAIR ? "fc fc--pair sec" : "fc sec"} id="mission">
       <SecHead index="02" label={a.chapters[1].title} lines={m.title} lead={m.lead} />
       <ul className="fc__row">
         {m.statements.map((s, i) => (
@@ -29,6 +36,7 @@ function Cards() {
               aria-labelledby={`fc-title-${i}`}
               data-turned={turned === i || undefined}
               onClick={() => setTurned((t) => (t === i ? -1 : i))}
+              onPointerLeave={(e) => PAIR && e.pointerType === "mouse" && setTurned(-1)}
             >
               <div className="fc__inner">
                 <div className="fc__face fc__front">
@@ -80,12 +88,15 @@ function Values() {
   );
 }
 
-/** 02 · Mission & vision: the two statements, then the values. */
+/** "Our values" was taken off the page (2026-12-26). `true` brings it back. */
+const SHOW_VALUES: boolean = false;
+
+/** 02 · Mission & vision: the two statements. */
 export default function Mission() {
   return (
     <>
       <Cards />
-      <Values />
+      {SHOW_VALUES && <Values />}
     </>
   );
 }

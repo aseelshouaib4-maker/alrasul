@@ -8,13 +8,15 @@ import { BrandLabel, Photo } from "../ui";
 import { pad, SecHead, useAbout } from "./parts";
 
 /** A figure that counts up once. Screen readers get the final figure, never the count. */
-export function Figure({ value, prefix = "", suffix = "", label, delay = 0 }: { value: number; prefix?: string; suffix?: string; label: string; delay?: number }) {
+type FigureProps = { value: number; prefix?: string; suffix?: string; label: string; delay?: number; start?: string };
+
+export function Figure({ value, prefix = "", suffix = "", label, delay = 0, start }: FigureProps) {
   return (
     <>
       <p className="fig__num">
         <span aria-hidden>
           {prefix && <span className="fig__affix">{prefix}</span>}
-          <span data-count="" data-to={value} data-delay={delay}>
+          <span data-count="" data-to={value} data-delay={delay} data-start={start}>
             {fmt(value)}
           </span>
           {suffix && <span className="fig__affix">{suffix}</span>}
@@ -195,6 +197,9 @@ function Dial() {
   );
 }
 
+/** The three figures on one white band across the foot of the photo. `false` brings back the previous three white boxes. */
+const BAND: boolean = true;
+
 /**
  * The people behind the numbers: a team photograph that opens out to the full
  * width of the screen, the title coming into focus word by word on the dark
@@ -215,7 +220,7 @@ function People() {
           .from(".pv .bl", { autoAlpha: 0, y: 16, duration: 0.9, ease: "expo.out" }, 0.7)
           .from(".pv__w", { autoAlpha: 0, filter: "blur(14px)", yPercent: 30, duration: 1.3, ease: "expo.out", stagger: 0.07 }, 0.8)
           .from(".pv__text", { autoAlpha: 0, y: 18, duration: 1, ease: "expo.out" }, 1.1)
-          .from(".pv__card", { autoAlpha: 0, yPercent: 45, duration: 1.2, ease: "expo.out", stagger: 0.13 }, 1.15);
+          .from(BAND ? ".pv__cards" : ".pv__card", { autoAlpha: 0, yPercent: 45, duration: 1.2, ease: "expo.out", stagger: 0.13 }, 1.15);
         gsap.fromTo(".pv__img", { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true } });
       });
     },
@@ -223,7 +228,7 @@ function People() {
   );
 
   return (
-    <section className="pv" ref={root}>
+    <section className={BAND ? "pv pv--band" : "pv"} ref={root}>
       <div className="pv__frame" aria-hidden>
         <div className="pv__img">
           <div className="pv__zoom">
@@ -252,7 +257,7 @@ function People() {
         <ul className="pv__cards">
           {p.items.map((f, i) => (
             <li className="pv__card" key={f.label}>
-              <Figure value={f.value} label={f.label} delay={1.3 + i * 0.13} />
+              <Figure value={f.value} label={f.label} delay={(BAND ? 0.7 : 1.3) + i * 0.13} start={BAND ? "top 99%" : undefined} />
             </li>
           ))}
         </ul>

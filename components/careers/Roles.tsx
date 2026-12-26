@@ -17,7 +17,7 @@ import { travel } from "../departments/parts";
  * native dialog, so the keyboard stays inside it and Escape closes it. On
  * "Apply" the sheet itself becomes the application's page (a view transition).
  */
-function RoleSheet({ role, onClose }: { role: Vacancy | null; onClose: () => void }) {
+export function RoleSheet({ role, onClose }: { role: Vacancy | null; onClose: () => void }) {
   const { locale } = useSite();
   const t = careersDictionaries[locale].jobs;
   const box = useRef<HTMLDialogElement>(null);

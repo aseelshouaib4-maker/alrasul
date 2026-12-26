@@ -378,6 +378,11 @@ const en = {
   jobs: {
     label: "Open positions",
     lines: ["Most needed now."],
+    /** the title, "view all" and "show fewer" of the list beside a photo (Openings) */
+    rowLines: ["We are hiring,", "most needed first."],
+    viewAll: "View all positions",
+    fewer: "Show fewer",
+    top: "Most needed",
     filter: "Field of work",
     full: "Full time",
     part: "Part time",
@@ -400,6 +405,7 @@ const en = {
   how: {
     label: "How it works",
     lines: ["Four steps to join."],
+    stairLines: ["Four steps", "to join."],
     go: "Start now",
     steps: [
       { title: "Apply", text: "Seven short parts." },
@@ -454,6 +460,10 @@ const ar: typeof en = {
   jobs: {
     label: "الوظائف المتاحة",
     lines: ["الأكثر حاجة الآن."],
+    rowLines: ["نوظّف الآن،", "والأكثر حاجة أولًا."],
+    viewAll: "عرض كل الوظائف",
+    fewer: "عرض أقل",
+    top: "الأكثر حاجة",
     filter: "مجال العمل",
     full: "دوام كامل",
     part: "دوام جزئي",
@@ -476,6 +486,7 @@ const ar: typeof en = {
   how: {
     label: "كيف تتقدّمون",
     lines: ["أربع خطوات للانضمام."],
+    stairLines: ["أربع خطوات", "للانضمام."],
     go: "ابدأوا الآن",
     steps: [
       { title: "التقديم", text: "سبعة أقسام قصيرة." },

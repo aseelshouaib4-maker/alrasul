@@ -278,6 +278,10 @@
 .fdoc :is(.docs__grid, .docs__none, .docs__reset) {
   margin-inline: var(--gutter);
 }
+/* No doctors until someone searches: the empty list takes no room. */
+.fdoc .docs__grid:empty {
+  display: none;
+}
 .fdoc .docs__grid {
   margin-top: clamp(43.2px, 4.6vw, 72px);
 }
@@ -1023,6 +1027,274 @@
   .doc__pic > *,
   .doc__card::after,
   .dnext__ph > .photo {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   The newer looks of two sections, each with a one-line setting in its
+   component that brings the one above back: GLASS (DoctorList.tsx) and
+   NUMBERED (Services.tsx). Their corners are slightly curved, at the client's
+   request; the rest of the site stays square.
+   -------------------------------------------------------------------------- */
+.fg,
+.srvs--n {
+  --curve: 8px;
+}
+
+/* Find a doctor: the doctor in the middle on the turquoise, the glass in front of her. */
+.fg {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(700px, 94svh, 900px);
+  padding: 0 var(--gutter) clamp(21.6px, 2.6vw, 43.2px);
+  overflow: hidden;
+  background: linear-gradient(
+    115deg,
+    var(--tint) 0%,
+    color-mix(in srgb, var(--turquoise) 55%, var(--white)) 38%,
+    var(--turquoise) 68%,
+    color-mix(in srgb, var(--turquoise-deep) 70%, var(--turquoise)) 100%
+  );
+}
+[dir="rtl"] .fg {
+  background: linear-gradient(
+    -115deg,
+    var(--tint) 0%,
+    color-mix(in srgb, var(--turquoise) 55%, var(--white)) 38%,
+    var(--turquoise) 68%,
+    color-mix(in srgb, var(--turquoise-deep) 70%, var(--turquoise)) 100%
+  );
+}
+.fg__who {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: 50%;
+  height: 95%;
+  aspect-ratio: 668 / 960;
+  translate: -50% 0;
+}
+.fg__panel {
+  display: grid;
+  grid-template: auto auto / minmax(0, 1fr) auto;
+  gap: clamp(28.8px, 3.4vw, 64.8px) clamp(28.8px, 5vw, 86.4px);
+  padding: clamp(21.6px, 2.2vw, 36px);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: var(--curve);
+  background: rgba(255, 255, 255, 0.36);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  backdrop-filter: blur(20px) saturate(1.2);
+}
+.fg__panel .ab-head {
+  margin-bottom: 0;
+}
+.fg__panel .bl__bar {
+  background: var(--white);
+}
+.fg__panel .bl * {
+  color: var(--ink);
+}
+.fg__count {
+  display: grid;
+  grid-area: 1 / 2;
+  justify-items: end;
+  align-content: start;
+  font-weight: 500;
+}
+.fg .docs__find {
+  grid-area: 2 / 1;
+  align-self: end;
+  width: 100%;
+  max-width: 47rem;
+  border-radius: var(--curve);
+  box-shadow: none;
+}
+/* The shortcuts step down the far edge, each as wide as its word. */
+.fg__tags {
+  display: grid;
+  grid-area: 1 / 2 / 3; /* both rows, so four shortcuts do not make the glass taller */
+  justify-items: end;
+  align-content: end;
+  gap: 5.4px;
+}
+.fg__tag {
+  min-height: 39.6px;
+  padding: 7.2px 14.4px;
+  border: 0;
+  border-radius: calc(var(--curve) - 3px);
+  background: rgba(255, 255, 255, 0.42);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+.fg__tag:hover {
+  background: var(--white);
+}
+.fg__tag[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--white);
+}
+@media (max-width: 899px) {
+  .fg {
+    min-height: 0;
+    padding-top: 300px;
+  }
+  .fg__who {
+    top: 28.8px;
+    bottom: auto;
+    height: 620px;
+  }
+  .fg__panel {
+    grid-template: none / minmax(0, 1fr);
+    gap: 21.6px;
+  }
+  .fg__count,
+  .fg .docs__find {
+    grid-area: auto;
+  }
+  .fg__count {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3.6px 18px;
+  }
+  .fg__tags {
+    display: flex;
+    flex-wrap: wrap;
+    grid-area: auto;
+  }
+  .fg__tag {
+    min-height: 44px;
+  }
+}
+@media (max-width: 599px) {
+  .fg .docs__find {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7.2px;
+  }
+  .fg .docs__field + .docs__field {
+    border-inline-start: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+/* The services: the icon on a white tile, an arrow, the name, and the number set large and light. */
+.srvs--n .srv__card {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  min-height: clamp(270px, 21.5vw, 356px);
+  padding: clamp(19.8px, 1.7vw, 28.8px);
+  border-radius: var(--curve);
+  background: color-mix(in srgb, var(--tint) 62%, var(--white));
+  transition: background-color 0.5s ease;
+}
+.srv__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  color: var(--turquoise-deep);
+}
+.srv__tile {
+  display: grid;
+  place-items: center;
+  width: clamp(57.6px, 4.4vw, 72px);
+  aspect-ratio: 1;
+  border-radius: var(--curve);
+  background: var(--white);
+}
+.srv__tile svg {
+  width: 58%;
+}
+.srv__go {
+  width: clamp(25.2px, 2vw, 32.4px);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  transition: transform 0.6s var(--ease);
+}
+[dir="rtl"] .srv__go {
+  scale: -1 1;
+}
+.srvs--n .srv__text {
+  margin-top: 7.2px;
+  font-size: clamp(1rem, 1.1vw, 1.125rem);
+}
+.srvs--n .srv__name {
+  max-width: 11em;
+  font-size: clamp(1.125rem, 1.4vw, 1.4375rem);
+}
+/* The line and the number share the card's foot. */
+.srvs--n :is(.srv__text, .srv__n) {
+  grid-area: 3 / 1;
+  align-self: end;
+}
+.srv__n {
+  width: fit-content;
+  padding-inline-end: 0.08em;
+  background: linear-gradient(100deg, var(--turquoise-deep), var(--turquoise));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: clamp(3.75rem, 5.6vw, 5.75rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 0.4s ease, transform 0.7s var(--ease);
+}
+@media (hover: hover) {
+  .srvs--n .srv__text {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.4s ease, transform 0.7s var(--ease);
+  }
+  .srvs--n .srv__card:is(:hover, :focus-visible) {
+    background: var(--tint);
+  }
+  .srvs--n .srv__card:is(:hover, :focus-visible) .srv__text {
+    opacity: 1;
+    transform: none;
+  }
+  .srvs--n .srv__card:is(:hover, :focus-visible) .srv__n {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  .srvs--n .srv__card:is(:hover, :focus-visible) .srv__go {
+    transform: translate(4px, -4px);
+  }
+}
+/* Without a pointer the line stays in view, under the name. */
+@media (hover: none) {
+  .srvs--n .srv__card {
+    grid-template-rows: auto auto auto 1fr;
+  }
+  .srvs--n .srv__text {
+    grid-area: 3 / 1;
+    align-self: start;
+  }
+  .srvs--n .srv__n {
+    grid-area: 4 / 1;
+    margin-top: 21.6px;
+  }
+}
+@media (max-width: 599px) {
+  .srvs--n .srv__card {
+    min-height: 0;
+    padding: 16.2px;
+  }
+  .srvs--n .srv__text {
+    font-size: 0.875rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .srvs--n :is(.srv__card, .srv__text, .srv__n, .srv__go) {
     transition: none;
   }
 }

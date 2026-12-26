@@ -1413,13 +1413,17 @@
 .plan__n {
   position: absolute;
   top: 50%;
-  inset-inline-start: 0;
+  left: 0; /* the figure itself always reads left to right, so the side is set per page */
   display: grid;
   place-items: center;
   width: 84px;
   font-size: 0.75rem;
   color: var(--pp-mut);
   transform: translateY(-50%);
+}
+[dir="rtl"] .plan__n {
+  right: 0;
+  left: auto;
 }
 .plan__n strong {
   font-size: 1.375rem;

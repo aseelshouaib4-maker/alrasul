@@ -953,6 +953,227 @@
   }
 }
 
+/* The films as they are now (CARD "safe"): the brand guide's video frame. Its
+   measures are the guide's own, taken from the frame's width. */
+.vf--safe {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.vf--safe::before {
+  background: linear-gradient(to bottom, transparent 13vw, var(--white) 0);
+}
+@media (min-width: 900px) {
+  .vf--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .vf--three::before {
+    background: linear-gradient(to bottom, transparent 8vw, var(--white) 0);
+  }
+}
+.vf--safe .vf__card {
+  aspect-ratio: 16 / 9;
+}
+/* An even shade, so the line and the plate read on any picture; it lifts while a film plays. */
+.vf--safe .vf__card::after {
+  inset: 0;
+  height: auto;
+  background: rgba(0, 0, 0, 0.3);
+  transition: opacity 0.5s ease;
+}
+.vf--safe .vf__card:is(:hover, :focus-within)::after {
+  opacity: 0.4;
+}
+.vf--safe .vf__safe {
+  inset: 3.1cqw;
+  border: 2px dashed rgba(255, 255, 255, 0.85);
+  opacity: 1;
+  scale: 1;
+  transition: none; /* its entrance is GSAP's; a CSS transition on top would hold it at nothing */
+  pointer-events: none;
+}
+.vf--safe .vf__plate {
+  inset-block-end: 8.4cqw;
+  inset-inline: 6.5cqw auto;
+  max-width: 87cqw;
+}
+.vf--safe .vf__bar {
+  width: max(6px, 1.05cqw);
+}
+.vf--safe .vf__name {
+  padding: 2cqw 3.4cqw 2.2cqw;
+}
+.vf--safe .vf__name h3 {
+  display: block;
+  min-height: 0;
+  font-size: clamp(1rem, 3.1cqw, 1.5rem);
+  line-height: 1.35;
+}
+.vf--safe .vf__name p {
+  margin-top: 0.4cqw;
+  font-size: clamp(0.8125rem, 2.3cqw, 1rem);
+}
+/* Where two stand beside each other, a last one on its own takes the whole row. */
+@media (max-width: 899px) {
+  .vf--safe > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 599px) {
+  .vf--safe {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vf--safe::before {
+    background: linear-gradient(to bottom, transparent 28vw, var(--white) 0);
+  }
+  .vf--safe .vf__name {
+    padding: 7.2px 12.6px 9px;
+  }
+}
+
+/* "Show more" under the films, on the white; the ground reaches past it to the section's foot. */
+.mfilm--more {
+  overflow: clip;
+}
+.mfilm--more .vf::before {
+  bottom: calc(-1 * var(--sec-y) - 180px);
+}
+.vf__more {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(39.6px, 4.2vw, 64.8px);
+}
+
+/* The design before (CARD "box"): larger, closer together, the name in a
+   small white box beside its play button, sharp-edged as the picture is. */
+.vf__box {
+  position: absolute;
+  z-index: 1;
+  inset-block-end: 9px;
+  inset-inline-start: 9px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7.2px;
+  width: min(84%, 288px);
+  padding: 7.2px;
+  padding-inline-start: 10.8px;
+  background: var(--white);
+  color: var(--ink);
+}
+.vf__box h3 {
+  display: grid;
+  align-items: center;
+  min-height: 2.6em; /* two lines, so the boxes beside each other match */
+  font-size: clamp(0.875rem, 0.98vw, 1.0625rem);
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+[dir="rtl"] .vf__box h3 {
+  min-height: 2.9em;
+  line-height: 1.45;
+}
+/* Four narrow cards: the Arabic names run to three lines there. */
+@media (min-width: 1100px) and (max-width: 1299px) {
+  [dir="rtl"] .vf__box h3 {
+    min-height: 4.35em;
+  }
+}
+.vf__box p {
+  display: flex;
+  gap: 5.4px;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.vf--box .vf__card::after {
+  content: none;
+}
+.vf--box .vf__go {
+  width: clamp(32.4px, 2.5vw, 43.2px);
+  border-radius: 0;
+}
+
+/* Both of the larger designs, and the one before (CARD "corner"): the name on
+   the picture and a small play button in a corner cut in a curve. */
+.vf--big {
+  gap: clamp(12.6px, 1.2vw, 21.6px);
+}
+.vf--big .vf__card {
+  aspect-ratio: 5 / 7;
+  background: none;
+}
+.vf--corner .vf__card::after {
+  inset: auto 0 0;
+  height: 62%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.84), rgba(0, 0, 0, 0.5) 45%, transparent);
+}
+.vf__label {
+  position: absolute;
+  z-index: 1;
+  inset-block-end: 0;
+  inset-inline: 0;
+  padding-block-end: clamp(14.4px, 1.3vw, 21.6px);
+  padding-inline: clamp(14.4px, 1.3vw, 21.6px) clamp(64.8px, 5vw, 86.4px);
+  color: var(--white);
+}
+.vf__label h3 {
+  font-size: clamp(1.0625rem, 1.3vw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+[dir="rtl"] .vf__label h3 {
+  line-height: 1.5;
+}
+.vf__label p {
+  margin-top: 3.6px;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: start;
+}
+[dir="rtl"] .vf__label p {
+  text-align: end;
+}
+/* On the section's white half, so the cut is white. */
+.vf__cut {
+  position: absolute;
+  z-index: 1;
+  inset-block-end: -1px; /* over the edge, so no line of the picture shows under it */
+  inset-inline-end: -1px;
+  padding: 9px 1px 1px 9px;
+  border-start-start-radius: 23px;
+  background: var(--white);
+  transform-origin: var(--end) bottom;
+}
+[dir="rtl"] .vf__cut {
+  padding: 9px 9px 1px 1px;
+}
+.vf__go {
+  display: grid;
+  place-items: center;
+  width: clamp(45px, 3.5vw, 59.4px);
+  aspect-ratio: 1;
+  border-radius: 14px;
+  background: var(--turquoise);
+  color: var(--ink);
+  transition: background-color 0.4s ease;
+}
+.vf__go .ico {
+  fill: currentColor;
+}
+.vf__card:is(:hover, :focus-within) .vf__go {
+  background: color-mix(in srgb, var(--turquoise) 48%, var(--white));
+}
+@media (max-width: 599px) {
+  .vf--big .vf__card {
+    aspect-ratio: 5 / 4;
+  }
+}
+
 /* ---- A film, full screen: the picture edge to edge, its words and controls
    along the foot, which step away while it plays ---------------------------- */
 .fs {
@@ -1710,6 +1931,60 @@
   }
 }
 
+/* The small cards: close together; on a wide screen the title stands to their
+   left, so the row still ends at both edges. The photo's corner is cut in a
+   curve around a rounded arrow button (client's sketch, 2026-12-26). */
+.aps-in--small .ap__ph {
+  aspect-ratio: 1;
+}
+.aps-in--small .aps {
+  gap: clamp(12.6px, 1.2vw, 21.6px);
+}
+.aps-in--small .ap__cut {
+  padding-block-start: 9px;
+  padding-inline-start: 9px;
+  border-start-start-radius: 23px;
+}
+.aps-in--small .ap__go {
+  width: clamp(45px, 3.5vw, 59.4px);
+  border-radius: 14px;
+}
+.aps-in--small .ap__go svg {
+  inset: 26%;
+}
+.aps-in--small .ap:is(:hover, :has(:focus-visible)) .ap__go {
+  background: color-mix(in srgb, var(--turquoise) 48%, var(--white));
+  color: var(--ink);
+}
+.aps-in--small .ap__title {
+  margin-top: 14.4px;
+  font-size: clamp(1.0625rem, 1.3vw, 1.375rem);
+}
+@media (min-width: 1200px) {
+  .aps-in--small {
+    display: grid;
+    grid-template-columns: 19.4vw minmax(0, 1fr);
+    column-gap: clamp(28.8px, 2.6vw, 50.4px);
+  }
+  .aps-in--small > .ab-head {
+    margin: 0;
+    align-self: start;
+  }
+  .aps-in--small > .aps__all {
+    grid-column: 2;
+    justify-content: flex-end;
+    margin-top: clamp(28.8px, 2.8vw, 46.8px);
+  }
+}
+@media (max-width: 899px) {
+  .aps-in--small .aps {
+    gap: 28.8px;
+  }
+  .aps-in--small .ap__ph {
+    aspect-ratio: 3 / 2;
+  }
+}
+
 /* ---- Overview 03: the blog, four numbered cards, one of them open ------- */
 .mhub-adv {
   background: var(--tint);
@@ -1862,6 +2137,350 @@
   .adv > li,
   .adv__shut,
   .adv__open {
+    transition: none;
+  }
+}
+
+/* The blog as one block (ADVICE "block"): the first post beside the photo, the other three under it. */
+.tips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.tips > li:first-child {
+  grid-column: 1 / -1;
+}
+.tips > li + li {
+  border-top: 1px solid var(--line);
+  background: var(--white);
+}
+.tips > li + li + li {
+  border-inline-start: 1px solid var(--line);
+}
+.tips__card {
+  position: relative;
+  display: block;
+  height: 100%;
+  background: var(--white);
+  color: var(--ink);
+}
+.tips__card--first {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  height: clamp(340px, min(33vw, 58svh), 576px);
+}
+/* The number and the arrow share the head, the words stand on the foot. */
+.tips__words {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto;
+  align-items: center;
+  height: 100%;
+  min-height: clamp(172px, min(16vw, 27svh), 270px);
+  padding: clamp(18px, 1.9vw, 32.4px) clamp(18px, 2.4vw, 39.6px) clamp(21.6px, 2.2vw, 36px);
+  transition: background-color 0.45s ease;
+}
+/* Light turquoise marks the post whose photo is showing: the first, until another is pointed at. */
+.tips__card[data-on="true"] .tips__words {
+  background: color-mix(in srgb, var(--turquoise) 48%, var(--white));
+}
+.tips__n {
+  font-size: clamp(2.25rem, 3.3vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.tips__card--first .tips__n {
+  font-size: clamp(3rem, 4.8vw, 5.25rem);
+}
+.tips__words > .ico {
+  transition: translate 0.5s var(--ease);
+}
+[dir="rtl"] .tips__words > .ico {
+  scale: -1 1;
+}
+.tips__card:is(:hover, :focus-visible) .tips__words > .ico {
+  translate: calc(var(--dir) * 8px) 0;
+}
+.tips__txt {
+  display: grid;
+  grid-column: 1 / -1;
+  align-self: end;
+  gap: 10.8px;
+}
+/* Two lines each, so the three titles start level. */
+.tips__title {
+  max-width: 13em;
+  min-height: 2.8em;
+  font-size: clamp(1.0625rem, 1.4vw, 1.375rem);
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.tips__card--first .tips__title {
+  min-height: 0;
+  font-size: clamp(1.5rem, 2.4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.22;
+}
+[dir="rtl"] .tips__title {
+  min-height: 3.2em;
+  line-height: 1.6;
+}
+[dir="rtl"] .tips__card--first .tips__title {
+  line-height: 1.45;
+}
+.tips__line {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.tips__photos {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+.tips__ph {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  scale: 1.05;
+  transition:
+    opacity 0.55s ease,
+    scale 1.2s var(--ease);
+}
+.tips__ph[data-on="true"] {
+  opacity: 1;
+  scale: 1;
+}
+:is(.tips__ph, .tips__own) > .photo {
+  width: 100%;
+  height: 100%;
+}
+:is(.tips__ph, .tips__own) .photo__img {
+  object-position: 50% var(--at) !important;
+}
+.tips__own {
+  display: none;
+}
+.tips__card:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+/* A phone: the first with its photo over it, then the others, each beside its own. */
+@media (max-width: 899px) {
+  .tips {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tips > li + li + li {
+    border-inline-start: 0;
+  }
+  .tips__card--first {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+  .tips__photos {
+    order: -1;
+    height: clamp(198px, 52vw, 396px);
+  }
+  .tips__card--first .tips__words {
+    min-height: 252px;
+  }
+  .tips__card:not(.tips__card--first) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 30%;
+  }
+  .tips__card:not(.tips__card--first) .tips__words {
+    min-height: 144px;
+    padding: 14.4px 18px;
+  }
+  .tips__own {
+    position: relative;
+    display: block;
+    overflow: hidden;
+  }
+  .tips__card:not(.tips__card--first) .tips__title {
+    min-height: 0;
+  }
+}
+
+/* The blog as four panels (ADVICE "panels"): the open one is its photo under a
+   black veil, the others are white. The four always fill the row between them. */
+.pns__room {
+  container-type: inline-size;
+}
+.pns {
+  --thin: 18cqw;
+  --wide: 46cqw;
+  --pad: clamp(18px, 1.9vw, 32.4px);
+  display: flex;
+  height: clamp(432px, min(42vw, 76svh), 684px);
+}
+.pn {
+  flex: none;
+  width: var(--thin);
+  transition: width 0.8s var(--ease);
+}
+.pn[data-on="true"] {
+  width: var(--wide);
+}
+.pn > a {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  background: var(--white);
+  color: var(--ink);
+  transition: color 0.4s ease;
+}
+.pn + .pn > a {
+  border-inline-start: 1px solid var(--line);
+}
+.pn[data-on="true"] > a {
+  color: var(--white);
+}
+.pn > a:focus-visible {
+  outline: 3px solid var(--turquoise);
+  outline-offset: -6px;
+}
+/* The photo and both sets of words keep the open or the narrow width, so nothing is squeezed on the way. */
+.pn__ph {
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--wide);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.pn[data-on="true"] .pn__ph {
+  opacity: 1;
+}
+.pn__ph > .photo {
+  width: 100%;
+  height: 100%;
+}
+/* The hospital's own sign stands low in its photo: the photo is set higher and fades into the black, so the title is clear of it. */
+.pn__ph[data-high] {
+  background: #000;
+}
+.pn__ph[data-high] > .photo {
+  height: 72%;
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 22%);
+  mask-image: linear-gradient(to top, transparent, #000 22%);
+}
+.pn__ph .photo__img {
+  object-position: var(--x, 50%) var(--at) !important;
+}
+.pn__ph::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.5) 34%, transparent 66%), linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 34%), rgba(0, 0, 0, 0.2);
+}
+.pn__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--pad) var(--pad) 0;
+}
+.pn__n {
+  font-size: clamp(2.25rem, 3.5vw, 3.75rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+[dir="rtl"] .pn__top .ico {
+  scale: -1 1;
+}
+.pn__name,
+.pn__txt {
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: 0;
+  padding: 0 var(--pad) calc(var(--pad) * 1.15);
+  transition: opacity 0.3s ease;
+}
+/* Three lines each, so the narrow titles start level. */
+.pn__name {
+  width: var(--thin);
+  min-height: calc(4.2em + var(--pad) * 1.15);
+  font-size: clamp(1rem, 1.2vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.4;
+  transition-delay: 0.3s;
+}
+[dir="rtl"] .pn__name {
+  min-height: calc(4.8em + var(--pad) * 1.15);
+  line-height: 1.6;
+}
+.pn[data-on="true"] .pn__name {
+  opacity: 0;
+  transition-delay: 0s;
+}
+.pn__txt {
+  display: grid;
+  gap: 9px;
+  width: var(--wide);
+  opacity: 0;
+}
+.pn[data-on="true"] .pn__txt {
+  opacity: 1;
+  transition: opacity 0.5s ease 0.25s;
+}
+.pn__title {
+  max-width: 15em;
+  font-size: clamp(1.5rem, 2.4vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+[dir="rtl"] .pn__title {
+  line-height: 1.45;
+}
+.pn__line {
+  max-width: 34em;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+/* A phone: one under the other, every one open. */
+@media (max-width: 899px) {
+  .pns {
+    --wide: 100cqw;
+    --pad: 19.8px;
+    flex-direction: column;
+    gap: 9px;
+    height: auto;
+  }
+  .pn,
+  .pn[data-on="true"] {
+    width: 100%;
+    height: clamp(342px, 96vw, 468px); /* tall enough for the photo to show over the words */
+  }
+  .pn > a {
+    color: var(--white);
+  }
+  .pn + .pn > a {
+    border: 0;
+  }
+  .pn .pn__ph,
+  .pn .pn__txt {
+    opacity: 1;
+  }
+  .pn__ph[data-high] > .photo {
+    height: 58%;
+  }
+  .pn__name {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pn,
+  .pn__ph,
+  .pn__name,
+  .pn .pn__txt {
     transition: none;
   }
 }
@@ -2280,6 +2899,106 @@
   }
   .tp__panel {
     min-height: 0;
+  }
+}
+
+/* The card with the topic's photo (TOPIC_PHOTO): the name on it, and under it
+   what there is to open. The card keeps one height; the photo gives way to the list. */
+.tp--photo .tp__panel {
+  display: flex;
+  flex-direction: column;
+  height: clamp(468px, 38vw, 648px);
+  min-height: 0;
+  padding: 0;
+}
+.tp--photo .tp__top {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 0;
+  padding: clamp(19.8px, 2vw, 32.4px);
+  overflow: hidden;
+  background: #000;
+  color: var(--white);
+}
+.tp__ph {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+.tp__ph > .photo {
+  width: 100%;
+  height: 100%;
+}
+.tp__ph .photo__img {
+  object-position: var(--at, 50% 50%) !important;
+}
+.tp__ph::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.84), rgba(0, 0, 0, 0.56) 40%, rgba(0, 0, 0, 0.12) 82%);
+}
+.tp--photo .tp__name {
+  margin: 0;
+  font-size: clamp(1.625rem, 2.3vw, 2.375rem);
+  line-height: 1.25;
+}
+.tp--photo .tp__text {
+  max-width: 30em;
+  color: inherit;
+}
+.tp--photo .tp__refs {
+  margin: 0;
+}
+.tp--photo .tp__refs > li + li {
+  border-top: 1px solid color-mix(in srgb, var(--turquoise) 34%, var(--white));
+}
+.tp--photo .tp__refs > li:first-child {
+  border: 0;
+}
+.tp--photo .tp__ref {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 72px;
+  padding: 10.8px clamp(19.8px, 2vw, 32.4px);
+  transition: background-color 0.4s ease;
+}
+.tp--photo .tp__ref:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--turquoise) 48%, var(--white));
+}
+.tp--photo .tp__ref:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -4px;
+}
+.tp--photo .tp__ref:hover > span {
+  translate: none;
+}
+.tp--photo .tp__ref .ico {
+  margin: 0;
+  color: var(--ink);
+}
+.tp--photo .tp__ref .ico:last-child {
+  transition: translate 0.6s var(--ease);
+}
+[dir="rtl"] .tp--photo .tp__ref .ico:last-child {
+  scale: -1 1;
+}
+.tp--photo .tp__ref:hover .ico:last-child {
+  translate: calc(var(--dir) * 5px) 0;
+}
+@media (min-width: 900px) {
+  .tp--photo {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tp--photo .tp__ref,
+  .tp--photo .tp__ref .ico {
+    transition: none;
   }
 }
 

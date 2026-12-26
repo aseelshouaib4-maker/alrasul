@@ -7,6 +7,7 @@ import { useSite } from "../SiteContext";
 import { Icon, type IconName } from "../icons";
 import { Cta, Photo } from "../ui";
 import { pad, SecHead, useAbout } from "./parts";
+import { HelpArt } from "./helpArt";
 
 /**
  * 06 · Quality & patient safety opens on its numbered header and the six
@@ -91,19 +92,22 @@ function Goals() {
   );
 }
 
+/** The title and its button beside four tinted cards with line drawings. `false` brings back the previous row of four white cards. */
+const BESIDE: boolean = true;
+
 /** The patient's part: four short habits, each on the brand's information card (white), and one way to tell us. */
 function Help() {
   const { href } = useSite();
   const h = useAbout().quality.help;
   return (
-    <section className="help sec">
+    <section className={BESIDE ? "help help--beside sec" : "help sec"} id={SHOW_GOALS ? undefined : "quality"}>
       <SecHead label={h.eyebrow} lines={h.lines}>
         <Cta href={href("#contact")}>{h.cta}</Cta>
       </SecHead>
       <ul className="help__list">
         {h.items.map((it) => (
           <li className="help__card" key={it.name} data-reveal="">
-            <Icon name={it.icon as IconName} size={34} stroke={1.25} className="help__ico" />
+            {BESIDE ? <HelpArt name={it.icon} className="help__art" /> : <Icon name={it.icon as IconName} size={34} stroke={1.25} className="help__ico" />}
             <h3 className="help__name">{it.name}</h3>
             <p className="help__text">{it.text}</p>
           </li>
@@ -113,11 +117,14 @@ function Help() {
   );
 }
 
-/** 06 · Quality & patient safety: the six goals, then the patient's own part. */
+/** "Six goals we check daily" was taken off the page (2026-12-26). `true` brings it back. */
+const SHOW_GOALS: boolean = false;
+
+/** Quality & patient safety: the patient's own part. */
 export default function Quality() {
   return (
     <>
-      <Goals />
+      {SHOW_GOALS && <Goals />}
       <Help />
     </>
   );
