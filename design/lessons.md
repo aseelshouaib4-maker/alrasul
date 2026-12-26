@@ -749,3 +749,10 @@ Wrong: the inner pages went back to ink on 2026-12-25.
 Cause: systemic
 Weight: second time
 Pictures: none
+
+## L-095 · 2026-12-26
+Rule: The bar keeps the five pages of L-092. Achievements, Careers and Patient portal are listed in the pull-down menu and the footer, and the portal keeps its icon in the bar.
+Wrong: on 2026-12-25 the bar was changed to list all eight pages.
+Cause: rule not followed
+Weight: second time
+Pictures: none

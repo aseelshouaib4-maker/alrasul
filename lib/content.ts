@@ -83,10 +83,12 @@ const en = {
       { label: "About", href: about("/about") },
       { label: "Departments", href: dep("/departments") },
       { label: "Media", href: media("/media") },
+      { label: "Contact", href: con },
+    ],
+    /** Not in the bar (L-092); the menu lists them too, before Contact, so every page can be found. */
+    more: [
       { label: "Achievements", href: ach("/achievements") },
       { label: "Careers", href: car },
-      { label: "Contact", href: con },
-      { label: "Patient portal", href: por },
     ],
   },
   hero: {
@@ -264,10 +266,11 @@ const ar: Dict = {
       { label: "عن المستشفى", href: about("/about") },
       { label: "الأقسام الطبية", href: dep("/departments") },
       { label: "المركز الإعلامي", href: media("/media") },
+      { label: "تواصل معنا", href: con },
+    ],
+    more: [
       { label: "الإنجازات", href: ach("/achievements") },
       { label: "الوظائف", href: car },
-      { label: "تواصل معنا", href: con },
-      { label: "بوابة المريض", href: por },
     ],
   },
   hero: {

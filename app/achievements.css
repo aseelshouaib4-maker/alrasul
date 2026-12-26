@@ -16,7 +16,7 @@
   --cat: var(--green);
 }
 .av [data-cat="research"] {
-  --cat: var(--ink);
+  --cat: var(--ground);
 }
 
 /* ---- Rolling figures ---------------------------------------------------- */
