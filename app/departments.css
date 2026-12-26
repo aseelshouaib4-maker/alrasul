@@ -105,7 +105,7 @@
 .dep__shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(28, 26, 51, 0.94) 0%, rgba(28, 26, 51, 0.74) 28%, rgba(28, 26, 51, 0.12) 66%, rgba(28, 26, 51, 0) 100%);
+  background: linear-gradient(to top, rgba(13, 52, 53, 0.94) 0%, rgba(13, 52, 53, 0.74) 28%, rgba(13, 52, 53, 0.12) 66%, rgba(13, 52, 53, 0) 100%);
 }
 .dep__foot {
   display: flex;
@@ -522,7 +522,7 @@
   position: absolute;
   z-index: -1;
   inset: 32% 0 0;
-  background: linear-gradient(to top, rgba(28, 26, 51, 0.95) 0%, rgba(28, 26, 51, 0.8) 34%, rgba(28, 26, 51, 0) 100%);
+  background: linear-gradient(to top, rgba(13, 52, 53, 0.95) 0%, rgba(13, 52, 53, 0.8) 34%, rgba(13, 52, 53, 0) 100%);
 }
 .doc__card::after {
   content: "";

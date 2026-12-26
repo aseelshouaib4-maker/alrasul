@@ -37,7 +37,7 @@
   --green: #70b947;
   --ink: #1c1a33; /* color.text.primary */
   --turquoise-deep: #2b9d9e;
-  --ground: var(--ink); /* dark sections and photo fades on the inner pages: the guide's own dark, as on the homepage photos */
+  --ground: #0d3435; /* dark sections and photo fades on the inner pages: deep teal, in place of the navy ink (client: no navy, L-089) */
   /* Glass: one material for the navbar, its menus and the buttons. */
   --glass-blur: blur(18px) saturate(170%);
   --glass-light: rgba(255, 255, 255, 0.5); /* frosted white, mostly clear: the nav bar */
@@ -619,11 +619,12 @@ ol {
 }
 .nav__links {
   margin-inline-start: auto;
+  padding-inline: 21.6px 14.4px; /* never touching the logo or the tools */
 }
 .nav__links > ul {
   display: flex;
   align-items: center;
-  gap: clamp(14.4px, 9.8vw - 115px, 36px); /* eight pages: the space the logo and the buttons leave, shared out evenly */
+  gap: clamp(16.2px, 2.2vw, 41.4px);
 }
 .nav__link {
   position: relative;
@@ -712,12 +713,15 @@ ol {
 [dir="rtl"] .nav__tools > .nav__bci .cta__roll {
   width: 5.4em;
 }
-/* On narrower desktops the links are a little smaller and closer. */
+/* Arabic labels run longer: on narrower desktops the links sit a little closer. */
 @media (max-width: 1399px) {
-  .nav__links > ul {
-    gap: clamp(12.6px, 10vw - 114px, 27px);
+  [dir="rtl"] .nav__links {
+    padding-inline: 14.4px 7.2px;
   }
-  .nav__link {
+  [dir="rtl"] .nav__links > ul {
+    gap: 1.1vw;
+  }
+  [dir="rtl"] .nav__link {
     font-size: 0.875rem;
   }
 }
@@ -910,13 +914,7 @@ ol {
   padding-block: 9px;
 }
 
-/* The bar names the patient portal; its icon stands in where the links are folded into the menu. */
-@media (min-width: 1280px) {
-  .nav__portal {
-    display: none;
-  }
-}
-@media (max-width: 1279px) {
+@media (max-width: 1239px) {
   .nav__links {
     display: none;
   }

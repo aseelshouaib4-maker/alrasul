@@ -36,6 +36,7 @@ export const SHOW_CONTACT = process.env.NEXT_PUBLIC_SHOW_CONTACT !== "false";
 export const SHOW_CAREERS = process.env.NEXT_PUBLIC_SHOW_CAREERS !== "false";
 const con = SHOW_CONTACT ? "/contact" : "#contact";
 const car = SHOW_CAREERS ? "/careers" : "#";
+const faqs = SHOW_CONTACT ? "/contact#faqs" : "#";
 
 /** Patient portal. Logging in is a preview: nothing is sent or checked. */
 export const SHOW_PORTAL = process.env.NEXT_PUBLIC_SHOW_PORTAL !== "false";
@@ -82,10 +83,12 @@ const en = {
       { label: "About", href: about("/about") },
       { label: "Departments", href: dep("/departments") },
       { label: "Media", href: media("/media") },
+      { label: "Contact", href: con },
+    ],
+    /** Not in the bar (L-092); the menu lists them too, before Contact, so every page can be found. */
+    more: [
       { label: "Achievements", href: ach("/achievements") },
       { label: "Careers", href: car },
-      { label: "Contact", href: con },
-      { label: "Patient portal", href: por },
     ],
   },
   hero: {
@@ -228,8 +231,8 @@ const en = {
   footer: {
     groups: [
       { title: "Hospital", links: [{ label: "About us", href: about("/about") }, { label: "Achievements", href: ach("/achievements") }, { label: "Departments", href: dep("/departments") }, { label: "Careers", href: car }, { label: "Contact us", href: con }] },
-      { title: "Patients", links: [{ label: "Patient & Visitor Guide", href: "#" }, { label: "Find a doctor", href: dep("/departments#find-doctor", "#") }, { label: "Request appointment", href: "#book" }, { label: "Insurance & coverage", href: "#" }] },
-      { title: "Media", links: [{ label: "News", href: media("/media/news") }, { label: "Scientific articles", href: media("/media/articles", "#") }, { label: "Videos", href: media("/media/videos", "#") }, { label: "Podcasts", href: media("/media/podcasts", "#") }] },
+      { title: "Patients", links: [{ label: "Find a doctor", href: dep("/departments#find-doctor", "#") }, { label: "Request appointment", href: "#book" }, { label: "FAQs", href: faqs }] },
+      { title: "Media", links: [{ label: "News", href: media("/media/news") }, { label: "Scientific articles", href: media("/media/articles", "#") }, { label: "Blogs & leaflets", href: media("/media#leaflets", "#") }, { label: "Videos", href: media("/media/videos", "#") }, { label: "Podcasts", href: media("/media/podcasts", "#") }] },
       { title: "Portals", links: [{ label: "Patient Portal", href: por }, { label: "Doctor Portal", href: "#" }, { label: "Devices", href: "#" }] },
     ],
     site: "www.alrassoul.org",
@@ -263,10 +266,11 @@ const ar: Dict = {
       { label: "عن المستشفى", href: about("/about") },
       { label: "الأقسام الطبية", href: dep("/departments") },
       { label: "المركز الإعلامي", href: media("/media") },
+      { label: "تواصل معنا", href: con },
+    ],
+    more: [
       { label: "الإنجازات", href: ach("/achievements") },
       { label: "الوظائف", href: car },
-      { label: "تواصل معنا", href: con },
-      { label: "بوابة المريض", href: por },
     ],
   },
   hero: {
@@ -409,8 +413,8 @@ const ar: Dict = {
   footer: {
     groups: [
       { title: "المستشفى", links: [{ label: "من نحن", href: about("/about") }, { label: "الإنجازات", href: ach("/achievements") }, { label: "الأقسام", href: dep("/departments") }, { label: "الوظائف", href: car }, { label: "تواصل معنا", href: con }] },
-      { title: "المرضى", links: [{ label: "دليل المرضى والزوار", href: "#" }, { label: "ابحث عن طبيب", href: dep("/departments#find-doctor", "#") }, { label: "طلب موعد", href: "#book" }, { label: "التأمين والتغطية", href: "#" }] },
-      { title: "الإعلام", links: [{ label: "الأخبار", href: media("/media/news") }, { label: "المقالات العلمية", href: media("/media/articles", "#") }, { label: "الفيديو", href: media("/media/videos", "#") }, { label: "البودكاست", href: media("/media/podcasts", "#") }] },
+      { title: "المرضى", links: [{ label: "ابحث عن طبيب", href: dep("/departments#find-doctor", "#") }, { label: "طلب موعد", href: "#book" }, { label: "الأسئلة الشائعة", href: faqs }] },
+      { title: "الإعلام", links: [{ label: "الأخبار", href: media("/media/news") }, { label: "المقالات العلمية", href: media("/media/articles", "#") }, { label: "المدونة والمنشورات", href: media("/media#leaflets", "#") }, { label: "الفيديو", href: media("/media/videos", "#") }, { label: "البودكاست", href: media("/media/podcasts", "#") }] },
       { title: "البوابات", links: [{ label: "بوابة المرضى", href: por }, { label: "بوابة الأطباء", href: "#" }, { label: "الأجهزة", href: "#" }] },
     ],
     site: "www.alrassoul.org",
