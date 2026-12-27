@@ -8,6 +8,7 @@ import { SiteProvider, useSite } from "../SiteContext";
 import { useReveals } from "../motion";
 import Header from "../Header";
 import Footer from "../Footer";
+import LetsConnect from "../LetsConnect";
 import { Curtain } from "../about/parts";
 import { Player, Reader } from "../media/sections";
 import { pad } from "../media/parts";
@@ -88,6 +89,7 @@ function Body({ slug }: { slug: string }) {
           <Reader only={p.articles} head={{ index: next(), ...t.articles }} />
           <Appointment p={p} index={next()} service={service} setService={setService} ground={<Ground way="side" />} />
         </div>
+        <LetsConnect index={next()} />
       </main>
       <Footer />
     </>

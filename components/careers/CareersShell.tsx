@@ -9,6 +9,7 @@ import { SiteProvider, useSite } from "../SiteContext";
 import { useReveals } from "../motion";
 import Header from "../Header";
 import Footer from "../Footer";
+import LetsConnect from "../LetsConnect";
 import { Curtain, PageBanner } from "../about/parts";
 import { Why } from "./Why";
 import { Roles } from "./Roles";
@@ -55,6 +56,7 @@ function Body() {
           {JOBS_WITH_PHOTO ? <Openings items={items} /> : <Roles items={items} />}
           <How />
         </div>
+        <LetsConnect index="04" />
       </main>
       <Footer />
     </>

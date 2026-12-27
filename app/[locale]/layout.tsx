@@ -11,6 +11,7 @@ import "../contact.css";
 import "../careers.css";
 import "../portal.css";
 import "../portfolio.css";
+import "../connect.css";
 import "../buttons.css";
 
 // Brand typeface: Frutiger LT Arabic (licensed, not in the repo yet).

@@ -785,3 +785,10 @@ Wrong: every button had a light at the top and a turquoise glow; quiet ones had 
 Cause: one-off
 Weight: first time
 Pictures: none
+
+## L-114 · 2026-12-27
+Rule: Every inner page closes on LetsConnect before the footer: a low band across the screen, its photo fixed behind it, the hero's overlay colour, centred words. Patient portal is the button, Contact us the text link with the short line. No booking there; the bar has it. Not on Home, the portal or the application form.
+Wrong: first versions were a full screen high, one had a teal ground, and both actions were filled buttons.
+Cause: one-off
+Weight: first time
+Pictures: none

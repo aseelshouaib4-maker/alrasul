@@ -8,6 +8,7 @@ import { SiteProvider, useSite } from "../SiteContext";
 import { useReveals } from "../motion";
 import Header from "../Header";
 import Footer from "../Footer";
+import LetsConnect from "../LetsConnect";
 import { BrandLabel, Cta } from "../ui";
 import { Icon } from "../icons";
 import { Curtain, PageBanner, SecHead, Title } from "../about/parts";
@@ -387,6 +388,7 @@ function Body({ page }: { page: MediaTab }) {
         {page === "videos" && <VideosPage />}
         {page === "podcasts" && <PodcastsPage />}
         <Press index={PRESS_INDEX[page]} />
+        <LetsConnect index={pad(Number(PRESS_INDEX[page]) + 1)} />
       </main>
       <Footer />
     </>

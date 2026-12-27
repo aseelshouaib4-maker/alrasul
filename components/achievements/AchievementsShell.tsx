@@ -8,6 +8,7 @@ import { SiteProvider, useSite } from "../SiteContext";
 import { useReveals } from "../motion";
 import Header from "../Header";
 import Footer from "../Footer";
+import LetsConnect from "../LetsConnect";
 import { Curtain, PageBanner } from "../about/parts";
 import { Timeline } from "./Timeline";
 import { Statistics } from "./Statistics";
@@ -44,6 +45,7 @@ function Body() {
           }}
         />
         <Recognitions items={items} />
+        <LetsConnect index="04" />
       </main>
       <Footer />
     </>

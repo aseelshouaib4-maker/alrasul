@@ -8,6 +8,7 @@ import { SiteProvider, useSite } from "../SiteContext";
 import { useReveals } from "../motion";
 import Header from "../Header";
 import Footer from "../Footer";
+import LetsConnect from "../LetsConnect";
 import { Curtain, PageBanner } from "../about/parts";
 import { Reach } from "./Reach";
 import { Write } from "./Write";
@@ -26,6 +27,7 @@ function Body() {
         <Reach />
         <Write />
         <Faqs />
+        <LetsConnect index="04" contact="#message" />
       </main>
       <Footer />
     </>

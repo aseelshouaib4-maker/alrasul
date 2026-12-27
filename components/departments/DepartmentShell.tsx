@@ -9,6 +9,7 @@ import { SiteProvider, useSite } from "../SiteContext";
 import { useReveals } from "../motion";
 import Header from "../Header";
 import Footer from "../Footer";
+import LetsConnect from "../LetsConnect";
 import { Cta, Photo } from "../ui";
 import { SecHead, useAbout } from "../about/parts";
 import { DoctorList } from "./DoctorList";
@@ -125,6 +126,7 @@ function Body({ slug }: { slug: DepartmentSlug }) {
             <Photo src={DEPARTMENT_IMAGES[next.slug]} sizes="50vw" />
           </span>
         </a>
+        <LetsConnect index={team.length ? "03" : "02"} />
       </main>
       <Footer />
     </>

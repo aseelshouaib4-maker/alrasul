@@ -9,6 +9,7 @@ import { SiteProvider, useSite } from "../SiteContext";
 import { useReveals } from "../motion";
 import Header from "../Header";
 import Footer from "../Footer";
+import LetsConnect from "../LetsConnect";
 import { BrandLabel, Photo } from "../ui";
 import { Icon } from "../icons";
 import { Curtain, PageBanner, SecHead, Title } from "../about/parts";
@@ -152,6 +153,7 @@ function Body() {
         {OBJECT_CARDS ? <ObjectCards /> : <PhotoCards />}
         <FindDoctor />
         <Help />
+        <LetsConnect index="04" />
       </main>
       <Footer />
     </>

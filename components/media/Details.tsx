@@ -9,6 +9,7 @@ import { SiteProvider, useSite } from "../SiteContext";
 import { useReveals } from "../motion";
 import Header from "../Header";
 import Footer from "../Footer";
+import LetsConnect from "../LetsConnect";
 import { BrandLabel, Photo } from "../ui";
 import { Icon } from "../icons";
 import { Curtain, Title } from "../about/parts";
@@ -281,6 +282,7 @@ function Body({ kind, slug }: { kind: DetailKind; slug: string }) {
           <span className="dt__next-l">{d.next}</span>
           <span className="dt__next-t">{e.next.title}</span>
         </a>
+        <LetsConnect />
       </main>
       <Footer />
     </>
