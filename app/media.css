@@ -277,19 +277,22 @@
   }
 }
 
-/* ---- On ink: the podcasts ------------------------------------------------ */
+/* ---- On turquoise, words in ink: videos and podcasts ------------------------------------------------ */
 .mvid {
-  background: var(--ground);
-  color: var(--white);
+  background: var(--turquoise);
+  color: var(--ink);
 }
 .mvid .bl {
-  color: var(--white);
+  color: var(--ink);
 }
 .mvid .bl__bar {
-  background: var(--turquoise);
+  background: var(--white);
 }
 .mvid .bl__idx {
-  color: var(--turquoise);
+  color: var(--ink);
+}
+.mvid .tlink::after {
+  background: var(--white);
 }
 /* ---- Filter: square choices, one turquoise block sliding to the chosen one */
 .mfilter {
@@ -664,7 +667,7 @@
   justify-content: space-between;
   aspect-ratio: 127 / 164;
   overflow: hidden;
-  background: var(--ground);
+  background: var(--ink);
   color: var(--white);
   transition: opacity 0.6s ease;
 }
@@ -688,7 +691,7 @@
   content: "";
   position: absolute;
   inset: 34% 0 0;
-  background: linear-gradient(to top, rgba(13, 52, 53, 0.94) 12%, rgba(13, 52, 53, 0.62) 48%, transparent);
+  background: linear-gradient(to top, rgba(28, 26, 51, 0.82) 0%, rgba(28, 26, 51, 0.55) 34%, rgba(28, 26, 51, 0) 100%);
 }
 .rl__top,
 .rl__foot {
@@ -716,7 +719,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(13, 52, 53, 0.72);
+  background: rgba(28, 26, 51, 0.55);
   font-variant-numeric: tabular-nums;
   transition:
     background-color 0.3s ease,
@@ -811,7 +814,7 @@
   container-type: inline-size;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: var(--ground);
+  background: var(--ink);
 }
 .vf__card > .photo,
 .vf__film {
@@ -831,7 +834,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: 42%;
-  background: linear-gradient(to bottom, rgba(13, 52, 53, 0.62), transparent);
+  background: linear-gradient(to bottom, rgba(28, 26, 51, 0.45), rgba(28, 26, 51, 0));
   pointer-events: none;
 }
 .vf__logo {
@@ -976,7 +979,7 @@
 .vf--safe .vf__card::after {
   inset: 0;
   height: auto;
-  background: rgba(0, 0, 0, 0.3);
+  background: rgba(28, 26, 51, 0.3);
   transition: opacity 0.5s ease;
 }
 .vf--safe .vf__card:is(:hover, :focus-within)::after {
@@ -1109,7 +1112,7 @@
 .vf--corner .vf__card::after {
   inset: auto 0 0;
   height: 62%;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.84), rgba(0, 0, 0, 0.5) 45%, transparent);
+  background: linear-gradient(to top, rgba(28, 26, 51, 0.84), rgba(28, 26, 51, 0.5) 45%, transparent);
 }
 .vf__label {
   position: absolute;
@@ -1187,7 +1190,7 @@
   padding: 0;
   border: 0;
   overflow: hidden;
-  background: var(--ground);
+  background: var(--ink);
   color: var(--white);
 }
 .fs::backdrop {
@@ -1197,7 +1200,7 @@
   position: relative;
   width: 100%;
   height: 100%;
-  background: var(--ground);
+  background: var(--ink);
 }
 .fs__in[data-idle="true"] {
   cursor: none;
@@ -1222,7 +1225,7 @@
   position: absolute;
   inset: auto 0 0;
   padding: clamp(90px, 16vh, 180px) var(--gutter) clamp(18px, 3.4vh, 36px);
-  background: linear-gradient(to top, rgba(13, 52, 53, 0.92), rgba(13, 52, 53, 0.6) 55%, transparent);
+  background: linear-gradient(to top, rgba(28, 26, 51, 0.82) 0%, rgba(28, 26, 51, 0.55) 34%, rgba(28, 26, 51, 0) 100%);
   pointer-events: none; /* the picture under it still takes the press */
 }
 .fs__foot :is(button, input) {
@@ -1468,7 +1471,7 @@
   transition: clip-path 3s linear;
 }
 
-/* The cover: the brand's ink ground, the logo, the name in white beside the turquoise bar, a wave, and the green frame offset behind. */
+/* The cover: the brand's turquoise, the logo, the name in ink beside the white bar, a wave, and the green frame offset behind. */
 .pcover {
   position: relative;
   width: 92%;
@@ -1491,8 +1494,8 @@
   justify-content: space-between;
   padding: 9%;
   overflow: hidden;
-  background: var(--ground);
-  color: var(--white);
+  background: var(--turquoise);
+  color: var(--ink);
 }
 .pcover__logo {
   align-self: flex-start;
@@ -1517,13 +1520,13 @@
   flex: none;
   width: var(--dash);
   margin-block: 0.08em;
-  background: var(--turquoise);
+  background: var(--white);
 }
 .pcover__wave {
   height: 16%;
 }
 .pcover__wave .wave__base {
-  color: var(--turquoise);
+  color: var(--white);
 }
 .pcover__wave .wave__fill {
   display: none;
@@ -1532,11 +1535,17 @@
   position: absolute;
   top: 9%;
   inset-inline-end: 9%;
-  color: var(--turquoise);
+  color: var(--ink);
 }
 .pcover--light .pcover__art {
   background: var(--white);
   color: var(--ink);
+}
+.pcover--light .pcover__bar {
+  background: var(--turquoise);
+}
+.pcover--light .pcover__wave .wave__base {
+  color: var(--turquoise);
 }
 .pcover--light .pcover__mic {
   color: var(--turquoise-deep);
@@ -1677,13 +1686,12 @@
   align-items: flex-end;
   min-height: clamp(396px, 38vw, 612px);
   overflow: hidden;
-  background: linear-gradient(var(--tint) 75%, var(--ground) 75%);
+  background: var(--ink);
   color: var(--white);
 }
-/* It stops short of the foot, so what it shows stands clear of the band. */
 .nw__shots {
   position: absolute;
-  inset: 0 0 16%;
+  inset: 0;
 }
 .nw__shot,
 .nw__shot > .photo {
@@ -1699,7 +1707,7 @@
 .nw__lead:hover .photo__img {
   scale: 1.04;
 }
-/* The photo shows through the band, blurred; the ink over it keeps white words readable on any picture. */
+/* The words stand on the homepage hero's own fade, turned upwards. */
 .nw__band {
   z-index: 1;
   display: flex;
@@ -1707,8 +1715,8 @@
   align-items: flex-start;
   width: 100%;
   padding: clamp(18px, 2vw, 32.4px);
-  background: rgba(13, 52, 53, 0.68);
-  backdrop-filter: blur(18px);
+  padding-top: clamp(90px, 10vw, 162px);
+  background: linear-gradient(to top, rgba(28, 26, 51, 0.82) 0%, rgba(28, 26, 51, 0.55) 34%, rgba(28, 26, 51, 0) 100%);
 }
 .nw__link,
 .ap__link {
@@ -1905,8 +1913,8 @@
   scale: 1.05;
 }
 .ap:is(:hover, :has(:focus-visible)) .ap__go {
-  background: var(--ground);
-  color: var(--white);
+  background: var(--turquoise-deep);
+  color: var(--ink);
 }
 .ap:is(:hover, :has(:focus-visible)) .ap__go svg:first-child {
   translate: 0 0;
@@ -2360,9 +2368,9 @@
   width: 100%;
   height: 100%;
 }
-/* The hospital's own sign stands low in its photo: the photo is set higher and fades into the black, so the title is clear of it. */
+/* The hospital's own sign stands low in its photo: the photo is set higher and fades into the ink, so the title is clear of it. */
 .pn__ph[data-high] {
-  background: #000;
+  background: var(--ink);
 }
 .pn__ph[data-high] > .photo {
   height: 72%;
@@ -2377,7 +2385,7 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(to top, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.5) 34%, transparent 66%), linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 34%), rgba(0, 0, 0, 0.2);
+    linear-gradient(to top, rgba(28, 26, 51, 0.82), rgba(28, 26, 51, 0.5) 34%, transparent 66%), linear-gradient(to bottom, rgba(28, 26, 51, 0.5), transparent 34%), rgba(28, 26, 51, 0.2);
 }
 .pn__top {
   display: flex;
@@ -2659,7 +2667,7 @@
   }
 }
 
-/* ---- Overview 04: the podcast player, on ink --------------------------- */
+/* ---- Overview 04: the podcast player, on turquoise --------------------------- */
 .pl {
   display: grid;
   grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
@@ -2674,7 +2682,7 @@
 }
 .pl__ep {
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--ink);
 }
 .pl__info {
   min-height: 13.5rem;
@@ -2693,10 +2701,10 @@
 .pl__text {
   margin-top: 12.6px;
   font-weight: 300;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--ink);
 }
 .mpod .ep__guest .ico {
-  color: var(--turquoise);
+  color: var(--ink);
 }
 /* Another episode: each bar grows or shrinks to its new height, one after the other. */
 .pl__wave {
@@ -2704,7 +2712,10 @@
   margin-block: 21.6px 28.8px;
 }
 .pl__wave .wave__base {
-  color: rgba(255, 255, 255, 0.3);
+  color: rgba(28, 26, 51, 0.3);
+}
+.pl__wave .wave__fill {
+  color: var(--white);
 }
 .pl__wave :is(.wave__base, .wave__fill) > span {
   transition: height 0.7s var(--ease) calc(var(--i) * 7ms);
@@ -2716,13 +2727,13 @@
 }
 .pl__len {
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--ink);
 }
 .pl__list > li {
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 1px solid rgba(28, 26, 51, 0.22);
 }
 .pl__list > li:last-child {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 1px solid rgba(28, 26, 51, 0.22);
 }
 .pl__item {
   position: relative;
@@ -2735,7 +2746,7 @@
   padding-inline-start: 18px;
   border: 0;
   background: none;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--ink);
   font: inherit;
   text-align: start;
   cursor: pointer;
@@ -2747,7 +2758,7 @@
   inset-block: 18px;
   inset-inline-start: 0;
   width: 2px;
-  background: var(--green);
+  background: var(--white);
   transform: scaleY(0);
   transform-origin: top;
   transition: transform 0.7s var(--ease);
@@ -2756,16 +2767,19 @@
   transform: scaleY(1);
 }
 .pl__item:is(:hover, [aria-pressed="true"]) {
-  color: var(--white);
+  color: var(--ink);
 }
 .pl__item:focus-visible {
-  outline: 2px solid var(--turquoise);
+  outline: 2px solid var(--ink);
   outline-offset: -2px;
 }
 .pl__n {
   font-size: 1.25rem;
   font-weight: 300;
   font-variant-numeric: tabular-nums;
+}
+.pl__item[aria-pressed="true"] .pl__name {
+  font-weight: 700;
 }
 .pl__name {
   font-weight: 500;
@@ -2921,7 +2935,7 @@
   min-height: 0;
   padding: clamp(19.8px, 2vw, 32.4px);
   overflow: hidden;
-  background: #000;
+  background: var(--ink);
   color: var(--white);
 }
 .tp__ph {
@@ -2940,7 +2954,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.84), rgba(0, 0, 0, 0.56) 40%, rgba(0, 0, 0, 0.12) 82%);
+  background: linear-gradient(to top, rgba(28, 26, 51, 0.84), rgba(28, 26, 51, 0.56) 40%, rgba(28, 26, 51, 0.12) 82%);
 }
 .tp--photo .tp__name {
   margin: 0;
@@ -3231,13 +3245,13 @@
   padding-top: var(--sec-y);
   background: var(--tint);
 }
-/* On to the next one: the whole band is the link, and turquoise rises behind it. */
+/* On to the next one: the whole band is the link, and the deeper turquoise rises behind it. */
 .dt__next {
   position: relative;
   display: block;
   padding: clamp(50.4px, 6vw, 93.6px) var(--gutter);
-  background: var(--ground);
-  color: var(--white);
+  background: var(--turquoise);
+  color: var(--ink);
   isolation: isolate;
   transition: color 0.5s ease;
 }
@@ -3246,7 +3260,7 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: var(--turquoise);
+  background: var(--turquoise-deep);
   transform: scaleY(0);
   transform-origin: bottom;
   transition: transform 0.8s var(--ease);

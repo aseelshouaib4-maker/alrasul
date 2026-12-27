@@ -33,7 +33,7 @@
   background: var(--tint);
 }
 .ab :is(.bn, .pv) .photo {
-  background: var(--ground);
+  background: var(--ink);
 }
 .ab [class*="__photo"] > .photo,
 .ab [class*="__shot"] > .photo,
@@ -139,7 +139,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   The page's banner: its photograph across the screen, the title centred on it
+   The page's banner: its photograph across the screen, the title at the start as in the homepage hero
    -------------------------------------------------------------------------- */
 .bn {
   position: relative;
@@ -149,7 +149,7 @@
   justify-content: center;
   min-height: clamp(460px, 74svh, 760px);
   overflow: hidden;
-  background: var(--ground);
+  background: var(--ink);
   color: var(--white);
 }
 .bn__media {
@@ -162,40 +162,42 @@
   position: absolute;
   inset: -9% 0;
 }
-/* An even veil, a little deeper behind the centred title, so the white text
-   keeps its contrast on any photograph. */
+/* The homepage hero's own veil: dark behind the words at the start, clear over the rest of the photo. */
 .bn__veil {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: radial-gradient(ellipse 62% 58% at 50% 54%, rgba(13, 52, 53, 0.5) 0%, rgba(13, 52, 53, 0) 100%),
-    linear-gradient(to bottom, rgba(13, 52, 53, 0.62) 0%, rgba(13, 52, 53, 0.48) 40%, rgba(13, 52, 53, 0.66) 100%);
+  background: linear-gradient(to bottom, rgba(28, 26, 51, 0.45) 0%, rgba(28, 26, 51, 0) 24%),
+    linear-gradient(to right, rgba(28, 26, 51, 0.82) 0%, rgba(28, 26, 51, 0.55) 34%, rgba(28, 26, 51, 0) 66%, rgba(28, 26, 51, 0.3) 100%);
+}
+[dir="rtl"] .bn__veil {
+  background: linear-gradient(to bottom, rgba(28, 26, 51, 0.45) 0%, rgba(28, 26, 51, 0) 24%),
+    linear-gradient(to left, rgba(28, 26, 51, 0.82) 0%, rgba(28, 26, 51, 0.55) 34%, rgba(28, 26, 51, 0) 66%, rgba(28, 26, 51, 0.3) 100%);
 }
 /* The homepage hero's veil, weighted towards the foot where the title sits. */
 .pv__veil {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(13, 52, 53, 0.55) 0%, rgba(13, 52, 53, 0) 26%),
-    linear-gradient(to top, rgba(13, 52, 53, 0.9) 0%, rgba(13, 52, 53, 0.6) 36%, rgba(13, 52, 53, 0) 72%),
-    linear-gradient(to right, rgba(13, 52, 53, 0.5) 0%, rgba(13, 52, 53, 0) 62%);
+  background: linear-gradient(to bottom, rgba(28, 26, 51, 0.55) 0%, rgba(28, 26, 51, 0) 26%),
+    linear-gradient(to top, rgba(28, 26, 51, 0.9) 0%, rgba(28, 26, 51, 0.6) 36%, rgba(28, 26, 51, 0) 72%),
+    linear-gradient(to right, rgba(28, 26, 51, 0.5) 0%, rgba(28, 26, 51, 0) 62%);
 }
 [dir="rtl"] .pv__veil {
-  background: linear-gradient(to bottom, rgba(13, 52, 53, 0.55) 0%, rgba(13, 52, 53, 0) 26%),
-    linear-gradient(to top, rgba(13, 52, 53, 0.9) 0%, rgba(13, 52, 53, 0.6) 36%, rgba(13, 52, 53, 0) 72%),
-    linear-gradient(to left, rgba(13, 52, 53, 0.5) 0%, rgba(13, 52, 53, 0) 62%);
+  background: linear-gradient(to bottom, rgba(28, 26, 51, 0.55) 0%, rgba(28, 26, 51, 0) 26%),
+    linear-gradient(to top, rgba(28, 26, 51, 0.9) 0%, rgba(28, 26, 51, 0.6) 36%, rgba(28, 26, 51, 0) 72%),
+    linear-gradient(to left, rgba(28, 26, 51, 0.5) 0%, rgba(28, 26, 51, 0) 62%);
 }
 .bn__in {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  text-align: start;
   padding: calc(var(--nav-h) + 43.2px) var(--gutter) clamp(43.2px, 5vw, 72px);
 }
 .bn__crumbs ol {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   font-size: 0.875rem;
   color: rgba(255, 255, 255, 0.86);
 }
@@ -238,7 +240,7 @@
   display: inline-block;
 }
 .bn__lead {
-  max-width: 36rem;
+  max-width: 30rem;
   margin-top: clamp(18px, 2vw, 27px);
   font-size: clamp(1rem, 1.2vw, 1.1875rem);
   line-height: 1.65;
@@ -253,6 +255,11 @@
 @media (max-width: 899px) {
   .bn {
     min-height: clamp(420px, 68svh, 620px);
+  }
+  /* On a phone the words reach across, so the hero's shade does too. */
+  .bn__veil,
+  [dir="rtl"] .bn__veil {
+    background: linear-gradient(to bottom, rgba(28, 26, 51, 0.45) 0%, rgba(28, 26, 51, 0) 24%), rgba(28, 26, 51, 0.55);
   }
 }
 
@@ -549,7 +556,7 @@
 .fc__veil {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(13, 52, 53, 0.86) 0%, rgba(13, 52, 53, 0.4) 38%, rgba(13, 52, 53, 0) 64%);
+  background: linear-gradient(to top, rgba(28, 26, 51, 0.86) 0%, rgba(28, 26, 51, 0.4) 38%, rgba(28, 26, 51, 0) 64%);
 }
 .fc__cap {
   position: absolute;
@@ -955,7 +962,7 @@
   z-index: -1;
   inset: 0;
   overflow: hidden;
-  background: var(--ground);
+  background: var(--ink);
 }
 .pv__img {
   position: absolute;
@@ -1298,7 +1305,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: var(--ground);
+  background: var(--ink);
   color: var(--white);
 }
 .hs__photo {
@@ -1441,7 +1448,7 @@
   overflow: visible;
 }
 .cert::backdrop {
-  background: rgba(13, 52, 53, 0.72);
+  background: rgba(28, 26, 51, 0.72);
 }
 .cert[open] .cert__in {
   animation: cert-in 0.5s var(--ease);
@@ -1526,7 +1533,7 @@
 }
 .rix__rule {
   top: 0;
-  background: var(--ground);
+  background: var(--ink);
 }
 .rix__line {
   bottom: 0;
@@ -1674,7 +1681,7 @@
 .sg__dim {
   position: absolute;
   inset: 0;
-  background: var(--ground);
+  background: var(--ink);
   opacity: 0;
   pointer-events: none;
 }

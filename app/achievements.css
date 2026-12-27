@@ -16,7 +16,7 @@
   --cat: var(--green);
 }
 .av [data-cat="research"] {
-  --cat: var(--ground);
+  --cat: color-mix(in srgb, var(--turquoise) 45%, var(--white));
 }
 
 /* ---- Rolling figures ---------------------------------------------------- */
@@ -387,8 +387,8 @@
   width: max-content;
   max-width: 198px;
   padding: 9px 12.6px;
-  background: var(--ground);
-  color: var(--white);
+  background: var(--turquoise);
+  color: var(--ink);
   font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.35;
@@ -500,7 +500,7 @@
   transition: transform 0.8s var(--ease) 0.25s;
 }
 .st-split > span + span {
-  background: var(--ground);
+  background: var(--turquoise-deep);
   transform-origin: var(--end);
 }
 .stc[data-in="false"] .st-split > span {

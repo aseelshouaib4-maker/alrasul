@@ -279,7 +279,7 @@
   content: "";
   position: absolute;
   inset: 8px 0;
-  background: var(--ground);
+  background: var(--ink);
   transition: transform 0.5s var(--ease);
 }
 .faq__sign::after {

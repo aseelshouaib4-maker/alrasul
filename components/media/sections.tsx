@@ -697,7 +697,7 @@ export function Player({ only, head, ground }: { only?: number[]; head?: Head; g
             </div>
             <Wave seed={cur.n} n={64} className="pl__wave" />
             <div className="pl__acts">
-              <Cta href="#" reveal="none" icon={<Icon name="headphones" size={18} />} aria-label={`${p.listenNow}: ${cur.title}`}>
+              <Cta href="#" tone="light" reveal="none" icon={<Icon name="headphones" size={18} />} aria-label={`${p.listenNow}: ${cur.title}`}>
                 {p.listenNow}
               </Cta>
               <span className="pl__len">

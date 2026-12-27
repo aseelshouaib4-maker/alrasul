@@ -756,3 +756,11 @@ Wrong: on 2026-12-25 the bar was changed to list all eight pages.
 Cause: rule not followed
 Weight: second time
 Pictures: none
+
+## L-103 · 2026-12-27
+Rule: No dark green anywhere. --ground (#0d3435) and rgba(13, 52, 53, a) are gone. A photo's overlay is the landing page hero's own (.hero__veil), so the words stand at the start and the far side stays clear; where words stand at a photo's foot, the same stops run upwards. A coloured section is flat turquoise with ink words and a white button; the deeper turquoise is for small areas. No black overlays and no blurred bands. Replaces the --ground part of L-089, and L-094.
+Wrong: "I hate the graident colo, the dark overlay.. it looks like sewage..i dont want this color anywhere in the website"
+Wanted: "we stick to the teal and we stick to the overlay i used in the landingpage hero"
+Cause: client taste
+Weight: stated as a rule
+Pictures: none
