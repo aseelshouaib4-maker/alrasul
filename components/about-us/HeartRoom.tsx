@@ -8,10 +8,10 @@ import { BrandLabel, Cta, Lines, Photo } from "../ui";
 import { useCopy } from "./AboutUs";
 
 /**
- * Heart Center: the name in red, and between its two words a photo in two
- * halves hung at different heights. Scrolling on, the halves slide together into
+ * Beirut Cardiac Institution: the name in red, close on either side of a photo in
+ * two halves hung at different heights. Scrolling on, the halves slide together into
  * one picture, which opens until the visitor stands in the catheterization lab;
- * the words part to let it through, and the brief arrives over it.
+ * its edges carry the words out with them, and the brief arrives over it.
  */
 export default function HeartRoom() {
   const h = useCopy().heart;
@@ -24,15 +24,16 @@ export default function HeartRoom() {
       mm.add(MOTION_OK, () => {
         const q = gsap.utils.selector(root);
         const s = rtl ? -1 : 1;
-        const words = q<HTMLElement>(".au-heart__word");
+        const words = q<HTMLElement>(".au-heart__side");
         const cta = q<HTMLElement>(".cta")[0];
         gsap
           .timeline({ defaults: { ease: "power2.inOut" }, scrollTrigger: { trigger: root.current, start: "top top", end: "bottom bottom", scrub: 0.5, invalidateOnRefresh: true } })
           .fromTo(".au-heart__stage", { "--apart": 1 }, { "--apart": 0, duration: 0.4 }, 0)
           .fromTo(".au-heart__stage", { "--w": 1 }, { "--w": 0, duration: 0.85 }, 0.32)
           .fromTo(".au-heart__half .photo__in", { scale: 1.34, xPercent: -10, yPercent: 7 }, { scale: 1, xPercent: 0, yPercent: 0, duration: 1.17 }, 0)
-          .to(words[0], { x: () => -s * innerWidth * 0.45, duration: 0.8 }, 0.3)
-          .to(words[1], { x: () => s * innerWidth * 0.45, duration: 0.8 }, 0.3)
+          // 0.38 is the window's --l, with the window's timing: the words ride on the photo's edges.
+          .to(words[0], { x: () => -s * innerWidth * 0.38, duration: 0.85 }, 0.32)
+          .to(words[1], { x: () => s * innerWidth * 0.38, duration: 0.85 }, 0.32)
           .to(".au-heart__label", { autoAlpha: 0, duration: 0.25 }, 0.45)
           .to({}, { duration: 0.4 });
         gsap.from(q(".au-heart__half .photo"), {
@@ -73,9 +74,13 @@ export default function HeartRoom() {
     <section className="au-heart" id="heart-center" ref={root}>
       <div className="au-heart__stage">
         <h2 className="au-heart__name">
-          {h.words.map((w) => (
-            <span className="au-heart__word" key={w}>
-              {w}{" "}
+          {h.words.map((side) => (
+            <span className="au-heart__side" key={side[0]}>
+              {side.map((w) => (
+                <span className="au-heart__word" key={w}>
+                  {w}{" "}
+                </span>
+              ))}
             </span>
           ))}
         </h2>
