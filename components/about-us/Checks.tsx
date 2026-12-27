@@ -59,10 +59,7 @@ export default function Checks() {
           const go = at === LAST ? 0 : gsap.utils.clamp(0, 1, (within - HOLD) / (1 - HOLD));
           const f = at + go * go * (3 - 2 * go);
           const lit = rows.map((_, i) => Math.max(0, 1 - Math.abs(f - i)));
-          rows.forEach((r, i) => {
-            r.style.setProperty("--o", lit[i].toFixed(4));
-            r.style.setProperty("--p", String(i < at ? 1 : i > at ? 0 : Math.min(1, within / (at === LAST ? 1 : HOLD + 0.2))));
-          });
+          rows.forEach((r, i) => r.style.setProperty("--o", lit[i].toFixed(4)));
           // Each photo rises over the last as the list moves on.
           photos.forEach((ph, i) => ph.style.setProperty("--r", gsap.utils.clamp(0, 1, f - i + 1).toFixed(4)));
           let top = first;
@@ -89,7 +86,7 @@ export default function Checks() {
           track.style.transform = "";
           el.style.removeProperty("--n");
           photos.forEach((ph) => ph.style.removeProperty("--r"));
-          rows.forEach((r) => ["--o", "--p"].forEach((v) => r.style.removeProperty(v)));
+          rows.forEach((r) => r.style.removeProperty("--o"));
         };
       });
       mm.add(`(prefers-reduced-motion: reduce), (max-width: 899px)`, () => {
