@@ -43,7 +43,7 @@ export default function Who() {
       <div className="au-who__art">
         <span className="au-who__block" aria-hidden />
         <div className="au-who__photo">
-          <Photo src="/images/rah/hero-building.jpg" alt={w.alt} sizes="(max-width: 899px) 100vw, 90vw" />
+          <Photo src="/images/rah/service-maternity.jpg" alt={w.alt} sizes="(max-width: 899px) 100vw, 90vw" />
         </div>
       </div>
     </section>

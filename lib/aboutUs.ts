@@ -10,17 +10,13 @@
 import type { Locale } from "./content";
 
 const en = {
-  crumb: "About us",
-  banner: {
-    title: ["Caring for families,", "day and night."],
-    lead: "A general hospital in Beirut, for the city and for all of Lebanon.",
-  },
+  name: "About us",
   who: {
     label: "Who we are",
     title: ["One hospital", "for the whole", "family."],
     text: "Al-Rassoul Al-Aazam Hospital is a general hospital in Beirut. Over 30 specialties, a 24-hour emergency department and a dedicated Heart Center work under one roof, so you find the care you need in one place, close to home.",
     cta: "Our departments",
-    alt: "The hospital building, with its name and logo above the entrance",
+    alt: "A nurse hands a newborn to the mother",
   },
   purpose: {
     title: "Mission and vision",
@@ -74,17 +70,13 @@ const en = {
 export type AboutUs = typeof en;
 
 const ar: AboutUs = {
-  crumb: "من نحن",
-  banner: {
-    title: ["نرعى العائلات،", "ليلًا ونهارًا."],
-    lead: "مستشفى عام في بيروت، للمدينة ولكل لبنان.",
-  },
+  name: "عن المستشفى",
   who: {
     label: "من نحن",
     title: ["مستشفى واحد", "لكل أفراد", "العائلة."],
-    text: "مستشفى الرسول الأعظم مستشفى عام في بيروت. أكثر من 30 اختصاصًا، وقسم طوارئ على مدار الساعة، ومركز متخصّص للقلب تعمل تحت سقف واحد، لتجدوا الرعاية التي تحتاجونها في مكان واحد، قريبًا من منازلكم.",
+    text: "مستشفى الرسول الأعظم مستشفى عام في بيروت. أكثر من 30 اختصاصًا، وقسم طوارئ على مدار الساعة، ومركز بيروت للقلب تعمل تحت سقف واحد، لتجدوا الرعاية التي تحتاجونها في مكان واحد، قريبًا من منازلكم.",
     cta: "أقسامنا",
-    alt: "مبنى المستشفى، يعلو مدخله اسمه وشعاره",
+    alt: "ممرّضة تسلّم مولودًا إلى أمّه",
   },
   purpose: {
     title: "الرسالة والرؤية",
@@ -101,10 +93,10 @@ const ar: AboutUs = {
     ],
   },
   heart: {
-    words: ["مركز", "القلب"],
+    words: ["مركز بيروت", "للقلب"],
     title: ["الفريق نفسه،", "من أول فحص", "حتى التعافي."],
     text: "أطباء القلب والجرّاحون والممرّضون واختصاصيو التأهيل يعملون معًا في مركز واحد، مع مختبرات قسطرة جاهزة ليلًا ونهارًا.",
-    cta: "زيارة BCI",
+    cta: "زيارة مركز بيروت للقلب",
     alt: "فريق القلب أثناء عملية قسطرة، يتابع شرايين القلب على شاشة كبيرة",
   },
   recognitions: {

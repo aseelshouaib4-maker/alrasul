@@ -27,66 +27,14 @@
 }
 
 /* ---- the opening ---- */
-.au-ban {
-  position: sticky;
-  top: 0;
-  height: max(72svh, 440px);
-  overflow: hidden;
-  background: #cdbfae; /* the photo's own curtain, while it loads */
-  color: var(--white);
-}
-.au-ban .photo__img {
-  object-position: 2% 50%;
-}
-[dir="rtl"] .au-ban .photo__img {
-  object-position: 98% 50%;
-}
-.au-ban__copy {
-  position: absolute;
-  z-index: 4;
-  inset-inline-start: var(--gutter);
-  top: var(--nav-h);
-  bottom: var(--hem-h);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.au-ban__head {
-  --gap: clamp(16px, 2vw, 32px);
-  display: flex;
-  gap: var(--gap);
-}
-.au-ban__bar {
-  flex: none;
-  width: var(--dash);
-  background: var(--turquoise);
-  transform-origin: top;
-}
-.au-ban__title {
-  font-size: clamp(2rem, min(4.4vw, 8vh), 4.8rem);
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.03em;
-}
-[dir="rtl"] .au-ban__title {
-  line-height: 1.32;
-}
-.au-ban__lead {
-  max-width: 26rem;
-  margin-top: clamp(14px, 2.6vh, 26px);
-  margin-inline-start: calc(var(--dash) + clamp(16px, 2vw, 32px));
-  font-size: 1.125rem;
-}
-.au-sheet {
-  z-index: 1;
-  margin-top: calc(var(--hem-h) * -1);
-  padding-top: var(--hem-h);
+/* The building's upper floors: its sign stays out from behind the page's name. */
+.au .bn .photo__img {
+  object-position: 50% 12% !important; /* !important: Photo sets its own focus inline */
 }
 
 /* ---- who we are ---- */
 .au-who {
   position: relative;
-  z-index: 1; /* over the hem's foot, whose edge would show as a hairline */
   background: var(--white);
   display: grid;
   grid-template-columns: minmax(0, 1fr) 54vw;
@@ -116,7 +64,7 @@
   inset-block: -9%; /* room to drift */
 }
 .au-who__photo .photo__img {
-  object-position: 31% 50% !important; /* the whole name on the sign; !important: Photo sets its own focus inline */
+  object-position: 50% 30% !important; /* the nurse and the newborn; !important: Photo sets its own focus inline */
 }
 .au-who__block {
   position: absolute;
@@ -309,6 +257,12 @@
   line-height: 1.2;
   letter-spacing: -0.045em;
   color: var(--red);
+  white-space: nowrap;
+}
+/* "مركز بيروت" is longer than "Heart": it has to clear the photo. */
+[dir="rtl"] .au-heart__name {
+  font-size: clamp(2.4rem, 5.3vw, 7rem);
+  letter-spacing: 0;
 }
 .au-heart__half {
   --edge: calc(var(--w) * var(--t));
@@ -638,22 +592,8 @@
 
 /* ---- small screens ---- */
 @media (max-width: 899px) {
-  .au-ban {
-    height: max(66svh, 420px);
-  }
-  .au-ban .photo__img {
-    object-position: 47% 50%;
-  }
-  [dir="rtl"] .au-ban .photo__img {
-    object-position: 45% 50%;
-  }
-  .au-ban__copy {
-    justify-content: flex-end;
-    padding-bottom: 28px;
-    inset-inline-end: var(--gutter);
-  }
-  .au-ban .hero__veil {
-    background: linear-gradient(to top, rgba(28, 26, 51, 0.82) 0%, rgba(28, 26, 51, 0.55) 40%, rgba(28, 26, 51, 0) 85%);
+  .au .bn__img {
+    inset-block: -9% -70%; /* closer, so the sign stays below the banner's edge */
   }
   .au-who {
     display: flex;
@@ -732,6 +672,9 @@
     justify-content: center;
     gap: 46svh;
     font-size: 20vw;
+  }
+  [dir="rtl"] .au-heart__name {
+    font-size: 16vw;
   }
   .au-heart__stage {
     --t: 31%;

@@ -6,11 +6,9 @@ import { aboutUs } from "@/lib/aboutUs";
 import type { Locale } from "@/lib/content";
 import { SiteProvider, useSite } from "../SiteContext";
 import { useReveals } from "../motion";
-import { Curtain } from "../about/parts";
+import { Curtain, PageBanner } from "../about/parts";
 import Header from "../Header";
 import Footer from "../Footer";
-import Hem from "../Hem";
-import Banner from "./Banner";
 import Who from "./Who";
 import Purpose from "./Purpose";
 import Numbers from "./Numbers";
@@ -25,20 +23,17 @@ function Body() {
   const root = useRef<HTMLElement>(null);
   const { ready } = useSite();
   useReveals(root, ready);
+  const { name } = useCopy();
   return (
     <>
       <main ref={root} className="au" id="top">
-        <Banner />
-        {/* As on the homepage: the page rises over the opening photo, led by the hem. */}
-        <div className="sheet au-sheet">
-          <Hem />
-          <Who />
-          <Purpose />
-          <Numbers />
-          <HeartRoom />
-          <Recognitions />
-          <Checks />
-        </div>
+        <PageBanner crumb={name} title={[name]} lead="" image="/images/rah/hero-building.jpg" />
+        <Who />
+        <Purpose />
+        <Numbers />
+        <HeartRoom />
+        <Recognitions />
+        <Checks />
       </main>
       <Footer />
     </>
