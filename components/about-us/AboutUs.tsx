@@ -27,7 +27,7 @@ function Body() {
   return (
     <>
       <main ref={root} className="au" id="top">
-        <PageBanner crumb={name} title={[name]} lead="" image="/images/rah/hero-building.jpg" />
+        <PageBanner crumb={name} image="/images/rah/hero-building.jpg" />
         <Who />
         <Purpose />
         <Numbers />
