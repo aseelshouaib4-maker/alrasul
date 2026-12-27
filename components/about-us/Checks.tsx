@@ -2,36 +2,33 @@
 
 import { useRef, useState, type CSSProperties } from "react";
 import { gsap, useGSAP, ScrollTrigger, MOTION_OK, DESKTOP } from "@/lib/gsap";
+import { ABOUT_IMAGES } from "@/lib/testImages";
 import { useSite } from "../SiteContext";
 import { BrandLabel, Lines, Photo } from "../ui";
 import { useCopy } from "./AboutUs";
 
-/** Where each check lives in the bedside photo, as shares of its width and height. */
-const SPOTS = [
-  [0.59, 0.755], // the patient's wrist: who you are
-  [0.395, 0.52], // the monitor: results passed on
-  [0.355, 0.235], // the drip stand: medicines
-  [0.86, 0.63], // the patient's arm, prepared: surgery
-  [0.475, 0.43], // the gloved hand: hygiene
-  [0.61, 0.53], // the bed rail: falls
+/** One photo per check, in the list's order. Medicines and hands are stand-ins until RAH sends its own. */
+const PHOTOS = [
+  "/images/rah/service-cardiology.jpg",
+  "/images/rah/find-team.jpg",
+  ABOUT_IMAGES.quality[2],
+  "/images/rah/service-surgery.jpg",
+  ABOUT_IMAGES.quality[4],
+  "/images/test/room.jpg",
 ];
-const ZOOM = 1.5;
-
-const LAST = SPOTS.length - 1;
+const LAST = PHOTOS.length - 1;
 /** Share of each check's scroll spent holding still on it; the rest moves on to the next. */
 const HOLD = 0.5;
 
 /**
- * Quality and patient safety: one real bedside, and the six checks where they
- * happen in it. The photo and a large number stay in place while the list
- * scrolls past; only the current check is lit and open, and the camera moves to
- * its place in the photo. The list and the points jump to one.
+ * Quality and patient safety: six checks, each with its own photo. The picture
+ * and a large number stay in place while the list scrolls past; only the
+ * current check is lit and open, and its photo rises over the one before it.
  */
 export default function Checks() {
   const c = useCopy().quality;
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
-  const [near, setNear] = useState(false);
   const { scrollTo } = useSite();
 
   useGSAP(
@@ -40,6 +37,7 @@ export default function Checks() {
       const track = el.querySelector<HTMLElement>(".au-chk__track")!;
       const head = el.querySelector<HTMLElement>(".au-chk__head")!;
       const rows = gsap.utils.toArray<HTMLElement>(".au-chk__list li", el);
+      const photos = gsap.utils.toArray<HTMLElement>(".au-chk__pic", el);
       let closed: number[] = [];
       let open: number[] = [];
       let first = 0;
@@ -56,8 +54,8 @@ export default function Checks() {
       mm.add(`${MOTION_OK} and ${DESKTOP}`, () => {
         // Everything follows the scroll: which row is open, where the list stands, the number.
         const draw = (progress: number) => {
-          const at = Math.min(LAST, Math.floor(progress * SPOTS.length));
-          const within = progress * SPOTS.length - at;
+          const at = Math.min(LAST, Math.floor(progress * PHOTOS.length));
+          const within = progress * PHOTOS.length - at;
           const go = at === LAST ? 0 : gsap.utils.clamp(0, 1, (within - HOLD) / (1 - HOLD));
           const f = at + go * go * (3 - 2 * go);
           const lit = rows.map((_, i) => Math.max(0, 1 - Math.abs(f - i)));
@@ -65,6 +63,8 @@ export default function Checks() {
             r.style.setProperty("--o", lit[i].toFixed(4));
             r.style.setProperty("--p", String(i < at ? 1 : i > at ? 0 : Math.min(1, within / (at === LAST ? 1 : HOLD + 0.2))));
           });
+          // Each photo rises over the last as the list moves on.
+          photos.forEach((ph, i) => ph.style.setProperty("--r", gsap.utils.clamp(0, 1, f - i + 1).toFixed(4)));
           let top = first;
           for (let i = 0; i < at; i++) top += closed[i] + lit[i] * open[i];
           top += (f - at) * (closed[at] + lit[at] * open[at]);
@@ -85,15 +85,14 @@ export default function Checks() {
             draw(self.progress);
           },
         });
-        ScrollTrigger.create({ trigger: el, start: "top 35%", end: "max", onToggle: (self) => setNear(self.isActive) });
         return () => {
           track.style.transform = "";
           el.style.removeProperty("--n");
+          photos.forEach((ph) => ph.style.removeProperty("--r"));
           rows.forEach((r) => ["--o", "--p"].forEach((v) => r.style.removeProperty(v)));
         };
       });
       mm.add(`(prefers-reduced-motion: reduce), (max-width: 899px)`, () => {
-        setNear(true);
         addEventListener("resize", measure);
         document.fonts?.ready.then(measure);
         return () => removeEventListener("resize", measure);
@@ -102,34 +101,12 @@ export default function Checks() {
     { scope: root },
   );
 
-  // The camera: bring the active spot toward the middle, above the number, never past the photo's edge.
-  useGSAP(
-    () => {
-      const view = root.current!.querySelector<HTMLElement>(".au-chk__view")!;
-      const cam = root.current!.querySelector<HTMLElement>(".au-chk__cam")!;
-      const aim = (instant = false) => {
-        const [vw, vh, w, h] = [view.clientWidth, view.clientHeight, cam.offsetWidth, cam.offsetHeight];
-        const k = near ? ZOOM : 1;
-        const [sx, sy] = SPOTS[active];
-        const at = (spot: number, size: number, box: number, middle: number) => Math.min(0, Math.max(box - size * k, box * middle - spot * size * k));
-        const move = matchMedia(MOTION_OK).matches && !instant;
-        cam.style.setProperty("--k", String(k));
-        gsap.to(cam, { x: at(sx, w, vw, 0.5), y: at(sy, h, vh, 0.4), scale: k, duration: move ? 1.8 : 0, ease: "expo.inOut", overwrite: true });
-      };
-      aim();
-      const onSize = () => aim(true);
-      addEventListener("resize", onSize);
-      return () => removeEventListener("resize", onSize);
-    },
-    { scope: root, dependencies: [active, near] },
-  );
-
   const pick = (i: number) => {
     const el = root.current!;
     const run = el.offsetHeight - innerHeight;
     // Where the scroll sets the check, a click travels to that check's place in it.
     if (matchMedia(`${MOTION_OK} and ${DESKTOP}`).matches)
-      scrollTo(el.getBoundingClientRect().top + scrollY + (run * (i + HOLD / 2)) / SPOTS.length, { duration: 1 });
+      scrollTo(el.getBoundingClientRect().top + scrollY + (run * (i + HOLD / 2)) / PHOTOS.length, { duration: 1 });
     else setActive(i);
   };
 
@@ -137,31 +114,22 @@ export default function Checks() {
     <section className="au-chk" id="quality" ref={root} style={{ "--at": active } as CSSProperties}>
       <div className="au-chk__stage">
         <div className="au-chk__view" dir="ltr">
-          <div className="au-chk__cam">
-            <Photo src="/images/rah/service-cardiology.jpg" alt={c.alt} sizes="(max-width: 899px) 150vw, 75vw" />
-            {SPOTS.map(([x, y], i) => (
-              <button
-                type="button"
-                className="au-chk__spot"
-                key={i}
-                data-on={active === i}
-                style={{ left: `${x * 100}%`, top: `${y * 100}%` }}
-                aria-label={`${c.items[i].name}: ${c.show}`}
-                onClick={() => pick(i)}
-              />
-            ))}
-          </div>
+          {PHOTOS.map((src, i) => (
+            <div className="au-chk__pic" data-on={i <= active} key={src} aria-hidden={active !== i}>
+              <Photo src={src} alt={c.alts[i]} sizes="(max-width: 899px) 150vw, 75vw" />
+            </div>
+          ))}
           <div className="au-chk__count" aria-hidden="true">
             <span className="au-chk__digits">
               <span>
-                {SPOTS.map((_, i) => (
+                {PHOTOS.map((_, i) => (
                   <b key={i}>0{i + 1}</b>
                 ))}
               </span>
             </span>
-            <span className="au-chk__of">/0{SPOTS.length}</span>
+            <span className="au-chk__of">/0{PHOTOS.length}</span>
             <span className="au-chk__ticks">
-              {SPOTS.map((_, i) => (
+              {PHOTOS.map((_, i) => (
                 <i key={i} data-on={i <= active} />
               ))}
             </span>
@@ -170,8 +138,8 @@ export default function Checks() {
         <div className="au-chk__copy">
           <div className="au-chk__track">
             <div className="au-chk__head">
-              <BrandLabel>{c.label}</BrandLabel>
-              <Lines lines={c.title} className="au-title" />
+              <BrandLabel index="06">{c.label}</BrandLabel>
+              <Lines lines={c.title} className="h2" />
             </div>
             <ol className="au-chk__list">
               {c.items.map((it, i) => (

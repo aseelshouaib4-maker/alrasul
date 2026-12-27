@@ -17,22 +17,29 @@ const en = {
     text: "Al-Rassoul Al-Aazam Hospital is a general hospital in Beirut. Over 30 specialties, a 24-hour emergency department and a dedicated Heart Center work under one roof, so you find the care you need in one place, close to home.",
     cta: "Our departments",
     alt: "A nurse hands a newborn to the mother",
+    altSmall: "The hospital's entrance, with its name and logo",
   },
   purpose: {
-    title: "Mission and vision",
+    label: "Mission and vision",
+    title: ["What guides us", "every day."],
+    alt: "A nurse checking a patient at the bedside",
     mission: { word: "Mission", text: "Safe, high-quality and compassionate care for every patient, from teams who never stop learning." },
     vision: { word: "Vision", text: "To be the hospital families in Lebanon trust first, for its care and for the way it treats people." },
   },
   numbers: {
-    title: ["RAH", "in numbers"],
+    label: "RAH in numbers",
+    title: ["What stands", "behind", "your care."],
+    text: "Specialists, theatres and an emergency department that work together, day and night.",
     items: [
       { value: 30, prefix: "", suffix: "+", label: "Specialties", text: "From a first check-up to complex surgery, in one place.", alt: "A technician preparing a patient for a scan" },
       { value: 120, prefix: "", suffix: "+", label: "Consultants", text: "Physicians who share records, rounds and decisions.", alt: "A doctor and nurses at the monitoring desk" },
+      { value: 200, prefix: "", suffix: "+", label: "Beds", text: "For short stays, long stays and intensive care.", alt: "A patient room with its bed made" },
       { value: 12, prefix: "", suffix: "", label: "Operating theatres", text: "For planned operations and for urgent ones.", alt: "A surgical team operating" },
       { value: 24, prefix: "", suffix: "/7", label: "Emergency", text: "Open every hour of every day, with specialists on call.", alt: "The emergency department's reception desk" },
     ],
   },
   heart: {
+    label: "Heart Center",
     words: ["Heart", "Center"],
     title: ["The same team,", "from first check-up", "to recovery."],
     text: "Cardiologists, surgeons, nurses and rehabilitation specialists work together in one center, with catheterization labs ready day and night.",
@@ -40,8 +47,8 @@ const en = {
     alt: "The cardiac team during a catheterization, watching the heart's arteries on a large screen",
   },
   recognitions: {
-    title: "Recognitions",
-    lead: "Accreditations and awards our teams have earned.",
+    label: "Recognitions",
+    title: ["Standards we meet,", "awards we earned."],
     cta: "All achievements",
     items: [
       { year: "2026", title: "Patient safety accreditation" },
@@ -55,8 +62,7 @@ const en = {
   quality: {
     label: "Quality and patient safety",
     title: ["Six checks", "around every bed."],
-    alt: "A nurse checking a patient's pulse and blood pressure at the bedside",
-    show: "Show in the photo",
+    alts: ["A nurse beside a patient's bed", "A doctor and nurses talking at the desk", "A pharmacist at the shelves", "A surgical team at work", "A specialist in gloves and a mask", "A hospital bed with its rail raised"],
     items: [
       { name: "Right patient", text: "We ask your name and date of birth before every medicine, test or procedure." },
       { name: "Clear communication", text: "Critical results and spoken orders are read back and confirmed." },
@@ -77,22 +83,29 @@ const ar: AboutUs = {
     text: "مستشفى الرسول الأعظم مستشفى عام في بيروت. أكثر من 30 اختصاصًا، وقسم طوارئ على مدار الساعة، ومركز بيروت للقلب تعمل تحت سقف واحد، لتجدوا الرعاية التي تحتاجونها في مكان واحد، قريبًا من منازلكم.",
     cta: "أقسامنا",
     alt: "ممرّضة تسلّم مولودًا إلى أمّه",
+    altSmall: "مدخل المستشفى، يعلوه اسمه وشعاره",
   },
   purpose: {
-    title: "الرسالة والرؤية",
+    label: "الرسالة والرؤية",
+    title: ["ما يوجّهنا", "كل يوم."],
+    alt: "ممرّض يعاين مريضًا بجانب السرير",
     mission: { word: "رسالتنا", text: "رعاية آمنة وعالية الجودة وإنسانية لكل مريض، على يد فرق لا تتوقف عن التعلّم." },
     vision: { word: "رؤيتنا", text: "أن نكون المستشفى الذي تثق به العائلات في لبنان أولًا، لجودة رعايته ولطريقة تعامله مع الناس." },
   },
   numbers: {
-    title: ["الرسول الأعظم", "بالأرقام"],
+    label: "المستشفى بالأرقام",
+    title: ["ما يقف", "وراء", "رعايتكم."],
+    text: "اختصاصيون وغرف عمليات وقسم طوارئ يعملون معًا، ليلًا ونهارًا.",
     items: [
       { value: 30, prefix: "+", suffix: "", label: "اختصاصًا", text: "من أول فحص إلى أدقّ الجراحات، في مكان واحد.", alt: "فنّي يحضّر مريضًا للتصوير" },
       { value: 120, prefix: "+", suffix: "", label: "طبيبًا استشاريًا", text: "أطباء يتشاركون الملفات والجولات والقرارات.", alt: "طبيب وممرّضتان عند مكتب المراقبة" },
+      { value: 200, prefix: "+", suffix: "", label: "سرير", text: "للإقامة القصيرة والطويلة وللعناية المركّزة.", alt: "غرفة مريض وسريرها مرتّب" },
       { value: 12, prefix: "", suffix: "", label: "غرفة عمليات", text: "للعمليات المخطّط لها وللحالات الطارئة.", alt: "فريق جراحي أثناء عملية" },
       { value: 24, prefix: "", suffix: "/7", label: "الطوارئ", text: "مفتوحة في كل ساعة من كل يوم، مع اختصاصيين جاهزين للاستدعاء.", alt: "مكتب الاستقبال في قسم الطوارئ" },
     ],
   },
   heart: {
+    label: "مركز بيروت للقلب",
     words: ["مركز بيروت", "للقلب"],
     title: ["الفريق نفسه،", "من أول فحص", "حتى التعافي."],
     text: "أطباء القلب والجرّاحون والممرّضون واختصاصيو التأهيل يعملون معًا في مركز واحد، مع مختبرات قسطرة جاهزة ليلًا ونهارًا.",
@@ -100,8 +113,8 @@ const ar: AboutUs = {
     alt: "فريق القلب أثناء عملية قسطرة، يتابع شرايين القلب على شاشة كبيرة",
   },
   recognitions: {
-    title: "التقديرات والشهادات",
-    lead: "اعتمادات وجوائز نالتها فرقنا.",
+    label: "التقديرات والشهادات",
+    title: ["معايير نلتزم بها،", "وجوائز نلناها."],
     cta: "جميع الإنجازات",
     items: [
       { year: "2026", title: "اعتماد سلامة المرضى" },
@@ -115,8 +128,7 @@ const ar: AboutUs = {
   quality: {
     label: "الجودة وسلامة المرضى",
     title: ["ستة إجراءات تحقّق", "حول كل سرير."],
-    alt: "ممرّض يقيس نبض المريض وضغطه بجانب السرير",
-    show: "عرض في الصورة",
+    alts: ["ممرّض بجانب سرير مريض", "طبيب وممرّضتان يتحدّثون عند المكتب", "صيدلي أمام الرفوف", "فريق جراحي أثناء العمل", "اختصاصي بقفّازات وكمامة", "سرير مستشفى بحاجز مرفوع"],
     items: [
       { name: "المريض الصحيح", text: "نسألكم عن الاسم وتاريخ الميلاد قبل كل دواء أو فحص أو إجراء." },
       { name: "تواصل واضح", text: "تُعاد قراءة النتائج الحرجة والتعليمات الشفهية ويُتأكَّد منها." },

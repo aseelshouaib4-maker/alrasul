@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { gsap, useGSAP, ScrollTrigger, MOTION_OK } from "@/lib/gsap";
 import { useSite } from "../SiteContext";
-import { Cta, Lines } from "../ui";
+import { BrandLabel, Cta, Lines } from "../ui";
 import { useCopy } from "./AboutUs";
 
 /** Pixels a second the row travels when nobody touches it. */
@@ -101,14 +101,10 @@ export default function Recognitions() {
     <section className="au-rec" id="recognitions" ref={root}>
       <header className="au-rec__head">
         <div>
-          <Lines lines={[r.title]} className="au-title" />
-          <p className="au-rec__lead" data-reveal="">
-            {r.lead}
-          </p>
+          <BrandLabel index="05">{r.label}</BrandLabel>
+          <Lines lines={r.title} className="h2" />
         </div>
-        <Cta href={href("/achievements")} tone="light">
-          {r.cta}
-        </Cta>
+        <Cta href={href("/achievements")}>{r.cta}</Cta>
       </header>
       <div className="au-rec__view">
         <ul className="au-rec__row">
@@ -119,8 +115,8 @@ export default function Recognitions() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={`/images/test/cert-${i + 1}.svg`} width={465} height={659} alt="" draggable={false} />
                   <figcaption>
-                    <span>{c.title}</span>
-                    <span>{c.year}</span>
+                    <span className="au-rec__year">{c.year}</span>
+                    <span className="au-rec__title">{c.title}</span>
                   </figcaption>
                 </figure>
               </li>

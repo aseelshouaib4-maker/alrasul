@@ -3,13 +3,13 @@
 import { useRef, useState } from "react";
 import { gsap, useGSAP, ScrollTrigger, MOTION_OK, DESKTOP } from "@/lib/gsap";
 import { fmt } from "../motion";
-import { Lines, Photo } from "../ui";
+import { BrandLabel, Lines, Photo } from "../ui";
 import { useCopy } from "./AboutUs";
 
-const PHOTOS = ["service-diagnostics", "find-team", "service-surgery", "hero-emergency"].map((n) => `/images/rah/${n}.jpg`);
+const PHOTOS = ["rah/service-diagnostics", "rah/find-team", "test/room", "rah/service-surgery", "rah/hero-emergency"].map((n) => `/images/${n}.jpg`);
 
 /**
- * RAH in numbers: four tall photos side by side, each with its figure. The
+ * RAH in numbers: five tall photos side by side, each with its figure. The
  * screen holds while scrolling on opens them in turn, each saying what its
  * figure means; pointing at one, tapping or focusing it opens it too.
  */
@@ -52,7 +52,13 @@ export default function Numbers() {
   return (
     <section className="au-num" id="numbers" ref={root}>
       <div className="au-num__stage">
-        <Lines lines={n.title} className="au-title au-num__title" />
+        <div className="au-num__copy">
+          <BrandLabel index="03">{n.label}</BrandLabel>
+          <Lines lines={n.title} className="h2" />
+          <p className="au-text" data-reveal="">
+            {n.text}
+          </p>
+        </div>
         <ul className="au-num__strips">
           {n.items.map((it, i) => (
             <li className="au-num__strip" data-open={open === i} key={it.label} onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(i)}>
