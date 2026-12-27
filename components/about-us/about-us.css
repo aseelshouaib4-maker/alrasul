@@ -1,0 +1,821 @@
+/* ==========================================================================
+   About us. The hospital's own photos lead; one strong thing to a screen.
+   Everything is scoped by the "au" prefix, so no other page changes.
+   ========================================================================== */
+.au {
+  --au-h: max(100svh, 560px);
+}
+.au .photo {
+  position: absolute;
+  inset: 0;
+}
+.au-title {
+  font-size: clamp(2.3rem, min(4.5vw, 8.4vh), 5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+[dir="rtl"] .au-title {
+  font-size: clamp(2.1rem, min(3.9vw, 7.4vh), 4.4rem);
+  line-height: 1.32;
+}
+.au-text {
+  max-width: 29rem;
+  font-size: 1.125rem;
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+
+/* ---- the opening ---- */
+.au-ban {
+  position: sticky;
+  top: 0;
+  height: max(72svh, 440px);
+  overflow: hidden;
+  background: #cdbfae; /* the photo's own curtain, while it loads */
+  color: var(--white);
+}
+.au-ban .photo__img {
+  object-position: 2% 50%;
+}
+[dir="rtl"] .au-ban .photo__img {
+  object-position: 98% 50%;
+}
+.au-ban__copy {
+  position: absolute;
+  z-index: 4;
+  inset-inline-start: var(--gutter);
+  top: var(--nav-h);
+  bottom: var(--hem-h);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.au-ban__head {
+  --gap: clamp(16px, 2vw, 32px);
+  display: flex;
+  gap: var(--gap);
+}
+.au-ban__bar {
+  flex: none;
+  width: var(--dash);
+  background: var(--turquoise);
+  transform-origin: top;
+}
+.au-ban__title {
+  font-size: clamp(2rem, min(4.4vw, 8vh), 4.8rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+[dir="rtl"] .au-ban__title {
+  line-height: 1.32;
+}
+.au-ban__lead {
+  max-width: 26rem;
+  margin-top: clamp(14px, 2.6vh, 26px);
+  margin-inline-start: calc(var(--dash) + clamp(16px, 2vw, 32px));
+  font-size: 1.125rem;
+}
+.au-sheet {
+  z-index: 1;
+  margin-top: calc(var(--hem-h) * -1);
+  padding-top: var(--hem-h);
+}
+
+/* ---- who we are ---- */
+.au-who {
+  position: relative;
+  z-index: 1; /* over the hem's foot, whose edge would show as a hairline */
+  background: var(--white);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 54vw;
+  align-items: center;
+  min-height: var(--au-h);
+  padding-inline-start: var(--gutter);
+}
+.au-who__copy {
+  padding-inline-end: 3vw;
+}
+.au-who__copy .au-title {
+  margin-block: clamp(20px, 3.4vh, 36px) clamp(18px, 3vh, 30px);
+}
+.au-who__copy .cta {
+  margin-top: clamp(22px, 4vh, 40px);
+}
+.au-who__art {
+  position: relative;
+  height: min(78svh, 58vw);
+}
+.au-who__photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.au-who__photo .photo__in {
+  inset-block: -9%; /* room to drift */
+}
+.au-who__photo .photo__img {
+  object-position: 31% 50% !important; /* the whole name on the sign; !important: Photo sets its own focus inline */
+}
+.au-who__block {
+  position: absolute;
+  inset-inline: -4.2vw auto;
+  bottom: -5vh;
+  width: 24vw;
+  height: 34vh;
+  background: var(--turquoise);
+}
+
+/* ---- mission and vision ---- */
+.au-pur {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(36px, 9vh, 100px);
+  min-height: var(--au-h);
+  padding: 60px var(--gutter);
+  background: var(--tint);
+  overflow: hidden;
+}
+.au-pur__row {
+  display: flex;
+  align-items: center;
+  gap: 4vw;
+}
+.au-pur__row--b {
+  flex-direction: row-reverse;
+}
+.au-pur__word {
+  flex: none;
+  font-size: clamp(4rem, min(13.4vw, 28vh), 17rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+}
+[dir="rtl"] .au-pur__word {
+  font-size: clamp(3.6rem, min(11.4vw, 23vh), 14rem);
+  line-height: 1.5;
+}
+.au-pur__row--b .au-pur__word {
+  color: var(--turquoise);
+}
+.au-pur__text {
+  max-width: 25rem;
+  font-size: clamp(1.1rem, 1.65vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.5;
+}
+[dir="rtl"] .au-pur__text {
+  line-height: 1.75;
+}
+
+/* ---- in numbers ---- */
+.au-num {
+  height: 260svh; /* holds while its four photos open in turn */
+}
+.au-num__stage {
+  position: sticky;
+  top: 0;
+  background: var(--white);
+  display: grid;
+  grid-template-columns: 26vw minmax(0, 1fr);
+  height: var(--au-h);
+}
+.au-num__title {
+  align-self: center;
+  padding-inline-start: var(--gutter);
+  font-size: clamp(2.1rem, min(3.9vw, 7.4vh), 4.4rem);
+}
+.au-num__strips {
+  display: flex;
+  height: 100%;
+}
+.au-num__strip {
+  position: relative;
+  flex: 1 1 0;
+  overflow: hidden;
+  color: var(--white);
+  transition: flex-grow 0.9s var(--ease);
+}
+.au-num__strip[data-open="true"] {
+  flex-grow: 2.35;
+}
+/* The photo keeps its size while its strip opens and closes over it. */
+.au-num__pic {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 37vw;
+  transform: translateX(-50%);
+}
+/* Closed, a photo is held close; opening, it draws back. */
+.au-num__strip .photo {
+  scale: 1.22;
+  transition: scale 1.6s var(--ease);
+}
+.au-num__strip[data-open="true"] .photo {
+  scale: 1;
+}
+.au-num__strip:nth-child(2) .photo__img {
+  object-position: 50% 20% !important;
+}
+.au-num__strip:last-child .photo__img {
+  object-position: 71% 50% !important;
+}
+.au-num__strip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(28, 26, 51, 0.82) 0%, rgba(28, 26, 51, 0.55) 26%, rgba(28, 26, 51, 0) 62%);
+  pointer-events: none;
+}
+.au-num__btn {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: clamp(20px, 2vw, 34px);
+  padding-bottom: clamp(26px, 5vh, 50px);
+  border: 0;
+  background: none;
+  text-align: start;
+}
+.au-num__btn:focus-visible {
+  outline-color: var(--white);
+  outline-offset: -8px;
+}
+.au-num__fig {
+  font-size: clamp(2.6rem, min(4.2vw, 8.4vh), 5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.au-num__label {
+  margin-top: 0.7em;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.au-num__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.8s var(--ease), opacity 0.4s ease;
+}
+.au-num__more > span {
+  width: 20rem;
+  max-width: 24vw;
+  min-height: 0;
+  overflow: hidden;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.au-num__strip[data-open="true"] .au-num__more {
+  grid-template-rows: 1fr;
+  margin-top: 0.5rem;
+  opacity: 1;
+  transition-delay: 0.15s, 0.35s;
+}
+
+/* ---- Heart Center ---- */
+.au-heart {
+  height: 260svh;
+}
+.au-heart__stage {
+  --apart: 1; /* 1: two halves at different heights; 0: one picture */
+  --w: 1; /* 1: a window between the words; 0: the whole screen */
+  --t: 21%;
+  --l: 36.4%;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--white);
+}
+.au-heart__name {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--gutter);
+  font-size: clamp(3rem, 9.6vw, 12rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  color: var(--red);
+}
+.au-heart__half {
+  --edge: calc(var(--w) * var(--t));
+  --seam: calc(50% + var(--apart) * 0.5vw - 1px); /* the halves overlap by a hair, so no seam shows */
+  --drop: 7.5svh;
+  position: absolute;
+  inset: 0;
+}
+.au-heart__half--l {
+  clip-path: inset(var(--edge) var(--seam) var(--edge) calc(var(--w) * var(--l)));
+  transform: translateY(calc(var(--apart) * var(--drop)));
+}
+.au-heart__half--r {
+  clip-path: inset(var(--edge) calc(var(--w) * var(--l)) var(--edge) var(--seam));
+  transform: translateY(calc(var(--apart) * var(--drop) * -1));
+}
+.au-heart__copy {
+  position: absolute;
+  z-index: 4;
+  inset-inline-start: var(--gutter);
+  bottom: clamp(48px, 11vh, 110px);
+  color: var(--white);
+}
+.au-heart__text {
+  max-width: 31rem;
+  margin-block: clamp(16px, 2.6vh, 26px) clamp(22px, 3.6vh, 36px);
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+/* ---- recognitions ---- */
+.au-rec {
+  display: flex;
+  flex-direction: column;
+  height: var(--au-h);
+  padding-top: clamp(56px, 11vh, 110px);
+  background: var(--turquoise);
+  overflow: hidden;
+}
+.au-rec__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-inline: var(--gutter);
+}
+.au-rec__lead {
+  margin-top: 0.7em;
+  font-size: 1.125rem;
+}
+.au-rec__view {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.au-rec__view:active {
+  cursor: grabbing;
+}
+.au-rec__row {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.au-rec__item {
+  --cw: min(21vw, 36vh);
+  flex: none;
+  width: var(--cw);
+  margin-inline-end: clamp(18px, 2.2vw, 36px);
+}
+.au-rec__in {
+  padding: calc(var(--cw) * 0.045);
+  background: var(--white);
+  box-shadow: 0 30px 50px -30px rgba(28, 26, 51, 0.5);
+}
+.au-rec__in img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.au-rec__in figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  min-height: 4.2em;
+  padding: 0.9em 0.2em 0.2em;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.au-rec__in figcaption span:last-child {
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
+/* ---- quality and patient safety ---- */
+.au-chk {
+  height: 420svh; /* holds while the list goes past and the camera walks round the bed */
+}
+.au-chk__stage {
+  position: sticky;
+  top: 0;
+  background: var(--white);
+  display: grid;
+  grid-template-columns: 46vw minmax(0, 1fr);
+  height: 100svh;
+  overflow: hidden;
+}
+.au-chk__copy {
+  overflow: hidden;
+  padding-inline: 5vw var(--gutter);
+  /* rows fade out under the bar and at the foot of the screen */
+  mask-image: linear-gradient(to bottom, transparent 84px, #000 150px, #000 86%, transparent);
+}
+.au-chk__head {
+  padding-top: clamp(124px, 19vh, 190px);
+  padding-bottom: clamp(28px, 6vh, 60px);
+}
+.au-chk__head .au-title {
+  margin-top: clamp(16px, 2.6vh, 28px);
+  font-size: clamp(2.1rem, min(3.9vw, 7.2vh), 4.6rem);
+}
+[dir="rtl"] .au-chk__head .au-title {
+  font-size: clamp(1.9rem, min(3.3vw, 6.2vh), 3.9rem);
+}
+/* --o: how open a row is, 0 to 1; --p: how far the reader is through it; --e: its text's height */
+.au-chk__list li {
+  --o: 0;
+  --p: 0;
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+.au-chk__list li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.au-chk__list li::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  inset-inline: 0;
+  height: 3px;
+  background: var(--turquoise);
+  opacity: var(--o);
+  transform: scaleX(var(--p));
+  transform-origin: left;
+}
+[dir="rtl"] .au-chk__list li::before {
+  transform-origin: right;
+}
+.au-chk__list button {
+  display: block;
+  width: 100%;
+  padding: clamp(18px, 3.2vh, 34px) 0;
+  border: 0;
+  background: none;
+  font-size: clamp(1.7rem, min(3vw, 5.6vh), 3.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-align: start;
+}
+[dir="rtl"] .au-chk__list button {
+  letter-spacing: 0;
+}
+.au-chk__list button span {
+  display: block;
+  opacity: calc(0.24 + 0.76 * var(--o));
+  color: color-mix(in srgb, var(--turquoise) calc(var(--o) * 100%), var(--ink));
+  transform: translateX(calc(var(--o) * 1.6vw));
+}
+[dir="rtl"] .au-chk__list button span {
+  transform: translateX(calc(var(--o) * -1.6vw));
+}
+.au-chk__list button:hover span {
+  opacity: calc(0.6 + 0.4 * var(--o));
+}
+.au-chk__more {
+  height: calc(var(--o) * var(--e, 0px));
+  overflow: hidden;
+  opacity: calc(var(--o) * 2 - 1);
+  padding-inline-start: 1.6vw;
+}
+.au-chk__more p {
+  max-width: 30rem;
+  padding-bottom: clamp(26px, 5vh, 50px);
+  color: var(--ink-2);
+  font-size: clamp(1.0625rem, 1.35vw, 1.4rem);
+  line-height: 1.6;
+}
+/* The number that stays in place and rolls on. */
+.au-chk__view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(28, 26, 51, 0.72) 0%, rgba(28, 26, 51, 0.38) 28%, rgba(28, 26, 51, 0) 60%);
+  pointer-events: none;
+}
+.au-chk__count {
+  position: absolute;
+  z-index: 1;
+  left: 3vw;
+  right: 3vw;
+  bottom: clamp(24px, 5vh, 48px);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 14px;
+  color: var(--white);
+  pointer-events: none;
+}
+.au-chk__digits {
+  height: 1em;
+  overflow: hidden;
+  font-size: min(15vw, 32vh);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.au-chk__digits > span {
+  display: block;
+  transform: translateY(calc(var(--n, var(--at)) * -1em));
+}
+.au-chk__digits b {
+  display: block;
+  height: 1em;
+  font-weight: inherit;
+}
+.au-chk__of {
+  padding-top: 1em;
+  font-size: clamp(1rem, 1.3vw, 1.4rem);
+}
+.au-chk__ticks {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  margin-top: clamp(12px, 2.4vh, 24px);
+}
+.au-chk__ticks i {
+  position: relative;
+  width: 40px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.35);
+}
+.au-chk__ticks i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--white);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease);
+}
+.au-chk__ticks i[data-on="true"]::after {
+  transform: none;
+}
+.au-chk__view {
+  position: relative;
+  container-type: size;
+  overflow: hidden;
+}
+.au-chk__cam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max(100cqw, 75cqh);
+  aspect-ratio: 3 / 4;
+  transform-origin: 0 0;
+}
+.au-chk__spot {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--turquoise) 0 5px, var(--white) 5.6px 100%);
+  box-shadow: 0 4px 16px rgba(28, 26, 51, 0.35);
+  transform: translate(-50%, -50%) scale(calc(1 / var(--k, 1)));
+  transition: transform 1.2s var(--ease);
+}
+.au-chk__spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--white);
+  opacity: 0;
+}
+.au-chk__spot[data-on="true"] {
+  background: radial-gradient(circle, var(--white) 0 5px, var(--turquoise) 5.6px 100%);
+  transform: translate(-50%, -50%) scale(calc(1.55 / var(--k, 1)));
+}
+.au-chk__spot[data-on="true"]::after {
+  animation: au-ring 2.2s var(--ease) infinite;
+}
+@keyframes au-ring {
+  from {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+/* Without the scroll driving it, the list opens by tap. */
+@media (max-width: 899px), (prefers-reduced-motion: reduce) {
+  .au-chk__list li[data-on="true"] {
+    --o: 1;
+    --p: 1;
+  }
+  .au-chk__list button span {
+    opacity: calc(0.6 + 0.4 * var(--o));
+  }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  .au-chk__more,
+  .au-chk__list li::before,
+  .au-chk__list button span,
+  .au-chk__digits > span {
+    transition: height 0.6s var(--ease), opacity 0.5s ease, transform 0.7s var(--ease), color 0.4s ease;
+  }
+}
+
+/* ---- small screens ---- */
+@media (max-width: 899px) {
+  .au-ban {
+    height: max(66svh, 420px);
+  }
+  .au-ban .photo__img {
+    object-position: 47% 50%;
+  }
+  [dir="rtl"] .au-ban .photo__img {
+    object-position: 45% 50%;
+  }
+  .au-ban__copy {
+    justify-content: flex-end;
+    padding-bottom: 28px;
+    inset-inline-end: var(--gutter);
+  }
+  .au-ban .hero__veil {
+    background: linear-gradient(to top, rgba(28, 26, 51, 0.82) 0%, rgba(28, 26, 51, 0.55) 40%, rgba(28, 26, 51, 0) 85%);
+  }
+  .au-who {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 48px;
+    min-height: 0;
+    padding: 64px 0 84px;
+  }
+  .au-who__copy {
+    padding-inline: var(--gutter);
+  }
+  .au-who__art {
+    height: 92vw;
+    margin-inline-start: var(--gutter);
+  }
+  .au-who__block {
+    inset-inline-start: calc(var(--gutter) * -1);
+    bottom: -28px;
+    width: 40vw;
+    height: 40vw;
+  }
+  .au-pur {
+    gap: 56px;
+  }
+  .au-pur__row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .au-pur__word {
+    font-size: 22vw;
+  }
+  [dir="rtl"] .au-pur__word {
+    font-size: 19vw;
+  }
+  .au-num,
+  .au-chk {
+    height: auto;
+  }
+  .au-num__stage {
+    position: relative;
+    display: block;
+    height: auto;
+    padding-top: 72px;
+  }
+  .au-num__title {
+    padding-bottom: 36px;
+  }
+  .au-num__strips {
+    flex-direction: column;
+    height: auto;
+  }
+  .au-num__strip {
+    flex: none;
+    height: 38vw;
+    transition: height 0.9s var(--ease);
+  }
+  .au-num__strip[data-open="true"] {
+    height: 72vw;
+  }
+  .au-num__pic {
+    inset-block: 50% auto;
+    width: 100%;
+    height: 76vw;
+    transform: translate(-50%, -50%);
+  }
+  .au-num__more > span {
+    max-width: 78vw;
+  }
+  .au-num__btn {
+    padding-bottom: 20px;
+  }
+  .au-heart__name {
+    flex-direction: column;
+    justify-content: center;
+    gap: 46svh;
+    font-size: 20vw;
+  }
+  .au-heart__stage {
+    --t: 31%;
+    --l: 12%;
+  }
+  .au-heart__half {
+    --drop: 3svh;
+  }
+  .au-heart__half .photo__img {
+    object-position: 62% 50%;
+  }
+  .au-heart__copy {
+    inset-inline-end: var(--gutter);
+  }
+  .au-heart .au-heart__veil {
+    background: linear-gradient(to top, rgba(28, 26, 51, 0.82) 0%, rgba(28, 26, 51, 0.55) 45%, rgba(28, 26, 51, 0) 85%);
+  }
+  .au-rec {
+    height: auto;
+    padding-bottom: 64px;
+  }
+  .au-rec__head {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: 40px;
+  }
+  .au-rec__item {
+    --cw: 62vw;
+  }
+  .au-chk__stage {
+    position: relative;
+    display: block;
+    height: auto;
+  }
+  .au-chk__view {
+    height: 105vw;
+  }
+  .au-chk__digits {
+    font-size: 25vw;
+  }
+  .au-chk__ticks i {
+    width: 28px;
+  }
+  .au-chk__count {
+    inset-inline: 20px;
+  }
+  .au-chk__copy {
+    padding: 48px var(--gutter) 72px;
+    mask-image: none;
+  }
+  .au-chk__head {
+    padding-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .au-heart,
+  .au-num,
+  .au-chk {
+    height: auto;
+  }
+  .au-heart__stage {
+    position: relative;
+  }
+  .au-heart__half {
+    clip-path: none;
+    transform: none;
+  }
+  .au-heart__half--r,
+  .au-heart__name {
+    display: none;
+  }
+  .au-rec__view {
+    overflow-x: auto;
+  }
+  .au-chk__spot[data-on="true"]::after {
+    animation: none;
+  }
+  .au-chk__stage {
+    position: relative;
+    height: auto;
+  }
+  .au-chk__copy {
+    padding-bottom: 80px;
+    mask-image: none;
+  }
+}

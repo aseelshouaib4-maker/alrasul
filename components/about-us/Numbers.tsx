@@ -1,0 +1,79 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { gsap, useGSAP, ScrollTrigger, MOTION_OK, DESKTOP } from "@/lib/gsap";
+import { fmt } from "../motion";
+import { Lines, Photo } from "../ui";
+import { useCopy } from "./AboutUs";
+
+const PHOTOS = ["service-diagnostics", "find-team", "service-surgery", "hero-emergency"].map((n) => `/images/rah/${n}.jpg`);
+
+/**
+ * RAH in numbers: four tall photos side by side, each with its figure. The
+ * screen holds while scrolling on opens them in turn, each saying what its
+ * figure means; pointing at one, tapping or focusing it opens it too.
+ */
+export default function Numbers() {
+  const n = useCopy().numbers;
+  const root = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState(0);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        const q = gsap.utils.selector(root);
+        const nums = q<HTMLElement>(".au-num__v");
+        const tl = gsap.timeline({ scrollTrigger: { trigger: ".au-num__strips", start: "top 62%", toggleActions: "play none none reverse" } });
+        q<HTMLElement>(".au-num__strip").forEach((s, i) => {
+          const c = { v: 0 };
+          const at = i * 0.13;
+          tl.fromTo(s, { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.3, ease: "expo.inOut" }, at)
+            .fromTo(s.querySelector(".photo__in"), { scale: 1.35 }, { scale: 1, duration: 1.9, ease: "expo.out" }, at + 0.25)
+            .to(c, { v: n.items[i].value, duration: 1.5, ease: "power3.out", onUpdate: () => (nums[i].textContent = fmt(c.v)) }, at + 0.7);
+        });
+      });
+      mm.add(`${MOTION_OK} and ${DESKTOP}`, () => {
+        let last = 0;
+        ScrollTrigger.create({
+          trigger: root.current,
+          start: "top top",
+          end: "bottom bottom",
+          onUpdate: (self) => {
+            const i = Math.min(n.items.length - 1, Math.floor(self.progress * n.items.length));
+            if (i !== last) setOpen((last = i));
+          },
+        });
+      });
+    },
+    { scope: root, dependencies: [n], revertOnUpdate: true },
+  );
+
+  return (
+    <section className="au-num" id="numbers" ref={root}>
+      <div className="au-num__stage">
+        <Lines lines={n.title} className="au-title au-num__title" />
+        <ul className="au-num__strips">
+          {n.items.map((it, i) => (
+            <li className="au-num__strip" data-open={open === i} key={it.label} onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(i)}>
+              <div className="au-num__pic">
+                <Photo src={PHOTOS[i]} alt={it.alt} sizes="(max-width: 899px) 100vw, 60vw" />
+              </div>
+              <button type="button" className="au-num__btn" aria-expanded={open === i} onClick={() => setOpen(i)} onFocus={() => setOpen(i)}>
+                <span className="au-num__fig" dir="ltr">
+                  {it.prefix}
+                  <span className="au-num__v">{it.value}</span>
+                  {it.suffix}
+                </span>
+                <span className="au-num__label">{it.label}</span>
+                <span className="au-num__more">
+                  <span>{it.text}</span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

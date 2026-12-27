@@ -792,3 +792,15 @@ Wrong: first versions were a full screen high, one had a teal ground, and both a
 Cause: one-off
 Weight: first time
 Pictures: none
+
+## L-111 · 2026-12-27
+Rule: About us was designed again from blank (components/about-us). One strong photo or one very large phrase to a screen, few words, and the scroll drives the scene: photos zoom, two halves join into one picture, photos drift slower than the words. This replaces earlier notes against parallax.
+Wrong: three rounds of reworking the old layout.
+Wanted: the immersion of the client's own reference sites, in the landing page's colours
+Cause: client taste
+Weight: stated as a preference
+Pictures: none
+
+## L-112 · 2026-12-27
+**Reference:** Bayan likes apekon.com's section where a large number stays on one side and changes while the list goes past, with only the current item bright and open.
+**Rule:** Use it where a list has an order or a count worth walking through (About: the six safety checks). Ours is light: white ground, turquoise for the current item, the number over a photo that also stays. The scroll drives the rows, the number and the line directly; on phones and with reduced motion the list opens by tap. Use it once per page.
