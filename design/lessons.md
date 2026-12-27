@@ -786,13 +786,6 @@ Cause: one-off
 Weight: first time
 Pictures: none
 
-## L-114 · 2026-12-27
-Rule: Every inner page closes on LetsConnect before the footer: a low band across the screen, its photo fixed behind it, the hero's overlay colour, centred words. Patient portal is the button, Contact us the text link with the short line. No booking there; the bar has it. Not on Home, the portal or the application form.
-Wrong: first versions were a full screen high, one had a teal ground, and both actions were filled buttons.
-Cause: one-off
-Weight: first time
-Pictures: none
-
 ## L-111 · 2026-12-27
 Rule: About us was designed again from blank (components/about-us). One strong photo or one very large phrase to a screen, few words, and the scroll drives the scene: photos zoom, two halves join into one picture, photos drift slower than the words. This replaces earlier notes against parallax.
 Wrong: three rounds of reworking the old layout.
@@ -813,6 +806,13 @@ Weight: first time
 Pictures: none
 
 ## L-114 · 2026-12-27
+Rule: Every inner page closes on LetsConnect before the footer: a low band across the screen, its photo fixed behind it, the hero's overlay colour, centred words. Patient portal is the button, Contact us the text link with the short line. No booking there; the bar has it. Not on Home, the portal or the application form.
+Wrong: first versions were a full screen high, one had a teal ground, and both actions were filled buttons.
+Cause: one-off
+Weight: first time
+Pictures: none
+
+## L-115 · 2026-12-27
 Rule: Two overlapping photos are sized as in the homepage's Find care: both portrait, the smaller about 85% of the larger's width, one corner over the other. When a section repeats a homepage layout, turn it round (About: pictures at the start, words after). A box over a photo's foot is centred on that photo.
 Wrong: a big portrait with a small landscape photo on it; boxes set to one side of their photos.
 Cause: systemic

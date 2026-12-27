@@ -9,6 +9,7 @@ import { useReveals } from "../motion";
 import { Curtain, PageBanner } from "../about/parts";
 import Header from "../Header";
 import Footer from "../Footer";
+import LetsConnect from "../LetsConnect";
 import Who from "./Who";
 import Purpose from "./Purpose";
 import Numbers from "./Numbers";
@@ -34,6 +35,7 @@ function Body() {
         <HeartRoom />
         <Recognitions />
         <Checks />
+        <LetsConnect index="07" />
       </main>
       <Footer />
     </>
