@@ -47,136 +47,134 @@
   position: relative;
   background: var(--white);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 47vw;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  gap: 5vw;
+  gap: 9vw;
   min-height: var(--au-h);
-  padding-inline: var(--gutter);
+  padding-inline: calc(var(--gutter) + 3vw) var(--gutter);
   overflow: hidden;
 }
 .au-who__copy .cta {
   margin-top: 36px;
 }
+/* The homepage's Find care picture (484 x 482), turned round: every place is a share of this box. */
 .au-who__art {
   position: relative;
-  height: min(76svh, 52vw);
+  isolation: isolate;
+  width: min(41vw, 76svh);
+  aspect-ratio: 484 / 482;
+}
+.au-who__art > * {
+  position: absolute;
 }
 .au-who__main {
-  position: absolute;
+  z-index: 1;
   top: 0;
-  inset-inline-end: 3.2vw;
-  width: 62%;
-  height: 86%;
-  overflow: hidden;
+  left: 0;
+  width: 64.88%;
+  height: 79.88%;
 }
 .au-who__main .photo__in {
-  inset-block: -9%; /* room to drift */
+  inset-block: -8%; /* room to drift */
 }
 .au-who__main .photo__img {
-  object-position: 56% 30% !important; /* the nurse and the newborn; !important: Photo sets its own focus inline */
-}
-/* Tall and thin, behind the photo's far edge. */
-.au-who__block {
-  position: absolute;
-  top: 9%;
-  inset-inline-end: 0;
-  width: 6.4vw;
-  height: 91%;
-  background: var(--turquoise);
-  transform-origin: bottom;
+  object-position: 50% 30% !important; /* the nurse and the newborn; !important: Photo sets its own focus inline */
 }
 .au-who__sub {
-  position: absolute;
-  bottom: 0;
-  inset-inline-start: 0;
-  width: 47%;
-  height: 35%;
-}
-.au-who__sub .photo__img {
-  object-position: 36% 96% !important; /* the sign */
+  z-index: 2;
+  top: 33.55%;
+  left: 40.2%;
+  width: 54.96%;
+  height: 66.45%;
 }
 .au-who__frame {
-  position: absolute;
-  inset-block: -5% 5%;
-  inset-inline: -3.5% 3.5%;
+  z-index: 3;
+  top: 28.57%;
+  left: 45%;
+  width: 54.55%;
+  height: 66%;
   border: 1.5px solid var(--green);
   pointer-events: none;
 }
+/* Tall and slim, behind the large photo's outer edge. */
+.au-who__block {
+  z-index: 0;
+  top: 11%;
+  left: -6%;
+  width: 15%;
+  height: 81%;
+  background: var(--turquoise);
+  transform-origin: bottom;
+}
 .au-who__dots {
-  top: 6%;
-  inset-inline-start: 9%;
+  z-index: 0;
+  top: 2%;
+  right: -4%;
 }
 
 /* ---- mission and vision ---- */
 .au-pur {
-  position: relative;
+  display: flex;
+  flex-direction: column;
   height: var(--au-h);
+  padding: 9svh var(--gutter) 8svh;
   background: var(--tint);
   overflow: hidden;
 }
-.au-pur__head {
-  position: absolute;
-  top: 15%;
-  inset-inline-start: var(--gutter);
+.au-pur__row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3vw;
+  min-height: 0;
+  margin-top: clamp(24px, 4.6vh, 48px);
 }
-.au-pur__art {
-  position: absolute;
-  inset-block: 11% 13%;
-  inset-inline: 46vw var(--gutter);
+.au-pur__item {
+  position: relative;
 }
 .au-pur__pic {
   position: absolute;
-  inset: 0;
+  inset: 0 0 13%;
   overflow: hidden;
 }
 .au-pur__pic .photo__in {
   inset-block: -9%;
 }
-.au-pur__pic .photo__img {
-  object-position: 50% 42% !important;
+.au-pur__item:first-child .photo__img {
+  object-position: 50% 36% !important;
 }
-.au-pur__frame {
+.au-pur__item:last-child .photo__img {
+  object-position: 50% 48% !important;
+}
+/* Centred on its photo, and its words centred in it. */
+.au-pur__lift {
   position: absolute;
-  inset-block: -3.4% 3.4%;
-  inset-inline: 2vw -2vw;
-  border: 1.5px solid var(--green);
-  pointer-events: none;
-}
-.au-pur__dots {
-  bottom: -52px;
-  inset-inline-end: -52px;
-}
-.au-pur__boxes {
-  position: absolute;
-  bottom: 13%;
-  inset-inline-start: var(--gutter);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  width: 56vw;
+  inset-inline: 10%;
+  bottom: 0;
 }
 .au-pur__box {
-  padding: clamp(22px, 2.6vw, 44px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(18px, 2.8vh, 30px) clamp(20px, 2.4vw, 40px);
   background: var(--white);
+  text-align: center;
 }
 .au-pur__box .ico {
   color: var(--turquoise);
 }
 .au-pur__box h3 {
-  margin-top: 16px;
+  margin-top: 8px;
   font-size: 1.75rem;
   font-weight: 600;
   line-height: 1.3;
 }
 .au-pur__box p {
-  margin-top: 0.6em;
+  max-width: 29rem;
+  margin-top: 0.4em;
+  text-wrap: balance;
   font-size: var(--fs-body);
   color: var(--ink-2);
-}
-.au-pur__box--b {
-  background: var(--turquoise);
-}
-.au-pur__box--b :is(p, .ico) {
-  color: var(--ink);
 }
 
 /* ---- in numbers ---- */
@@ -641,38 +639,34 @@
   }
   .au-who {
     display: flex;
-    flex-direction: column;
+    flex-direction: column-reverse;
     align-items: stretch;
-    gap: 56px;
+    gap: 64px;
     min-height: 0;
-    padding-block: 72px;
+    padding: 72px var(--gutter);
   }
   .au-who__art {
-    height: 100vw;
-  }
-  .au-who__sub {
-    width: 56%;
-    height: 33%;
+    align-self: center;
+    width: 82vw;
   }
   .au-pur {
     height: auto;
-    padding: 72px var(--gutter);
+    padding-block: 72px;
   }
-  .au-pur :is(.au-pur__head, .au-pur__art, .au-pur__boxes) {
-    position: relative;
-    inset: auto;
-    width: auto;
-  }
-  .au-pur__art {
-    height: 90vw;
+  .au-pur__row {
+    grid-template-columns: 1fr;
+    gap: 44px;
     margin-top: 40px;
   }
-  .au-pur__boxes {
-    grid-template-columns: 1fr;
-    margin: -48px 20px 0;
+  .au-pur__pic {
+    position: relative;
+    inset: auto;
+    height: 72vw;
   }
-  .au-pur__box {
-    padding: 28px;
+  .au-pur__lift {
+    position: relative;
+    inset: auto;
+    margin: -56px 20px 0;
   }
   .au-num,
   .au-chk {

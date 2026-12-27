@@ -811,3 +811,10 @@ Wrong: titles in sizes of their own, no numbers, certificates on turquoise, one 
 Cause: systemic
 Weight: first time
 Pictures: none
+
+## L-114 · 2026-12-27
+Rule: Two overlapping photos are sized as in the homepage's Find care: both portrait, the smaller about 85% of the larger's width, one corner over the other. When a section repeats a homepage layout, turn it round (About: pictures at the start, words after). A box over a photo's foot is centred on that photo.
+Wrong: a big portrait with a small landscape photo on it; boxes set to one side of their photos.
+Cause: systemic
+Weight: first time
+Pictures: none

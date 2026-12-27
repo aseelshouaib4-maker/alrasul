@@ -7,9 +7,13 @@ import { Icon } from "../icons";
 import { BrandLabel, Lines, Photo } from "../ui";
 import { useCopy } from "./AboutUs";
 
+const PHOTOS = ["service-cardiology", "service-surgery"].map((n) => `/images/rah/${n}.jpg`);
+const ICONS = ["heart-pulse", "eye"] as const;
+
 /**
- * Mission and vision: one large photo and, over its corner, a box for each. The
- * photo drifts behind them while the boxes rise a little faster than the page.
+ * Mission and vision: a photo for each, with its white box centred over the
+ * photo's foot. The photos open from the middle outwards and drift behind the
+ * boxes, which rise a little faster than the page.
  */
 export default function Purpose() {
   const p = useCopy().purpose;
@@ -20,15 +24,17 @@ export default function Purpose() {
     () => {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
-        const far = rtl ? "inset(0% 100% 0% 0%)" : "inset(0% 0% 0% 100%)";
-        gsap
-          .timeline({ scrollTrigger: { trigger: root.current, start: "top 55%", toggleActions: "play none none reverse" } })
-          .fromTo(".au-pur__pic", { clipPath: far }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.5, ease: "expo.inOut" }, 0)
-          .from(".au-pur__frame, .au-pur__dots", { autoAlpha: 0, duration: 1.1 }, 1)
-          .from(".au-pur__box", { y: 120, autoAlpha: 0, duration: 1.3, ease: "expo.out", stagger: 0.16 }, 0.6);
-        const through = { trigger: root.current, start: "top bottom", end: "bottom top", scrub: true };
-        gsap.fromTo(".au-pur__pic .photo__in", { yPercent: -7 }, { yPercent: 7, ease: "none", scrollTrigger: through });
-        gsap.fromTo(".au-pur__boxes", { y: 60 }, { y: -60, ease: "none", scrollTrigger: { ...through } });
+        gsap.utils.toArray<HTMLElement>(".au-pur__item", root.current).forEach((item, i) => {
+          const q = gsap.utils.selector(item);
+          const inner = (i === 0) !== rtl; // the first photo opens toward its left in English, its right in Arabic
+          gsap
+            .timeline({ delay: i * 0.12, scrollTrigger: { trigger: item, start: "top 78%", toggleActions: "play none none reverse" } })
+            .fromTo(q(".au-pur__pic"), { clipPath: inner ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.inOut" }, 0)
+            .from(q(".au-pur__box"), { y: 90, autoAlpha: 0, duration: 1.2, ease: "expo.out" }, 0.7);
+          const through = { trigger: item, start: "top bottom", end: "bottom top", scrub: true };
+          gsap.fromTo(q(".photo__in"), { yPercent: -7 }, { yPercent: 7, ease: "none", scrollTrigger: through });
+          gsap.fromTo(q(".au-pur__lift"), { y: 26 }, { y: -26, ease: "none", scrollTrigger: { ...through } });
+        });
       });
     },
     { scope: root, dependencies: [rtl], revertOnUpdate: true },
@@ -36,28 +42,23 @@ export default function Purpose() {
 
   return (
     <section className="au-pur" id="mission" ref={root}>
-      <div className="au-pur__head">
-        <BrandLabel index="02">{p.label}</BrandLabel>
-        <Lines lines={p.title} className="h2" />
-      </div>
-      <div className="au-pur__art">
-        <span className="au-dots au-pur__dots" aria-hidden />
-        <div className="au-pur__pic">
-          <Photo src="/images/rah/service-cardiology.jpg" alt={p.alt} sizes="(max-width: 899px) 100vw, 60vw" />
-        </div>
-        <span className="au-pur__frame" aria-hidden />
-      </div>
-      <div className="au-pur__boxes">
-        <div className="au-pur__box">
-          <Icon name="heart-pulse" size={38} />
-          <h3>{p.mission.word}</h3>
-          <p>{p.mission.text}</p>
-        </div>
-        <div className="au-pur__box au-pur__box--b">
-          <Icon name="eye" size={38} />
-          <h3>{p.vision.word}</h3>
-          <p>{p.vision.text}</p>
-        </div>
+      <BrandLabel index="02">{p.label}</BrandLabel>
+      <Lines lines={p.title} className="h2" />
+      <div className="au-pur__row">
+        {[p.mission, p.vision].map((s, i) => (
+          <article className="au-pur__item" key={s.word}>
+            <div className="au-pur__pic">
+              <Photo src={PHOTOS[i]} alt={p.alts[i]} sizes="(max-width: 899px) 100vw, 45vw" />
+            </div>
+            <div className="au-pur__lift">
+              <div className="au-pur__box">
+                <Icon name={ICONS[i]} size={34} />
+                <h3>{s.word}</h3>
+                <p>{s.text}</p>
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );
