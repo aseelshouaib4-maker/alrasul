@@ -819,6 +819,11 @@ Cause: systemic
 Weight: first time
 Pictures: none
 
+## L-116 · 2026-12-27
+Rule: The heart center's English name is Beirut Cardiac Institution, not Heart Center. Where a name is set large around a photo, its words stand close against the photo and move with its edges; a long name goes on two lines on one side (Beirut / Cardiac, مركز / بيروت), the last line level with the word across.
+Wrong: the words pushed to the page's edges, far from the photo, which broke the Arabic name apart.
+Cause: systemic
+
 ## L-117 · 2026-12-27
 Rule: In English the heart center is always written Beirut Cardiac Institution, on every page, Home included; never Heart Center. In a two-line title it breaks as "Beirut Cardiac / Institution".
 Wrong: titles, tags and copy said Heart Center.

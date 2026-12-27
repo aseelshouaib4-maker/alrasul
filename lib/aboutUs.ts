@@ -1,6 +1,6 @@
 /**
  * About us: the copy of its one page, in the six sections of the signed site map
- * (general info, mission and vision, RAH in numbers, Heart Center brief,
+ * (general info, mission and vision, RAH in numbers, Beirut Cardiac Institution brief,
  * recognitions, quality and patient safety), in English and Arabic.
  *
  * NOTE: figures, recognitions, mission and vision are PLACEHOLDER copy carried
@@ -14,7 +14,7 @@ const en = {
   who: {
     label: "Who we are",
     title: ["One hospital", "for the whole", "family."],
-    text: "Al-Rassoul Al-Aazam Hospital is a general hospital in Beirut. Over 30 specialties, a 24-hour emergency department and a dedicated Heart Center work under one roof, so you find the care you need in one place, close to home.",
+    text: "Al-Rassoul Al-Aazam Hospital is a general hospital in Beirut. Over 30 specialties, a 24-hour emergency department and the Beirut Cardiac Institution work under one roof, so you find the care you need in one place, close to home.",
     cta: "Our departments",
     alt: "A nurse hands a newborn to the mother",
     altSmall: "A doctor and nurses talking at the desk",
@@ -39,10 +39,11 @@ const en = {
     ],
   },
   heart: {
-    label: "Heart Center",
-    words: ["Heart", "Center"],
+    label: "Beirut Cardiac Institution",
+    /** either side of the photo, a word to a line */
+    words: [["Beirut", "Cardiac"], ["Institution"]],
     title: ["The same team,", "from first check-up", "to recovery."],
-    text: "Cardiologists, surgeons, nurses and rehabilitation specialists work together in one center, with catheterization labs ready day and night.",
+    text: "Cardiologists, surgeons, nurses and rehabilitation specialists work together in one place, with catheterization labs ready day and night.",
     cta: "Visit BCI",
     alt: "The cardiac team during a catheterization, watching the heart's arteries on a large screen",
   },
@@ -106,7 +107,7 @@ const ar: AboutUs = {
   },
   heart: {
     label: "مركز بيروت للقلب",
-    words: ["مركز بيروت", "للقلب"],
+    words: [["مركز", "بيروت"], ["للقلب"]],
     title: ["الفريق نفسه،", "من أول فحص", "حتى التعافي."],
     text: "أطباء القلب والجرّاحون والممرّضون واختصاصيو التأهيل يعملون معًا في مركز واحد، مع مختبرات قسطرة جاهزة ليلًا ونهارًا.",
     cta: "زيارة مركز بيروت للقلب",
