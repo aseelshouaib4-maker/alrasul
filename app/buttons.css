@@ -1,34 +1,57 @@
 /* ==========================================================================
-   One look for every button (client, 2026-12-26): Find a doctor's Search
-   button. Turquoise, a soft light at the top, a turquoise lift, an ink label
-   and a small curve. `.cta` in globals.css is that button; this file gives the
-   same look to the ones that are not a `.cta`: the arrows and the
-   portal's buttons. Without this file they return to their previous style.
+   One look for every button (client, 2026-12-27, L-110): a flat fill of one
+   colour. No gradient, no border, no shadow. `.cta` in globals.css is the main
+   one; this file gives the same look to the buttons that are not a `.cta`.
+   Main ones are turquoise with an ink label; quiet ones are light turquoise.
    ========================================================================== */
 :is(.srv__btn, .dnext .go, .ppb--acc, .ppb--ink):not(:disabled) {
-  border-color: transparent;
-  background:
-    radial-gradient(62% 85% at 50% -12%, rgba(255, 255, 255, 0.42), transparent 72%) border-box,
-    var(--turquoise) border-box;
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.45),
-    0 14px 24px -14px rgba(43, 157, 158, 0.75),
-    0 2px 5px -2px rgba(28, 26, 51, 0.24);
+  background: var(--turquoise);
   color: var(--ink);
-  transition:
-    background-color 0.35s ease,
-    box-shadow 0.35s ease;
 }
 :is(.srv__btn, .ppb--acc, .ppb--ink):not(:disabled):hover,
 .dnext:is(:hover, :focus-visible) .go:not(:disabled) {
-  border-color: transparent;
-  background-color: var(--turquoise-deep);
+  background: var(--turquoise-deep);
 }
 :is(.ppb--acc, .ppb--ink) {
   font-weight: 600;
 }
 
-/* The quiet ones keep their white and take the same curve. */
+/* The quiet ones: light turquoise, and turquoise once chosen. */
+.srv__btn:disabled,
+.mfilter:not(.mfilter--dark) .mfilter__chip:not([aria-pressed="true"]),
+.rj__tabs button:not([aria-pressed="true"]),
+.cform .af--choice input:not(:checked) + span,
+.ag__add,
+.ppb:not(.ppb--acc, .ppb--ink, .ppb--slot),
+.ppi:not(.ppi--rail),
+.cert__close {
+  background: var(--tint);
+}
+.mfilter:not(.mfilter--dark) .mfilter__chip:not([aria-pressed="true"]):hover,
+.rj__tabs button:not([aria-pressed="true"]):hover,
+.cform .af--choice label:hover input:not(:checked) + span,
+.ag__add:hover,
+.ppb:not(.ppb--acc, .ppb--ink, .ppb--slot, :disabled):is(:hover, [aria-expanded="true"]),
+.ppi:not(.ppi--rail, :disabled):is(:hover, [aria-expanded="true"]),
+.cert__close:hover {
+  background: color-mix(in srgb, var(--turquoise) 38%, var(--white));
+}
+.lgn__topics .ppb.ppb[aria-pressed="true"] {
+  background: var(--turquoise);
+}
+
+.srv__btn.srv__btn,
+.mfilter .mfilter__chip.mfilter__chip,
+.rj .rj__tabs button[aria-pressed],
+.cform .af--choice label span,
+.ag__add.ag__add,
+.ppb.ppb.ppb,
+.ppi.ppi.ppi,
+.cert__close {
+  border-color: transparent;
+  box-shadow: none;
+}
+
 .srv__btn,
 .mfilter__chip,
 .mfilter__mark,

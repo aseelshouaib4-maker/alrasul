@@ -778,3 +778,10 @@ Wrong: most places said مركز القلب.
 Cause: one-off
 Weight: first time
 Pictures: none
+
+## L-110 · 2026-12-27
+Rule: Buttons are a flat fill of one colour, on every page, Home and the bar included: no gradient, no highlight, no border, no shadow. Main ones turquoise with an ink label, quiet ones light turquoise, white on turquoise or a photo, red for the Heart Center.
+Wrong: every button had a light at the top and a turquoise glow; quiet ones had an outline. Client's request; overrules the earlier lit button.
+Cause: one-off
+Weight: first time
+Pictures: none
