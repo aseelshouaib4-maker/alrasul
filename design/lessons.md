@@ -796,7 +796,7 @@ Pictures: none
 
 ## L-112 · 2026-12-27
 **Reference:** Bayan likes apekon.com's section where a large number stays on one side and changes while the list goes past, with only the current item bright and open.
-**Rule:** Use it where a list has an order or a count worth walking through (About: the six safety checks). Ours is light: white ground, turquoise for the current item, the number over a photo that also stays. The scroll drives the rows, the number and the line directly; on phones and with reduced motion the list opens by tap. Use it once per page.
+**Rule:** Use it where a list has an order or a count worth walking through (About: the six safety checks). Ours is light: white ground, turquoise for the current item, the number over a photo that also stays. The scroll drives the rows and the number directly; the lines between rows stay plain, and only the marks on the photo show progress (Bayan, 2026-12-27); on phones and with reduced motion the list opens by tap. Use it once per page.
 
 ## L-113 · 2026-12-27
 Rule: About's sections follow the homepage's pattern: number and small title, title, text, at its sizes and colours. Certificates sit on white, the green bar beside the year only. When a list goes past, its picture changes with each item; one photo zoomed in several places doesn't do.

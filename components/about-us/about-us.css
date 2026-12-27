@@ -466,29 +466,14 @@
   padding-top: clamp(124px, 19vh, 190px);
   padding-bottom: clamp(28px, 6vh, 60px);
 }
-/* --o: how open a row is, 0 to 1; --p: how far the reader is through it; --e: its text's height */
+/* --o: how open a row is, 0 to 1; --e: its text's height */
 .au-chk__list li {
   --o: 0;
-  --p: 0;
   position: relative;
   border-top: 1px solid var(--line);
 }
 .au-chk__list li:last-child {
   border-bottom: 1px solid var(--line);
-}
-.au-chk__list li::before {
-  content: "";
-  position: absolute;
-  top: -2px;
-  inset-inline: 0;
-  height: 3px;
-  background: var(--turquoise);
-  opacity: var(--o);
-  transform: scaleX(var(--p));
-  transform-origin: left;
-}
-[dir="rtl"] .au-chk__list li::before {
-  transform-origin: right;
 }
 .au-chk__list button {
   display: block;
@@ -619,7 +604,6 @@
 @media (max-width: 899px), (prefers-reduced-motion: reduce) {
   .au-chk__list li[data-on="true"] {
     --o: 1;
-    --p: 1;
   }
   .au-chk__list button span {
     opacity: calc(0.6 + 0.4 * var(--o));
@@ -630,7 +614,6 @@
 }
 @media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
   .au-chk__more,
-  .au-chk__list li::before,
   .au-chk__list button span,
   .au-chk__digits > span {
     transition: height 0.6s var(--ease), opacity 0.5s ease, transform 0.7s var(--ease), color 0.4s ease;
