@@ -378,7 +378,7 @@ const en = {
     lines: ["Every story,", "newest first."],
     filter: "Show news about",
     featured: "Featured story",
-    cats: { hospital: "The hospital", heart: "Heart Center", community: "Community", events: "Events" } as Record<NewsCat, string>,
+    cats: { hospital: "The hospital", heart: "Beirut Cardiac Institution", community: "Community", events: "Events" } as Record<NewsCat, string>,
     empty: "No stories in this category yet.",
     items: [
       {
@@ -406,7 +406,7 @@ const en = {
         slug: "cardiac-rehab-unit",
         cat: "heart",
         date: "12 Nov 2026",
-        title: "Heart Center opens a new cardiac rehabilitation unit",
+        title: "Beirut Cardiac Institution opens a new cardiac rehabilitation unit",
         text: "Supervised exercise, diet advice and follow-up in one place, for patients recovering from a heart attack or heart surgery.",
       },
       {
@@ -435,7 +435,7 @@ const en = {
         cat: "heart",
         date: "29 Sep 2026",
         title: "World Heart Day: 1,200 free check-ups",
-        text: "Over three days the Heart Center checked blood pressure, cholesterol and heart rhythm for visitors of every age.",
+        text: "Over three days the Beirut Cardiac Institution checked blood pressure, cholesterol and heart rhythm for visitors of every age.",
       },
       {
         slug: "cardiology-conference",
@@ -479,7 +479,7 @@ const en = {
     empty: "No articles match. Try another word or field.",
     by: "By",
     fields: {
-      heart: "Heart Center",
+      heart: "Beirut Cardiac Institution",
       emergency: "Emergency medicine",
       children: "Women & children",
       diagnostics: "Diagnostics",
@@ -495,7 +495,7 @@ const en = {
         line: "Ambulances that call ahead save 23 minutes.",
         abstract:
           "We compared treatment times for 2,140 heart-attack patients before and after ambulances began sending ECGs ahead. The median time to open the artery fell by 23 minutes.",
-        by: "Heart Center research team",
+        by: "Beirut Cardiac Institution research team",
         date: "Nov 2026",
         minutes: 12,
       },
@@ -550,7 +550,7 @@ const en = {
         title: "Replacing a heart valve without open surgery in an 86-year-old patient",
         line: "A new valve, without open surgery.",
         abstract: "How the heart team chose a catheter-based valve for a patient too frail for surgery, and her recovery over the first six months.",
-        by: "Heart Center",
+        by: "Beirut Cardiac Institution",
         date: "Jul 2026",
         minutes: 5,
       },
@@ -721,7 +721,7 @@ const en = {
       {
         n: 12,
         title: "Sleep and heart health",
-        guest: "Heart Center",
+        guest: "Beirut Cardiac Institution",
         date: "28 Oct 2026",
         minutes: 31,
         text: "Why short or broken sleep strains the heart, and what helps you sleep better tonight.",

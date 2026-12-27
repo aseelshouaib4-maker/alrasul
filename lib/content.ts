@@ -92,12 +92,12 @@ const en = {
     ],
   },
   hero: {
-    text: "Over 30 specialties, a 24-hour emergency department and a dedicated Heart Center. Choose a department and a day, and we'll call you to confirm the time.",
+    text: "Over 30 specialties, a 24-hour emergency department and the Beirut Cardiac Institution. Choose a department and a day, and we'll call you to confirm the time.",
     slidesLabel: "Highlights",
     slides: [
       { title: ["Specialist care,", "close to home."], text: "Over 30 specialties and a 24-hour emergency department, in one place.", alt: "The hospital building", cta: { label: "Explore our services", href: "#services" } },
       { title: ["Emergency care,", "day and night."], text: "Our emergency team is on site around the clock, every day of the year.", alt: "The emergency team at work", cta: { label: "Emergency contacts", href: "#contact" } },
-      { title: ["The Heart Center,", "under one roof."], text: "Diagnosis, catheterization, surgery and rehabilitation with one cardiac team.", alt: "A surgical team in theatre", cta: { label: "Discover the Heart Center", href: "#heart" } },
+      { title: ["Beirut Cardiac", "Institution."], text: "Diagnosis, catheterization, surgery and rehabilitation with one cardiac team.", alt: "A surgical team in theatre", cta: { label: "Discover Beirut Cardiac Institution", href: "#heart" } },
     ],
     booking: {
       title: "Book an appointment",
@@ -130,7 +130,7 @@ const en = {
     intro: "Specialist teams working side by side, from the first consultation to recovery.",
     items: [
       { name: "Emergency", tag: "Open 24/7", text: "A round-the-clock emergency department with rapid triage and on-call specialists." },
-      { name: "Cardiology", tag: "Heart Center", text: "Diagnosis, intervention and rehabilitation, led by our dedicated Heart Center." },
+      { name: "Cardiology", tag: "Beirut Cardiac Institution", text: "Diagnosis, intervention and rehabilitation, led by Beirut Cardiac Institution." },
       { name: "Maternity", tag: "Women & children", text: "Prenatal care, delivery suites and neonatal support at every stage." },
       { name: "Diagnostics", tag: "Imaging · Lab", text: "Imaging and laboratory services, with results shared securely online." },
       { name: "Surgery", tag: "Day & inpatient", text: "General and specialized surgery in modern operating theatres." },
@@ -156,8 +156,8 @@ const en = {
     ],
   },
   heart: {
-    eyebrow: "Heart Center",
-    title: ["Heart", "Center"],
+    eyebrow: "Beirut Cardiac Institution",
+    title: ["Beirut Cardiac", "Institution"],
     lines: ["A center devoted", "to every heartbeat."],
     text: "From prevention and diagnosis to catheterization, surgery and rehabilitation, our cardiac team follows each patient through the full journey.",
     per: "a year",
@@ -187,7 +187,7 @@ const en = {
     lines: ["From our", "newsroom."],
     more: "Read more",
     items: [
-      { tag: "News", date: "12 Nov 2026", title: "Heart Center opens a new cardiac rehabilitation unit" },
+      { tag: "News", date: "12 Nov 2026", title: "Beirut Cardiac Institution opens a new cardiac rehabilitation unit" },
       { tag: "Article", date: "4 Nov 2026", title: "When to go to the emergency room" },
       { tag: "Podcast", date: "28 Oct 2026", title: "Episode 12: Sleep and heart health" },
       { tag: "Video", date: "15 Oct 2026", title: "Inside our neonatal intensive care unit" },

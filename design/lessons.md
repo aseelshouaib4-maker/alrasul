@@ -818,3 +818,10 @@ Wrong: a big portrait with a small landscape photo on it; boxes set to one side 
 Cause: systemic
 Weight: first time
 Pictures: none
+
+## L-117 · 2026-12-27
+Rule: In English the heart center is always written Beirut Cardiac Institution, on every page, Home included; never Heart Center. In a two-line title it breaks as "Beirut Cardiac / Institution".
+Wrong: titles, tags and copy said Heart Center.
+Cause: one-off
+Weight: first time
+Pictures: none
