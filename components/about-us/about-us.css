@@ -96,13 +96,13 @@
   border: 1.5px solid var(--green);
   pointer-events: none;
 }
-/* Tall and slim, behind the large photo's outer edge. */
+/* Slim, behind the large photo's outer edge: from just above it to about half its height. */
 .au-who__block {
   z-index: 0;
-  top: 11%;
+  top: -6%;
   left: -6%;
   width: 15%;
-  height: 81%;
+  height: 47%;
   background: var(--turquoise);
   transform-origin: bottom;
 }
