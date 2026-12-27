@@ -147,7 +147,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: clamp(460px, 74svh, 760px);
+  min-height: clamp(340px, 52svh, 540px);
   overflow: hidden;
   background: var(--ink);
   color: var(--white);
@@ -162,17 +162,14 @@
   position: absolute;
   inset: -9% 0;
 }
-/* The homepage hero's own veil: dark behind the words at the start, clear over the rest of the photo. */
+/* The homepage hero's overlay colour, laid evenly for a centred name, and a
+   little deeper behind the words and under the bar. */
 .bn__veil {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(28, 26, 51, 0.45) 0%, rgba(28, 26, 51, 0) 24%),
-    linear-gradient(to right, rgba(28, 26, 51, 0.82) 0%, rgba(28, 26, 51, 0.55) 34%, rgba(28, 26, 51, 0) 66%, rgba(28, 26, 51, 0.3) 100%);
-}
-[dir="rtl"] .bn__veil {
-  background: linear-gradient(to bottom, rgba(28, 26, 51, 0.45) 0%, rgba(28, 26, 51, 0) 24%),
-    linear-gradient(to left, rgba(28, 26, 51, 0.82) 0%, rgba(28, 26, 51, 0.55) 34%, rgba(28, 26, 51, 0) 66%, rgba(28, 26, 51, 0.3) 100%);
+  background: radial-gradient(ellipse 60% 75% at 50% 58%, rgba(28, 26, 51, 0.35) 0%, rgba(28, 26, 51, 0) 100%),
+    linear-gradient(to bottom, rgba(28, 26, 51, 0.45) 0%, rgba(28, 26, 51, 0) 30%), rgba(28, 26, 51, 0.45);
 }
 /* The homepage hero's veil, weighted towards the foot where the title sits. */
 .pv__veil {
@@ -191,13 +188,14 @@
 .bn__in {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: start;
-  padding: calc(var(--nav-h) + 43.2px) var(--gutter) clamp(43.2px, 5vw, 72px);
+  align-items: center;
+  text-align: center;
+  padding: calc(var(--nav-h) + 21.6px) var(--gutter) clamp(28.8px, 3vw, 43.2px);
 }
 .bn__crumbs ol {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   font-size: 0.875rem;
   color: rgba(255, 255, 255, 0.86);
 }
@@ -219,8 +217,7 @@
 }
 /* All white, as in the homepage's hero (L-052). */
 .bn__title {
-  max-width: 16ch;
-  margin-top: clamp(14.4px, 1.8vw, 25.2px);
+  margin-top: clamp(10.8px, 1.2vw, 18px);
   font-size: clamp(2.5rem, 5vw, 5rem);
   font-weight: 600;
   line-height: 1.08;
@@ -231,7 +228,6 @@
   line-height: 1.35;
   letter-spacing: 0;
 }
-.bn__line,
 .pv__line {
   display: block;
 }
@@ -239,27 +235,12 @@
 .pv__w {
   display: inline-block;
 }
-.bn__lead {
-  max-width: 30rem;
-  margin-top: clamp(18px, 2vw, 27px);
-  font-size: clamp(1rem, 1.2vw, 1.1875rem);
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.92);
-}
-[dir="rtl"] .bn__lead {
-  line-height: 1.7;
-}
 :is(.bn, .pv) :focus-visible {
   outline-color: var(--white);
 }
 @media (max-width: 899px) {
   .bn {
-    min-height: clamp(420px, 68svh, 620px);
-  }
-  /* On a phone the words reach across, so the hero's shade does too. */
-  .bn__veil,
-  [dir="rtl"] .bn__veil {
-    background: linear-gradient(to bottom, rgba(28, 26, 51, 0.45) 0%, rgba(28, 26, 51, 0) 24%), rgba(28, 26, 51, 0.55);
+    min-height: clamp(300px, 44svh, 400px);
   }
 }
 

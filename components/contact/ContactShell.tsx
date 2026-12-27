@@ -22,7 +22,7 @@ function Body() {
   return (
     <>
       <main ref={root} className="ab md ct" id="top">
-        <PageBanner crumb={c.title} title={c.banner.title} lead={c.banner.lead} image={CONTACT_BANNER} />
+        <PageBanner crumb={c.title} image={CONTACT_BANNER} />
         <Reach />
         <Write />
         <Faqs />

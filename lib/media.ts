@@ -66,7 +66,7 @@ const en = {
     podcasts: { label: "Podcasts", count: "episodes" },
   },
   hub: {
-    banner: { title: ["Stories, research", "and voices."], lead: "News from the hospital, research by our teams, and videos and podcasts that explain care in plain words." },
+    banner: { lead: "News from the hospital, research by our teams, and videos and podcasts that explain care in plain words." },
     news: { eyebrow: "Latest news", lines: ["What's new", "at RAH."], all: "All news", more: "Latest posts" },
     articles: { eyebrow: "Scientific articles", lines: ["Research from", "our teams."], all: "All articles" },
     blogs: { eyebrow: "Our blog", lines: ["Advice to read", "and to keep."] },
@@ -373,7 +373,7 @@ const en = {
     } as Record<DetailKind, DetailBody>,
   },
   news: {
-    banner: { title: ["News from", "the hospital."], lead: "New services, milestones and events at Al-Rassoul Al-Aazam Hospital, and what they mean for our patients." },
+    banner: { lead: "New services, milestones and events at Al-Rassoul Al-Aazam Hospital, and what they mean for our patients." },
     eyebrow: "All news",
     lines: ["Every story,", "newest first."],
     filter: "Show news about",
@@ -468,7 +468,7 @@ const en = {
     ] as NewsItem[],
   },
   articles: {
-    banner: { title: ["Research from", "our teams."], lead: "Studies, reviews and case reports written by RAH's doctors, nurses and scientists, with a short summary of each." },
+    banner: { lead: "Studies, reviews and case reports written by RAH's doctors, nurses and scientists, with a short summary of each." },
     eyebrow: "Scientific articles",
     lines: ["Read the", "research."],
     lead: "Filter by field, or search for a subject.",
@@ -591,7 +591,6 @@ const en = {
   },
   videos: {
     banner: {
-      title: ["Care, explained", "on screen."],
       lead: "Short films that show you around the hospital, help you prepare for a visit, and let our doctors explain common conditions.",
     },
     room: { eyebrow: "Our videos", lines: ["See inside."] },
@@ -683,7 +682,7 @@ const en = {
     ] as Video[],
   },
   podcasts: {
-    banner: { title: ["Health talk,", "in your ears."], lead: "Conversations with our doctors and nurses about the questions patients and families bring to us every day." },
+    banner: { lead: "Conversations with our doctors and nurses about the questions patients and families bring to us every day." },
     show: {
       eyebrow: "The show",
       name: "RAH Health Talk",
@@ -801,7 +800,7 @@ const ar: MediaDict = {
     podcasts: { label: "البودكاست", count: "حلقة" },
   },
   hub: {
-    banner: { title: ["قصص وأبحاث", "وأصوات."], lead: "أخبار المستشفى، وأبحاث فرقنا، وفيديوهات وحلقات بودكاست تشرح الرعاية بكلمات بسيطة." },
+    banner: { lead: "أخبار المستشفى، وأبحاث فرقنا، وفيديوهات وحلقات بودكاست تشرح الرعاية بكلمات بسيطة." },
     news: {
       eyebrow: "أحدث الأخبار",
       lines: ["الجديد في", "المستشفى."],
@@ -1085,12 +1084,12 @@ const ar: MediaDict = {
     },
   },
   news: {
-    banner: { title: ["أخبار", "المستشفى."], lead: "خدمات جديدة وإنجازات وفعاليات في مستشفى الرسول الأعظم، وما تعنيه لمرضانا." },
+    banner: { lead: "خدمات جديدة وإنجازات وفعاليات في مستشفى الرسول الأعظم، وما تعنيه لمرضانا." },
     eyebrow: "كل الأخبار",
     lines: ["كل الأخبار،", "الأحدث أولًا."],
     filter: "عرض الأخبار عن",
     featured: "الخبر المميز",
-    cats: { hospital: "المستشفى", heart: "مركز القلب", community: "المجتمع", events: "الفعاليات" },
+    cats: { hospital: "المستشفى", heart: "مركز بيروت للقلب", community: "المجتمع", events: "الفعاليات" },
     empty: "لا أخبار في هذه الفئة بعد.",
     items: [
       {
@@ -1118,7 +1117,7 @@ const ar: MediaDict = {
         slug: "cardiac-rehab-unit",
         cat: "heart",
         date: "12 تشرين الثاني 2026",
-        title: "مركز القلب يفتتح وحدة جديدة للتأهيل القلبي",
+        title: "مركز بيروت للقلب يفتتح وحدة جديدة للتأهيل القلبي",
         text: "تمارين تحت الإشراف ونصائح غذائية ومتابعة في مكان واحد، للمتعافين من نوبة قلبية أو جراحة في القلب.",
       },
       {
@@ -1147,7 +1146,7 @@ const ar: MediaDict = {
         cat: "heart",
         date: "29 أيلول 2026",
         title: "اليوم العالمي للقلب: 1,200 فحص مجاني",
-        text: "خلال ثلاثة أيام فحص مركز القلب ضغط الدم والكولسترول ونظم القلب لزوار من كل الأعمار.",
+        text: "خلال ثلاثة أيام فحص مركز بيروت للقلب ضغط الدم والكولسترول ونظم القلب لزوار من كل الأعمار.",
       },
       {
         slug: "cardiology-conference",
@@ -1180,7 +1179,7 @@ const ar: MediaDict = {
     ],
   },
   articles: {
-    banner: { title: ["أبحاث من", "فرقنا."], lead: "دراسات ومراجعات وتقارير حالات كتبها أطباء المستشفى وممرضوه وعلماؤه، مع ملخص قصير لكل منها." },
+    banner: { lead: "دراسات ومراجعات وتقارير حالات كتبها أطباء المستشفى وممرضوه وعلماؤه، مع ملخص قصير لكل منها." },
     eyebrow: "المقالات العلمية",
     lines: ["اقرأ", "الأبحاث."],
     lead: "اختر المجال، أو ابحث عن موضوع.",
@@ -1190,7 +1189,7 @@ const ar: MediaDict = {
     clear: "مسح البحث",
     empty: "لا مقالات مطابقة. جرّب كلمة أو مجالًا آخر.",
     by: "إعداد",
-    fields: { heart: "مركز القلب", emergency: "طب الطوارئ", children: "المرأة والطفل", diagnostics: "التشخيص", medicine: "الطب الداخلي", surgery: "الجراحة" },
+    fields: { heart: "مركز بيروت للقلب", emergency: "طب الطوارئ", children: "المرأة والطفل", diagnostics: "التشخيص", medicine: "الطب الداخلي", surgery: "الجراحة" },
     items: [
       {
         slug: "door-to-balloon",
@@ -1199,7 +1198,7 @@ const ar: MediaDict = {
         title: "زمن فتح الشريان بعد إنشاء شبكة إقليمية للنوبات القلبية: بيانات خمس سنوات",
         line: "إبلاغ المستشفى مسبقًا يوفّر 23 دقيقة.",
         abstract: "قارنّا أزمنة العلاج لـ 2,140 مريضًا قبل أن تبدأ سيارات الإسعاف بإرسال تخطيط القلب مسبقًا وبعده. انخفض الوقت الوسيط لفتح الشريان 23 دقيقة.",
-        by: "فريق أبحاث مركز القلب",
+        by: "فريق أبحاث مركز بيروت للقلب",
         date: "تشرين الثاني 2026",
         minutes: 12,
       },
@@ -1254,7 +1253,7 @@ const ar: MediaDict = {
         title: "استبدال صمام القلب من دون جراحة مفتوحة لمريضة في السادسة والثمانين",
         line: "صمام جديد من دون جراحة مفتوحة.",
         abstract: "كيف اختار فريق القلب صمامًا عبر القسطرة لمريضة لا تحتمل الجراحة، وتعافيها خلال الأشهر الستة الأولى.",
-        by: "مركز القلب",
+        by: "مركز بيروت للقلب",
         date: "تموز 2026",
         minutes: 5,
       },
@@ -1294,7 +1293,7 @@ const ar: MediaDict = {
     ],
   },
   videos: {
-    banner: { title: ["الرعاية،", "على الشاشة."], lead: "أفلام قصيرة تأخذك في جولة داخل المستشفى، وتساعدك على الاستعداد لزيارتك، ويشرح فيها أطباؤنا الحالات الشائعة." },
+    banner: { lead: "أفلام قصيرة تأخذك في جولة داخل المستشفى، وتساعدك على الاستعداد لزيارتك، ويشرح فيها أطباؤنا الحالات الشائعة." },
     room: { eyebrow: "أفلامنا", lines: ["شاهد عن قرب."] },
     watch: "شاهد الفيديو",
     all: "كل الفيديوهات",
@@ -1384,7 +1383,7 @@ const ar: MediaDict = {
     ],
   },
   podcasts: {
-    banner: { title: ["حديث الصحة،", "على مسمعك."], lead: "حوارات مع أطبائنا وممرضينا عن الأسئلة التي يحملها إلينا المرضى وعائلاتهم كل يوم." },
+    banner: { lead: "حوارات مع أطبائنا وممرضينا عن الأسئلة التي يحملها إلينا المرضى وعائلاتهم كل يوم." },
     show: {
       eyebrow: "البرنامج",
       name: "حديث الصحة",
@@ -1423,7 +1422,7 @@ const ar: MediaDict = {
       {
         n: 12,
         title: "النوم وصحة القلب",
-        guest: "مركز القلب",
+        guest: "مركز بيروت للقلب",
         date: "28 تشرين الأول 2026",
         minutes: 31,
         text: "لماذا يُجهد النوم القصير أو المتقطع القلب، وما الذي يساعدك على نوم أفضل الليلة.",

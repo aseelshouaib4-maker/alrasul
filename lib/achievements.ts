@@ -17,18 +17,18 @@ export type Achievement = { slug: string; cat: Category; year: number; title: st
 
 const LIST: { slug: string; cat: Category; year: number; en: [title: string, team: string]; ar: [title: string, team: string] }[] = [
   { slug: "patient-safety", cat: "cert", year: 2026, en: ["Patient safety accreditation", "Quality team"], ar: ["اعتماد سلامة المرضى", "فريق الجودة"] },
-  { slug: "valve", cat: "first", year: 2026, en: ["First minimally invasive valve procedure", "Heart Center"], ar: ["أول إجراء صمام بأقل تدخل جراحي", "مركز القلب"] },
+  { slug: "valve", cat: "first", year: 2026, en: ["First minimally invasive valve procedure", "Heart Center"], ar: ["أول إجراء صمام بأقل تدخل جراحي", "مركز بيروت للقلب"] },
   { slug: "infection-control", cat: "cert", year: 2026, en: ["Infection control certificate", "Infection prevention team"], ar: ["شهادة مكافحة العدوى", "فريق الوقاية من العدوى"] },
   { slug: "nursing", cat: "award", year: 2025, en: ["Nursing excellence award", "Nursing department"], ar: ["جائزة التميز التمريضي", "قسم التمريض"] },
   { slug: "laboratory", cat: "cert", year: 2025, en: ["Laboratory quality certificate", "Laboratory"], ar: ["شهادة جودة المختبر", "المختبر"] },
   { slug: "triage", cat: "research", year: 2025, en: ["Emergency triage study", "Emergency department"], ar: ["دراسة الفرز في الطوارئ", "قسم الطوارئ"] },
   { slug: "renewal", cat: "cert", year: 2024, en: ["Hospital accreditation renewal", "The whole hospital"], ar: ["تجديد اعتماد المستشفى", "المستشفى كله"] },
   { slug: "green", cat: "award", year: 2024, en: ["Green hospital initiative", "Facilities team"], ar: ["مبادرة المستشفى الأخضر", "فريق المرافق"] },
-  { slug: "heart-attack", cat: "research", year: 2024, en: ["Faster heart-attack care study", "Heart Center"], ar: ["دراسة تسريع علاج النوبة القلبية", "مركز القلب"] },
+  { slug: "heart-attack", cat: "research", year: 2024, en: ["Faster heart-attack care study", "Heart Center"], ar: ["دراسة تسريع علاج النوبة القلبية", "مركز بيروت للقلب"] },
   { slug: "hybrid-theatre", cat: "first", year: 2023, en: ["First hybrid operating theatre", "Surgery department"], ar: ["أول غرفة عمليات هجينة", "قسم الجراحة"] },
   { slug: "newborn", cat: "award", year: 2023, en: ["Newborn care award", "Neonatal unit"], ar: ["جائزة رعاية حديثي الولادة", "وحدة حديثي الولادة"] },
   { slug: "low-dose", cat: "research", year: 2023, en: ["Lower-dose CT study", "Radiology department"], ar: ["دراسة التصوير المقطعي بجرعة أقل", "قسم الأشعة"] },
-  { slug: "keyhole", cat: "first", year: 2022, en: ["First keyhole heart surgery", "Heart Center"], ar: ["أول جراحة قلب بالمنظار", "مركز القلب"] },
+  { slug: "keyhole", cat: "first", year: 2022, en: ["First keyhole heart surgery", "Heart Center"], ar: ["أول جراحة قلب بالمنظار", "مركز بيروت للقلب"] },
   { slug: "experience", cat: "award", year: 2022, en: ["Patient experience award", "Patient services"], ar: ["جائزة تجربة المريض", "خدمات المرضى"] },
   { slug: "home-care", cat: "first", year: 2021, en: ["First home-care team", "Nursing department"], ar: ["أول فريق رعاية منزلية", "قسم التمريض"] },
   { slug: "pharmacy", cat: "cert", year: 2021, en: ["Medication safety certificate", "Pharmacy"], ar: ["شهادة سلامة الأدوية", "الصيدلية"] },
@@ -90,7 +90,7 @@ export function boardFigures(l: Locale) {
 
 const en = {
   title: "Achievements",
-  banner: { title: ["Earned", "together."], lead: "Every one belongs to a team." },
+  banner: { lead: "Every one belongs to a team." },
   cats: { all: "All", cert: "Certificates", award: "Awards", first: "Medical firsts", research: "Research" },
   all: { label: "All achievements", lines: ["Every step", "forward."], filter: "Category", strip: "Achievements, newest first", prev: "Previous", next: "Next" },
   stats: {
@@ -118,7 +118,7 @@ const en = {
 
 const ar: typeof en = {
   title: "الإنجازات",
-  banner: { title: ["إنجازات", "نصنعها معًا."], lead: "كل إنجاز ثمرة عمل فريق." },
+  banner: { lead: "كل إنجاز ثمرة عمل فريق." },
   cats: { all: "الكل", cert: "شهادات", award: "جوائز", first: "إنجازات طبية أولى", research: "أبحاث" },
   all: { label: "جميع الإنجازات", lines: ["خطوة", "بعد خطوة."], filter: "الفئة", strip: "الإنجازات من الأحدث إلى الأقدم", prev: "السابق", next: "التالي" },
   stats: {

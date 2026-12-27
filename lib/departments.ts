@@ -33,7 +33,7 @@ export type Department = { slug: DepartmentSlug; name: string; text: string; ser
 
 const en = {
   title: "Departments",
-  banner: { title: ["Specialist care,", "under one roof."], lead: "Choose a department to see its doctors and services." },
+  banner: { lead: "Choose a department to see its doctors and services." },
   list: { eyebrow: "All departments", lines: ["Departments that fit", "every need."] },
   find: {
     eyebrow: "Find a doctor",
@@ -215,7 +215,7 @@ export type DepartmentsDict = typeof en;
 
 const ar: DepartmentsDict = {
   title: "الأقسام الطبية",
-  banner: { title: ["رعاية متخصّصة،", "تحت سقف واحد."], lead: "اختر قسمًا لترى أطباءه وخدماته." },
+  banner: { lead: "اختر قسمًا لترى أطباءه وخدماته." },
   list: { eyebrow: "كل الأقسام", lines: ["أقسام تلبّي", "كل حاجة."] },
   find: {
     eyebrow: "ابحث عن طبيب",

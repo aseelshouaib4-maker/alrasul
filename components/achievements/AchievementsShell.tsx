@@ -26,7 +26,7 @@ function Body() {
   return (
     <>
       <main ref={root} className="ab md av" id="top">
-        <PageBanner crumb={a.title} title={a.banner.title} lead={a.banner.lead} image={ACHIEVEMENT_IMAGES.banner} />
+        <PageBanner crumb={a.title} image={ACHIEVEMENT_IMAGES.banner} />
         <Timeline items={items} cat={cat} setCat={setCat} target={target} onArrive={() => setTarget(null)} />
         <Statistics
           items={items}

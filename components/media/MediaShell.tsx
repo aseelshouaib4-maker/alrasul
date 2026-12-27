@@ -371,7 +371,6 @@ function Body({ page }: { page: MediaTab }) {
   const { ready, locale } = useSite();
   const m = useMedia();
   useReveals(root, ready);
-  const banner = page === "overview" ? m.hub.banner : m[page].banner;
   const crumb = page === "overview" ? m.title : m.tabs[page].label;
 
   return (
@@ -379,8 +378,6 @@ function Body({ page }: { page: MediaTab }) {
       <main ref={root} className="ab md" id="top" data-page={page}>
         <PageBanner
           crumb={crumb}
-          title={banner.title}
-          lead={banner.lead}
           image={MEDIA_IMAGES.banner[page]}
           parent={page === "overview" ? undefined : { label: m.title, href: `/${locale}/media` }}
         />

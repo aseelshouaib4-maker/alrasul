@@ -148,7 +148,7 @@ function Body() {
   return (
     <>
       <main ref={root} className="ab dp" id="top">
-        <PageBanner crumb={d.title} title={d.banner.title} lead={d.banner.lead} image={DEPARTMENT_IMAGES.banner} />
+        <PageBanner crumb={d.title} image={DEPARTMENT_IMAGES.banner} />
         {OBJECT_CARDS ? <ObjectCards /> : <PhotoCards />}
         <FindDoctor />
         <Help />

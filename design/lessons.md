@@ -764,3 +764,17 @@ Wanted: "we stick to the teal and we stick to the overlay i used in the landingp
 Cause: client taste
 Weight: stated as a rule
 Pictures: none
+
+## L-108 · 2026-12-27
+Rule: Inner pages open on one low banner: the page's name centred on the photo, the breadcrumb above it, no slogan and no lead. 52svh, 540px at most. The homepage hero's overlay colour lies evenly over it. Never the homepage's full height or its side-set words.
+Wrong: the banner took the homepage hero's layout, words at the start, at 74svh. Overrules the layout part of L-103 (its colours stand).
+Cause: systemic
+Weight: second time
+Pictures: none
+
+## L-109 · 2026-12-27
+Rule: In Arabic the heart center is always written مركز بيروت للقلب, on every page.
+Wrong: most places said مركز القلب.
+Cause: one-off
+Weight: first time
+Pictures: none

@@ -48,7 +48,7 @@ function Body() {
   return (
     <>
       <main ref={root} className="ab md cr" id="top">
-        <PageBanner crumb={c.title} title={c.banner.title} lead={c.banner.lead} image={CAREERS_BANNER} />
+        <PageBanner crumb={c.title} image={CAREERS_BANNER} />
         {/* The banner holds still and the page rises over it. */}
         <div className="cr__sheet">
           <Why />
