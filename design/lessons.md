@@ -830,3 +830,19 @@ Wrong: titles, tags and copy said Heart Center.
 Cause: one-off
 Weight: first time
 Pictures: none
+
+## L-118 · 2026-12-27
+Rule: Find a doctor is the first thing on the Departments page: a white panel across the banner's foot with the title, the counts, one search field, the specialty list and the busiest specialties. Suggestions come while typing; results open under the panel on the same page as names with their specialties. Never a doctor's face or a picture behind it.
+Wrong: a glass panel in front of a stock doctor, half way down the page.
+Wanted: "going with 1.. make it better like the one aseel did (without the bg image)"
+Cause: client taste
+Weight: stated as a preference
+Pictures: none
+
+## L-119 · 2026-12-27
+Rule: A department card says three things: the name, how many services, how many doctors. One object on one calm ground shared by all cards, the same light and shadow, cropped by the card's edge ("crop") or standing out of it ("out"): LOOK in components/departments/Cards.tsx. Objects must be plainly medical.
+Wrong: stock photos on many different grounds; later stand-ins of a teddy bear, shoes and a dumbbell.
+Wanted: "something more medical"
+Cause: client taste
+Weight: first time
+Pictures: none

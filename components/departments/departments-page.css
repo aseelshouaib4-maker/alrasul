@@ -1,0 +1,405 @@
+/* ==========================================================================
+   The Departments page (DepartmentsShell): Find a doctor across the banner's
+   foot, and the department cards.
+   ========================================================================== */
+
+/* ---- 01 Find a doctor --------------------------------------------------- */
+
+.fnd {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(-120px, -8vw, -56px);
+  padding-inline: var(--gutter);
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+}
+.fnd__panel {
+  position: relative;
+  z-index: 1;
+  padding: clamp(24px, 3vw, 46px);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+.fnd__panel .ab-head {
+  margin-bottom: clamp(21.6px, 2.4vw, 36px);
+}
+.fnd__panel .bl + .h2 {
+  margin-top: clamp(14px, 1.5vw, 22px);
+}
+.fnd__count {
+  display: flex;
+  gap: 10px;
+  color: var(--ink-2);
+}
+.fnd__count span + span {
+  padding-inline-start: 10px;
+  border-inline-start: 1px solid var(--line);
+}
+.fnd__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+  gap: 10px;
+}
+.fnd__form .cta {
+  height: 58px;
+  padding-inline: 34px;
+}
+.fnd__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 58px;
+  padding-inline: 18px;
+  background: var(--tint);
+}
+.fnd__field::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: var(--turquoise);
+  transform: scaleX(0);
+  transform-origin: var(--start) center;
+  transition: transform 0.5s var(--ease);
+}
+.fnd__field:focus-within::after {
+  transform: none;
+}
+.fnd__field .ico {
+  flex: none;
+  color: var(--turquoise-deep);
+  pointer-events: none;
+}
+.fnd__field :is(input, select) {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: max(16px, 1.0625rem); /* under 16px, iPhones zoom in on the field */
+}
+.fnd__field input::placeholder {
+  color: var(--ink-2);
+  opacity: 1;
+}
+.fnd__field select {
+  /* It runs under its arrow, so a click there opens it. */
+  margin-inline-end: -30px;
+  padding-inline-end: 30px;
+  appearance: none;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.fnd__hints {
+  position: absolute;
+  z-index: 5;
+  inset: 100% 0 auto;
+  max-height: 24rem;
+  padding-block: 8px;
+  overflow-y: auto;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+.fnd__hints li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 12px;
+  padding: 9px 18px;
+  cursor: pointer;
+}
+.fnd__hints li[aria-selected="true"] {
+  background: var(--tint);
+}
+.fnd__hints .ico {
+  grid-row: 1 / 3;
+}
+.fnd__hints span {
+  font-weight: 500;
+}
+.fnd__hints small {
+  grid-column: 2;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+.fnd__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  margin-top: 16px;
+}
+.fnd__tags button {
+  position: relative;
+  min-height: 34px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+.fnd__tags button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 3px;
+  height: 2px;
+  background: var(--turquoise);
+  transform: scaleX(0);
+  transform-origin: var(--start) center;
+  transition: transform 0.5s var(--ease);
+}
+.fnd__tags button:is(:hover, [aria-pressed="true"]) {
+  color: var(--ink);
+}
+.fnd__tags button:is(:hover, [aria-pressed="true"])::after {
+  transform: none;
+}
+
+/* The results: names, three to a row, under the panel. */
+.fnd__results {
+  padding-top: clamp(36px, 4vw, 60px);
+}
+.fnd__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px 30px;
+  margin-bottom: 18px;
+}
+.fnd__bar p {
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+.fnd__bar p span {
+  font-weight: 400;
+  color: var(--ink-2);
+}
+.fnd__bar p span::before {
+  content: "· ";
+}
+.fnd__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(20px, 2.6vw, 44px);
+}
+.fnd__list a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding-block: 17px;
+  padding-inline-end: 34px;
+  border-top: 1px solid var(--line);
+}
+.fnd__list a::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 2px;
+  background: var(--turquoise);
+  transform: scaleX(0);
+  transform-origin: var(--start) center;
+  transition: transform 0.6s var(--ease);
+}
+.fnd__list a:is(:hover, :focus-visible)::before {
+  transform: none;
+}
+.fnd__list strong {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.fnd__list a > span {
+  color: var(--ink-2);
+}
+.fnd__list .ico {
+  position: absolute;
+  inset-inline-end: 4px;
+  top: 50%;
+  translate: 0 -50%;
+  color: var(--turquoise-deep);
+}
+[dir="rtl"] .fnd__list .ico {
+  scale: -1 1;
+}
+.fnd__none {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+  color: var(--ink-2);
+}
+.fnd__all {
+  margin-top: 26px;
+}
+@media (max-width: 1023px) {
+  .fnd__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 799px) {
+  .fnd__form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fnd__tags button {
+    min-height: 44px;
+  }
+  .fnd__tags button::after {
+    bottom: 8px;
+  }
+}
+@media (max-width: 599px) {
+  .fnd__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---- 02 All departments -------------------------------------------------- */
+
+.dcards {
+  padding-top: clamp(72px, 8.5vw, 124px);
+}
+.dcards__grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(14px, 1.5vw, 24px);
+}
+.dcards__grid > li {
+  grid-column: span 2;
+}
+/* Two left over in the last row share it. */
+.dcards__grid > li:nth-child(3n + 1):nth-last-child(2),
+.dcards__grid > li:nth-child(3n + 1):nth-last-child(2) + li {
+  grid-column: span 3;
+}
+.dcard {
+  --h: clamp(176px, 16.4vw, 260px);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  height: var(--h);
+  color: var(--ink);
+}
+/* One calm ground for every card, lit from the start side. */
+.dcard::before {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: radial-gradient(120% 150% at 22% 10%, #f4fafa 0%, var(--tint) 55%, #d2e9ea 100%);
+}
+[dir="rtl"] .dcard::before {
+  scale: -1 1;
+}
+.dcard__obj {
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline: 0 48%;
+}
+.dcard__drift {
+  position: absolute;
+  inset: 0;
+}
+.dcard__pic {
+  position: absolute;
+  top: 50%;
+  width: calc(var(--h) * 0.98);
+  height: calc(var(--h) * 0.98);
+  object-fit: contain;
+  translate: 0 -50%;
+  filter: drop-shadow(8px 14px 12px rgba(28, 26, 51, 0.2));
+  transition: transform 1s var(--ease);
+}
+.dcard__name {
+  font-size: clamp(1.25rem, 1.8vw, 1.875rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+[dir="rtl"] .dcard__name {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.dcard__words {
+  display: block;
+}
+.dcard__n {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 2px;
+  margin-top: 12px;
+  color: var(--ink-2);
+}
+.dcard__n span + span {
+  margin-inline-start: 10px;
+  padding-inline-start: 10px;
+  border-inline-start: 1px solid rgba(28, 26, 51, 0.24);
+}
+
+/* "crop": the object is cut by the card's edge, on the side reading starts from. */
+[data-look="crop"] .dcard {
+  overflow: hidden;
+}
+[data-look="crop"] .dcard__pic {
+  inset-inline-start: calc(var(--h) * -0.2);
+}
+[data-look="crop"] .dcard__words {
+  width: 100%;
+  padding-inline: 52% 14px;
+}
+[data-look="crop"] .dcard:is(:hover, :focus-visible) .dcard__pic {
+  transform: translateX(calc(var(--dir) * 5%)) scale(1.05);
+}
+
+/* "out": the object stands on the far side and rises above its card. */
+[data-look="out"] {
+  row-gap: clamp(48px, 5vw, 80px);
+}
+[data-look="out"] .dcard__obj {
+  inset-inline: 50% 0;
+}
+[data-look="out"] .dcard__pic {
+  top: auto;
+  bottom: 4%;
+  inset-inline-end: 0;
+  width: calc(var(--h) * 1.16);
+  height: calc(var(--h) * 1.16);
+  translate: 0;
+}
+[data-look="out"] .dcard__words {
+  padding-inline: clamp(18px, 1.9vw, 30px) 52%;
+}
+[data-look="out"] .dcard:is(:hover, :focus-visible) .dcard__pic {
+  transform: translateY(-5%);
+}
+
+@media (max-width: 1023px) {
+  .dcards__grid > li:nth-child(n) {
+    grid-column: span 3 !important;
+  }
+}
+@media (max-width: 699px) {
+  .dcards__grid > li:nth-child(n) {
+    grid-column: 1 / -1 !important;
+  }
+  .dcard {
+    --h: 168px;
+  }
+  /* No room for both counts on one line: one under the other, without the rule between them. */
+  .dcard__n {
+    flex-direction: column;
+  }
+  .dcard__n span + span {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+}

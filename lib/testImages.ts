@@ -113,49 +113,8 @@ export const DEPARTMENT_IMAGES = {
   physiotherapy: unsplash("1649751361457-01d3a696c7e6"), // a therapist working on a patient's leg
   hospitalization: A.ward,
 } as const;
-/**
- * The department cards: one object on a plain ground per department, chosen on
- * magnific.com (formerly Freepik; none of them AI-made). Stand-ins at the size
- * the site itself shows (740 px): its free licence asks for a credit line, and
- * the full-size files come with an account there.
- * `flip` turns a picture whose object is on the right, so that the object is on
- * the side reading starts from; `zoom` draws the object closer to its side.
- * All of them have a light ground, so the cards read as one set.
- */
-const magnific = (name: string) => `https://img.magnific.com/free-photo/${name}.jpg?w=740&q=80`;
-export type CardPicture = { src: string; flip?: boolean; zoom?: number; at?: string };
-export const DEPARTMENT_CARDS: Record<Exclude<keyof typeof DEPARTMENT_IMAGES, "banner">, CardPicture> = {
-  emergency: { src: magnific("bandages-cotton-bud-sticking-plaster-sterile-gauze-syringe-white-background_23-2147883682"), flip: true, at: "50% 62%" },
-  outpatient: { src: magnific("medical-stethoscope-white_53876-95353"), zoom: 1.12, at: "50% 40%" },
-  pediatrics: { src: magnific("teddy-bear-lies-alone-snow_169016-18101"), flip: true, zoom: 1.32 },
-  obstetrics: { src: magnific("baby-clothes_1220-4292"), at: "50% 60%" },
-  neonatal: { src: magnific("baby-elementson-light-blue-background_1220-4300"), flip: true, at: "50% 40%" },
-  "intensive-care": { src: magnific("coronarius-patient-with-pulse-oximeter_53876-160579") },
-  operations: { src: magnific("handsome-young-doctor-portrait_1328-3153"), zoom: 1.4 },
-  transplant: { src: magnific("world-mental-health-day-doctor-s-hand-holding-green-ribbon_1150-28338"), at: "50% 45%" },
-  imaging: { src: magnific("doctor-holding-by-hands-scan-after-ultrasound-diagnostic_7502-9564"), flip: true, zoom: 1.12, at: "50% 38%" },
-  laboratory: { src: magnific("minimalistic-science-banner-with-sample_23-2149431086") },
-  diagnostics: { src: magnific("top-view-tensiometer-checking-blood-pressure_23-2150456099") },
-  dialysis: { src: magnific("small-syringe-with-brown-liquid-gray-surface_114579-75359"), flip: true, zoom: 1.6 },
-  physiotherapy: { src: magnific("fitness-equipment-objects-arrangement_23-2149089401"), flip: true, at: "50% 8%" },
-  hospitalization: { src: magnific("pillow-bed_1203-3055") },
-};
-/** Which part of the photo a department's card shows, where the middle is not the best of it. */
-export const DEPARTMENT_FOCUS: Record<string, string> = { pediatrics: "50% 12%", neonatal: "50% 0%", "intensive-care": "50% 30%" };
-/** The same on the department's own page, which shows the top of the photo unless it is listed here. */
+/** Which part of its photo a department's own page shows: the top, unless it is listed here. */
 export const OPENING_FOCUS: Record<string, string> = { transplant: "50% 50%", dialysis: "50% 55%", diagnostics: "50% 50%" };
-
-/**
- * Find a doctor: a doctor cut out of her photo's plain wall. The photo itself
- * is 1600 × 1067; `outline` is her edge on it, and `box` the part shown.
- * A stand-in (Unsplash, free licence): she is not one of the hospital's doctors.
- */
-export const FIND_DOCTOR = {
-  src: "https://images.unsplash.com/photo-1659353888906-adb3e0041693?w=1600&q=80&auto=format",
-  box: "396 56 668 960",
-  outline:
-    "M735 64L718 65L703 64.5L694 67L683.5 72L670.5 81L659 91L646.5 105L636 121L629 139L627 150.5L627 156L628.5 172L627 182L628 193L620 217L620 223L622 236L619.5 242L617 261L613 275L611.5 289L609 298L603.5 333L596 359L592.5 375L577 414L572.5 432L571 434L566 437L558 439.5L554 439.5L547 437L543 438L532.5 445L523 453.5L495 470.5L492 475L491.5 484L490 488L463 527L458 536.5L455 544.5L453 557L452.5 586L451.5 594L445 611.5L434 650L426 670L422 682.5L415 712L410.5 751L401.5 785L400 794.5L399.5 806L403 828L408 848L413 864L416 870.5L421 876.5L431.5 887L452.5 903L478 920.5L480.5 923L481 926L479.5 933L464 970.5L444 1023.5L432 1060.5L431 1067L1013 1067L1012 1060L999 1019L979 965L978 961L979.5 958L982 955.5L1018 930L1033.5 917L1038.5 910L1043.5 896L1044.5 879L1050 847L1058 818L1059 810L1059 796L1056.5 755L1056 713L1055 692L1051.5 670L1043 636L1033.5 603L1017.5 556L1012 543L1005 522.5L1001 513.5L997 507L986 493L985.5 485L984 481L976.5 473L965.5 464L959.5 457L945 446L934.5 443L914 442.5L910 440L907 436L905 422L902 412L900 401L896 391L895 382L891 375L889 367L889 355L887.5 352L883.5 349L882.5 347L882.5 340L879.5 332L877.5 321L875 313L873 299L862.5 256L861.5 243L857 226L854.5 220L854 210L849.5 199L846.5 185L842.5 164L841 147L838.5 136L835 128L832 120L826 111L820 102L814 94L807 87L800 81L793 76L786 72L778 69L770 67L762 65.5Z",
-};
 
 /**
  * Media pages: one photo per story and per film, each showing what the item is

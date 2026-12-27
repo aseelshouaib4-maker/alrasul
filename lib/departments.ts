@@ -33,21 +33,23 @@ export type Department = { slug: DepartmentSlug; name: string; text: string; ser
 
 const en = {
   title: "Departments",
-  banner: { lead: "Choose a department to see its doctors and services." },
+  banner: { lead: "Find a doctor, or choose a department to see its doctors and services." },
   list: { eyebrow: "All departments", lines: ["Departments that fit", "every need."] },
   find: {
     eyebrow: "Find a doctor",
     lines: ["Who would you", "like to see?"],
-    search: "Doctor’s name",
+    search: "Doctor’s name or specialty",
     specialty: "Specialty",
     all: "All specialties",
     allShort: "All",
     go: "Search",
-    stats: { doctors: "Doctors", specialties: "Specialties", departments: "Departments" },
+    specialties: "specialties",
     book: "Book a visit",
     open: "View profile",
     showAll: "Show all",
     none: "No doctor found.",
+    noneHelp: "Check the spelling, or ask us and we will point you to the right doctor.",
+    contact: "Contact us",
     clear: "Clear the search",
   },
   page: {
@@ -62,7 +64,6 @@ const en = {
     call: "Call 01 456 456",
     next: "Next department",
   },
-  help: { eyebrow: "Need help?", lines: ["Not sure where", "to start?"], text: "Call us and we will guide you.", call: "Call 01 456 456" },
   tel: "+9611456456",
   items: [
     {
@@ -215,21 +216,23 @@ export type DepartmentsDict = typeof en;
 
 const ar: DepartmentsDict = {
   title: "الأقسام الطبية",
-  banner: { lead: "اختر قسمًا لترى أطباءه وخدماته." },
+  banner: { lead: "ابحث عن طبيب، أو اختر قسمًا لترى أطباءه وخدماته." },
   list: { eyebrow: "كل الأقسام", lines: ["أقسام تلبّي", "كل حاجة."] },
   find: {
     eyebrow: "ابحث عن طبيب",
     lines: ["أي طبيب", "تبحث عنه؟"],
-    search: "اسم الطبيب",
+    search: "اسم الطبيب أو الاختصاص",
     specialty: "الاختصاص",
     all: "كل الاختصاصات",
     allShort: "الكل",
     go: "ابحث",
-    stats: { doctors: "طبيبًا", specialties: "اختصاصًا", departments: "قسمًا" },
+    specialties: "اختصاصًا",
     book: "احجز زيارة",
     open: "عرض الملف",
     showAll: "عرض الكل",
-    none: "لم نجد طبيبًا بهذا الاسم.",
+    none: "لم نجد طبيبًا.",
+    noneHelp: "تحقّق من الكتابة، أو تواصل معنا وسنرشدك إلى الطبيب المناسب.",
+    contact: "تواصل معنا",
     clear: "امسح البحث",
   },
   page: {
@@ -244,7 +247,6 @@ const ar: DepartmentsDict = {
     call: "اتصل على 01 456 456",
     next: "القسم التالي",
   },
-  help: { eyebrow: "تحتاج إلى مساعدة؟", lines: ["لست متأكدًا", "من أين تبدأ؟"], text: "اتصل بنا وسنرشدك.", call: "اتصل على 01 456 456" },
   tel: "+9611456456",
   items: [
     {
