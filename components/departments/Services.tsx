@@ -4,17 +4,19 @@ import { useRef } from "react";
 import { departmentPhotos } from "@/lib/departmentPage";
 import { departmentsDictionaries, type Department } from "@/lib/departments";
 import { gsap, useGSAP, ScrollTrigger, MOTION_OK } from "@/lib/gsap";
+import { serviceHref } from "@/lib/servicePage";
 import { useSite } from "../SiteContext";
 import { SecHead } from "../about/parts";
 import { Photo } from "../ui";
+import { useCarry } from "./parts";
 
 /**
  * A department's services, any number of them, four to a row: a photo with a
  * step cut out of its lower corner, which holds the arrow. Pointed at, the
  * arrow turns to the upper corner. Two services stand beside the title, three
  * share the row. A light blue panel stands behind the lower part of the cards
- * only, open to one side of the screen, to set them apart from the doctors. The service's own page does not exist yet: until it does, a
- * card leads to booking, or for Emergency to the phone.
+ * only, open to one side of the screen, to set them apart from the doctors.
+ * A card opens the service's own page.
  */
 export function Services({ dept, index }: { dept: Department; index: string }) {
   const { locale } = useSite();
@@ -22,6 +24,7 @@ export function Services({ dept, index }: { dept: Department; index: string }) {
   const d = departmentsDictionaries[locale];
   const photos = departmentPhotos[dept.slug].services;
   const n = dept.services.length;
+  const carry = useCarry();
 
   useGSAP(
     () => {
@@ -56,7 +59,7 @@ export function Services({ dept, index }: { dept: Department; index: string }) {
       <ul className="ds__grid">
         {dept.services.map((s, i) => (
           <li key={s.name}>
-            <a className="ds__card" href={dept.slug === "emergency" ? `tel:${d.tel}` : `/${locale}#book`}>
+            <a className="ds__card" href={serviceHref(locale, dept.slug, i)} {...carry}>
               <span className="ds__ph" style={{ "--at": photos[i].at } as React.CSSProperties}>
                 <span className="ds__cut">
                   <Photo src={photos[i].src} sizes="(max-width: 699px) 100vw, 33vw" />
