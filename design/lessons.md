@@ -886,3 +886,11 @@ Wanted: "it's weird from what's shown from the video"
 Cause: one-off
 Weight: first time
 Pictures: none
+
+## L-125 · 2026-12-28
+Rule: On a service's page the questions stand on light blue, words at the start and one photo at the end, dressed as in the homepage's Find care: white mount, thin green frame across it, dot field off the screen's edge.
+Wrong: the questions on plain white beside a bare photo running to the screen's edge.
+Wanted: "lets try using light blue as bg, and add a frame for the image and perhaps the dots" and "the way it was done was nice and was readable"
+Cause: client taste
+Weight: first time
+Pictures: none
