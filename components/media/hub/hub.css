@@ -50,7 +50,7 @@ a:is(:hover, :focus-visible) .mh-line { background-size: 100% 2px; }
 .mr__row { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; border-top: 1px solid var(--line); }
 .mr__row:last-child { border-bottom: 1px solid var(--line); }
 .mr__row > a { display: block; padding: 12px 0; padding-inline-start: 0; transition: padding 0.6s var(--ease); }
-.mr__row::before { content: ""; position: absolute; inset-block: 20px; inset-inline-start: 0; width: var(--dash); background: var(--green); scale: 1 0; transform-origin: top; transition: scale 0.6s var(--ease); }
+.mr__row::before { content: ""; position: absolute; inset-block: 20px; inset-inline-start: 0; width: var(--dash); background: var(--turquoise); scale: 1 0; transform-origin: top; transition: scale 0.6s var(--ease); }
 .mr__row[data-on="true"]::before { scale: 1 1; }
 .mr__row[data-on="true"] > a { padding-inline-start: 26px; }
 .mr__field { font-size: 0.95rem; color: var(--ink-2); }
