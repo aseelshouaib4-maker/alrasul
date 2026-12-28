@@ -1,61 +1,71 @@
 "use client";
 
 import { useRef } from "react";
+import { departmentPhotos } from "@/lib/departmentPage";
 import { departmentsDictionaries, type Department } from "@/lib/departments";
+import { gsap, useGSAP, ScrollTrigger, MOTION_OK } from "@/lib/gsap";
 import { useSite } from "../SiteContext";
-import { pad, SecHead } from "../about/parts";
-import { useListReveal } from "../media/parts";
-import { Art } from "./art";
-import { LineArt } from "./lineArt";
-
-/** The cards have two designs: true, a line icon, an arrow and a large number; false, the earlier colour drawings. */
-const NUMBERED: boolean = true;
+import { SecHead } from "../about/parts";
+import { Photo } from "../ui";
 
 /**
- * A department's services as cards, as in the client's reference: the service's
- * icon on a white tile, an arrow, its name, and its number set large; one short
- * line takes the number's place under the pointer. The whole card leads to
- * booking (Emergency's to the phone). Two or three services share the row with
- * the title; more take the full width, four to a row.
+ * A department's services, any number of them, four to a row: a photo with a
+ * step cut out of its lower corner, which holds the arrow. Pointed at, the
+ * arrow turns to the upper corner. Two services stand beside the title, three
+ * share the row. The service's own page does not exist yet: until it does, a
+ * card leads to booking, or for Emergency to the phone.
  */
-export function Services({ dept, index }: { dept: Department; index: string }) {
+export function Services({ dept }: { dept: Department }) {
   const { locale } = useSite();
-  const d = departmentsDictionaries[locale];
   const root = useRef<HTMLElement>(null);
-  useListReveal(root, ".srv", dept.slug);
-  const urgent = dept.slug === "emergency";
+  const d = departmentsDictionaries[locale];
+  const photos = departmentPhotos[dept.slug].services;
+  const n = dept.services.length;
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        const cards = gsap.utils.toArray<HTMLElement>(".ds__card", root.current);
+        const part = (els: Element[], sel: string) => els.flatMap((el) => [...el.querySelectorAll(sel)]);
+        gsap.set(part(cards, ".ds__ph"), { clipPath: "inset(100% 0% 0% 0%)" });
+        gsap.set(part(cards, ".ds__sq"), { scale: 0 });
+        gsap.set(part(cards, "h3, p"), { autoAlpha: 0, y: 26 });
+        ScrollTrigger.batch(cards, {
+          start: "top 82%",
+          once: true,
+          onEnter: (b) => {
+            const each = { stagger: 0.12, overwrite: true };
+            gsap.to(part(b, ".ds__ph"), { clipPath: "inset(0% 0% 0% 0%)", duration: 1.25, ease: "expo.inOut", ...each });
+            gsap.fromTo(part(b, ".photo__in"), { scale: 1.35 }, { scale: 1, duration: 1.9, ease: "expo.out", delay: 0.25, stagger: 0.12 });
+            gsap.to(part(b, ".ds__sq"), { scale: 1, duration: 0.7, ease: "back.out(1.6)", delay: 0.85, ...each });
+            gsap.to(part(b, "h3, p"), { autoAlpha: 1, y: 0, duration: 1, ease: "expo.out", delay: 0.7, stagger: 0.06 });
+          },
+        });
+      });
+    },
+    { scope: root },
+  );
 
   return (
-    <section className={NUMBERED ? "sec srvs srvs--n" : "sec srvs"} id="services" data-n={Math.min(dept.services.length, 4)} ref={root}>
-      <SecHead index={index} label={d.page.services} lines={d.page.servicesLines} />
-      <ul className="srvs__grid">
+    <section className="sec ds" id="services" data-n={n < 4 ? n : undefined} ref={root}>
+      <SecHead index="02" label={d.page.services} lines={d.page.servicesLines} />
+      <ul className="ds__grid">
         {dept.services.map((s, i) => (
-          <li className="srv" key={s.name}>
-            <a className="srv__card" href={urgent ? `tel:${d.tel}` : `/${locale}#book`}>
-              {NUMBERED ? (
-                <>
-                  <span className="srv__top" aria-hidden>
-                    <span className="srv__tile">
-                      <LineArt name={s.art} />
-                    </span>
-                    <svg className="srv__go" viewBox="0 0 24 24">
-                      <path d="M4 20L20 4M7 4h13v13" />
-                    </svg>
-                  </span>
-                  <h3 className="srv__name">{s.name}</h3>
-                  <p className="srv__text">{s.text}</p>
-                  <span className="srv__n" aria-hidden>
-                    {pad(i + 1)}
-                  </span>
-                </>
-              ) : (
-                <>
-                  <Art name={s.art} className="srv__art" />
-                  <h3 className="srv__name">{s.name}</h3>
-                  <p className="srv__text">{s.text}</p>
-                </>
-              )}
-              <span className="sr-only">{urgent ? d.page.call : d.find.book}</span>
+          <li key={s.name}>
+            <a className="ds__card" href={dept.slug === "emergency" ? `tel:${d.tel}` : `/${locale}#book`}>
+              <span className="ds__ph" style={{ "--at": photos[i].at } as React.CSSProperties}>
+                <span className="ds__cut">
+                  <Photo src={photos[i].src} sizes="(max-width: 699px) 100vw, 33vw" />
+                </span>
+              </span>
+              <span className="ds__sq" aria-hidden>
+                <svg viewBox="0 0 24 24">
+                  <path d="M3 12h17M13 5l7 7-7 7" />
+                </svg>
+              </span>
+              <h3>{s.name}</h3>
+              <p>{s.text}</p>
             </a>
           </li>
         ))}

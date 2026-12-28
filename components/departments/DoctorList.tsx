@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { SHOW_DOCTORS } from "@/lib/content";
+import { departmentPageWords } from "@/lib/departmentPage";
 import { countOf, departmentsDictionaries } from "@/lib/departments";
 import { plain, type Doctor } from "@/lib/directory";
 import { getLenis } from "@/lib/lenis";
@@ -15,8 +16,6 @@ import { Filter, motionOk, useFlipList, useListReveal } from "../media/parts";
 const FIRST = 8;
 /** Up to this many specialties are chips; more are a list to pick from. */
 const CHIPS = 7;
-/** The guide's frame colours, in turn from card to card. */
-const FRAMES = ["green", "turquoise-deep", "turquoise"];
 
 /** Where a doctor's photo is not in yet: the guide's plain figure. */
 export const Outline = () => (
@@ -27,29 +26,46 @@ export const Outline = () => (
 );
 
 /**
- * One doctor, as the guide sets its people: the portrait inside a thin frame,
- * the ink rising from the foot, and on it the years of experience, the name and
- * the specialty. The whole card leads to the doctor's own page.
+ * One doctor: the portrait, and a white name plate over its corner. Pointed at,
+ * or reached with the keyboard, the plate opens across the photo with the two
+ * things to do next: book with this doctor, or read their profile. Where there
+ * is no pointer the first tap opens it, and a second one on the photo closes it.
  */
-function Card({ d, frame }: { d: Doctor; frame: string }) {
+function Card({ d, role, open, onOpen }: { d: Doctor; role: string; open: boolean; onOpen: (open: boolean) => void }) {
   const { locale } = useSite();
-  const t = departmentsDictionaries[locale].find;
+  const w = departmentPageWords[locale];
   const near = DOCTOR_ZOOM[d.photo ?? ""];
+  const profile = SHOW_DOCTORS ? `/${locale}/doctors/${d.slug}` : undefined;
+  const tap = (e: React.MouseEvent<HTMLElement>) => {
+    const onButton = open && (e.target as Element).closest(".cta");
+    if (onButton || !matchMedia("(hover: none)").matches) return;
+    e.preventDefault();
+    onOpen(!open);
+  };
   return (
-    <li className="doc" data-flip-id={d.id}>
-      <a
-        className="doc__card"
-        href={SHOW_DOCTORS ? `/${locale}/doctors/${d.slug}` : `/${locale}#book`}
-        style={{ "--frame": `var(--${frame})`, "--zoom": near?.zoom, "--from": near?.from } as React.CSSProperties}
-      >
-        <span className="doc__pic">{d.photo ? <Photo src={d.photo} sizes="(max-width: 699px) 50vw, 25vw" /> : <Outline />}</span>
-        <span className="doc__body">
-          <strong className="doc__name">{d.name}</strong>
-          <span className="doc__role">{d.roles.join(locale === "ar" ? "، " : ", ")}</span>
-          {d.years && <span className="doc__years">{countOf("years", d.years, locale)}</span>}
-          <span className="sr-only">{SHOW_DOCTORS ? t.open : t.book}</span>
-        </span>
+    <li className="doc dd__card" data-flip-id={d.id} data-open={open || undefined} onClick={tap}>
+      <a className="dd__pic" href={profile} tabIndex={-1} aria-hidden style={{ "--zoom": near?.zoom, "--from": near?.from } as React.CSSProperties}>
+        {d.photo ? <Photo src={d.photo} sizes="(max-width: 699px) 50vw, 25vw" /> : <Outline />}
       </a>
+      <div className="dd__plate">
+        <h3>{d.name}</h3>
+        <p>{role}</p>
+        <svg className="dd__arrow" viewBox="0 0 24 24" aria-hidden>
+          <path d="M3 12h17M13 5l7 7-7 7" />
+        </svg>
+        <div className="dd__more">
+          <div className="dd__acts">
+            <Cta size="sm" reveal="none" href={`/${locale}?doctor=${d.slug}#book`} aria-label={`${w.book}: ${d.name}`}>
+              {w.book}
+            </Cta>
+            {profile && (
+              <Cta size="sm" reveal="none" className="dd__view" href={profile} aria-label={`${w.view}: ${d.name}`}>
+                {w.view}
+              </Cta>
+            )}
+          </div>
+        </div>
+      </div>
     </li>
   );
 }
@@ -68,6 +84,14 @@ export function DoctorList({ doctors, specialties }: { doctors: Doctor[]; /** in
   const [q, setQ] = useState("");
   const [role, setRole] = useState("");
   const [all, setAll] = useState(false);
+  const [open, setOpen] = useState<Doctor["id"] | null>(null);
+  // A tap anywhere else closes the open card.
+  useEffect(() => {
+    if (open === null) return;
+    const away = (e: PointerEvent) => !(e.target as Element).closest(".dd__card[data-open]") && setOpen(null);
+    document.addEventListener("pointerdown", away);
+    return () => document.removeEventListener("pointerdown", away);
+  }, [open]);
 
   const roles = useMemo(() => (specialties?.length ? specialties : [...new Set(doctors.flatMap((d) => d.roles))]), [doctors, specialties]);
   const sorted = useMemo(() => [...roles].sort((a, b) => a.localeCompare(b, locale)), [roles, locale]);
@@ -152,7 +176,13 @@ export function DoctorList({ doctors, specialties }: { doctors: Doctor[]; /** in
 
       <ul className="docs__grid" ref={list}>
         {shown.map((d) => (
-          <Card key={d.id} d={d} frame={FRAMES[doctors.indexOf(d) % FRAMES.length]} />
+          <Card
+            key={d.id}
+            d={d}
+            role={role || (roles.find((r) => d.roles.includes(r)) ?? d.roles[0])}
+            open={open === d.id}
+            onOpen={(yes) => setOpen(yes ? d.id : null)}
+          />
         ))}
       </ul>
 

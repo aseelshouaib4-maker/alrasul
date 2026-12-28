@@ -1,0 +1,426 @@
+/* ==========================================================================
+   A department's own page (DepartmentShell.tsx)
+   No text on teal: panels that carry words are white or light blue.
+   ========================================================================== */
+
+/* The card's object, from the Departments page, grows into the banner's photo (useCarry in parts.tsx). */
+.dp .bn__media {
+  view-transition-name: dept-photo;
+}
+.dp .bn__veil {
+  view-transition-name: dept-waves;
+}
+.dp .bn__in {
+  view-transition-name: dept-words;
+}
+
+/* ---- 01 About: a wide photo, a white card over its foot ---------------- */
+.di {
+  position: relative;
+  padding-top: clamp(57.6px, 7vw, 100px);
+}
+.di__pic {
+  position: relative;
+  height: clamp(340px, 76svh, 680px);
+  overflow: hidden;
+}
+.di__pic .photo {
+  position: absolute;
+  inset: 0;
+}
+.di__pic .photo__img {
+  object-position: var(--at, 50% 50%) !important;
+}
+/* The side is the photo's, not the language's: the card stands clear of its subject. */
+.di__card {
+  position: relative;
+  width: min(600px, 100% - 2 * var(--gutter));
+  margin-top: -300px;
+  margin-inline: var(--gutter);
+  padding: 48px 52px 44px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+.di[data-side="right"] .di__card {
+  margin-left: auto;
+}
+.di[data-side="left"] .di__card {
+  margin-right: auto;
+}
+.di__text {
+  margin-top: 24px;
+  max-width: 29rem;
+  font-size: var(--fs-body);
+  line-height: 1.75;
+  color: var(--ink-2);
+}
+.di__counts {
+  display: flex;
+  gap: 22px;
+  margin-top: 28px;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.di__counts a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.di__counts a:hover {
+  color: var(--turquoise-deep);
+}
+.di__counts a + a {
+  padding-inline-start: 22px;
+  border-inline-start: 1px solid var(--line);
+}
+
+/* ---- 02 Services: a step cut out of the photo's corner holds the arrow - */
+.ds {
+  --step: 64px;
+  --h: 300px;
+}
+.dp .ds .ab-head,
+.dp .dd .ab-head {
+  margin-bottom: clamp(28.8px, 3.4vw, 50.4px);
+}
+.ds__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 43.2px 24px;
+  list-style: none;
+}
+.ds__card {
+  position: relative;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.ds__ph,
+.ds__cut {
+  display: block;
+}
+.ds__cut {
+  position: relative;
+  height: var(--h);
+  overflow: hidden;
+  background: var(--tint);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--step)), calc(100% - var(--step)) calc(100% - var(--step)), calc(100% - var(--step)) 100%, 0 100%);
+}
+[dir="rtl"] .ds__cut {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--step) 100%, var(--step) calc(100% - var(--step)), 0 calc(100% - var(--step)));
+}
+.ds__cut .photo {
+  position: absolute;
+  inset: 0;
+  transition: scale 1.2s var(--ease);
+}
+.ds__cut .photo__img {
+  object-position: var(--at, 50% 50%) !important;
+}
+.ds__sq {
+  position: absolute;
+  top: calc(var(--h) - var(--step) + 8px);
+  inset-inline-end: 0;
+  display: grid;
+  place-items: center;
+  width: calc(var(--step) - 8px);
+  height: calc(var(--step) - 8px);
+  background: var(--tint);
+  transition: background-color 0.4s;
+}
+.ds__sq svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  transition: rotate 0.6s var(--ease);
+}
+[dir="rtl"] .ds__sq svg {
+  scale: -1 1;
+}
+.ds__card h3 {
+  margin-top: 20px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.ds__card p {
+  margin-top: 6px;
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.ds__card:is(:hover, :focus-visible) .ds__sq {
+  background: var(--turquoise);
+}
+.ds__card:is(:hover, :focus-visible) .ds__sq svg {
+  rotate: -45deg;
+}
+[dir="rtl"] .ds__card:is(:hover, :focus-visible) .ds__sq svg {
+  rotate: 45deg;
+}
+.ds__card:is(:hover, :focus-visible) .photo {
+  scale: 1.07;
+}
+.ds__card:focus-visible {
+  outline: 2px solid var(--turquoise-deep);
+  outline-offset: 8px;
+}
+@media (min-width: 1000px) {
+  .ds[data-n="3"] {
+    --h: 340px;
+  }
+  .ds[data-n="3"] .ds__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ds[data-n="2"] {
+    --h: 360px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+    align-items: start;
+    gap: 24px;
+  }
+  .ds[data-n="2"] .ds__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---- 03 Doctors: a name plate over the photo's corner ------------------ */
+.dp .dd {
+  padding-top: 0;
+}
+.dd .docs__grid {
+  gap: 34px 24px;
+  list-style: none;
+}
+.dd__card {
+  --h: 360px;
+  --plate: 34px; /* what the plate leaves free at its far end */
+  --low: 44px; /* how far the plate stands below the photo */
+  position: relative;
+  padding-bottom: var(--low);
+}
+.dd__pic {
+  position: relative;
+  display: block;
+  height: var(--h);
+  overflow: hidden;
+  background: var(--tint);
+}
+.dd__pic .photo,
+.dd__pic .doc__none {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition:
+    translate 0.9s var(--ease),
+    scale 0.9s var(--ease);
+}
+.dd__pic .photo__img {
+  object-position: 50% 0 !important;
+  scale: var(--zoom, 1);
+  transform-origin: var(--from, 50%) 0;
+}
+.dd__pic .doc__none {
+  fill: color-mix(in srgb, var(--turquoise) 42%, var(--white));
+}
+.dd__plate {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0 var(--plate);
+  min-height: 104px;
+  padding-block: 18px;
+  padding-inline: 18px 46px;
+  background: var(--white);
+  border-inline-start: 6px solid var(--green);
+  box-shadow: 0 14px 34px -18px rgba(28, 26, 51, 0.35);
+  transition:
+    inset 0.6s var(--ease),
+    padding 0.6s var(--ease),
+    border-color 0.4s;
+}
+.dd__plate h3 {
+  overflow-wrap: anywhere;
+  font-size: clamp(1.15rem, 1.4vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.dd__plate p {
+  margin-top: 6px;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.dd__arrow {
+  position: absolute;
+  top: 20px;
+  inset-inline-end: 14px;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--turquoise-deep);
+  stroke-width: 1.8;
+  transition: opacity 0.25s;
+}
+[dir="rtl"] .dd__arrow {
+  scale: -1 1;
+}
+/* Closed, the buttons take no room but the keyboard still reaches them, which opens the plate. */
+.dd__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s var(--ease);
+}
+.dd__acts {
+  display: flex;
+  flex-wrap: wrap; /* one under the other where the card is too narrow for both */
+  gap: 8px;
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+.dd__acts .cta {
+  flex: 1 0 auto;
+  justify-content: center;
+  margin-top: 16px;
+  padding-inline: 8px;
+  white-space: nowrap;
+}
+.dd__acts .dd__view {
+  background: var(--tint);
+}
+
+/* The open plate. Written twice: a pointer opens it by hovering, a tap or the keyboard by the rule after. */
+@media (hover: hover) {
+  .dd__card:hover {
+    z-index: 1;
+    .dd__plate {
+      inset-inline-end: 0;
+      padding-inline-end: 18px;
+      border-color: var(--turquoise);
+    }
+    .dd__more {
+      grid-template-rows: 1fr;
+    }
+    .dd__acts {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .dd__arrow {
+      opacity: 0;
+    }
+    .dd__pic :is(.photo, .doc__none) {
+      translate: 0 -34px;
+      scale: 1.12;
+    }
+  }
+}
+.dd__card:is([data-open], :has(.dd__acts :focus-visible)) {
+  z-index: 1;
+  .dd__plate {
+    inset-inline-end: 0;
+    padding-inline-end: 18px;
+    border-color: var(--turquoise);
+  }
+  .dd__more {
+    grid-template-rows: 1fr;
+  }
+  .dd__acts {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .dd__arrow {
+    opacity: 0;
+  }
+  .dd__pic :is(.photo, .doc__none) {
+    translate: 0 -34px;
+    scale: 1.12;
+  }
+}
+
+/* ---- Smaller screens --------------------------------------------------- */
+@media (max-width: 999px) {
+  .ds__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 699px) {
+  .di__pic {
+    height: 58svh;
+  }
+  .di__card {
+    width: auto;
+    margin-top: -90px;
+    padding: 32px 26px 30px;
+  }
+  .di[data-side] .di__card {
+    margin-inline: var(--gutter);
+  }
+  .ds {
+    --h: 190px;
+    --step: 50px;
+  }
+  .ds__grid {
+    gap: 28.8px 14px;
+  }
+  .ds__card h3 {
+    margin-top: 14px;
+    font-size: 1.15rem;
+  }
+  .ds__card p {
+    font-size: 0.95rem;
+  }
+  .dd .docs__grid {
+    gap: 22px 14px;
+  }
+  .dd__card {
+    --h: 226px;
+    --plate: 14px;
+    --low: 64px;
+  }
+  .dd__plate {
+    min-height: 92px;
+    padding: 12px;
+    border-inline-start-width: 4px;
+  }
+  .dd__card.dd__card .dd__plate {
+    padding-inline-end: 12px;
+  }
+  .dd__plate h3 {
+    font-size: 1.1rem;
+  }
+  .dd__plate p {
+    margin-top: 3px;
+    font-size: 0.9rem;
+  }
+  .dd__arrow {
+    display: none;
+  }
+  .dd__acts {
+    flex-flow: column;
+    gap: 7px;
+  }
+  .dd__acts .cta {
+    flex: none;
+    margin-top: 0;
+  }
+  .dd__acts .cta:first-child {
+    margin-top: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds__cut .photo,
+  .ds__sq svg,
+  .dd__pic > *,
+  .dd__plate,
+  .dd__more,
+  .dd__acts {
+    transition: none;
+  }
+}

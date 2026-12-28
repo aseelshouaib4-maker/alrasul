@@ -846,3 +846,27 @@ Wanted: "something more medical"
 Cause: client taste
 Weight: first time
 Pictures: none
+
+## L-120 · 2026-12-28
+Rule: Never a teal ground with text on it, hovers and opened panels included: white or light blue. Solid buttons and small squares that hold only an icon stay teal.
+Wrong: card hovers that turned the panel behind the words teal.
+Wanted: "i dont want you to ever use tral as bg with text on it. Either we use white or light blue"
+Cause: client taste
+Weight: stated as a rule
+Pictures: none
+
+## L-121 · 2026-12-28
+Rule: A department's page is: banner with its name, 01 about (wide photo, white card over its foot), 02 services, 03 doctors, LetsConnect. Services and doctors are plain grids of cards, four to a row, that hold any number. A service card is a photo with a step cut out of its corner for the arrow, which turns to the upper corner on hover (upper left in Arabic).
+Wrong: layouts that only work for four to six services.
+Wanted: "like to have sets of cards per row"
+Cause: systemic
+Weight: first time
+Pictures: none
+
+## L-122 · 2026-12-28
+Rule: A doctor card is a portrait with a white name plate over its corner. On hover the plate opens with two buttons, Book and View profile, so booking takes no extra steps. On a phone the first tap opens it and the person chooses there; no tap goes straight to another page.
+Wrong: a card that only leads to the profile.
+Wanted: "For phone view, on the first click this opens for them to choose"
+Cause: client taste
+Weight: first time
+Pictures: none
