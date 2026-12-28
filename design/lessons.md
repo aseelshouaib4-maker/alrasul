@@ -886,3 +886,11 @@ Wanted: "it's weird from what's shown from the video"
 Cause: one-off
 Weight: first time
 Pictures: none
+
+## L-125 · 2026-12-28
+Rule: Filters are outlined with no fill; only the chosen one is filled. The outline here is asked for, so the no-border rule for buttons (L-110) does not apply.
+Wrong: every filter had a light blue fill.
+Wanted: "They shouldnt be light blue but no fill and with a stroke, only the selected one would have fill color"
+Cause: client taste
+Weight: first time
+Pictures: none
