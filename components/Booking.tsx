@@ -21,9 +21,6 @@ export default function Booking() {
   const [dept, setDept] = useState("");
   const [doctor, setDoctor] = useState("");
   const [date, setDate] = useState("");
-  // A service arrived with (from its own page). A test or session has no doctor to
-  // choose, so the form asks only for the day and a phone number.
-  const [service, setService] = useState<{ name: string; key: string } | null>(null);
   const [error, setError] = useState<"dept" | "date" | null>(null);
   const deptBtn = useRef<HTMLButtonElement>(null);
   const dateBtn = useRef<HTMLButtonElement>(null);
@@ -43,26 +40,6 @@ export default function Booking() {
         if (gone || i < 0) return;
         setDept(String(i));
         setDoctor(`${i}|${name}`);
-      })
-      .catch(() => {});
-    return () => {
-      gone = true;
-    };
-  }, [locale]);
-
-  // The same from a service's page ("/en?service=imaging/mri#book"). A visit to a
-  // doctor opens on that specialty, where it has only one, with the doctors to choose from.
-  useEffect(() => {
-    const key = new URLSearchParams(location.search).get("service");
-    if (!key) return;
-    let gone = false;
-    import("@/lib/servicePage")
-      .then(({ serviceOf }) => {
-        const [dept, slug] = key.split("/");
-        const s = serviceOf(locale, dept, slug ?? "");
-        if (gone || !s) return;
-        if (s.by === "team") setService({ name: s.name, key });
-        else if (s.by === "doctor" && s.roles.length === 1) setDept(String(DEPARTMENTS.findIndex((d) => d[locale] === s.roles[0])));
       })
       .catch(() => {});
     return () => {
@@ -113,7 +90,7 @@ export default function Booking() {
           onSubmit={(e) => {
             e.preventDefault();
             const form = e.currentTarget;
-            if (!dept && !service) {
+            if (!dept) {
               setError("dept");
               deptBtn.current?.focus();
               return;
@@ -149,7 +126,6 @@ export default function Booking() {
                 className="tlink"
                 onClick={() => {
                   setSent(false);
-                  setService(null);
                   setDept("");
                   setDoctor("");
                   setDate("");
@@ -159,55 +135,41 @@ export default function Booking() {
               </button>
             </div>
           ) : (
-            <div className="bw__row" data-service={service ? true : undefined}>
-              {service ? (
-                <button type="button" className="bw__field bw__service" onClick={() => setService(null)} title={b.change}>
-                  <input type="hidden" name="service" value={service.key} />
-                  <span className="bw__label">
-                    <Icon name="stethoscope" size={14} />
-                    {b.service}
-                  </span>
-                  <span className="bw__value">{service.name}</span>
-                  <span className="bw__change">{b.change}</span>
-                </button>
-              ) : (
-                <>
-                  <ListPicker
-                    name="department"
-                    label={b.department}
-                    icon="stethoscope"
-                    placeholder={b.departmentPh}
-                    value={dept}
-                    options={deptOptions}
-                    searchLabel={b.searchDept}
-                    emptyText={b.noResults}
-                    invalid={error === "dept"}
-                    triggerRef={deptBtn}
-                    onChange={(v) => {
-                      setDept(v);
-                      if (doctor && !doctor.startsWith(`${v}|`)) setDoctor("");
-                      if (error === "dept") setError(null);
-                    }}
-                  />
-                  <ListPicker
-                    name="doctor"
-                    label={b.doctor}
-                    icon="doctor"
-                    placeholder={b.doctorPh}
-                    value={doctor}
-                    options={doctorOptions}
-                    searchLabel={b.searchDoctor}
-                    emptyText={b.noResults}
-                    onChange={(v) => {
-                      setDoctor(v);
-                      if (v) {
-                        setDept(v.split("|")[0]);
-                        if (error === "dept") setError(null);
-                      }
-                    }}
-                  />
-                </>
-              )}
+            <div className="bw__row">
+              <ListPicker
+                name="department"
+                label={b.department}
+                icon="stethoscope"
+                placeholder={b.departmentPh}
+                value={dept}
+                options={deptOptions}
+                searchLabel={b.searchDept}
+                emptyText={b.noResults}
+                invalid={error === "dept"}
+                triggerRef={deptBtn}
+                onChange={(v) => {
+                  setDept(v);
+                  if (doctor && !doctor.startsWith(`${v}|`)) setDoctor("");
+                  if (error === "dept") setError(null);
+                }}
+              />
+              <ListPicker
+                name="doctor"
+                label={b.doctor}
+                icon="doctor"
+                placeholder={b.doctorPh}
+                value={doctor}
+                options={doctorOptions}
+                searchLabel={b.searchDoctor}
+                emptyText={b.noResults}
+                onChange={(v) => {
+                  setDoctor(v);
+                  if (v) {
+                    setDept(v.split("|")[0]);
+                    if (error === "dept") setError(null);
+                  }
+                }}
+              />
               <DatePicker
                 name="date"
                 label={b.date}
