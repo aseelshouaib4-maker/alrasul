@@ -104,8 +104,16 @@ export function DoctorList({ doctors, specialties }: { doctors: Doctor[]; /** in
   const shown = all ? found : found.slice(0, FIRST);
 
   const key = shown.map((d) => d.id).join();
-  const change = useFlipList(list, key);
-  useListReveal(root, ".doc", key);
+  // Cards rise in while scrolling until someone narrows the list; from then on they only
+  // slide, as a second rise would stop a card halfway to its new place.
+  const [touched, setTouched] = useState(false);
+  useListReveal(root, touched ? ".doc[data-rise]" : ".doc", touched);
+  const slide = useFlipList(list, key);
+  const change = (update: () => void) =>
+    slide(() => {
+      setTouched(true);
+      update();
+    });
 
   const pick = (r: string) =>
     change(() => {
