@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { DEPARTMENTS } from "@/lib/doctors";
 import { useSite } from "./SiteContext";
@@ -24,6 +24,28 @@ export default function Booking() {
   const [error, setError] = useState<"dept" | "date" | null>(null);
   const deptBtn = useRef<HTMLButtonElement>(null);
   const dateBtn = useRef<HTMLButtonElement>(null);
+
+  // A link from a doctor's card ("/en?doctor=norma-bazzi#book") arrives with that
+  // doctor and their department chosen. The page is static, so the address is read
+  // here, and the directory is only fetched for such a link. A doctor this language
+  // does not list leaves the form empty.
+  useEffect(() => {
+    const slug = new URLSearchParams(location.search).get("doctor");
+    if (!slug) return;
+    let gone = false;
+    import("@/lib/directory")
+      .then(({ directory }) => {
+        const name = directory(locale).find((d) => d.slug === slug)?.name;
+        const i = name ? DEPARTMENTS.findIndex((d) => d.doctors[locale].includes(name)) : -1;
+        if (gone || i < 0) return;
+        setDept(String(i));
+        setDoctor(`${i}|${name}`);
+      })
+      .catch(() => {});
+    return () => {
+      gone = true;
+    };
+  }, [locale]);
 
   useGSAP(
     () => {

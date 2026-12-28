@@ -114,7 +114,10 @@ export function SiteProvider({ locale, home = false, children }: { locale: Local
   }, [ready]);
 
   const scrollTo = useCallback(
-    (target: number | string, opts?: { immediate?: boolean; duration?: number; onComplete?: () => void }) => {
+    (to: number | string, opts?: { immediate?: boolean; duration?: number; onComplete?: () => void }) => {
+      // The booking form stands in the homepage's fixed hero, which the page slides
+      // over: it is in view at the very top, and covered anywhere further down.
+      const target = to === "#book" ? 0 : to;
       const lenis = lenisRef.current;
       if (lenis) {
         // Lenis skips the first native scroll event after one of its own glides, so a
