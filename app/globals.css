@@ -1259,6 +1259,19 @@ main {
   color: var(--ink-2);
   opacity: 1;
 }
+/* A service arrived with takes the place of the department and the doctor. */
+@media (min-width: 1100px) {
+  .bw__row[data-service] {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  }
+}
+.bw__change {
+  grid-area: chev;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .bw__submit {
   margin-inline-start: 14.4px;
 }
@@ -1324,6 +1337,9 @@ main {
     padding: 12.6px 0;
     border-inline-start: 0;
     border-bottom: 1px solid var(--line);
+  }
+  .bw__service {
+    grid-column: 1 / -1;
   }
   .bw__submit {
     grid-column: 1 / -1;

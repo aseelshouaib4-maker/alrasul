@@ -73,7 +73,7 @@ const VISIT: Shot[] = [
   { src: "/images/rah/service-diagnostics.jpg" },
   { src: "https://images.unsplash.com/photo-1666214280391-8ff5bd3c0bf0?w=1600&q=75&auto=format&fit=crop" },
 ];
-const ASK: Shot = { src: "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=1600&q=75&auto=format&fit=crop", at: "40% 40%" };
+const ASK: Shot = { src: "/images/rah/service-cardiology.jpg", at: "50% 40%" };
 
 /**
  * MRI is the sample: general information about the scan

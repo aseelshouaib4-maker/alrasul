@@ -84,7 +84,9 @@ function Visit({ steps, index }: { steps: NonNullable<Details["steps"]>; index: 
 
   useEffect(() => {
     const els = [...root.current!.querySelectorAll("li")];
-    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setOn(els.indexOf(e.target as HTMLLIElement))), { rootMargin: "-50% 0px -50% 0px" });
+    // On a phone the photo takes the upper part of the screen: the line to cross is in the middle of what is left.
+    const line = matchMedia("(max-width: 999px)").matches ? "-64% 0px -36% 0px" : "-50% 0px -50% 0px";
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setOn(els.indexOf(e.target as HTMLLIElement))), { rootMargin: line });
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
