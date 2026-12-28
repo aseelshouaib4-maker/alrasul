@@ -4,9 +4,10 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { SHOW_DOCTORS } from "@/lib/content";
 import { countOf, departmentsDictionaries } from "@/lib/departments";
-import { directory, plain, type Doctor } from "@/lib/directory";
+import { directory, type Doctor } from "@/lib/directory";
 import { gsap, useGSAP, ScrollTrigger, MOTION_OK } from "@/lib/gsap";
 import { getLenis } from "@/lib/lenis";
+import { about, bare, matches } from "@/lib/search";
 import { cameBack, useSite } from "../SiteContext";
 import { Cta } from "../ui";
 import { Icon } from "../icons";
@@ -17,20 +18,6 @@ import { motionOk } from "../media/parts";
 const FIRST = 12;
 /** The last search, kept for the way back from a doctor's page. */
 const searchKey = () => `find:${location.pathname}`;
-
-/** Every word typed begins a word of the text (Arabic words also without their article). */
-const wordsOf = (s: string) =>
-  plain(s)
-    .split(/[^\p{L}\p{N}]+/u)
-    .flatMap((w) => (w.startsWith("ال") && w.length > 3 ? [w, w.slice(2)] : [w]));
-const matches = (text: string, q: string) => {
-  const words = wordsOf(text);
-  return plain(q)
-    .trim()
-    .split(/\s+/)
-    .every((t) => words.some((w) => w.startsWith(t)));
-};
-const bare = (name: string) => name.replace(/^(Dr\.|د\.) /, "");
 
 type Search = { q: string; role: string };
 type Hint = { id: string; label: string; note: string; role?: string; doctor?: Doctor };
@@ -80,14 +67,22 @@ export default function FindDoctor({ index }: { index: string }) {
   const showHints = open && hints.length > 0;
 
   const found = useMemo(
-    () => (asked ? doctors.filter((d) => (!asked.role || d.roles.includes(asked.role)) && (!asked.q.trim() || matches(`${bare(d.name)} ${d.roles.join(" ")}`, asked.q))) : []),
+    () => (asked ? doctors.filter((d) => (!asked.role || d.roles.includes(asked.role)) && (!asked.q.trim() || about(`${bare(d.name)} ${d.slug} ${d.roles.join(" ")}`, asked.q))) : []),
     [asked, doctors],
   );
   const shown = all ? found : found.slice(0, FIRST);
 
   // Back from a doctor's page: the search is as it was left (SiteContext returns to the place).
   useEffect(() => {
-    if (!cameBack()) return;
+    if (!cameBack()) {
+      // From the bar's search, "Show all": the same words, their results open.
+      const words = new URLSearchParams(location.search).get("find");
+      if (words) {
+        setQ(words);
+        setAsked({ q: words, role: "" });
+      }
+      return;
+    }
     const last = JSON.parse(sessionStorage.getItem(searchKey()) ?? "null") as { asked: Search | null; all: boolean } | null;
     if (!last?.asked) return;
     setQ(last.asked.q);

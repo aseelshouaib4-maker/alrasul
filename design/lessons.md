@@ -886,3 +886,10 @@ Wanted: "it's weird from what's shown from the video"
 Cause: one-off
 Weight: first time
 Pictures: none
+
+## L-126 · 2026-12-28
+Rule: The bar's search (components/NavSearch.tsx, lib/search.ts) answers as you type: doctors, departments, services, side by side in the panel, each opening its page. A service opens its department's services until service pages exist. Every shortcut in it leads somewhere. The words people use (heart, kidney, X-ray) are in ALSO in lib/search.ts.
+Wrong: the field did nothing and its four shortcuts went nowhere.
+Cause: one-off
+Weight: first time
+Pictures: none
