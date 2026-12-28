@@ -1,6 +1,6 @@
 import type { Locale } from "./content";
 import type { DepartmentSlug } from "./departments";
-import { ABOUT_IMAGES, DEPARTMENT_IMAGES } from "./testImages";
+import { DEPARTMENT_IMAGES } from "./testImages";
 
 /**
  * What a department's own page adds to lib/departments.ts: its introduction,
@@ -135,19 +135,18 @@ export const departmentPageWords = {
 } satisfies Record<Locale, unknown>;
 
 /**
- * The page's photos, stand-ins until the hospital's own arrive: the banner, the
- * introduction and one per service, in the services' order. None is used twice
+ * The page's photos, stand-ins until the hospital's own arrive: the
+ * opening and one per service, in the services' order. None is used twice
  * on a page. `at` is the part to keep in view; `side` is where the white card
  * stands, away from the photo's subject, the same in both languages.
  */
 export type Shot = { src: string; at?: string };
-type Photos = { banner: string; intro: Shot & { side?: "left" | "right" }; services: Shot[] };
+type Photos = { intro: Shot & { side?: "left" | "right" }; services: Shot[] };
 
 const u = (id: string) => `https://images.unsplash.com/photo-${id}?w=1600&q=75&auto=format&fit=crop`;
 const rah = (name: string) => `/images/rah/${name}.jpg`;
 const D = DEPARTMENT_IMAGES;
 const S = {
-  lobby: ABOUT_IMAGES.overview.story,
   consult: u("1631217868264-e5b90bb7e133"), // a doctor talking with an older patient
   bedside: u("1581056771107-24ca5f033842"), // a doctor at a patient's bedside
   redStethoscope: u("1532938911079-1b06ac7ceec7"),
@@ -158,71 +157,57 @@ const S = {
   ambulance: u("1554734867-bf3c00a49371"),
   room: "/images/test/room.jpg",
   theatreRoom: u("1516549655169-df83a0774514"), // an operating room, ready
-  emptyTheatre: u("1551076805-e1869033e561"),
-  theatre: u("1551601651-2a8555f1a136"),
   ring: u("1579684385127-1ef15d508118"), // a surgical team looking down
   heart: u("1530026405186-ed1f139313f8"), // a model of the heart
   brain: u("1559757148-5c350d0d3c56"), // a model of the brain
   bench: u("1551884170-09fb70a3a2ed"), // samples prepared at a bench
   labCoat: u("1527613426441-4da17471b66d"), // a scientist holding up a sample
-  scientists: u("1760074032600-36943c264fbf"),
   pressure: u("1631815588090-d4bfec5b1ccb"), // a blood pressure check
   massage: u("1519824145371-296894a0daa9"), // hands working on a shoulder
 };
 
 export const departmentPhotos: Record<DepartmentSlug, Photos> = {
   emergency: {
-    banner: S.ambulance,
     intro: { src: D.emergency, at: "50% 40%" },
     services: [{ src: D["intensive-care"], at: "66% 40%" }, { src: S.xray, at: "42% 40%" }, { src: S.room }, { src: S.play, at: "36% 30%" }],
   },
   outpatient: {
-    banner: S.lobby,
     intro: { src: S.consult, at: "50% 25%" },
     services: [{ src: S.redStethoscope, at: "82% 50%" }, { src: S.iris, at: "66% 50%" }, { src: S.eye, at: "42% 50%" }, { src: D.outpatient, at: "72% 40%" }],
   },
   pediatrics: {
-    banner: S.lobby,
     intro: { src: D.pediatrics, at: "50% 22%", side: "right" },
     services: [{ src: D.hospitalization, at: "30% 50%" }, { src: D["intensive-care"], at: "66% 40%" }, { src: S.play, at: "36% 30%" }, { src: rah("service-maternity"), at: "50% 40%" }],
   },
   obstetrics: {
-    banner: D.obstetrics,
     intro: { src: D.pediatrics, at: "50% 22%" },
     services: [{ src: S.theatreRoom, at: "62% 50%" }, { src: D.hospitalization, at: "30% 50%" }, { src: rah("service-maternity"), at: "50% 40%" }],
   },
   neonatal: {
-    banner: D.obstetrics,
     intro: { src: D.neonatal, at: "50% 45%", side: "left" },
     services: [{ src: D["intensive-care"], at: "66% 40%" }, { src: S.ambulance, at: "84% 60%" }],
   },
   "intensive-care": {
-    banner: D.hospitalization,
     intro: { src: D["intensive-care"], at: "50% 35%", side: "left" },
     services: [{ src: D.emergency }, { src: rah("service-cardiology"), at: "50% 35%" }, { src: S.room }],
   },
   operations: {
-    banner: S.emptyTheatre,
     intro: { src: D.operations, at: "50% 40%" },
     services: [{ src: S.theatreRoom, at: "62% 50%" }, { src: rah("service-cardiology"), at: "50% 35%" }],
   },
   transplant: {
-    banner: S.theatre,
     intro: { src: D.transplant, at: "50% 50%" },
     services: [{ src: rah("service-surgery"), at: "50% 50%" }, { src: D.operations, at: "40% 40%" }, { src: S.ring }, { src: D["intensive-care"], at: "66% 40%" }],
   },
   imaging: {
-    banner: D.outpatient,
     intro: { src: D.imaging },
     services: [{ src: S.heart, at: "50% 60%" }, { src: rah("service-diagnostics"), at: "50% 55%" }, { src: rah("find-team"), at: "50% 30%" }, { src: rah("hero-cath-lab"), at: "30% 40%" }],
   },
   laboratory: {
-    banner: S.scientists,
     intro: { src: D.laboratory, at: "50% 60%" },
     services: [{ src: S.bench, at: "80% 40%" }, { src: S.labCoat, at: "50% 40%" }],
   },
   diagnostics: {
-    banner: D.imaging,
     intro: { src: S.bedside, at: "50% 25%" },
     services: [
       { src: D.diagnostics, at: "44% 50%" },
@@ -236,17 +221,14 @@ export const departmentPhotos: Record<DepartmentSlug, Photos> = {
     ],
   },
   dialysis: {
-    banner: D.hospitalization,
     intro: { src: D.dialysis, at: "50% 55%", side: "left" },
     services: [{ src: rah("service-cardiology"), at: "50% 35%" }, { src: S.consult, at: "30% 40%" }],
   },
   physiotherapy: {
-    banner: S.lobby,
     intro: { src: D.physiotherapy, at: "50% 40%", side: "left" },
     services: [{ src: S.bedside, at: "58% 40%" }, { src: S.massage, at: "50% 50%" }],
   },
   hospitalization: {
-    banner: S.lobby,
     intro: { src: D.hospitalization, at: "50% 60%" },
     services: [{ src: S.room, at: "50% 50%" }, { src: S.bedside, at: "58% 40%" }],
   },

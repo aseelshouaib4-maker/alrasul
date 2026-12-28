@@ -8,47 +8,67 @@ import { useSite } from "../SiteContext";
 import { BrandLabel, Lines, Photo } from "../ui";
 
 /**
- * About the department: a wide photo, and a white card standing over its foot.
- * The photo comes in narrower than the screen and opens to its full width as
- * the page scrolls, while the picture inside slowly settles back; the card
- * travels faster than the photo and comes to rest over it.
+ * The opening of a department's page. "photo": its photo fills the screen's
+ * width, and a white card over the foot holds the section's label, the
+ * department's name and what it is about. The photo settles as the page opens, then drifts
+ * while it scrolls. "banner": the page has its banner, and the same words stand
+ * on a white card over the banner's foot.
  */
-export default function Intro({ dept, doctors }: { dept: Department; doctors: number }) {
-  const { locale } = useSite();
+export default function Intro({ dept, doctors, opening }: { dept: Department; doctors: number; opening: "photo" | "banner" }) {
+  const { locale, ready } = useSite();
   const root = useRef<HTMLElement>(null);
   const copy = departmentIntros[locale][dept.slug];
   const { src, at, side = "right" } = departmentPhotos[dept.slug].intro;
 
   useGSAP(
     () => {
+      if (!ready || opening !== "photo") return;
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
         const q = gsap.utils.selector(root);
-        gsap.fromTo(
-          q(".di__pic"),
-          { clipPath: "inset(9% 16% 0% 16%)" },
-          { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: { trigger: q(".di__pic"), start: "top 92%", end: "top 22%", scrub: 0.6 } },
-        );
-        gsap.fromTo(q(".photo__in"), { scale: 1.28, yPercent: -5 }, { scale: 1, yPercent: 0, ease: "none", scrollTrigger: { trigger: q(".di__pic"), start: "top bottom", end: "bottom 40%", scrub: true } });
-        gsap.fromTo(q(".di__card"), { y: 150 }, { y: 0, ease: "none", scrollTrigger: { trigger: q(".di__pic"), start: "top 70%", end: "bottom 88%", scrub: 0.8 } });
+        gsap.from(q(".photo__in"), { scale: 1.12, duration: 2.2, ease: "expo.out" });
+        gsap.from(q(".di__card > :not(.bl)"), { autoAlpha: 0, y: 24, duration: 1, ease: "expo.out", stagger: 0.06, delay: 0.1 });
+        const scrollTrigger = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
+        gsap.to(q(".di__pic .photo"), { yPercent: 12, ease: "none", scrollTrigger });
+        gsap.to(q(".di__card"), { y: -36, ease: "none", scrollTrigger });
       });
     },
-    { scope: root },
+    { scope: root, dependencies: [ready] },
   );
+
+  const about = (
+    <>
+      <p className="di__text">{copy.text}</p>
+      <p className="di__counts">
+        <a href="#services">{countOf("services", dept.services.length, locale)}</a>
+        {doctors > 0 && <a href="#doctors">{countOf("doctors", doctors, locale)}</a>}
+      </p>
+    </>
+  );
+
+  if (opening === "banner")
+    return (
+      <section className="di" id="about" ref={root}>
+        <div className="di__card">
+          <div>
+            <BrandLabel index="01">{departmentPageWords[locale].about}</BrandLabel>
+            <Lines lines={copy.lines} className="h2" />
+          </div>
+          <div>{about}</div>
+        </div>
+      </section>
+    );
 
   return (
     <section className="di" id="about" data-side={side} ref={root}>
       <div className="di__pic" style={{ "--at": at } as React.CSSProperties} aria-hidden>
-        <Photo src={src} sizes="100vw" />
+        <Photo src={src} sizes="100vw" priority />
       </div>
       <div className="di__card">
         <BrandLabel index="01">{departmentPageWords[locale].about}</BrandLabel>
-        <Lines lines={copy.lines} className="h2" />
-        <p className="di__text">{copy.text}</p>
-        <p className="di__counts">
-          <a href="#services">{countOf("services", dept.services.length, locale)}</a>
-          {doctors > 0 && <a href="#doctors">{countOf("doctors", doctors, locale)}</a>}
-        </p>
+        <h1 className="di__name">{dept.name}</h1>
+        <p className="di__line">{copy.lines.join(" ")}</p>
+        {about}
       </div>
     </section>
   );

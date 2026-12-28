@@ -3,25 +3,25 @@
    No text on teal: panels that carry words are white or light blue.
    ========================================================================== */
 
-/* The card's object, from the Departments page, grows into the banner's photo (useCarry in parts.tsx). */
-.dp .bn__media {
-  view-transition-name: dept-photo;
-}
-.dp .bn__veil {
-  view-transition-name: dept-waves;
-}
-.dp .bn__in {
-  view-transition-name: dept-words;
+/* Going from a department's card to its page: one short fade (useCarry in parts.tsx). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
 }
 
-/* ---- 01 About: a wide photo, a white card over its foot ---------------- */
+/* ---- The opening: a wide photo, a white card over its foot -------------- */
 .di {
+  --below: 72px; /* how far the card stands out below the photo */
   position: relative;
-  padding-top: clamp(57.6px, 7vw, 100px);
+  display: grid;
+}
+.di > * {
+  grid-area: 1 / 1;
 }
 .di__pic {
   position: relative;
-  height: clamp(340px, 76svh, 680px);
+  height: clamp(480px, 84svh, 800px);
+  margin-bottom: var(--below);
   overflow: hidden;
 }
 .di__pic .photo {
@@ -34,10 +34,10 @@
 /* The side is the photo's, not the language's: the card stands clear of its subject. */
 .di__card {
   position: relative;
+  align-self: end;
   width: min(600px, 100% - 2 * var(--gutter));
-  margin-top: -300px;
-  margin-inline: var(--gutter);
-  padding: 48px 52px 44px;
+  margin: calc(var(--nav-h) + 24px) var(--gutter) 0;
+  padding: 40px 48px 42px;
   background: var(--white);
   box-shadow: var(--shadow);
 }
@@ -47,9 +47,25 @@
 .di[data-side="left"] .di__card {
   margin-right: auto;
 }
+.di__name {
+  margin-top: 18px;
+  font-size: clamp(2.1rem, 3.9vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+[dir="rtl"] .di__name {
+  line-height: 1.35;
+}
+.di__line {
+  margin-top: 14px;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
 .di__text {
-  margin-top: 24px;
-  max-width: 29rem;
+  margin-top: 12px;
+  max-width: 31rem;
   font-size: var(--fs-body);
   line-height: 1.75;
   color: var(--ink-2);
@@ -57,7 +73,7 @@
 .di__counts {
   display: flex;
   gap: 22px;
-  margin-top: 28px;
+  margin-top: 24px;
   font-size: 1.15rem;
   font-weight: 600;
 }
@@ -74,7 +90,26 @@
   border-inline-start: 1px solid var(--line);
 }
 
-/* ---- 02 Services: a step cut out of the photo's corner holds the arrow - */
+/* The other opening: the banner, and the introduction over its foot (OPENING in DepartmentShell.tsx). */
+[data-opening="banner"] .bn {
+  min-height: clamp(400px, 60svh, 600px);
+  padding-bottom: 80px;
+}
+[data-opening="banner"] .di__card {
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 64px;
+  align-items: end;
+  width: auto;
+  margin: -92px var(--gutter) 0;
+  padding: 44px 52px 46px;
+}
+[data-opening="banner"] .di__text {
+  margin-top: 0;
+}
+
+/* ---- Services: a step cut out of the photo's corner holds the arrow - */
 .ds {
   --step: 64px;
   --h: 300px;
@@ -88,6 +123,20 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 43.2px 24px;
   list-style: none;
+  position: relative;
+  isolation: isolate;
+}
+/* Light blue behind the lower part of the cards only, from the screen's edge. */
+.ds__grid::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--h) * 0.4);
+  bottom: -50px;
+  inset-inline: calc(var(--gutter) * -1) calc(var(--gutter) * -0.5);
+  background: var(--tint);
+  transform: scaleX(var(--grow, 1));
+  transform-origin: var(--start) 50%;
 }
 .ds__card {
   position: relative;
@@ -125,7 +174,7 @@
   place-items: center;
   width: calc(var(--step) - 8px);
   height: calc(var(--step) - 8px);
-  background: var(--tint);
+  background: var(--white);
   transition: background-color 0.4s;
 }
 .ds__sq svg {
@@ -185,27 +234,55 @@
   .ds[data-n="2"] .ds__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  /* Beside the title, the panel opens to the far edge instead. */
+  .ds[data-n="2"] .ds__grid::before {
+    inset-inline: calc(var(--gutter) * -0.5) calc(var(--gutter) * -1);
+    transform-origin: var(--end) 50%;
+  }
 }
 
-/* ---- 03 Doctors: a name plate over the photo's corner ------------------ */
+/* ---- Doctors: photo and name on one white card, a thin frame behind it -- */
 .dp .dd {
   padding-top: 0;
 }
 .dd .docs__grid {
-  gap: 34px 24px;
+  gap: 40px 24px;
   list-style: none;
 }
 .dd__card {
-  --h: 360px;
-  --plate: 34px; /* what the plate leaves free at its far end */
-  --low: 44px; /* how far the plate stands below the photo */
+  --o: 14px; /* how far the frame stands out */
+  --t: 0.7s var(--ease);
   position: relative;
-  padding-bottom: var(--low);
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  height: 404px;
+  margin-inline-end: var(--o);
+}
+/* The white card itself, over the frame. */
+.dd__card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--white);
+  box-shadow: 0 0 0 1px rgba(28, 26, 51, 0.08), 0 24px 30px -22px rgba(28, 26, 51, 0.4); /* stays under its own card, off the ones beside it */
+}
+.dd__frame {
+  position: absolute;
+  z-index: -2;
+  inset-block: var(--o) calc(var(--o) * -1);
+  inset-inline: var(--o) calc(var(--o) * -1);
+  border: 1.5px solid var(--green);
+  transition:
+    inset var(--t),
+    border-color 0.4s;
 }
 .dd__pic {
   position: relative;
-  display: block;
-  height: var(--h);
+  flex: 1;
+  min-height: 0;
+  margin: 10px 10px 0;
   overflow: hidden;
   background: var(--tint);
 }
@@ -215,9 +292,6 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  transition:
-    translate 0.9s var(--ease),
-    scale 0.9s var(--ease);
 }
 .dd__pic .photo__img {
   object-position: 50% 0 !important;
@@ -228,19 +302,8 @@
   fill: color-mix(in srgb, var(--turquoise) 42%, var(--white));
 }
 .dd__plate {
-  position: absolute;
-  bottom: 0;
-  inset-inline: 0 var(--plate);
-  min-height: 104px;
-  padding-block: 18px;
-  padding-inline: 18px 46px;
-  background: var(--white);
-  border-inline-start: 6px solid var(--green);
-  box-shadow: 0 14px 34px -18px rgba(28, 26, 51, 0.35);
-  transition:
-    inset 0.6s var(--ease),
-    padding 0.6s var(--ease),
-    border-color 0.4s;
+  min-height: 92px;
+  padding: 16px 18px 18px;
 }
 .dd__plate h3 {
   overflow-wrap: anywhere;
@@ -250,30 +313,16 @@
   letter-spacing: -0.02em;
 }
 .dd__plate p {
-  margin-top: 6px;
+  margin-top: 5px;
   font-size: 1rem;
-  line-height: 1.45;
+  line-height: 1.4;
   color: var(--ink-2);
 }
-.dd__arrow {
-  position: absolute;
-  top: 20px;
-  inset-inline-end: 14px;
-  width: 24px;
-  height: 24px;
-  fill: none;
-  stroke: var(--turquoise-deep);
-  stroke-width: 1.8;
-  transition: opacity 0.25s;
-}
-[dir="rtl"] .dd__arrow {
-  scale: -1 1;
-}
-/* Closed, the buttons take no room but the keyboard still reaches them, which opens the plate. */
+/* Closed, the buttons take no room but the keyboard still reaches them, which opens the card. */
 .dd__more {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.6s var(--ease);
+  transition: grid-template-rows var(--t);
 }
 .dd__acts {
   display: flex;
@@ -296,15 +345,9 @@
   background: var(--tint);
 }
 
-/* The open plate. Written twice: a pointer opens it by hovering, a tap or the keyboard by the rule after. */
+/* The open card. Written twice: a pointer opens it by hovering, a tap or the keyboard by the rule after. */
 @media (hover: hover) {
   .dd__card:hover {
-    z-index: 1;
-    .dd__plate {
-      inset-inline-end: 0;
-      padding-inline-end: 18px;
-      border-color: var(--turquoise);
-    }
     .dd__more {
       grid-template-rows: 1fr;
     }
@@ -312,22 +355,13 @@
       opacity: 1;
       pointer-events: auto;
     }
-    .dd__arrow {
-      opacity: 0;
-    }
-    .dd__pic :is(.photo, .doc__none) {
-      translate: 0 -34px;
-      scale: 1.12;
+    .dd__frame {
+      inset: calc(var(--o) * -0.7);
+      border-color: var(--turquoise);
     }
   }
 }
 .dd__card:is([data-open], :has(.dd__acts :focus-visible)) {
-  z-index: 1;
-  .dd__plate {
-    inset-inline-end: 0;
-    padding-inline-end: 18px;
-    border-color: var(--turquoise);
-  }
   .dd__more {
     grid-template-rows: 1fr;
   }
@@ -335,12 +369,9 @@
     opacity: 1;
     pointer-events: auto;
   }
-  .dd__arrow {
-    opacity: 0;
-  }
-  .dd__pic :is(.photo, .doc__none) {
-    translate: 0 -34px;
-    scale: 1.12;
+  .dd__frame {
+    inset: calc(var(--o) * -0.7);
+    border-color: var(--turquoise);
   }
 }
 
@@ -351,16 +382,22 @@
   }
 }
 @media (max-width: 699px) {
+  .di {
+    display: block;
+  }
   .di__pic {
     height: 58svh;
-  }
-  .di__card {
-    width: auto;
-    margin-top: -90px;
-    padding: 32px 26px 30px;
+    min-height: 340px;
+    margin: 0;
   }
   .di[data-side] .di__card {
-    margin-inline: var(--gutter);
+    width: auto;
+    margin: -110px var(--gutter) 0;
+    padding: 26px 24px 28px;
+  }
+  [data-opening="banner"] .di__card {
+    grid-template-columns: 1fr;
+    padding: 28px 24px;
   }
   .ds {
     --h: 190px;
@@ -368,6 +405,9 @@
   }
   .ds__grid {
     gap: 28.8px 14px;
+  }
+  .ds__grid::before {
+    bottom: -34px;
   }
   .ds__card h3 {
     margin-top: 14px;
@@ -377,20 +417,18 @@
     font-size: 0.95rem;
   }
   .dd .docs__grid {
-    gap: 22px 14px;
+    gap: 26px 10px;
   }
   .dd__card {
-    --h: 226px;
-    --plate: 14px;
-    --low: 64px;
+    --o: 9px;
+    height: 292px;
+  }
+  .dd__pic {
+    margin: 6px 6px 0;
   }
   .dd__plate {
-    min-height: 92px;
-    padding: 12px;
-    border-inline-start-width: 4px;
-  }
-  .dd__card.dd__card .dd__plate {
-    padding-inline-end: 12px;
+    min-height: 88px;
+    padding: 11px 10px 12px;
   }
   .dd__plate h3 {
     font-size: 1.1rem;
@@ -398,9 +436,6 @@
   .dd__plate p {
     margin-top: 3px;
     font-size: 0.9rem;
-  }
-  .dd__arrow {
-    display: none;
   }
   .dd__acts {
     flex-flow: column;
@@ -411,14 +446,13 @@
     margin-top: 0;
   }
   .dd__acts .cta:first-child {
-    margin-top: 12px;
+    margin-top: 10px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .ds__cut .photo,
   .ds__sq svg,
-  .dd__pic > *,
-  .dd__plate,
+  .dd__frame,
   .dd__more,
   .dd__acts {
     transition: none;

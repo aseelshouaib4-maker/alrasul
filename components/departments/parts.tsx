@@ -8,25 +8,21 @@ let landed: (() => void) | null = null;
 const nameBar = (name: string) => document.querySelector<HTMLElement>(".nav")?.style.setProperty("view-transition-name", name);
 
 /**
- * Following a link to a department, the photo beside it grows into that page's
- * opening (a view transition: app/departments.css). The name goes on the photo
- * as the link is followed, so only that one travels. Without view transitions,
- * with reduced motion, or on a click that opens a new tab, the link is a link.
+ * Following a link to a department, its page fades in over this one while the
+ * bar stays in place (a view transition: department-page.css has its length).
+ * Without view transitions, with reduced motion, or on a click that opens a new
+ * tab, the link is a link.
  */
 export function useCarry() {
   const router = useRouter();
   // Fetched as the pointer arrives, so the page is ready by the click.
   const onPointerEnter = (e: React.PointerEvent<HTMLAnchorElement>) => router.prefetch(e.currentTarget.pathname);
   const onClick = async (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const link = e.currentTarget;
-    const photo = link.querySelector<HTMLElement>("[data-carry]");
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !photo || !document.startViewTransition || !motionOk()) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !document.startViewTransition || !motionOk()) return;
     e.preventDefault();
-    const to = link.pathname;
+    const to = e.currentTarget.pathname;
     // While developing, a page is built the first time it is asked for: wait for that before the screen is held still.
     if (process.env.NODE_ENV === "development") await fetch(to, { headers: { RSC: "1" } }).catch(() => {});
-    document.querySelectorAll<HTMLElement>("[data-carry], .dh__photo, .dh__in, .dh__waves").forEach((el) => (el.style.viewTransitionName = "none"));
-    photo.style.viewTransitionName = "dept-photo";
     nameBar("site-nav");
     document
       .startViewTransition(

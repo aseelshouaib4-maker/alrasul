@@ -856,17 +856,33 @@ Weight: stated as a rule
 Pictures: none
 
 ## L-121 · 2026-12-28
-Rule: A department's page is: banner with its name, 01 about (wide photo, white card over its foot), 02 services, 03 doctors, LetsConnect. Services and doctors are plain grids of cards, four to a row, that hold any number. A service card is a photo with a step cut out of its corner for the arrow, which turns to the upper corner on hover (upper left in Arabic).
-Wrong: layouts that only work for four to six services.
-Wanted: "like to have sets of cards per row"
+Rule: A department's page has no banner: its photo opens the page and a white card over the foot holds the label "01 About the department" with its green bar, the department's name and what it is about, no breadcrumb (OPENING in DepartmentShell.tsx keeps the banner version one word away). Then services, doctors, LetsConnect. Two big photos never stand one under the other, and no empty band is left between an opening and its first section.
+Wrong: a banner, a white gap, then a second photo as wide as the screen.
+Wanted: "the gap between the banner and first section is annoying"
 Cause: systemic
 Weight: first time
 Pictures: none
 
 ## L-122 · 2026-12-28
-Rule: A doctor card is a portrait with a white name plate over its corner. On hover the plate opens with two buttons, Book and View profile, so booking takes no extra steps. On a phone the first tap opens it and the person chooses there; no tap goes straight to another page.
-Wrong: a card that only leads to the profile.
+Rule: Services and doctors are plain grids of cards, four to a row, that hold any number. Two sections of cards in a row are set apart: a light blue panel behind the lower part of the services only, open to one side of the screen, not a whole light blue section. A service card is a photo with a step cut out of its corner for the arrow, which turns to the upper corner on hover (upper left in Arabic).
+Wrong: both sections on plain white; layouts that only work for four to six services.
+Wanted: "light blue could work but it's too much i think"
+Cause: client taste
+Weight: first time
+Pictures: none
+
+## L-123 · 2026-12-28
+Rule: A doctor card is a portrait and a name on one white card with a thin green frame behind. On hover the photo makes room for two buttons, Book and View profile, and the frame closes around the card. On a phone the first tap opens it and the person chooses there; no tap goes straight to another page.
+Wrong: a name plate over the photo's corner; a card that only leads to the profile.
 Wanted: "For phone view, on the first click this opens for them to choose"
 Cause: client taste
+Weight: first time
+Pictures: none
+
+## L-124 · 2026-12-28
+Rule: Going from a card to its page is one short fade (0.35s). Nothing from the card travels or stretches into the next page.
+Wrong: the card's drawing grew into the banner's photo.
+Wanted: "it's weird from what's shown from the video"
+Cause: one-off
 Weight: first time
 Pictures: none

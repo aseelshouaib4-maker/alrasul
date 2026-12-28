@@ -26,10 +26,11 @@ export const Outline = () => (
 );
 
 /**
- * One doctor: the portrait, and a white name plate over its corner. Pointed at,
- * or reached with the keyboard, the plate opens across the photo with the two
- * things to do next: book with this doctor, or read their profile. Where there
- * is no pointer the first tap opens it, and a second one on the photo closes it.
+ * One doctor: the portrait and the name on one white card, a thin green frame
+ * behind it. Pointed at, or reached with the keyboard, the photo makes room for
+ * the two things to do next, book with this doctor or read their profile, and
+ * the frame closes around the card. Where there is no pointer the first tap
+ * opens it, and a second one on the photo closes it.
  */
 function Card({ d, role, open, onOpen }: { d: Doctor; role: string; open: boolean; onOpen: (open: boolean) => void }) {
   const { locale } = useSite();
@@ -44,15 +45,13 @@ function Card({ d, role, open, onOpen }: { d: Doctor; role: string; open: boolea
   };
   return (
     <li className="doc dd__card" data-flip-id={d.id} data-open={open || undefined} onClick={tap}>
+      <span className="dd__frame" aria-hidden />
       <a className="dd__pic" href={profile} tabIndex={-1} aria-hidden style={{ "--zoom": near?.zoom, "--from": near?.from } as React.CSSProperties}>
         {d.photo ? <Photo src={d.photo} sizes="(max-width: 699px) 50vw, 25vw" /> : <Outline />}
       </a>
       <div className="dd__plate">
         <h3>{d.name}</h3>
         <p>{role}</p>
-        <svg className="dd__arrow" viewBox="0 0 24 24" aria-hidden>
-          <path d="M3 12h17M13 5l7 7-7 7" />
-        </svg>
         <div className="dd__more">
           <div className="dd__acts">
             <Cta size="sm" reveal="none" href={`/${locale}?doctor=${d.slug}#book`} aria-label={`${w.book}: ${d.name}`}>

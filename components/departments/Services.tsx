@@ -12,10 +12,11 @@ import { Photo } from "../ui";
  * A department's services, any number of them, four to a row: a photo with a
  * step cut out of its lower corner, which holds the arrow. Pointed at, the
  * arrow turns to the upper corner. Two services stand beside the title, three
- * share the row. The service's own page does not exist yet: until it does, a
+ * share the row. A light blue panel stands behind the lower part of the cards
+ * only, open to one side of the screen, to set them apart from the doctors. The service's own page does not exist yet: until it does, a
  * card leads to booking, or for Emergency to the phone.
  */
-export function Services({ dept }: { dept: Department }) {
+export function Services({ dept, index }: { dept: Department; index: string }) {
   const { locale } = useSite();
   const root = useRef<HTMLElement>(null);
   const d = departmentsDictionaries[locale];
@@ -31,6 +32,8 @@ export function Services({ dept }: { dept: Department }) {
         gsap.set(part(cards, ".ds__ph"), { clipPath: "inset(100% 0% 0% 0%)" });
         gsap.set(part(cards, ".ds__sq"), { scale: 0 });
         gsap.set(part(cards, "h3, p"), { autoAlpha: 0, y: 26 });
+        const grid = root.current!.querySelector(".ds__grid");
+        gsap.fromTo(grid, { "--grow": 0 }, { "--grow": 1, duration: 1.5, ease: "expo.inOut", scrollTrigger: { trigger: grid, start: "top 82%", once: true } });
         ScrollTrigger.batch(cards, {
           start: "top 82%",
           once: true,
@@ -49,7 +52,7 @@ export function Services({ dept }: { dept: Department }) {
 
   return (
     <section className="sec ds" id="services" data-n={n < 4 ? n : undefined} ref={root}>
-      <SecHead index="02" label={d.page.services} lines={d.page.servicesLines} />
+      <SecHead index={index} label={d.page.services} lines={d.page.servicesLines} />
       <ul className="ds__grid">
         {dept.services.map((s, i) => (
           <li key={s.name}>
