@@ -32,16 +32,21 @@ export type Video = { slug: string; series: Series; title: string; text: string;
 
 export type Blog = { slug: string; topic: string; title: string; text: string; by: string; date: string; minutes: number };
 export type LeafletTone = "turquoise" | "green" | "deep" | "ink" | "tint";
-/** A patient leaflet to download; `icon` is its line drawing on the cover. */
-export type Leaflet = { slug: string; tone: LeafletTone; icon: string; title: string; text: string; pages: number; size: string };
+/**
+ * A patient leaflet: one item with two forms, a page to read on the site and the same
+ * content as a PDF. `file` is the PDF's address; until it comes, the download shows but is not a link.
+ * `icon` is its line drawing on the cover.
+ */
+export type Leaflet = { slug: string; tone: LeafletTone; icon: string; title: string; text: string; pages: number; size: string; topic: string; by: string; date: string; minutes: number; file?: string };
 
 /** What a health topic points at, by slug (or an episode's number). */
 export type TopicRef = { kind: "articles" | "blogs" | "news"; slug: string } | { kind: "podcasts"; n: number } | { kind: "leaflets"; slug: string };
 export type Topic = { slug: string; icon: string; name: string; text: string; refs: TopicRef[] };
 
 /** The kinds that have a details page (/media/<kind>/<slug>). */
-export const DETAIL_KINDS = ["news", "articles", "blogs"] as const;
-export type DetailKind = (typeof DETAIL_KINDS)[number];
+export const DETAIL_KINDS = ["news", "articles", "leaflets"] as const;
+/** The blog posts became the leaflets (Bayan, 2026-12-29). Their copy is kept, but they have no pages and nothing links to them. */
+export type DetailKind = (typeof DETAIL_KINDS)[number] | "blogs";
 export type DetailBody = { sections: { title: string; text: string[] }[]; quote: { text: string; by: string }; facts: { label: string; value: string }[] };
 
 export type Episode = { n: number; title: string; guest: string; date: string; minutes: number; text: string };
@@ -127,7 +132,7 @@ const en = {
         title: "Before your operation",
         text: "Fasting, medicines, what to bring and who should come with you.",
         pages: 4,
-        size: "380 KB",
+        size: "380 KB", topic: "Surgery", by: "Surgery team", date: "8 Dec 2026", minutes: 3,
       },
       {
         slug: "living-with-diabetes",
@@ -136,7 +141,7 @@ const en = {
         title: "Living with diabetes",
         text: "Daily checks, meals and feet: one page for each habit.",
         pages: 8,
-        size: "620 KB",
+        size: "620 KB", topic: "Diabetes", by: "Internal medicine", date: "26 Nov 2026", minutes: 6,
       },
       {
         slug: "your-medicines",
@@ -145,7 +150,7 @@ const en = {
         title: "Taking your medicines",
         text: "A weekly chart to fill in, and what to do if you miss a dose.",
         pages: 2,
-        size: "210 KB",
+        size: "210 KB", topic: "Medicines", by: "Pharmacy", date: "14 Nov 2026", minutes: 2,
       },
       {
         slug: "heart-at-home",
@@ -154,7 +159,7 @@ const en = {
         title: "Your heart at home",
         text: "Exercise, salt and the signs that mean calling us, after a heart attack.",
         pages: 6,
-        size: "540 KB",
+        size: "540 KB", topic: "Heart health", by: "Beirut Cardiac Institution", date: "2 Nov 2026", minutes: 5,
       },
       {
         slug: "childhood-vaccines",
@@ -163,7 +168,7 @@ const en = {
         title: "Vaccines by age",
         text: "The full schedule from birth to school, with room for dates.",
         pages: 2,
-        size: "190 KB",
+        size: "190 KB", topic: "Children", by: "Paediatrics team", date: "20 Oct 2026", minutes: 2,
       },
     ] as Leaflet[],
   },
@@ -263,7 +268,6 @@ const en = {
         name: "Caring for others",
         text: "For the people who look after someone at home.",
         refs: [
-          { kind: "blogs", slug: "caring-at-home" },
           { kind: "podcasts", n: 11 },
         ],
       },
@@ -280,8 +284,8 @@ const en = {
     summary: "Summary",
     next: "Next",
     kind: "Category",
-    related: { news: "More news", articles: "More articles", blogs: "More from the blog" },
-    relatedLines: { news: ["Keep reading", "the news."], articles: ["More from", "our teams."], blogs: ["More advice", "to read."] },
+    related: { news: "More news", articles: "More articles", blogs: "More from the blog", leaflets: "More leaflets" },
+    relatedLines: { news: ["Keep reading", "the news."], articles: ["More from", "our teams."], blogs: ["More advice", "to read."], leaflets: ["More advice", "to read."] },
     body: {
       news: {
         sections: [
@@ -342,7 +346,7 @@ const en = {
           { label: "Setting", value: "One hospital" },
         ],
       },
-      blogs: {
+      leaflets: {
         sections: [
           {
             title: "Start small",
@@ -370,7 +374,7 @@ const en = {
           { label: "Where", value: "Airport Road, Beirut" },
         ],
       },
-    } as Record<DetailKind, DetailBody>,
+    } as Record<(typeof DETAIL_KINDS)[number], DetailBody>,
   },
   news: {
     banner: { lead: "New services, milestones and events at Al-Rassoul Al-Aazam Hospital, and what they mean for our patients." },
@@ -859,7 +863,7 @@ const ar: MediaDict = {
     label: "منشورات المرضى",
     download: "تنزيل PDF",
     items: [
-      { slug: "before-surgery", tone: "turquoise", icon: "scalpel", title: "قبل العملية", text: "الصيام والأدوية وما تحضره ومن يرافقك.", pages: 4, size: "380 KB" },
+      { slug: "before-surgery", tone: "turquoise", icon: "scalpel", title: "قبل العملية", text: "الصيام والأدوية وما تحضره ومن يرافقك.", pages: 4, size: "380 KB", topic: "الجراحة", by: "فريق الجراحة", date: "8 كانون الأول 2026", minutes: 3 },
       {
         slug: "living-with-diabetes",
         tone: "green",
@@ -867,9 +871,9 @@ const ar: MediaDict = {
         title: "العيش مع السكري",
         text: "الفحوص اليومية والوجبات والعناية بالقدمين: صفحة لكل عادة.",
         pages: 8,
-        size: "620 KB",
+        size: "620 KB", topic: "السكري", by: "الطب الداخلي", date: "26 تشرين الثاني 2026", minutes: 6,
       },
-      { slug: "your-medicines", tone: "deep", icon: "pill", title: "تناول أدويتك", text: "جدول أسبوعي تملؤه، وماذا تفعل إذا فاتتك جرعة.", pages: 2, size: "210 KB" },
+      { slug: "your-medicines", tone: "deep", icon: "pill", title: "تناول أدويتك", text: "جدول أسبوعي تملؤه، وماذا تفعل إذا فاتتك جرعة.", pages: 2, size: "210 KB", topic: "الأدوية", by: "الصيدلية", date: "14 تشرين الثاني 2026", minutes: 2 },
       {
         slug: "heart-at-home",
         tone: "ink",
@@ -877,7 +881,7 @@ const ar: MediaDict = {
         title: "قلبك في البيت",
         text: "الحركة والملح والعلامات التي تستدعي الاتصال بنا، بعد نوبة قلبية.",
         pages: 6,
-        size: "540 KB",
+        size: "540 KB", topic: "صحة القلب", by: "مركز بيروت للقلب", date: "2 تشرين الثاني 2026", minutes: 5,
       },
       {
         slug: "childhood-vaccines",
@@ -886,7 +890,7 @@ const ar: MediaDict = {
         title: "اللقاحات حسب العمر",
         text: "الجدول الكامل من الولادة إلى المدرسة، مع مساحة للتواريخ.",
         pages: 2,
-        size: "190 KB",
+        size: "190 KB", topic: "الأطفال", by: "فريق طب الأطفال", date: "20 تشرين الأول 2026", minutes: 2,
       },
     ],
   },
@@ -986,7 +990,6 @@ const ar: MediaDict = {
         name: "رعاية الآخرين",
         text: "لمن يعتنون بشخص في البيت.",
         refs: [
-          { kind: "blogs", slug: "caring-at-home" },
           { kind: "podcasts", n: 11 },
         ],
       },
@@ -1003,8 +1006,8 @@ const ar: MediaDict = {
     summary: "الملخص",
     next: "التالي",
     kind: "الفئة",
-    related: { news: "أخبار أخرى", articles: "مقالات أخرى", blogs: "المزيد من المدونة" },
-    relatedLines: { news: ["تابع قراءة", "الأخبار."], articles: ["المزيد من", "فرقنا."], blogs: ["نصائح أخرى", "للقراءة."] },
+    related: { news: "أخبار أخرى", articles: "مقالات أخرى", blogs: "المزيد من المدونة", leaflets: "منشورات أخرى" },
+    relatedLines: { news: ["تابع قراءة", "الأخبار."], articles: ["المزيد من", "فرقنا."], blogs: ["نصائح أخرى", "للقراءة."], leaflets: ["نصائح أخرى", "للقراءة."] },
     body: {
       news: {
         sections: [
@@ -1059,7 +1062,7 @@ const ar: MediaDict = {
           { label: "المكان", value: "مستشفى واحد" },
         ],
       },
-      blogs: {
+      leaflets: {
         sections: [
           {
             title: "ابدأ بخطوة صغيرة",

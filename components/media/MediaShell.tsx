@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Locale } from "@/lib/content";
-import type { Field, NewsCat, Series } from "@/lib/media";
+import type { Field, MediaPage, NewsCat, Series } from "@/lib/media";
 import { MEDIA_IMAGES } from "@/lib/testImages";
 import { SiteProvider, useSite } from "../SiteContext";
 import { useReveals } from "../motion";
@@ -15,26 +15,8 @@ import { Curtain, PageBanner, SecHead, Title } from "../about/parts";
 import { Cover, EpisodeRow, FIELD_TONES, Filter, Marked, NewsCard, Press, SERIES_ICONS, pad, useFlipList, useListReveal, useDetailHref, useMedia, type MediaTab } from "./parts";
 import { Films } from "./Films";
 import { Reel } from "./Reel";
-import { Advice, ArticleCards, LeadStories, NewsPanels, Player, Topics } from "./sections";
-
-/* ===========================================================================
-   Overview (/media): news, videos, articles, the blog, recent podcasts and
-   health topics, each in a form of its own (sections.tsx).
-   =========================================================================== */
-function Overview() {
-  const scope = useRef<HTMLDivElement>(null);
-  useListReveal(scope, "[data-item]", "overview");
-  return (
-    <div ref={scope}>
-      <NewsPanels />
-      <Videos index="02" id="videos" all />
-      <ArticleCards />
-      <Advice />
-      <Player />
-      <Topics />
-    </div>
-  );
-}
+import { LeadStories } from "./sections";
+import Hub from "./hub/Hub";
 
 /* ===========================================================================
    News (/media/news): the newest stories taking turns, then every story, filtered by
@@ -365,7 +347,7 @@ function PodcastsPage() {
 /* ===========================================================================
    The page: banner, the page's own sections, the press office.
    =========================================================================== */
-const PRESS_INDEX: Record<MediaTab, string> = { overview: "07", news: "02", articles: "02", videos: "03", podcasts: "03" };
+const PRESS_INDEX: Record<MediaPage, string> = { news: "02", articles: "02", videos: "03", podcasts: "03" };
 
 function Body({ page }: { page: MediaTab }) {
   const root = useRef<HTMLElement>(null);
@@ -382,13 +364,13 @@ function Body({ page }: { page: MediaTab }) {
           image={MEDIA_IMAGES.banner[page]}
           parent={page === "overview" ? undefined : { label: m.title, href: `/${locale}/media` }}
         />
-        {page === "overview" && <Overview />}
+        {page === "overview" && <Hub />}
         {page === "news" && <NewsPage />}
         {page === "articles" && <ArticlesPage />}
         {page === "videos" && <VideosPage />}
         {page === "podcasts" && <PodcastsPage />}
-        <Press index={PRESS_INDEX[page]} />
-        <LetsConnect index={pad(Number(PRESS_INDEX[page]) + 1)} />
+        {page !== "overview" && <Press index={PRESS_INDEX[page]} />}
+        <LetsConnect index={page === "overview" ? "07" : pad(Number(PRESS_INDEX[page]) + 1)} />
       </main>
       <Footer />
     </>

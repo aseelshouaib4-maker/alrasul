@@ -4,7 +4,7 @@ import { Fragment, useEffect, useLayoutEffect, useRef } from "react";
 import { Flip } from "gsap/Flip";
 import { gsap, useGSAP, ScrollTrigger, MOTION_OK } from "@/lib/gsap";
 import { mediaDictionaries, type DetailKind, type Episode, type Field, type MediaPage, type Series, type Video } from "@/lib/media";
-import { MEDIA_IMAGES } from "@/lib/testImages";
+import { LEAFLET_IMAGES, MEDIA_IMAGES } from "@/lib/testImages";
 import { useSite } from "../SiteContext";
 import { BrandLabel, Cta, LogoMark, Photo } from "../ui";
 import { Icon, type IconName } from "../icons";
@@ -196,7 +196,7 @@ export function NewsCard({
   sizes,
 }: {
   item: { slug: string; date: string; title: string; text: string };
-  kind?: "news" | "blogs";
+  kind?: "news" | "blogs" | "leaflets";
   variant?: "grid" | "row" | "feature";
   /** a line above the date, as "Featured story" */
   label?: string;
@@ -206,7 +206,7 @@ export function NewsCard({
   return (
     <article className={`ncard ncard--${variant}`}>
       <div className="ncard__ph">
-        <Photo src={MEDIA_IMAGES[kind][item.slug]} sizes={sizes ?? "(max-width: 899px) 100vw, 30vw"} />
+        <Photo src={kind === "leaflets" ? LEAFLET_IMAGES[item.slug] : MEDIA_IMAGES[kind][item.slug]} sizes={sizes ?? "(max-width: 899px) 100vw, 30vw"} />
       </div>
       <div className="ncard__body">
         {label && (

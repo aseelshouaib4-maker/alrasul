@@ -185,6 +185,15 @@ export const TEST_CLIPS: Record<string, { src: string; still: string }> = {
   "icu-visit": clip(6415),
 };
 
+/** Each leaflet's cover, also the photo of its page. */
+export const LEAFLET_IMAGES: Record<string, string> = {
+  "before-surgery": SERVICE_IMAGES[4],
+  "living-with-diabetes": TOPIC_IMAGES.diabetes.src,
+  "your-medicines": MEDIA_IMAGES.news["pharmacy-24h"],
+  "heart-at-home": TOPIC_IMAGES.heart.src,
+  "childhood-vaccines": DEPARTMENT_IMAGES.pediatrics,
+};
+
 /** The height of each upright blog photo that shows in a wide crop. */
 export const BLOG_FOCUS: Record<string, string> = {
   "questions-for-your-doctor": "54%",
