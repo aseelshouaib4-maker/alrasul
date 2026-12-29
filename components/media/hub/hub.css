@@ -73,38 +73,23 @@ a:is(:hover, :focus-visible) .mh-line { background-size: 100% 2px; }
 .mr__foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
 
 /* ---- 03 Blogs and leaflets ----------------------------------------------- */
-/* The open panel is its photo under the landing hero's overlay colour, the others are
-   white. The photo and both sets of words keep the open or the narrow width, so
-   nothing is squeezed on the way. */
-.mb__room { container-type: inline-size; }
-.mb__row { --thin: 18cqw; --wide: 46cqw; --pad: clamp(18px, 1.9vw, 32px); display: flex; height: clamp(400px, 57svh, 620px); }
-.mb__panel { position: relative; flex: none; width: var(--thin); overflow: hidden; background: var(--white); color: var(--ink); border-block: 1px solid var(--line); border-inline-end: 1px solid var(--line); transition: width 0.8s var(--ease), color 0.4s; }
-.mb__panel:first-child { border-inline-start: 1px solid var(--line); }
-.mb__panel[data-on="true"] { width: var(--wide); color: var(--white); }
-.mb__post { position: absolute; inset: 0; isolation: isolate; }
-.mh .mb__post:focus-visible { outline: 3px solid var(--turquoise); outline-offset: -6px; }
-.mb__photo { position: absolute; z-index: -1; inset-block: 0; inset-inline-start: 0; width: var(--wide); opacity: 0; transition: opacity 0.5s; }
-.mb__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(28, 26, 51, 0.82), rgba(28, 26, 51, 0.5) 40%, transparent 72%), linear-gradient(to bottom, rgba(28, 26, 51, 0.5), transparent 34%), rgba(28, 26, 51, 0.2); }
-.mb__photo .photo__in { scale: 1.08; }
-.mb__panel[data-on="true"] .mb__photo { opacity: 1; }
-.mb__panel[data-on="true"] .photo__in { scale: 1; }
-.mb__top { display: flex; align-items: center; justify-content: space-between; padding: var(--pad) var(--pad) 0; }
-.mb__top .mh-i { width: 28px; height: 28px; stroke-width: 1.5; }
-.mb__n { font-size: clamp(2.25rem, 3.5vw, 3.75rem); font-weight: 300; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.mb__name, .mb__words { position: absolute; bottom: 0; inset-inline-start: 0; padding: 0 var(--pad) calc(var(--pad) * 1.15); transition: opacity 0.3s; }
-/* Three lines each, so the narrow titles start level. */
-.mb__name { width: var(--thin); min-height: calc(4.2em + var(--pad) * 1.15); font-size: clamp(1rem, 1.25vw, 1.3rem); font-weight: 600; line-height: 1.4; transition-delay: 0.3s; }
-[dir="rtl"] .mb__name { min-height: calc(4.8em + var(--pad) * 1.15); line-height: 1.6; }
-.mb__panel[data-on="true"] .mb__name { opacity: 0; transition-delay: 0s; }
-/* Clicks fall through the words to the post, except on the leaflet. */
-.mb__words { width: var(--wide); opacity: 0; visibility: hidden; pointer-events: none; }
-.mb__panel[data-on="true"] .mb__words { opacity: 1; visibility: visible; transition: opacity 0.5s 0.25s; }
-.mb__words h3 { max-width: 15em; font-size: clamp(1.5rem, 2.4vw, 2.5rem); line-height: 1.22; text-wrap: balance; }
-.mb__words p { max-width: 34em; margin-top: 9px; font-size: 1rem; line-height: 1.6; }
-.mh .mb__leaflet { display: inline-flex; align-items: center; gap: 14px; margin-top: 18px; padding: 12px 18px; background: var(--white); color: var(--ink); font-size: 1rem; font-weight: 600; line-height: 1.5; pointer-events: auto; }
-.mb__leaflet small { font-size: 0.92rem; font-weight: 400; color: var(--ink-2); }
-.mb__leaflet .mh-i { transition: translate 0.4s var(--ease); }
-.mb__leaflet:hover .mh-i { translate: 0 3px; }
+.mb { overflow: clip; }
+.mb__shelf { display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px; padding-inline-end: 10px; }
+.mb__book { position: relative; display: block; height: clamp(290px, 40svh, 380px); transition: rotate 0.7s var(--ease), translate 0.7s var(--ease); }
+.mb__book:is(:hover, :focus-visible) { rotate: calc(var(--dir) * -3deg); translate: 0 -12px; }
+.mb__back, .mb__front { position: absolute; inset: 0; box-shadow: var(--shadow); }
+.mb__back { background: #dcebec; transform: translate(calc(var(--dir) * 10px), 8px); transition: transform 0.7s var(--ease); }
+.mb__book:is(:hover, :focus-visible) .mb__back { transform: translate(calc(var(--dir) * 14px), 10px) rotate(calc(var(--dir) * 2.5deg)); }
+.mb__front { display: flex; flex-direction: column; padding: 0 20px 18px; background: var(--white); }
+.mb__front::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 14px; background: linear-gradient(calc(var(--dir) * 90deg), rgba(28, 26, 51, 0.16), rgba(28, 26, 51, 0)); }
+.mb__pic { position: relative; flex: none; height: 54%; margin: 0 -20px 18px; overflow: hidden; border-bottom: 4px solid var(--green); }
+.mb__front h3 { font-size: 1.25rem; }
+.mb__pages { display: flex; align-items: center; justify-content: space-between; margin-top: auto; font-size: 0.97rem; color: var(--ink-2); }
+.mb__pages .mh-i { color: var(--ink); }
+.mb__posts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 44px; }
+.mb__posts li { border-top: 1px solid var(--line); }
+.mb__posts a { display: block; padding-top: 16px; }
+.mb__posts h3 { margin-top: 5px; font-size: 1.18rem; }
 
 /* ---- 04 Videos ----------------------------------------------------------- */
 .mv { position: relative; isolation: isolate; color: var(--white); }
@@ -207,11 +192,11 @@ a:is(:hover, :focus-visible) .mh-line { background-size: 100% 2px; }
   .mr__row[data-on="true"] .mr__fold > div { visibility: visible; }
   .mr__fold p { color: var(--ink-2); line-height: 1.7; font-size: 1.02rem; }
   .mr__read { display: inline-flex; align-items: center; gap: 10px; padding: 12px 0 20px; font-weight: 600; font-size: 1.02rem; }
-  /* A phone: one under the other, every one open. */
-  .mb__row { --wide: 100cqw; --pad: 20px; flex-direction: column; gap: 9px; height: auto; }
-  .mb .mb__panel { width: 100%; height: clamp(342px, 96vw, 468px); border: 0; color: var(--white); }
-  .mb .mb__photo, .mb .mb__words { opacity: 1; visibility: visible; }
-  .mb__name { display: none; }
+  .mb__shelf { grid-template-columns: repeat(5, 200px); gap: 24px; margin-inline: calc(var(--gutter) * -1); padding: 16px var(--gutter) 44px; overflow-x: auto; scrollbar-width: none; }
+  .mb__book { height: 290px; }
+  .mb__posts { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 0; }
+  .mb__posts li:last-child { border-bottom: 1px solid var(--line); }
+  .mb__posts a { padding-block: 16px; }
   .mv__in { min-height: 0; padding-top: 64px; }
   .mv__now { margin-top: 150px; gap: 16px; }
   .mh .mv__play { width: 64px; height: 64px; }
@@ -229,5 +214,5 @@ a:is(:hover, :focus-visible) .mh-line { background-size: 100% 2px; }
   .mt__fold p { font-size: 0.9rem; line-height: 1.4; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mb__panel, .mb__photo, .mb__name, .mb .mb__words { transition: none; }
+  .mb__book, .mb__back { transition: none; }
 }
