@@ -71,6 +71,17 @@ a:is(:hover, :focus-visible) .mh-line { background-size: 100% 2px; }
 .mr__abs { margin-top: 10px; font-size: 1.42rem; line-height: 1.6; letter-spacing: -0.01em; text-wrap: pretty; }
 [dir="rtl"] .mr__abs { font-size: 1.34rem; line-height: 1.8; letter-spacing: 0; }
 .mr__foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
+/* A narrower paper: a slimmer photo and smaller words, then no photo, so a long summary still fits. */
+@media (min-width: 900px) and (max-width: 1359px) {
+  .mr .mr__sheet, .mr .mr__under { padding: 24px 28px 20px; padding-inline-end: 150px; }
+  .mr .mr__strip { width: 122px; }
+  .mr .mr__abs { font-size: 1.24rem; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .mr .mr__sheet, .mr .mr__under { padding-inline-end: 28px; }
+  .mr .mr__strip { display: none; }
+  .mr .mr__abs { font-size: 1.18rem; }
+}
 
 /* ---- 03 Leaflets --------------------------------------------------------- */
 .mb { overflow: clip; }
