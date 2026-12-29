@@ -47,11 +47,14 @@ export default function Services() {
         const track = { p: 1 };
         let from = activeRef.current;
         let to = activeRef.current;
+        // Measured on the list items: their fly-in leaves a transform on them, which
+        // makes a row's own offsetTop count from its item (always 0), not from the list.
+        const top = (row: HTMLElement) => row.parentElement!.offsetTop;
         const draw = () => {
           const a = rows[from];
           const b = rows[to];
           gsap.set(bar, {
-            y: a.offsetTop + (b.offsetTop - a.offsetTop) * track.p,
+            y: top(a) + (top(b) - top(a)) * track.p,
             height: a.offsetHeight + (b.offsetHeight - a.offsetHeight) * track.p,
           });
         };

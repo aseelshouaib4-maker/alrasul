@@ -894,3 +894,11 @@ Wanted: "They shouldnt be light blue but no fill and with a stroke, only the sel
 Cause: client taste
 Weight: first time
 Pictures: none
+
+## L-126 · 2026-12-28
+Rule: In Featured services the bar stands beside the name being pointed at and slides with it. Measure list positions on the element that carries the fly-in: its transform makes a child's offsetTop always 0.
+Wrong: The bar stayed at the top of the list whichever service was selected.
+Wanted: "hovering over the featured services, it's broken"
+Cause: bug
+Weight: once
+Pictures: none (motion)
