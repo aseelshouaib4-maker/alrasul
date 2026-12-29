@@ -245,6 +245,16 @@
 .dp .dd {
   padding-top: 0;
 }
+/* The filters: an outline and no fill; only the chosen one is filled. */
+.dd .docs__bar .mfilter .mfilter__chip.mfilter__chip {
+  border-color: var(--turquoise);
+}
+.dd .docs__bar .mfilter .mfilter__chip:not([aria-pressed="true"]) {
+  background: none;
+}
+.dd .docs__bar .mfilter .mfilter__chip:not([aria-pressed="true"]):hover {
+  border-color: var(--ink);
+}
 .dd .docs__grid {
   gap: 40px 24px;
   list-style: none;
