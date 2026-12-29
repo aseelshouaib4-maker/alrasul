@@ -185,6 +185,28 @@ export const TEST_CLIPS: Record<string, { src: string; still: string }> = {
   "icu-visit": clip(6415),
 };
 
+/** One stand-in still per video, until the hospital's films arrive. */
+export const VIDEO_STILLS: Record<string, string> = {
+  "before-surgery": SERVICE_IMAGES[4],
+  "inside-nicu": DEPARTMENT_IMAGES.neonatal,
+  "heart-attack-signs": MEDIA_IMAGES.news["world-heart-day"],
+  "mri-prep": SERVICE_IMAGES[3],
+  "emergency-day": TOPIC_IMAGES.emergency.src,
+  "diabetes-habits": TOPIC_IMAGES.diabetes.src,
+  "safe-theatre": DEPARTMENT_IMAGES.transplant,
+  "icu-visit": DEPARTMENT_IMAGES["intensive-care"],
+};
+/** One stand-in photo per article. */
+export const ARTICLE_PHOTOS: Record<string, string> = {
+  ...MEDIA_IMAGES.articles,
+  "low-dose-ct": SERVICE_IMAGES[3],
+  "diabetes-clinic": DEPARTMENT_IMAGES.outpatient,
+  "valve-procedure": DEPARTMENT_IMAGES.transplant,
+  "surgical-checklist": SERVICE_IMAGES[4],
+  "sepsis-bundle": DEPARTMENT_IMAGES["intensive-care"],
+  "anaemia-pregnancy": TOPIC_IMAGES.women.src,
+};
+
 /** Each leaflet's cover, also the photo of its page. */
 export const LEAFLET_IMAGES: Record<string, string> = {
   "before-surgery": SERVICE_IMAGES[4],
@@ -287,3 +309,15 @@ export const DOCTOR_CUTS: Record<string, { src: string; w: number; h: number }> 
     [726, 1412],
   ].map(([w, h], i) => [DOCTOR_IMAGES[i], { src: `/images/test/doctors/${i}.webp`, w, h }]),
 );
+
+/** One stand-in photo per episode, by number. */
+export const EPISODE_IMAGES: Record<number, string> = {
+  14: DOCTOR_IMAGES[1],
+  13: DEPARTMENT_IMAGES.pediatrics,
+  12: DOCTOR_IMAGES[6],
+  11: DEPARTMENT_IMAGES.physiotherapy,
+  10: DOCTOR_IMAGES[5],
+  9: DOCTOR_IMAGES[2],
+  8: MEDIA_IMAGES.news["pharmacy-24h"],
+  7: SERVICE_IMAGES[3],
+};

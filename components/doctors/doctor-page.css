@@ -74,10 +74,6 @@
   .dr .mr { --h: 490px; }
   .dr .mr__abs { font-size: clamp(1.15rem, 1.6vw, 1.42rem); }
 }
-@media (min-width: 900px) and (max-width: 1359px) {
-  .dr :is(.mr__sheet, .mr__under) { padding: 24px 26px 20px; padding-inline-end: 142px; }
-  .dr .mr__strip { width: 116px; }
-}
 
 /* ---- Smaller screens ---------------------------------------------------- */
 @media (max-width: 1199px) {
