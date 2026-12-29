@@ -118,8 +118,8 @@ a:is(:hover, :focus-visible) .mh-line { background-size: 100% 2px; }
 .mp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: clamp(40px, 5.6vw, 84px); }
 .mp .ab-head { margin-bottom: 26px; }
 .mp__cover { position: relative; min-height: 560px; }
-.mp__back { position: absolute; inset: 0 0 90px; inset-inline-start: 60px; background: var(--tint); transform-origin: bottom; }
-.mp__photo { position: absolute; inset: 34px 0 56px; inset-inline-end: 34px; overflow: hidden; }
+.mp__back { position: absolute; inset: 0 0 90px; inset-inline-end: 60px; background: var(--tint); transform-origin: bottom; }
+.mp__photo { position: absolute; inset: 34px 0 56px; inset-inline-start: 34px; overflow: hidden; }
 .mp__name { position: absolute; bottom: 0; inset-inline-end: 0; width: min(330px, 80%); padding: 28px 32px; background: var(--white); box-shadow: var(--shadow); }
 .mp__name h3 { margin: 12px 0 2px; font-size: 2rem; }
 .mp__name p { color: var(--ink-2); font-size: 1.02rem; }
