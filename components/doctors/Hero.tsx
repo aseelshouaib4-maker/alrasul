@@ -3,95 +3,56 @@
 import { useRef } from "react";
 import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 import { portfolioDictionaries, type Portfolio } from "@/lib/portfolio";
-import { DOCTOR_CUTS } from "@/lib/testImages";
+import { DOCTOR_CUTS, HERO_IMAGES } from "@/lib/testImages";
 import { useSite } from "../SiteContext";
-import { BrandLabel, Cta } from "../ui";
-import { FOOT, PETALS } from "./lotus";
+import { BrandLabel, Photo } from "../ui";
+import { Visit } from "./Visit";
 
 /**
- * 01: the doctor, cut out of the portrait, standing at the end side in front of
- * the logo's lotus, and what a patient asks first at the start side. The light
- * blue panel behind runs down into the next section. A doctor without a photo
- * gets the lotus alone, whole.
+ * 01: a calm opening. Name, specialty and a sentence at the start side; at the
+ * end side the doctor, cut out of the portrait, before one plain arch; the
+ * booking form across the foot. Without a photo the arch holds the hospital.
  */
 export function Hero({ p }: { p: Portfolio }) {
-  const { locale, rtl, ready } = useSite();
+  const { locale, ready } = useSite();
   const t = portfolioDictionaries[locale];
   const root = useRef<HTMLElement>(null);
   const d = p.doctor;
   const cut = DOCTOR_CUTS[d.photo ?? ""];
-  const and = locale === "ar" ? "، " : ", ";
-  const facts = [
-    [t.years, d.years ? String(d.years) : ""],
-    [t.days, p.days.join(and)],
-    [t.languages, p.languages.join(and)],
-  ].filter(([, v]) => v);
 
   useGSAP(
     () => {
       if (!ready) return;
       gsap.matchMedia().add(MOTION_OK, () => {
-        // The panel rises, the lotus opens petal by petal, the doctor steps in front of it.
         gsap
-          .timeline({ delay: 0.1, defaults: { ease: "expo.out", duration: 1.5 } })
-          .from(".hr__panel", { scaleY: 0, duration: 1.2, ease: "expo.inOut" }, 0)
-          .from(".hr__middle", { scale: 0.5, autoAlpha: 0, svgOrigin: FOOT }, 0.45)
-          .from(".hr__left", { rotate: 34, scale: 0.6, autoAlpha: 0, svgOrigin: FOOT }, 0.7)
-          .from(".hr__right", { rotate: -34, scale: 0.6, autoAlpha: 0, svgOrigin: FOOT }, 0.7)
-          .from(".hr__dots", { autoAlpha: 0 }, 0.8)
-          .from(".hr__rise > :not(.bl)", { autoAlpha: 0, y: 26, duration: 1.1, stagger: 0.07 }, 0.35);
-        if (cut) gsap.from(".hr__who img", { yPercent: 16, autoAlpha: 0, duration: 1.6, ease: "expo.out", delay: 0.75 });
-        // Scrolling on, the lotus climbs while the doctor stays behind: the two part.
-        const scrollTrigger = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
-        gsap.to(".hr__lotus", { yPercent: -16, ease: "none", scrollTrigger });
-        gsap.to(".hr__dots", { yPercent: -45, ease: "none", scrollTrigger });
-        gsap.to(".hr__who", { yPercent: 9, ease: "none", scrollTrigger });
+          .timeline({ defaults: { ease: "power3.out", duration: 1.1 } })
+          .from(".hr__arch", { y: 40, autoAlpha: 0 }, 0.1)
+          .from(".hr__rise > :not(.bl)", { y: 18, autoAlpha: 0, stagger: 0.08 }, 0.2)
+          .from(".hr__who", { y: 24, autoAlpha: 0 }, 0.35)
+          .from(".hv", { y: 24, autoAlpha: 0 }, 0.5);
       });
     },
-    { scope: root, dependencies: [ready, rtl], revertOnUpdate: true },
+    { scope: root, dependencies: [ready], revertOnUpdate: true },
   );
 
   return (
-    <section className="hr" id="about" data-photo={!!cut} ref={root}>
+    <section className="hr" id="about" ref={root}>
       <div className="hr__rise">
         <BrandLabel index="01">{t.about}</BrandLabel>
         <h1 dir={/[\u0600-\u06ff]/.test(d.name) ? "rtl" : "ltr"}>{d.name}</h1>
-        <p className="hr__role">{d.roles.join(and)}</p>
+        <p className="hr__role">{d.roles.join(locale === "ar" ? "، " : ", ")}</p>
         {p.intro && <p className="hr__text">{p.intro}</p>}
-        {facts.length > 0 && (
-          <dl>
-            {facts.map(([k, v]) => (
-              <div key={k}>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        <div className="hr__acts">
-          <Cta reveal="none" href={`/${locale}?doctor=${d.slug}#book`}>
-            {t.book}
-          </Cta>
-          <a className="tlink" href={`/${locale}/departments/outpatient`}>
-            {t.clinics}
-          </a>
-        </div>
       </div>
       <div className="hr__art" aria-hidden>
-        <span className="hr__dots" />
-        <span className="hr__panel" />
-        <svg className="hr__lotus" viewBox="457.5 194.25 214.5 207">
-          <path className="hr__left" d={PETALS.left} />
-          <path className="hr__right" d={PETALS.right} />
-          <path className="hr__middle" d={PETALS.middle} />
-        </svg>
+        <span className="hr__arch">{!cut && <Photo src={HERO_IMAGES[0]} sizes="(max-width: 899px) 80vw, 36vw" priority />}</span>
         {cut && (
-          <span className="hr__who">
+          <span className="hr__who" style={{ "--near": cut.near } as React.CSSProperties}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={cut.src} width={cut.w} height={cut.h} alt="" fetchPriority="high" />
           </span>
         )}
       </div>
+      <Visit />
     </section>
   );
 }

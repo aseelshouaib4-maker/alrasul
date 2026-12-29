@@ -7,6 +7,7 @@ import { BCI_URL, PORTAL_URL } from "@/lib/content";
 import { useSite } from "./SiteContext";
 import { Cta, LogoMark } from "./ui";
 import { Icon } from "./icons";
+import NavSearch from "./NavSearch";
 
 /**
  * The site's navigation. On the homepage its links glide to the sections and
@@ -23,7 +24,6 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
   const [active, setActive] = useState(() => (current ? t.nav.items.findIndex((it) => it.href === current) : 0));
   const hdr = useRef<HTMLElement>(null);
   const menu = useRef<HTMLDivElement>(null);
-  const searchInput = useRef<HTMLInputElement>(null);
   const menuTl = useRef<gsap.core.Timeline | null>(null);
   // While the menu or a panel is open the bar stays put and stays solid.
   const open = menuOpen || panel !== null;
@@ -96,7 +96,6 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
   // Panels close on Escape or a click outside the header.
   useEffect(() => {
     if (!panel) return;
-    if (panel === "search") searchInput.current?.focus();
     const key = (e: KeyboardEvent) => e.key === "Escape" && setPanel(null);
     const down = (e: PointerEvent) => !hdr.current?.contains(e.target as Node) && setPanel(null);
     document.addEventListener("keydown", key);
@@ -265,22 +264,31 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
           </div>
         </div>
 
-        <div className="nav__search" id="nav-search" hidden={panel !== "search"}>
-          <form className="nav__search-form" role="search" onSubmit={(e) => e.preventDefault()}>
-            <Icon name="search" size={20} />
-            <input ref={searchInput} type="search" name="q" placeholder={t.nav.searchTitle} aria-label={t.nav.searchTitle} />
-          </form>
-          <ul className="nav__search-quick">
-            {t.nav.searchQuick.map((q) => (
-              <li key={q}>
-                <a href="#">{q}</a>
-              </li>
-            ))}
-          </ul>
+        <div className="nav__search" id="nav-search" hidden={panel !== "search"} data-lenis-prevent="">
+          {panel === "search" && (
+            <NavSearch
+              close={() => setPanel(null)}
+              follow={(e, to) => {
+                setPanel(null);
+                go(e, to);
+              }}
+            />
+          )}
         </div>
       </header>
 
       <div className="menu" id="site-menu" ref={menu} aria-hidden={!menuOpen}>
+        <button
+          type="button"
+          className="menu__search"
+          onClick={() => {
+            toggleMenu(false);
+            setPanel("search");
+          }}
+        >
+          <Icon name="search" size={20} />
+          {t.nav.searchTitle}
+        </button>
         <nav className="menu__nav" aria-label={t.nav.menu}>
           {pages.map((l) => (
             <a key={l.label} className="menu__link" href={href(l.href)} onClick={(e) => go(e, l.href)}>

@@ -1,99 +1,112 @@
 /* ==========================================================================
-   A doctor's own page (DoctorShell.tsx)
-   White opening, then light blue and white in turns. No text on teal.
-   The service cards are department-page.css's, articles and podcasts hub.css's.
+   A doctor's own page (DoctorShell.tsx): calm, few words, one shape.
    ========================================================================== */
-.dr { --air: clamp(72px, 7vw, 108px); }
+.dr { --air: clamp(72px, 7.5vw, 116px); }
 .dr :is(ol, ul) { list-style: none; }
+.dr > .sec { padding-block: var(--air); }
+.dr .ab-head { margin-bottom: clamp(28px, 3vw, 44px); }
+.dr h3 { font-size: 1.4rem; font-weight: 600; line-height: 1.35; letter-spacing: -0.015em; }
 
-/* ---- The opening: words at the start, the doctor before the lotus at the end */
+/* ---- The opening -------------------------------------------------------- */
 .hr {
+  --form: 112px;
+  position: relative;
+  z-index: 2; /* the day picker opens over the next section */
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
-  gap: clamp(32px, 4vw, 72px);
-  height: clamp(640px, 100svh, 900px);
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) minmax(0, 0.86fr);
+  column-gap: clamp(32px, 5vw, 88px);
+  height: clamp(600px, 100svh - 40px, 820px);
   padding: var(--nav-h) var(--gutter) 0;
-  overflow: clip;
+  background: linear-gradient(var(--tint), var(--tint)) no-repeat 0 0 / 100% calc(100% - var(--form) / 2);
 }
-.hr__rise { align-self: center; padding-block: 28px 44px; }
+.hr__rise { align-self: center; padding-block: 24px 40px; }
 .hr h1 {
   margin-top: 20px;
-  font-size: clamp(2.7rem, 5.3vw, 5.4rem);
+  font-size: clamp(2.4rem, 4.6vw, 4.5rem);
   font-weight: 600;
-  line-height: 1.06;
-  letter-spacing: -0.035em;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   overflow-wrap: anywhere;
 }
-[dir="rtl"] .hr h1 { text-align: right; line-height: 1.3; letter-spacing: 0; }
-.hr__role { margin-top: 16px; font-size: 1.45rem; font-weight: 600; line-height: 1.4; }
-.hr__text { max-width: 31rem; margin-top: 14px; font-size: var(--fs-body); line-height: 1.75; color: var(--ink-2); }
-.hr dl { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-top: 26px; }
-.hr dl > div + div { padding-inline-start: 32px; border-inline-start: 1px solid var(--line); }
-.hr dt { font-size: 0.97rem; color: var(--ink-2); }
-.hr dd { margin-top: 2px; font-size: 1.12rem; font-weight: 600; }
-.hr__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 34px; }
-.hr__acts .tlink { font-size: 1rem; text-decoration: none; }
-
-.hr__art { position: relative; min-width: 0; container-type: size; }
-.hr__art > * { position: absolute; }
-/* Runs down into the light blue section, so the doctor stands on it. */
-.hr__panel { top: 9%; bottom: -1px; inset-inline: 13%; background: var(--tint); transform-origin: 50% 100%; }
-.hr__dots {
-  top: 24%;
-  inset-inline-end: calc(var(--gutter) * -1);
-  width: calc(var(--gutter) + 13%);
-  height: 34%;
-  background: url("/images/dot-field.svg") 0 0 / auto;
+[dir="rtl"] .hr h1 { text-align: right; line-height: 1.35; letter-spacing: 0; }
+.hr__role { margin-top: 14px; font-size: 1.35rem; font-weight: 500; line-height: 1.4; color: var(--ink-2); }
+.hr__text { max-width: 27rem; margin-top: 18px; font-size: 1.125rem; line-height: 1.7; color: var(--ink-2); }
+.hr__art { position: relative; container-type: size; overflow: hidden; }
+.hr__arch {
+  --w: min(82cqw, 86cqh);
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - var(--w) / 2);
+  width: var(--w);
+  height: 68cqh;
+  overflow: hidden;
+  border-radius: 50cqw 50cqw 0 0;
+  background: var(--turquoise);
 }
-.hr__lotus { --w: min(112cqw, 100cqh); left: 50%; top: 9.5%; width: var(--w); height: auto; margin-left: calc(var(--w) / -2); overflow: visible; fill: var(--green); }
-.hr__middle { fill: var(--turquoise); }
-.hr__who { inset: 5% 0 0; display: flex; align-items: flex-end; justify-content: center; }
-.hr__who img { display: block; width: auto; height: auto; max-width: 96%; max-height: 100%; }
-.hr[data-photo="false"] .hr__lotus { --w: min(112cqw, 104cqh); top: auto; bottom: -9%; } /* grows out of the next section, so it is a picture and not a logo */
+.hr__arch:has(.photo) { --w: min(82cqw, 76cqh); height: calc(var(--w) * 1.15); } /* one shape at every size, so the crop holds */
+.hr__arch .photo { position: absolute; inset: 0; }
+.hr__arch .photo__img { object-position: 98% 50% !important; }
+/* From the hair down; what is below the waist runs out behind the form. */
+.hr__who { position: absolute; inset: 7cqh 0 0; display: flex; justify-content: center; }
+.hr__who img { flex: none; width: auto; height: calc(93cqh * var(--near, 1)); max-width: none; }
 
-/* ---- Services, on light blue ------------------------------------------- */
-.dr .dr__srv { padding-block: var(--air); background: var(--tint); }
-.dr__srv .ds__grid::before { content: none; }
-.dr__srv .ds__cut { background: var(--white); }
-
-/* ---- Achievements: years on one line ------------------------------------ */
-.dr .dr__ach { padding-block: var(--air); }
-.dr__ach .ab-head { margin-bottom: clamp(40px, 4.4vw, 68px); }
-.dr__years { position: relative; }
-.dr__years ol { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 52px 28px; }
-.dr__line { position: absolute; top: 0; inset-inline: 0 calc(var(--gutter) * -1); height: 1px; background: rgba(28, 26, 51, 0.24); }
-.dr__ach li { position: relative; padding-top: 38px; }
-.dr__tick { position: absolute; top: -3px; inset-inline-start: 0; width: 64px; height: var(--dash); background: var(--green); }
-.dr__year { font-size: clamp(2.6rem, 4.3vw, 4.2rem); font-weight: 300; line-height: 1; letter-spacing: -0.03em; }
-[dir="rtl"] .dr__year { line-height: 1.3; letter-spacing: 0; }
-.dr__ach h3 { margin: 26px 0 6px; font-size: 1.4rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; }
-.dr__ach h3 + p { font-size: 1.05rem; line-height: 1.6; color: var(--ink-2); }
-
-/* ---- Articles: three here, so the list and the paper are lower than on Media */
+/* The form, across the foot */
+.hv {
+  position: relative;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: center;
+  height: var(--form);
+  padding: 0 32px;
+}
+.hv h2 { font-size: 1.2rem; font-weight: 600; line-height: 1.35; }
+.hv p { margin-top: 4px; font-size: 0.97rem; line-height: 1.45; color: var(--ink-2); }
+.hv p[data-error] { color: var(--red-text); }
+.hv__who { padding-inline-end: 24px; }
+.hv > .tlink { justify-self: end; grid-column: -2; }
 @media (min-width: 900px) {
-  .dr .mr { --h: 490px; }
-  .dr .mr__abs { font-size: clamp(1.15rem, 1.6vw, 1.42rem); }
+  .hv .bw__field { padding-block: 3.6px; border-bottom: 0; }
+  .hv .bw__submit { grid-column: auto; width: auto; margin-block: 0; }
 }
 
-/* ---- Smaller screens ---------------------------------------------------- */
-@media (max-width: 1199px) {
-  .hr dl { gap: 16px 28px; }
-  .hr dl > div + div { padding: 0; border: 0; }
-}
+/* ---- Services; articles and podcasts ------------------------------------ */
+.dr__three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; }
+.dr__three a { display: block; color: inherit; text-decoration: none; }
+.dr__three a:focus-visible { outline: 2px solid var(--turquoise-deep); outline-offset: 6px; }
+.dr__ph { position: relative; display: block; aspect-ratio: 4 / 3; margin-bottom: 20px; overflow: hidden; }
+.dr__ph .photo { position: absolute; inset: 0; transition: scale 1.2s var(--ease); }
+.dr__ph .photo__img { object-position: var(--at, 50% 35%) !important; }
+.dr__three a:hover .photo { scale: 1.04; }
+.dr__three a:hover h3 { color: var(--turquoise-deep); }
+.dr__three a h3 { font-size: 1.25rem; transition: color 0.3s; }
+.dr__kind { display: block; margin-bottom: 4px; font-size: 0.97rem; color: var(--ink-2); }
+.dr__reads[data-tint], .dr__ach { background: var(--tint); }
+
+/* ---- Achievements: a year and a title ------------------------------------ */
+.dr__ach { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr); gap: 32px clamp(32px, 5vw, 88px); align-items: start; }
+.dr__ach li { display: grid; grid-template-columns: 110px 1fr; align-items: baseline; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.dr__ach li:first-child { padding-top: 0; }
+.dr__ach li span { font-size: 1.1rem; color: var(--ink-2); }
+
+/* ---- Smaller screens ----------------------------------------------------- */
 @media (max-width: 899px) {
-  .hr { grid-template-columns: 1fr; gap: 0; height: auto; }
-  .hr__rise { padding-block: 32px 8px; }
-  .hr__role { font-size: 1.25rem; }
-  .hr__art { height: clamp(380px, 108vw, 620px); }
-  .hr__panel { inset-inline: 8%; top: 14%; }
-  .hr__dots { width: calc(var(--gutter) + 8%); }
-  .dr__years ol { grid-template-columns: 1fr 1fr; gap: 36px 18px; }
-  .dr__line { display: none; }
-  .dr__ach li { padding-top: 26px; border-top: 1px solid rgba(28, 26, 51, 0.24); }
-  .dr__tick { width: 40px; }
-  .dr__ach h3 { margin-top: 14px; font-size: 1.2rem; }
+  .hr { grid-template: auto auto auto / 1fr; height: auto; background-size: 100% calc(100% - 90px); }
+  .hr__rise { padding-block: 32px 20px; }
+  .hr h1 { margin-top: 16px; }
+  .hr__role { margin-top: 8px; font-size: 1.2rem; }
+  .hr__text { margin-top: 10px; font-size: 1.0625rem; }
+  .hr__art { height: clamp(300px, 88vw, 520px); }
+  .hv { grid-template-columns: 1fr; gap: 0; height: auto; padding: 22px 20px 20px; }
+  .hv__who { padding: 0 0 14px; }
+  .hv .bw__field { padding: 12px 0; border: 0; border-top: 1px solid var(--line); }
+  .hv .bw__submit { width: 100%; justify-content: center; margin: 8px 0 0; }
+  .hv > .tlink { grid-column: auto; justify-self: start; }
+  .dr__ach { grid-template-columns: 1fr; gap: 0; }
 }
 @media (max-width: 699px) {
-  .dr .dr__srv { --h: 230px; }
-  .dr__srv .ds__grid { grid-template-columns: 1fr; gap: 34px; }
+  .dr__three { grid-template-columns: 1fr; gap: 32px; }
+  .dr__ph { aspect-ratio: 3 / 2; margin-bottom: 14px; }
+  .dr h3 { font-size: 1.2rem; }
+  .dr__ach li { grid-template-columns: 84px 1fr; }
 }

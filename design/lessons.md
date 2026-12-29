@@ -896,17 +896,52 @@ Weight: first time
 Pictures: none
 
 ## L-126 · 2026-12-28
+Rule: In Featured services the bar stands beside the name being pointed at and slides with it. Measure list positions on the element that carries the fly-in: its transform makes a child's offsetTop always 0.
+Wrong: The bar stayed at the top of the list whichever service was selected.
+Wanted: "hovering over the featured services, it's broken"
+Cause: bug
+Weight: once
+Pictures: none (motion)
+
+## L-127 · 2026-12-28
 Rule: On a service's page the questions stand on light blue, words at the start and one photo at the end, dressed as in the homepage's Find care: white mount, thin green frame across it, dot field off the screen's edge.
 Wrong: the questions on plain white beside a bare photo running to the screen's edge.
 Wanted: "lets try using light blue as bg, and add a frame for the image and perhaps the dots" and "the way it was done was nice and was readable"
 Cause: client taste
+
+## L-128 · 2026-12-28
+Rule: The bar's search (components/NavSearch.tsx, lib/search.ts) answers as you type: doctors, departments, services, side by side in the panel, each opening its page. On phones it opens from the first line of the menu. Every shortcut in it leads somewhere. The words people use (heart, kidney, عظام, معدة) are in EVERYDAY in lib/search.ts.
+Wrong: the field did nothing and its four shortcuts went nowhere.
+Cause: one-off
 Weight: first time
 Pictures: none
 
-## L-127 · 2026-12-29
-Rule: A doctor's page opens with the doctor cut out of the photo at the end side (right in English, left in Arabic), brand graphics behind, and the information with Book now at the start side. The opening is white and the section after it light blue, so it stands out. Without a photo the graphics stand alone; no grey outline of a person and no other doctor's face.
-Wrong: three designs with the portrait in a rectangle.
-Wanted: "i want the hero to be dr png on the right, behind him graphical elements, and on the left the info, and the section after would be light blue so that the hero stands out"
+## L-129 · 2026-12-29
+Rule: Media: the green dash stands before a news card's title; research stands on light blue, with the selected title's bar in teal and the summary on the paper, not the title again. A leaflet and a blog post are one item: a page to read, a PDF to download. Podcast episodes show a small number before the title.
+Wrong: blog titles beside the leaflets, the paper repeating the title, a press office block the sitemap doesn't have.
+Cause: client taste
+Weight: first time
+Pictures: none
+
+## L-130 · 2026-12-29
+Rule: In a filtered list, useListReveal only brings in cards that are still hidden. The visible ones belong to useFlipList, which slides them.
+Wrong: both moved the same cards, and filtered cards stopped partway.
+Cause: bug
+Weight: once
+Pictures: none (motion)
+
+## L-131 · 2026-12-29
+Rule: A doctor's page opens calm, like Bayan's sample: a light plain ground, the doctor cut out of the photo at the end side (right in English, left in Arabic) before one simple solid shape, and at the start side only the name, the specialty and one sentence. The booking form lies across the foot. Never the logo as a decoration behind a person.
+Wrong: the logo's lotus behind the doctor, a panel, dots, a row of facts and two links: "too much chaos and text", "very dramatic", "looks like wings".
+Wanted: "something calmer", with a picture of the hero expected
+Cause: client taste
+Weight: first time
+Pictures: none
+
+## L-132 · 2026-12-29
+Rule: Below the opening, a doctor's page says each thing once and short: a service is a photo and its name, an achievement a year and a title, and articles and podcasts share one row of three cards. The full lists live on the Media pages.
+Wrong: five full sections, two of them Media's largest, each with its own text and button.
+Wanted: "doctors page is overdone... too much chaos and text"
 Cause: client taste
 Weight: first time
 Pictures: none

@@ -69,7 +69,8 @@ export function useListReveal(scope: React.RefObject<HTMLElement | null>, select
           start: "top 90%",
           onEnter: (b) => {
             const hidden = b.filter((el) => Number(gsap.getProperty(el, "opacity")) < 1);
-            gsap.to(b, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, overwrite: true });
+            // Only those still hidden: a visible one may be sliding to a new place in a filtered list.
+            gsap.to(hidden, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, overwrite: true });
             const photos = hidden.map((el) => el.querySelector(".photo__in")).filter(Boolean);
             if (photos.length) gsap.fromTo(photos, { scale: 1.2 }, { scale: 1, duration: 1.6, ease: "expo.out", stagger: 0.08 });
             // A podcast's wave rises bar by bar.

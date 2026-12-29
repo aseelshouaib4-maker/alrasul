@@ -295,19 +295,20 @@ export const DOCTOR_ZOOM: Record<string, { zoom: number; from: string }> = {
 /**
  * Each portrait's person cut out of the photo, from the hair to a flat edge at
  * the waist, to stand in their own page's opening (components/doctors/Hero.tsx).
+ * `near` brings those taken from further away closer, so the faces are about one size.
  * A doctor without one gets the opening without a figure.
  */
-export const DOCTOR_CUTS: Record<string, { src: string; w: number; h: number }> = Object.fromEntries(
+export const DOCTOR_CUTS: Record<string, { src: string; w: number; h: number; near: number }> = Object.fromEntries(
   [
-    [975, 1408],
-    [1145, 1424],
-    [1049, 1441],
-    [1395, 1458],
-    [1086, 1424],
-    [842, 1411],
-    [999, 1431],
-    [726, 1412],
-  ].map(([w, h], i) => [DOCTOR_IMAGES[i], { src: `/images/test/doctors/${i}.webp`, w, h }]),
+    [975, 1408, 1.1],
+    [1145, 1424, 1],
+    [1049, 1441, 1],
+    [1395, 1458, 1],
+    [1086, 1424, 1.1],
+    [842, 1411, 1.15],
+    [999, 1431, 1],
+    [726, 1412, 1.4],
+  ].map(([w, h, near], i) => [DOCTOR_IMAGES[i], { src: `/images/test/doctors/${i}.webp`, w, h, near }]),
 );
 
 /** One stand-in photo per episode, by number. */

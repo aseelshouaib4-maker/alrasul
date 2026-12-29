@@ -838,6 +838,71 @@ ol {
   background: var(--turquoise);
 }
 
+/* What was found, in place of the shortcuts: doctors, departments, services, side by side. */
+.nav__search {
+  max-height: calc(100svh - var(--nav-h));
+  overflow-y: auto;
+}
+.nav__found {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25.2px 28.8px;
+  max-width: 810px;
+  margin: 25.2px auto 0;
+}
+.nav__found h2 {
+  margin-bottom: 7.2px;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.nav__found li a {
+  display: block;
+  margin-inline: -10.8px;
+  padding: 7.2px 10.8px;
+  transition: background-color 0.25s ease;
+}
+.nav__found li a:is(:hover, :focus-visible, [data-first]) {
+  background: var(--tint);
+}
+.nav__found strong,
+.nav__found small {
+  display: block;
+}
+.nav__found strong {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+.nav__found small {
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+}
+.nav__found .tlink {
+  margin-top: 10.8px;
+}
+.nav__none {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7.2px 21.6px;
+  max-width: 810px;
+  margin: 25.2px auto 0;
+}
+/* How many were found, for screen readers. */
+.nav__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .nav__found {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Small-screen menu */
 .menu {
   position: fixed;
@@ -852,6 +917,11 @@ ol {
   color: var(--ink);
   visibility: hidden;
   overflow-y: auto;
+}
+/* The search, on phones, where the bar has no room for its button; it closes from its own line. */
+.menu__search,
+.nav__search-close {
+  display: none;
 }
 .menu__nav {
   display: flex;
@@ -905,6 +975,31 @@ ol {
   .nav__lang,
   .nav__tools > .nav__icon {
     display: none;
+  }
+  .menu__search {
+    display: flex;
+    align-items: center;
+    gap: 14.4px;
+    padding: 0 0 12.6px;
+    border: 0;
+    border-bottom: 1px solid rgba(28, 26, 51, 0.35);
+    background: none;
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 1.125rem;
+    text-align: start;
+  }
+  .nav__search-close {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 39.6px;
+    height: 39.6px;
+    margin-block: -9px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
   }
   .nav__logo .logo {
     height: 36px;
