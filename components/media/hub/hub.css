@@ -150,26 +150,48 @@ a:is(:hover, :focus-visible) .mh-line { background-size: 100% 2px; }
 .mp__all { margin-top: 28px; }
 
 /* ---- 06 Health topics ---------------------------------------------------- */
-.mt__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-.mt__tile { position: relative; height: clamp(210px, 28svh, 260px); overflow: hidden; color: var(--white); }
-.mt__veil { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(28, 26, 51, 0.82), rgba(28, 26, 51, 0.55) 34%, rgba(28, 26, 51, 0) 75%); }
-.mt__veil::after { content: ""; position: absolute; inset: 0; background: rgba(28, 26, 51, 0.6); opacity: 0; transition: opacity 0.45s; }
-.mt__in { position: absolute; inset-inline: 20px; bottom: 18px; }
-.mt__tile h3 { font-size: 1.42rem; }
-.mt__tile h3 button::after { content: ""; position: absolute; inset: -400px -20px -18px; }
+.mh .mt { padding-block: clamp(40px, 5.4svh, 72px); }
+.mh .mt .ab-head { margin-bottom: 28px; }
+.mt__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px clamp(16px, 3.4vw, 70px); }
+.mt__tile { --in: 12px; --foot: 34px; position: relative; height: clamp(236px, 33svh, 420px); overflow: hidden; color: var(--white); }
+.mt__veil { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(28, 26, 51, 0.82), rgba(28, 26, 51, 0.5) 30%, rgba(28, 26, 51, 0.08) 65%); }
+.mt__veil::after { content: ""; position: absolute; inset: 0; background: rgba(28, 26, 51, 0.62); opacity: 0; transition: opacity 0.45s; }
+/* The frame's foot is the two lines beside the name; opened, it closes at the photo's edge. */
+.mt__frame { position: absolute; inset: var(--in) var(--in) var(--foot); border: 1px solid rgba(255, 255, 255, 0.85); border-bottom-color: transparent; transition: inset 0.6s var(--ease), border-color 0.4s, border-width 0.3s; }
+.mt__in { position: absolute; inset-inline: var(--in); bottom: calc(var(--foot) - 14px); transition: inset-inline 0.6s var(--ease); }
+.mt__tile h3 { display: flex; align-items: center; height: 28px; font-size: clamp(1.02rem, 1.25vw, 1.35rem); white-space: nowrap; }
+.mt__tile h3::before, .mt__tile h3::after { content: ""; flex: 1 1 0; height: 1px; background: rgba(255, 255, 255, 0.85); transition: flex-grow 0.6s var(--ease), margin 0.6s var(--ease), opacity 0.3s; }
+.mt__tile h3::before { margin-inline-end: 10px; }
+.mt__tile h3::after { margin-inline-start: 10px; }
+.mt__tile h3 button::after { content: ""; position: absolute; inset: -500px -30px -40px; }
 .mt__fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.6s var(--ease), opacity 0.4s; }
 .mt__fold > div { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0.4s; }
 .mt__fold p { padding-top: 6px; font-size: 0.97rem; line-height: 1.5; }
-.mt__links { position: relative; display: flex; flex-wrap: wrap; gap: 4px 18px; font-weight: 600; }
+.mt__links { position: relative; padding-bottom: 4px; display: flex; flex-wrap: wrap; gap: 4px 18px; font-weight: 600; }
 .mt__links a { padding-block: 3px; border-bottom: 2px solid var(--turquoise); }
 .mt__tile[data-on="true"] .mt__veil::after { opacity: 1; }
+.mt__tile[data-on="true"] .mt__frame { inset: 0; border: 3px solid var(--turquoise); }
+.mt__tile[data-on="true"] .mt__in { inset-inline: 20px; }
+.mt__tile[data-on="true"] h3::before { flex-grow: 0; margin: 0; }
+.mt__tile[data-on="true"] h3::before, .mt__tile[data-on="true"] h3::after { opacity: 0; }
 .mt__tile[data-on="true"] .mt__fold { grid-template-rows: 1fr; opacity: 1; }
 .mt__tile[data-on="true"] .mt__fold > div { visibility: visible; }
 @media (hover: hover) {
   .mt__tile:is(:hover, :focus-within) .mt__veil::after { opacity: 1; }
+  .mt__tile:is(:hover, :focus-within) .mt__frame { inset: 0; border: 3px solid var(--turquoise); }
+  .mt__tile:is(:hover, :focus-within) .mt__in { inset-inline: 20px; }
+  .mt__tile:is(:hover, :focus-within) h3::before { flex-grow: 0; margin: 0; }
+  .mt__tile:is(:hover, :focus-within) h3::before, .mt__tile:is(:hover, :focus-within) h3::after { opacity: 0; }
   .mt__tile:is(:hover, :focus-within) .mt__fold { grid-template-rows: 1fr; opacity: 1; }
   .mt__tile:is(:hover, :focus-within) .mt__fold > div { visibility: visible; }
   .mt__tile:hover .photo__in { scale: 1.08; }
+}
+
+@media (max-width: 1199px) {
+  .mt__grid { gap: 14px; }
+  .mt__tile h3 { font-size: 1rem; }
+  .mt__tile h3::before { margin-inline-end: 7px; }
+  .mt__tile h3::after { margin-inline-start: 7px; }
 }
 
 /* ---- Small screens ------------------------------------------------------- */
@@ -204,12 +226,13 @@ a:is(:hover, :focus-visible) .mh-line { background-size: 100% 2px; }
   .mp__player { grid-template-columns: 44px 1fr; gap: 6px 14px; }
   .mh .mp__play { width: 44px; height: 44px; }
   .mp__time { grid-column: 2; }
-  .mt__grid { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .mt__tile { height: 200px; }
-  .mt__in { inset-inline: 14px; bottom: 12px; }
-  .mt__tile h3 { font-size: 1.15rem; }
+  .mt__grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .mt__tile { --in: 9px; --foot: 28px; height: 244px; }
+  .mt__tile h3 { font-size: 1.04rem; }
+  .mt__tile h3::before { margin-inline-end: 7px; }
+  .mt__tile h3::after { margin-inline-start: 7px; }
   .mt__fold p { font-size: 0.9rem; line-height: 1.4; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mb__book, .mb__back { transition: none; }
+  .mb__book, .mb__back, .mt__frame, .mt__in, .mt__tile h3::before, .mt__tile h3::after { transition: none; }
 }
