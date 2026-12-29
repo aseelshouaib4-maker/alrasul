@@ -185,6 +185,28 @@ export const TEST_CLIPS: Record<string, { src: string; still: string }> = {
   "icu-visit": clip(6415),
 };
 
+/** One stand-in still per video, until the hospital's films arrive. */
+export const VIDEO_STILLS: Record<string, string> = {
+  "before-surgery": SERVICE_IMAGES[4],
+  "inside-nicu": DEPARTMENT_IMAGES.neonatal,
+  "heart-attack-signs": MEDIA_IMAGES.news["world-heart-day"],
+  "mri-prep": SERVICE_IMAGES[3],
+  "emergency-day": TOPIC_IMAGES.emergency.src,
+  "diabetes-habits": TOPIC_IMAGES.diabetes.src,
+  "safe-theatre": DEPARTMENT_IMAGES.transplant,
+  "icu-visit": DEPARTMENT_IMAGES["intensive-care"],
+};
+/** One stand-in photo per article. */
+export const ARTICLE_PHOTOS: Record<string, string> = {
+  ...MEDIA_IMAGES.articles,
+  "low-dose-ct": SERVICE_IMAGES[3],
+  "diabetes-clinic": DEPARTMENT_IMAGES.outpatient,
+  "valve-procedure": DEPARTMENT_IMAGES.transplant,
+  "surgical-checklist": SERVICE_IMAGES[4],
+  "sepsis-bundle": DEPARTMENT_IMAGES["intensive-care"],
+  "anaemia-pregnancy": TOPIC_IMAGES.women.src,
+};
+
 /** Each leaflet's cover, also the photo of its page. */
 export const LEAFLET_IMAGES: Record<string, string> = {
   "before-surgery": SERVICE_IMAGES[4],
@@ -326,4 +348,16 @@ export const DOCTOR_CUTS: Record<string, Cut> = {
     outline:
       "M873 299L917 303L943 313L977 339L992 364L994 372L994 410L991 445L995 465L995 473L978 514L973 519L961 519L959 523L954 548L955 579L957 585L973 597L995 627L1054 658L1082 676L1093 689L1124 710L1142 758L1159 787L1166 872L1176 930L1174 950L1184 1014L1178 1036L1179 1053L1172 1068L1165 1075L1159 1085L1144 1090L1129 1105L1121 1119L1117 1137L1097 1145L1093 1151L1094 1170L1091 1187L1096 1224L1100 1294L1098 1334L1100 1404L1106 1432L1105 1447L1094 1484L1089 1489L1064 1496L890 1496L692 1496L669 1491L662 1486L657 1451L650 1440L649 1433L658 1364L658 1334L670 1222L670 1160L667 1141L661 1129L647 1119L631 1095L601 1075L589 1053L578 1024L579 1001L587 983L593 951L601 931L610 880L619 841L633 805L661 709L670 688L682 676L697 669L792 628L807 617L817 601L830 590L832 568L827 541L820 522L807 513L803 507L791 471L790 458L796 442L797 435L791 417L790 396L795 363L819 323L846 306L871 299Z",
   },
+};
+
+/** One stand-in photo per episode, by number. */
+export const EPISODE_IMAGES: Record<number, string> = {
+  14: DOCTOR_IMAGES[1],
+  13: DEPARTMENT_IMAGES.pediatrics,
+  12: DOCTOR_IMAGES[6],
+  11: DEPARTMENT_IMAGES.physiotherapy,
+  10: DOCTOR_IMAGES[5],
+  9: DOCTOR_IMAGES[2],
+  8: MEDIA_IMAGES.news["pharmacy-24h"],
+  7: SERVICE_IMAGES[3],
 };

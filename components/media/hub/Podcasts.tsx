@@ -18,7 +18,7 @@ const SEEK = { en: "Place in the episode", ar: "الموضع في الحلقة" 
  * The player inside an open episode. There is no recording yet, so Play only
  * runs the clock and the wave; put an <audio> behind it when the files come.
  */
-function Player({ ep, live }: { ep: Episode; live: boolean }) {
+export function Player({ ep, live }: { ep: Episode; live: boolean }) {
   const m = useMedia();
   const { locale } = useSite();
   const total = ep.minutes * 60;

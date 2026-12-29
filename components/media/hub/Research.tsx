@@ -3,19 +3,12 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
 import type { Article } from "@/lib/media";
-import { MEDIA_IMAGES, SERVICE_IMAGES, DEPARTMENT_IMAGES } from "@/lib/testImages";
+import { ARTICLE_PHOTOS } from "@/lib/testImages";
 import { SecHead } from "../../about/parts";
 import { useSite } from "../../SiteContext";
 import { Cta, LogoMark, Photo } from "../../ui";
 import { motionOk, useDetailHref, useMedia, useMediaHref } from "../parts";
 import { Line, Meta, pick, useEntrance, type Head } from "./shared";
-
-/** One stand-in photo per article shown here, until the hospital sends its own. */
-const PHOTOS: Record<string, string> = {
-  ...MEDIA_IMAGES.articles,
-  "low-dose-ct": SERVICE_IMAGES[3],
-  "diabetes-clinic": DEPARTMENT_IMAGES.outpatient,
-};
 
 /** The words of one paper. Its title is in the list beside it, so it is not said twice. */
 function Page({ it }: { it: Article }) {
@@ -116,7 +109,7 @@ export function Research({ index, only, head }: { index: string; only?: string[]
             <span className="mr__sheet" key={at}>
               <Page it={cur} />
               <span className="mr__strip">
-                <Photo src={PHOTOS[cur.slug]} sizes="200px" />
+                <Photo src={ARTICLE_PHOTOS[cur.slug]} sizes="200px" />
               </span>
             </span>
           </div>

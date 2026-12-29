@@ -2,29 +2,23 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
-import { DEPARTMENT_IMAGES, MEDIA_IMAGES, SERVICE_IMAGES, TOPIC_IMAGES } from "@/lib/testImages";
+import { VIDEO_STILLS } from "@/lib/testImages";
 import { SecHead } from "../../about/parts";
 import { Cta, Photo } from "../../ui";
 import { FilmScreen } from "../FilmScreen";
 import { motionOk, useMedia, useMediaHref } from "../parts";
 import { Meta, PlayMark, pick, useEntrance, type Head } from "./shared";
 
-/** Stand-in stills, one per video shown here. */
-const STILLS: Record<string, string> = {
-  "before-surgery": SERVICE_IMAGES[4],
-  "inside-nicu": DEPARTMENT_IMAGES.neonatal,
-  "heart-attack-signs": MEDIA_IMAGES.news["world-heart-day"],
-  "mri-prep": SERVICE_IMAGES[3],
-  "emergency-day": TOPIC_IMAGES.emergency.src,
-};
+/** The five shown on the Media page. */
+const FIVE = ["before-surgery", "inside-nicu", "heart-attack-signs", "mri-prep", "emergency-day"];
 
-/** `only` must name videos that have a still above. Videos: the chosen one fills the section, the others wait along its foot. Choosing one brings its picture up from there; Play opens the player. */
+/** Videos: the chosen one fills the section, the others wait along its foot. Choosing one brings its picture up from there; Play opens the player. */
 export function Videos({ index, only, head }: { index: string; only?: string[]; head?: Head }) {
   const m = useMedia();
   const v = m.videos;
   const href = useMediaHref();
   const root = useRef<HTMLElement>(null);
-  const items = pick(v.items, only ?? Object.keys(STILLS), 5);
+  const items = pick(v.items, only ?? FIVE, 5);
   const [[at, was], setPair] = useState([0, 0]);
   const [open, setOpen] = useState(false);
   const turn = (i: number) => setPair(([a]) => [i, a]);
@@ -51,7 +45,7 @@ export function Videos({ index, only, head }: { index: string; only?: string[]; 
       <div className="mv__stage" aria-hidden>
         {items.map((it, i) => (
           <div key={it.slug} className="mv__still" data-on={i === at} data-was={i === was}>
-            <Photo src={STILLS[it.slug]} sizes="100vw" />
+            <Photo src={VIDEO_STILLS[it.slug]} sizes="100vw" />
           </div>
         ))}
         <span className="mv__veil" />
@@ -74,7 +68,7 @@ export function Videos({ index, only, head }: { index: string; only?: string[]; 
             <li key={it.slug}>
               <button type="button" aria-pressed={i === at} onClick={() => i !== at && turn(i)}>
                 <span className="mv__thumb">
-                  <Photo src={STILLS[it.slug]} sizes="280px" />
+                  <Photo src={VIDEO_STILLS[it.slug]} sizes="280px" />
                   <bdi>{it.length}</bdi>
                 </span>
                 <span>{it.title}</span>
