@@ -1,6 +1,7 @@
 import type { Locale } from "./content";
 import { departmentsDictionaries } from "./departments";
 import { directory, plain } from "./directory";
+import { serviceHref } from "./servicePage";
 
 /** Every word typed begins a word of the text (Arabic words also without their "and" and their article). */
 const wordsOf = (s: string) =>
@@ -89,8 +90,7 @@ export type Hits = { doctors: Hit[]; departments: Hit[]; services: Hit[] };
 
 /**
  * The bar's search: doctors by name, then by specialty, the departments, and
- * their services. Names are also found in the site's other language. Services
- * have no page of their own yet, so they open their department's list of them.
+ * their services. Names are also found in the site's other language.
  */
 export function searchSite(locale: Locale, typed: string): Hits {
   const q = untitled(typed);
@@ -111,7 +111,7 @@ export function searchSite(locale: Locale, typed: string): Hits {
     const twin = other.find((o) => o.slug === dep.slug);
     if (about(`${dep.name} ${twin?.name ?? ""}`, q)) departments.push({ label: dep.name, note: dep.text, href: `/departments/${dep.slug}` });
     dep.services.forEach((s, i) => {
-      if (about(`${s.name} ${twin?.services[i]?.name ?? ""}`, q)) services.push({ label: s.name, note: dep.name, href: `/departments/${dep.slug}#services` });
+      if (about(`${s.name} ${twin?.services[i]?.name ?? ""}`, q)) services.push({ label: s.name, note: dep.name, href: serviceHref(locale, dep.slug, i).slice(`/${locale}`.length) });
     });
   });
   return { doctors, departments, services };

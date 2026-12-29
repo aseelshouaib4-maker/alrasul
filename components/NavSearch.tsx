@@ -14,7 +14,7 @@ const KINDS = ["doctors", "departments", "services"] as const;
  * of the shortcuts, each a link to its page. Enter opens the first one, the
  * arrows move through them. The directory loads with the panel, not the page.
  */
-export default function NavSearch({ follow }: { follow: (e: React.MouseEvent, to: string) => void }) {
+export default function NavSearch({ follow, close }: { follow: (e: React.MouseEvent, to: string) => void; close: () => void }) {
   const { t, locale, href } = useSite();
   const n = t.nav;
   const root = useRef<HTMLDivElement>(null);
@@ -66,6 +66,10 @@ export default function NavSearch({ follow }: { follow: (e: React.MouseEvent, to
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
+        {/* On phones, where the bar has no search button to close it with. */}
+        <button type="button" className="nav__search-close" aria-label={n.close} onClick={close}>
+          <Icon name="close" size={18} />
+        </button>
       </form>
 
       {!hits ? (

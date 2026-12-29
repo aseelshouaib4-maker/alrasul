@@ -267,6 +267,7 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
         <div className="nav__search" id="nav-search" hidden={panel !== "search"} data-lenis-prevent="">
           {panel === "search" && (
             <NavSearch
+              close={() => setPanel(null)}
               follow={(e, to) => {
                 setPanel(null);
                 go(e, to);
@@ -277,6 +278,17 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
       </header>
 
       <div className="menu" id="site-menu" ref={menu} aria-hidden={!menuOpen}>
+        <button
+          type="button"
+          className="menu__search"
+          onClick={() => {
+            toggleMenu(false);
+            setPanel("search");
+          }}
+        >
+          <Icon name="search" size={20} />
+          {t.nav.searchTitle}
+        </button>
         <nav className="menu__nav" aria-label={t.nav.menu}>
           {pages.map((l) => (
             <a key={l.label} className="menu__link" href={href(l.href)} onClick={(e) => go(e, l.href)}>

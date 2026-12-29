@@ -903,14 +903,29 @@ Cause: bug
 Weight: once
 Pictures: none (motion)
 
+## L-127 · 2026-12-28
 Rule: On a service's page the questions stand on light blue, words at the start and one photo at the end, dressed as in the homepage's Find care: white mount, thin green frame across it, dot field off the screen's edge.
 Wrong: the questions on plain white beside a bare photo running to the screen's edge.
 Wanted: "lets try using light blue as bg, and add a frame for the image and perhaps the dots" and "the way it was done was nice and was readable"
 Cause: client taste
 
-## L-126 · 2026-12-28
-Rule: The bar's search (components/NavSearch.tsx, lib/search.ts) answers as you type: doctors, departments, services, side by side in the panel, each opening its page. A service opens its department's services until service pages exist. Every shortcut in it leads somewhere. The words people use (heart, kidney, عظام, معدة) are in EVERYDAY in lib/search.ts.
+## L-128 · 2026-12-28
+Rule: The bar's search (components/NavSearch.tsx, lib/search.ts) answers as you type: doctors, departments, services, side by side in the panel, each opening its page. On phones it opens from the first line of the menu. Every shortcut in it leads somewhere. The words people use (heart, kidney, عظام, معدة) are in EVERYDAY in lib/search.ts.
 Wrong: the field did nothing and its four shortcuts went nowhere.
 Cause: one-off
 Weight: first time
 Pictures: none
+
+## L-129 · 2026-12-29
+Rule: Media: the green dash stands before a news card's title; research stands on light blue, with the selected title's bar in teal and the summary on the paper, not the title again. A leaflet and a blog post are one item: a page to read, a PDF to download. Podcast episodes show a small number before the title.
+Wrong: blog titles beside the leaflets, the paper repeating the title, a press office block the sitemap doesn't have.
+Cause: client taste
+Weight: first time
+Pictures: none
+
+## L-130 · 2026-12-29
+Rule: In a filtered list, useListReveal only brings in cards that are still hidden. The visible ones belong to useFlipList, which slides them.
+Wrong: both moved the same cards, and filtered cards stopped partway.
+Cause: bug
+Weight: once
+Pictures: none (motion)

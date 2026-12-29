@@ -918,6 +918,11 @@ ol {
   visibility: hidden;
   overflow-y: auto;
 }
+/* The search, on phones, where the bar has no room for its button; it closes from its own line. */
+.menu__search,
+.nav__search-close {
+  display: none;
+}
 .menu__nav {
   display: flex;
   flex-direction: column;
@@ -970,6 +975,31 @@ ol {
   .nav__lang,
   .nav__tools > .nav__icon {
     display: none;
+  }
+  .menu__search {
+    display: flex;
+    align-items: center;
+    gap: 14.4px;
+    padding: 0 0 12.6px;
+    border: 0;
+    border-bottom: 1px solid rgba(28, 26, 51, 0.35);
+    background: none;
+    color: var(--ink-2);
+    font: inherit;
+    font-size: 1.125rem;
+    text-align: start;
+  }
+  .nav__search-close {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 39.6px;
+    height: 39.6px;
+    margin-block: -9px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
   }
   .nav__logo .logo {
     height: 36px;
