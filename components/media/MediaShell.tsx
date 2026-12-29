@@ -16,7 +16,7 @@ import { Cover, EpisodeRow, FIELD_TONES, Filter, Marked, NewsCard, Press, SERIES
 import { Films } from "./Films";
 import { Reel } from "./Reel";
 import { LeadStories } from "./sections";
-import Hub, { type Looks } from "./hub/Hub";
+import Hub from "./hub/Hub";
 
 /* ===========================================================================
    News (/media/news): the newest stories taking turns, then every story, filtered by
@@ -349,7 +349,7 @@ function PodcastsPage() {
    =========================================================================== */
 const PRESS_INDEX: Record<MediaPage, string> = { news: "02", articles: "02", videos: "03", podcasts: "03" };
 
-function Body({ page, looks }: { page: MediaTab; looks?: Looks }) {
+function Body({ page }: { page: MediaTab }) {
   const root = useRef<HTMLElement>(null);
   const { ready, locale } = useSite();
   const m = useMedia();
@@ -364,7 +364,7 @@ function Body({ page, looks }: { page: MediaTab; looks?: Looks }) {
           image={MEDIA_IMAGES.banner[page]}
           parent={page === "overview" ? undefined : { label: m.title, href: `/${locale}/media` }}
         />
-        {page === "overview" && <Hub looks={looks} />}
+        {page === "overview" && <Hub />}
         {page === "news" && <NewsPage />}
         {page === "articles" && <ArticlesPage />}
         {page === "videos" && <VideosPage />}
@@ -378,12 +378,12 @@ function Body({ page, looks }: { page: MediaTab; looks?: Looks }) {
 }
 
 /** The Media pages (site map: Media): the overview, and News, Scientific articles, Videos and Podcasts. */
-export default function MediaShell({ locale, page, looks }: { locale: Locale; page: MediaTab; looks?: Looks }) {
+export default function MediaShell({ locale, page }: { locale: Locale; page: MediaTab }) {
   return (
     <SiteProvider locale={locale}>
       <Curtain />
       <Header current="/media" />
-      <Body page={page} looks={looks} />
+      <Body page={page} />
     </SiteProvider>
   );
 }

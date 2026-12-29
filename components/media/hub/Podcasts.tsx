@@ -7,7 +7,7 @@ import { SecHead } from "../../about/parts";
 import { useSite } from "../../SiteContext";
 import { Cta, LogoMark, Photo } from "../../ui";
 import { useMedia, useMediaHref } from "../parts";
-import { PlayMark, two, useEntrance } from "./shared";
+import { PlayMark, two, useEntrance, type Head } from "./shared";
 
 const BARS = 84;
 const height = (i: number, seed: number) => Math.round(18 + 80 * Math.abs(Math.sin(i * 0.7 + seed) * Math.cos(i * 0.23 + seed * 2)));
@@ -56,16 +56,18 @@ function Player({ ep, live }: { ep: Episode; live: boolean }) {
  * episode's number stands small before the title on every row, so nothing
  * moves when a row opens and its player unfolds under the title, level with the wave.
  */
-export function Podcasts({ index }: { index: string }) {
+export function Podcasts({ index, only, head }: { index: string; only?: number[]; head?: Head }) {
   const m = useMedia();
   const p = m.podcasts;
   const href = useMediaHref();
   const root = useRef<HTMLElement>(null);
   const [at, setAt] = useState(0);
+  // `only`: episode numbers; they keep the order of the list, newest first.
+  const items = only ? p.items.filter((ep) => only.includes(ep.n)) : p.items.slice(0, 4);
 
   useEntrance(root, (tl, q) => {
     tl.from(q(".mp__back"), { scaleY: 0, duration: 1.3, ease: "expo.inOut" })
-      .from(q(".mp__photo"), { clipPath: "inset(0% 100% 0% 0%)", duration: 1.3, ease: "expo.inOut" }, 0.1)
+      .from(q(".mp__photo"), { clipPath: "inset(0% 0% 0% 100%)", duration: 1.3, ease: "expo.inOut" }, 0.1)
       .from(q(".mp__name"), { y: 70, autoAlpha: 0 }, 0.9)
       .from(q(".mp__ep"), { y: 40, autoAlpha: 0, stagger: 0.09 }, 0.4)
       .from(q(".mp__ep[data-on=true] .mp__wave i"), { scaleY: 0, duration: 0.8, stagger: { amount: 0.7 } }, 0.8);
@@ -73,23 +75,10 @@ export function Podcasts({ index }: { index: string }) {
 
   return (
     <section className="sec mp" id="podcasts" ref={root}>
-      <div className="mp__cover">
-        <span className="mp__back" />
-        <span className="mp__photo">
-          <Photo src={DOCTOR_IMAGES[1]} sizes="(max-width: 899px) 100vw, 40vw" />
-        </span>
-        <div className="mp__name">
-          <LogoMark height={30} />
-          <h3>{p.show.name}</h3>
-          <p>
-            {p.show.facts[0].value} {p.show.facts[0].label}
-          </p>
-        </div>
-      </div>
       <div className="mp__side">
-        <SecHead index={index} label={m.hub.podcasts.eyebrow} lines={[m.hub.podcasts.lines.join(" ")]} />
+        <SecHead index={index} label={head?.label ?? m.hub.podcasts.eyebrow} lines={head?.lines ?? [m.hub.podcasts.lines.join(" ")]} />
         <ol>
-          {p.items.slice(0, 4).map((ep, i) => (
+          {items.map((ep, i) => (
             <li key={ep.n} className="mp__ep" data-on={i === at}>
               <button type="button" className="mp__row" aria-expanded={i === at} onClick={() => setAt(i === at ? -1 : i)}>
                 <span className="mp__n" aria-label={`${p.ep} ${ep.n}`}>
@@ -115,6 +104,19 @@ export function Podcasts({ index }: { index: string }) {
         <Cta href={href("podcasts")} className="mp__all">
           {m.hub.podcasts.all}
         </Cta>
+      </div>
+      <div className="mp__cover">
+        <span className="mp__back" />
+        <span className="mp__photo">
+          <Photo src={DOCTOR_IMAGES[1]} sizes="(max-width: 899px) 100vw, 40vw" />
+        </span>
+        <div className="mp__name">
+          <LogoMark height={30} />
+          <h3>{p.show.name}</h3>
+          <p>
+            {p.show.facts[0].value} {p.show.facts[0].label}
+          </p>
+        </div>
       </div>
     </section>
   );

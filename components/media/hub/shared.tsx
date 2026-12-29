@@ -7,6 +7,13 @@ import { useSite } from "../../SiteContext";
 export const cx = (...a: (string | false | undefined)[]) => a.filter(Boolean).join(" ");
 export const two = (n: number) => String(n).padStart(2, "0");
 
+/** A section's own words, when it stands on another page. */
+export type Head = { label: string; lines: string[] };
+/** The items asked for, in that order, or the first `n`. */
+export function pick<T extends { slug: string }>(all: T[], only: string[] | undefined, n: number) {
+  return only ? only.flatMap((s) => all.find((it) => it.slug === s) ?? []) : all.slice(0, n);
+}
+
 /** One line of small facts, set apart by thin strokes. */
 export function Meta({ items, className }: { items: ReactNode[]; className?: string }) {
   return (

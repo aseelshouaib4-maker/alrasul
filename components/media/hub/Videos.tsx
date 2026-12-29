@@ -7,7 +7,7 @@ import { SecHead } from "../../about/parts";
 import { Cta, Photo } from "../../ui";
 import { FilmScreen } from "../FilmScreen";
 import { motionOk, useMedia, useMediaHref } from "../parts";
-import { Meta, PlayMark, useEntrance } from "./shared";
+import { Meta, PlayMark, pick, useEntrance, type Head } from "./shared";
 
 /** Stand-in stills, one per video shown here. */
 const STILLS: Record<string, string> = {
@@ -18,13 +18,13 @@ const STILLS: Record<string, string> = {
   "emergency-day": TOPIC_IMAGES.emergency.src,
 };
 
-/** Videos: the chosen one fills the section, the others wait along its foot. Choosing one brings its picture up from there; Play opens the player. */
-export function Videos({ index }: { index: string }) {
+/** `only` must name videos that have a still above. Videos: the chosen one fills the section, the others wait along its foot. Choosing one brings its picture up from there; Play opens the player. */
+export function Videos({ index, only, head }: { index: string; only?: string[]; head?: Head }) {
   const m = useMedia();
   const v = m.videos;
   const href = useMediaHref();
   const root = useRef<HTMLElement>(null);
-  const items = Object.keys(STILLS).map((s) => v.items.find((it) => it.slug === s)!);
+  const items = pick(v.items, only ?? Object.keys(STILLS), 5);
   const [[at, was], setPair] = useState([0, 0]);
   const [open, setOpen] = useState(false);
   const turn = (i: number) => setPair(([a]) => [i, a]);
@@ -57,7 +57,7 @@ export function Videos({ index }: { index: string }) {
         <span className="mv__veil" />
       </div>
       <div className="mv__in">
-        <SecHead index={index} label={v.room.eyebrow} lines={v.room.lines}>
+        <SecHead index={index} label={head?.label ?? v.room.eyebrow} lines={head?.lines ?? v.room.lines}>
           <Cta href={href("videos")}>{v.all}</Cta>
         </SecHead>
         <div className="mv__now" aria-live="polite">
