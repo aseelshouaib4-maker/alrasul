@@ -907,5 +907,10 @@ Rule: On a service's page the questions stand on light blue, words at the start 
 Wrong: the questions on plain white beside a bare photo running to the screen's edge.
 Wanted: "lets try using light blue as bg, and add a frame for the image and perhaps the dots" and "the way it was done was nice and was readable"
 Cause: client taste
+
+## L-126 · 2026-12-28
+Rule: The bar's search (components/NavSearch.tsx, lib/search.ts) answers as you type: doctors, departments, services, side by side in the panel, each opening its page. A service opens its department's services until service pages exist. Every shortcut in it leads somewhere. The words people use (heart, kidney, عظام, معدة) are in EVERYDAY in lib/search.ts.
+Wrong: the field did nothing and its four shortcuts went nowhere.
+Cause: one-off
 Weight: first time
 Pictures: none
