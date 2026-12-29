@@ -3,8 +3,8 @@
 import { useRef, useState } from "react";
 import { gsap, useGSAP, ScrollTrigger, MOTION_OK } from "@/lib/gsap";
 import type { Locale } from "@/lib/content";
-import type { DetailKind } from "@/lib/media";
-import { MEDIA_IMAGES } from "@/lib/testImages";
+import type { DETAIL_KINDS } from "@/lib/media";
+import { LEAFLET_IMAGES, MEDIA_IMAGES } from "@/lib/testImages";
 import { SiteProvider, useSite } from "../SiteContext";
 import { useReveals } from "../motion";
 import Header from "../Header";
@@ -13,10 +13,13 @@ import LetsConnect from "../LetsConnect";
 import { BrandLabel, Photo } from "../ui";
 import { Icon } from "../icons";
 import { Curtain, Title } from "../about/parts";
+import { Download } from "./Download";
 import { FIELD_TONES, NewsCard, pad, useDetailHref, useMedia, useMediaHref } from "./parts";
 
+type Kind = (typeof DETAIL_KINDS)[number];
+
 /** What every kind of details page needs, whatever it is about. */
-function useEntry(kind: DetailKind, slug: string) {
+function useEntry(kind: Kind, slug: string) {
   const m = useMedia();
   const href = useMediaHref();
   const list = m[kind].items;
@@ -24,18 +27,19 @@ function useEntry(kind: DetailKind, slug: string) {
   const it = list[i];
   const next = list[(i + 1) % list.length];
   const article = "abstract" in it ? it : null;
-  const blog = "topic" in it ? it : null;
+  const leaflet = "pages" in it ? it : null;
   return {
     title: it.title,
     date: it.date,
     lead: "text" in it ? it.text : null,
     abstract: article?.abstract ?? null,
-    kindLabel: article ? article.kind : blog ? blog.topic : "cat" in it ? m.news.cats[it.cat] : "",
+    kindLabel: article ? article.kind : leaflet ? leaflet.topic : "cat" in it ? m.news.cats[it.cat] : "",
     tone: article ? FIELD_TONES[article.field] : "cat" in it && it.cat === "heart" ? "red" : "turquoise",
     by: "by" in it ? it.by : null,
     minutes: "minutes" in it ? it.minutes : null,
-    photo: kind === "articles" ? null : MEDIA_IMAGES[kind][slug],
-    parent: kind === "blogs" ? { label: m.blogs.crumb, href: `${href("overview")}#leaflets` } : { label: m.tabs[kind].label, href: href(kind) },
+    photo: kind === "articles" ? null : kind === "leaflets" ? LEAFLET_IMAGES[slug] : MEDIA_IMAGES[kind][slug],
+    leaflet,
+    parent: kind === "leaflets" ? { label: m.leaflets.label, href: `${href("overview")}#leaflets` } : { label: m.tabs[kind].label, href: href(kind) },
     next: { slug: next.slug, title: next.title },
     // the three after the next one, which has the band at the foot of the page to itself
     related: [2, 3, 4].map((k) => list[(i + k) % list.length]).filter((x) => x.slug !== slug && x.slug !== next.slug),
@@ -84,12 +88,12 @@ function Share({ title }: { title: string }) {
 }
 
 /**
- * The details page for a story, an article or a blog post. The title opens it
+ * The details page for a story, an article or a leaflet. The title opens it
  * on white; a story's photo then runs the width of the page, and an article,
  * which has none, opens on its summary instead. Beside the text, the contents
  * follow along, the green rail (L-071) marking the part you are reading.
  */
-function Body({ kind, slug }: { kind: DetailKind; slug: string }) {
+function Body({ kind, slug }: { kind: Kind; slug: string }) {
   const root = useRef<HTMLElement>(null);
   const { ready, locale, scrollTo } = useSite();
   const m = useMedia();
@@ -133,7 +137,7 @@ function Body({ kind, slug }: { kind: DetailKind; slug: string }) {
                   <a href={`/${locale}`}>{m.common.home}</a>
                 </li>
                 <li>
-                  <a href={`/${locale}/media#${kind === "blogs" ? "leaflets" : kind}`}>{m.title}</a>
+                  <a href={`/${locale}/media#${kind}`}>{m.title}</a>
                 </li>
                 <li>
                   <a href={e.parent.href}>{e.parent.label}</a>
@@ -210,6 +214,7 @@ function Body({ kind, slug }: { kind: DetailKind; slug: string }) {
             </div>
 
             <aside className="dt__side">
+              {e.leaflet && <Download l={e.leaflet} />}
               <div className="dt__facts" data-reveal="end">
                 <h2 className="dt__h">{d.facts}</h2>
                 <dl>
@@ -289,7 +294,7 @@ function Body({ kind, slug }: { kind: DetailKind; slug: string }) {
   );
 }
 
-export default function Details({ locale, kind, slug }: { locale: Locale; kind: DetailKind; slug: string }) {
+export default function Details({ locale, kind, slug }: { locale: Locale; kind: Kind; slug: string }) {
   return (
     <SiteProvider locale={locale}>
       <Curtain />

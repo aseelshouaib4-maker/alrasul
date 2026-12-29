@@ -241,7 +241,7 @@ const en = {
     groups: [
       { title: "Hospital", links: [{ label: "About us", href: about("/about") }, { label: "Achievements", href: ach("/achievements") }, { label: "Departments", href: dep("/departments") }, { label: "Careers", href: car }, { label: "Contact us", href: con }] },
       { title: "Patients", links: [{ label: "Find a doctor", href: dep("/departments#find-doctor", "#") }, { label: "Request appointment", href: "#book" }, { label: "FAQs", href: faqs }] },
-      { title: "Media", links: [{ label: "News", href: media("/media/news") }, { label: "Scientific articles", href: media("/media/articles", "#") }, { label: "Blogs & leaflets", href: media("/media#leaflets", "#") }, { label: "Videos", href: media("/media/videos", "#") }, { label: "Podcasts", href: media("/media/podcasts", "#") }] },
+      { title: "Media", links: [{ label: "News", href: media("/media/news") }, { label: "Scientific articles", href: media("/media/articles", "#") }, { label: "Leaflets", href: media("/media#leaflets", "#") }, { label: "Videos", href: media("/media/videos", "#") }, { label: "Podcasts", href: media("/media/podcasts", "#") }] },
       { title: "Portals", links: [{ label: "Patient Portal", href: por }, { label: "Doctor Portal", href: "#" }, { label: "Devices", href: "#" }] },
     ],
     site: "www.alrassoul.org",
@@ -432,7 +432,7 @@ const ar: Dict = {
     groups: [
       { title: "المستشفى", links: [{ label: "من نحن", href: about("/about") }, { label: "الإنجازات", href: ach("/achievements") }, { label: "الأقسام", href: dep("/departments") }, { label: "الوظائف", href: car }, { label: "تواصل معنا", href: con }] },
       { title: "المرضى", links: [{ label: "ابحث عن طبيب", href: dep("/departments#find-doctor", "#") }, { label: "طلب موعد", href: "#book" }, { label: "الأسئلة الشائعة", href: faqs }] },
-      { title: "الإعلام", links: [{ label: "الأخبار", href: media("/media/news") }, { label: "المقالات العلمية", href: media("/media/articles", "#") }, { label: "المدونة والمنشورات", href: media("/media#leaflets", "#") }, { label: "الفيديو", href: media("/media/videos", "#") }, { label: "البودكاست", href: media("/media/podcasts", "#") }] },
+      { title: "الإعلام", links: [{ label: "الأخبار", href: media("/media/news") }, { label: "المقالات العلمية", href: media("/media/articles", "#") }, { label: "المنشورات", href: media("/media#leaflets", "#") }, { label: "الفيديو", href: media("/media/videos", "#") }, { label: "البودكاست", href: media("/media/podcasts", "#") }] },
       { title: "البوابات", links: [{ label: "بوابة المرضى", href: por }, { label: "بوابة الأطباء", href: "#" }, { label: "الأجهزة", href: "#" }] },
     ],
     site: "www.alrassoul.org",

@@ -3385,3 +3385,36 @@
     animation: none;
   }
 }
+
+/* ---- A leaflet's PDF (components/media/Download.tsx) ---------------------- */
+.ldown {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+  padding: 18px 20px;
+  background: var(--turquoise);
+  color: var(--ink);
+}
+.ldown b,
+.ldown small {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.ldown small {
+  font-size: 0.92rem;
+  font-weight: 400;
+}
+.ldown--small {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+}
