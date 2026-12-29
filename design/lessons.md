@@ -891,6 +891,9 @@ Pictures: none
 Rule: Filters are outlined with no fill; only the chosen one is filled. The outline here is asked for, so the no-border rule for buttons (L-110) does not apply.
 Wrong: every filter had a light blue fill.
 Wanted: "They shouldnt be light blue but no fill and with a stroke, only the selected one would have fill color"
+Rule: On a service's page the questions stand on light blue, words at the start and one photo at the end, dressed as in the homepage's Find care: white mount, thin green frame across it, dot field off the screen's edge.
+Wrong: the questions on plain white beside a bare photo running to the screen's edge.
+Wanted: "lets try using light blue as bg, and add a frame for the image and perhaps the dots" and "the way it was done was nice and was readable"
 Cause: client taste
 Weight: first time
 Pictures: none

@@ -1,0 +1,292 @@
+/* ==========================================================================
+   A service's own page (ServiceShell.tsx). The opening and the doctors are the
+   department page's (department-page.css).
+   ========================================================================== */
+.sv {
+  --half: clamp(72px, 8vw, 116px); /* air between sections */
+}
+.sv .di {
+  margin-bottom: var(--half);
+}
+.sv__acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 28px;
+}
+.sv__acts .tlink {
+  font-size: 1rem;
+  text-decoration: none;
+}
+.sv > .dd {
+  padding-block: 0;
+  margin-bottom: var(--half);
+}
+.sv :is(.vis, .qs) .ab-head {
+  margin-bottom: clamp(28px, 3vw, 44px);
+}
+
+/* ---- Your visit --------------------------------------------------------- */
+.vis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-bottom: var(--half);
+}
+.vis__pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--tint);
+}
+.vis__pic,
+.vis__pic .photo,
+.vis__veil {
+  position: absolute;
+  inset: 0;
+}
+.vis__pic {
+  opacity: 0;
+  scale: 1.08;
+  transition:
+    opacity 0.8s,
+    scale 1.6s var(--ease);
+}
+.vis__pic[data-on] {
+  opacity: 1;
+  scale: 1;
+}
+.vis__veil {
+  background: linear-gradient(to top, rgba(28, 26, 51, 0.62), rgba(28, 26, 51, 0) 46%);
+}
+.vis__no {
+  position: absolute;
+  bottom: 34px;
+  inset-inline-start: var(--gutter);
+  color: var(--white);
+  font-size: clamp(6rem, 12vw, 11rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  animation: vis-no 0.8s var(--ease);
+}
+@keyframes vis-no {
+  from {
+    opacity: 0;
+    translate: 0 30%;
+  }
+}
+/* The room under the last step lets it reach the middle of the screen while the photo still stands. */
+.vis__side {
+  padding-block: calc(var(--nav-h) + 48px) 34vh;
+  padding-inline: clamp(40px, 6vw, 88px) var(--gutter);
+}
+.vis ol {
+  list-style: none;
+}
+.vis li {
+  padding-block: 34px;
+  border-top: 1px solid var(--line);
+}
+.vis li > * {
+  opacity: 0.3;
+  transition: opacity 0.6s;
+}
+.vis li[data-on] > * {
+  opacity: 1;
+}
+.vis__when {
+  margin-bottom: 6px;
+  color: var(--turquoise-deep);
+  font-weight: 600;
+}
+.vis h3 {
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.vis h3 + p {
+  margin-top: 10px;
+  max-width: 30rem;
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+/* ---- Questions: light blue, the photo dressed as in Find care ------------ */
+.sv > .qs {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 31vw, 560px);
+  align-items: center;
+  gap: clamp(48px, 8vw, 140px);
+  padding-block: clamp(72px, 7vw, 112px);
+  padding-inline-end: calc(var(--gutter) + 3vw);
+  overflow: hidden; /* the dot field bleeds off the far edge */
+  background: var(--tint);
+}
+.qs__side {
+  align-self: start;
+  min-height: 580px; /* room for the longest answer, so the photo stays put as they fold */
+}
+.qs__art {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 5 / 6;
+}
+.qs__ph {
+  height: 100%;
+  padding: 14px;
+  background: var(--white);
+}
+.qs__in {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+.qs__in .photo {
+  position: absolute;
+  inset: 0;
+}
+.qs__in .photo__img {
+  object-position: var(--at, 50% 50%) !important;
+}
+.qs__frame {
+  position: absolute;
+  z-index: 1;
+  inset-block: 9% -6%;
+  inset-inline: -7% 20%;
+  border: 1.5px solid var(--green);
+  pointer-events: none;
+}
+/* The photo isn't mirrored in Arabic: the frame's edge keeps off the face. */
+[dir="rtl"] .qs__frame {
+  inset-inline-end: 7%;
+}
+.qs__dots {
+  position: absolute;
+  z-index: -1;
+  inset-block-end: -10%;
+  inset-inline-start: 84%;
+  width: 40%;
+  aspect-ratio: 160 / 214;
+  background: url("/images/dot-field.svg") 0 0 / 100% 100% no-repeat;
+}
+[dir="rtl"] .qs__dots {
+  transform: scaleX(-1);
+}
+.qs__item {
+  border-top: 1px solid rgba(28, 26, 51, 0.16);
+}
+.qs__item:last-child {
+  border-bottom: 1px solid rgba(28, 26, 51, 0.16);
+}
+.qs__item h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.qs__item button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 20px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.qs__sign {
+  position: relative;
+  flex: none;
+  width: 13px;
+  height: 13px;
+}
+.qs__sign::before,
+.qs__sign::after {
+  content: "";
+  position: absolute;
+  inset: 6px 0;
+  background: var(--turquoise-deep);
+  transition: rotate 0.5s var(--ease);
+}
+.qs__sign::after {
+  rotate: 90deg;
+}
+.qs__item[data-open] .qs__sign::after {
+  rotate: 0deg;
+}
+.qs__a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s var(--ease);
+}
+.qs__item[data-open] .qs__a {
+  grid-template-rows: 1fr;
+}
+.qs__a p {
+  overflow: hidden;
+  max-width: 36rem;
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.qs__a p::after {
+  content: "";
+  display: block;
+  height: 22px;
+}
+
+@media (max-width: 999px) {
+  .vis,
+  .sv > .qs {
+    grid-template-columns: 1fr;
+  }
+  .vis__pin {
+    z-index: 1;
+    height: 42svh;
+  }
+  .vis__no {
+    bottom: 16px;
+    font-size: 5rem;
+  }
+  .vis__side {
+    padding: 40px var(--gutter) 20vh;
+  }
+  .vis h3 {
+    font-size: 1.5rem;
+  }
+  /* The step to read stands below the photo, not in the middle of the screen. */
+  .vis li {
+    padding-block: 26px;
+  }
+  .sv > .qs {
+    padding-inline-end: var(--gutter);
+    gap: 48px;
+  }
+  .qs__side {
+    min-height: 0;
+  }
+  .qs__art {
+    width: min(74vw, 420px);
+    margin-inline-start: 6vw;
+    margin-bottom: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vis__pic,
+  .vis li > *,
+  .qs__a,
+  .qs__sign::after {
+    transition: none;
+  }
+  .vis__no {
+    animation: none;
+  }
+}

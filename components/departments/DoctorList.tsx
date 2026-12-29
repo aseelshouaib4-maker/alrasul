@@ -32,7 +32,7 @@ export const Outline = () => (
  * the frame closes around the card. Where there is no pointer the first tap
  * opens it, and a second one on the photo closes it.
  */
-function Card({ d, role, open, onOpen }: { d: Doctor; role: string; open: boolean; onOpen: (open: boolean) => void }) {
+function Card({ d, role, book, open, onOpen }: { d: Doctor; role: string; book: boolean; open: boolean; onOpen: (open: boolean) => void }) {
   const { locale } = useSite();
   const w = departmentPageWords[locale];
   const near = DOCTOR_ZOOM[d.photo ?? ""];
@@ -54,9 +54,11 @@ function Card({ d, role, open, onOpen }: { d: Doctor; role: string; open: boolea
         <p>{role}</p>
         <div className="dd__more">
           <div className="dd__acts">
-            <Cta size="sm" reveal="none" href={`/${locale}?doctor=${d.slug}#book`} aria-label={`${w.book}: ${d.name}`}>
-              {w.book}
-            </Cta>
+            {book && (
+              <Cta size="sm" reveal="none" href={`/${locale}?doctor=${d.slug}#book`} aria-label={`${w.book}: ${d.name}`}>
+                {w.book}
+              </Cta>
+            )}
             {profile && (
               <Cta size="sm" reveal="none" className="dd__view" href={profile} aria-label={`${w.view}: ${d.name}`}>
                 {w.view}
@@ -75,7 +77,17 @@ function Card({ d, role, open, onOpen }: { d: Doctor; role: string; open: boolea
  * specialties. When the list changes, the cards that stay slide to their new
  * places and the new ones rise in.
  */
-export function DoctorList({ doctors, specialties }: { doctors: Doctor[]; /** in the order to show them */ specialties?: string[] }) {
+export function DoctorList({
+  doctors,
+  specialties,
+  book = true,
+}: {
+  doctors: Doctor[];
+  /** in the order to show them */
+  specialties?: string[];
+  /** false on a test's page, where no doctor is chosen: the cards then only lead to the profile */
+  book?: boolean;
+}) {
   const { locale } = useSite();
   const t = departmentsDictionaries[locale].find;
   const root = useRef<HTMLDivElement>(null);
@@ -187,6 +199,7 @@ export function DoctorList({ doctors, specialties }: { doctors: Doctor[]; /** in
             key={d.id}
             d={d}
             role={role || (roles.find((r) => d.roles.includes(r)) ?? d.roles[0])}
+            book={book}
             open={open === d.id}
             onOpen={(yes) => setOpen(yes ? d.id : null)}
           />
