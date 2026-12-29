@@ -891,9 +891,22 @@ Pictures: none
 Rule: Filters are outlined with no fill; only the chosen one is filled. The outline here is asked for, so the no-border rule for buttons (L-110) does not apply.
 Wrong: every filter had a light blue fill.
 Wanted: "They shouldnt be light blue but no fill and with a stroke, only the selected one would have fill color"
+Cause: client taste
+Weight: first time
+Pictures: none
+
+## L-126 · 2026-12-28
 Rule: On a service's page the questions stand on light blue, words at the start and one photo at the end, dressed as in the homepage's Find care: white mount, thin green frame across it, dot field off the screen's edge.
 Wrong: the questions on plain white beside a bare photo running to the screen's edge.
 Wanted: "lets try using light blue as bg, and add a frame for the image and perhaps the dots" and "the way it was done was nice and was readable"
+Cause: client taste
+Weight: first time
+Pictures: none
+
+## L-127 · 2026-12-29
+Rule: A doctor's page opens with the doctor cut out of the photo at the end side (right in English, left in Arabic), brand graphics behind, and the information with Book now at the start side. The opening is white and the section after it light blue, so it stands out. Without a photo the graphics stand alone; no grey outline of a person and no other doctor's face.
+Wrong: three designs with the portrait in a rectangle.
+Wanted: "i want the hero to be dr png on the right, behind him graphical elements, and on the left the info, and the section after would be light blue so that the hero stands out"
 Cause: client taste
 Weight: first time
 Pictures: none

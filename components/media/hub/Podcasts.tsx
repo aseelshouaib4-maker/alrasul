@@ -56,7 +56,7 @@ function Player({ ep, live }: { ep: Episode; live: boolean }) {
  * episode's number stands small before the title on every row, so nothing
  * moves when a row opens and its player unfolds under the title, level with the wave.
  */
-export function Podcasts({ index, only, head }: { index: string; only?: number[]; head?: Head }) {
+export function Podcasts({ index, only, head, cover = DOCTOR_IMAGES[1] }: { index: string; only?: number[]; head?: Head; cover?: string }) {
   const m = useMedia();
   const p = m.podcasts;
   const href = useMediaHref();
@@ -108,7 +108,7 @@ export function Podcasts({ index, only, head }: { index: string; only?: number[]
       <div className="mp__cover">
         <span className="mp__back" />
         <span className="mp__photo">
-          <Photo src={DOCTOR_IMAGES[1]} sizes="(max-width: 899px) 100vw, 40vw" />
+          <Photo src={cover} sizes="(max-width: 899px) 100vw, 40vw" />
         </span>
         <div className="mp__name">
           <LogoMark height={30} />

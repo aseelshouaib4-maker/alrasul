@@ -15,6 +15,10 @@ const PHOTOS: Record<string, string> = {
   ...MEDIA_IMAGES.articles,
   "low-dose-ct": SERVICE_IMAGES[3],
   "diabetes-clinic": DEPARTMENT_IMAGES.outpatient,
+  "valve-procedure": SERVICE_IMAGES[4],
+  "surgical-checklist": DEPARTMENT_IMAGES.operations,
+  "sepsis-bundle": DEPARTMENT_IMAGES["intensive-care"],
+  "anaemia-pregnancy": DEPARTMENT_IMAGES.laboratory,
 };
 
 /** The words of one paper. Its title is in the list beside it, so it is not said twice. */

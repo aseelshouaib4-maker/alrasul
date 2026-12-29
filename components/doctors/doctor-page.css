@@ -1,0 +1,103 @@
+/* ==========================================================================
+   A doctor's own page (DoctorShell.tsx)
+   White opening, then light blue and white in turns. No text on teal.
+   The service cards are department-page.css's, articles and podcasts hub.css's.
+   ========================================================================== */
+.dr { --air: clamp(72px, 7vw, 108px); }
+.dr :is(ol, ul) { list-style: none; }
+
+/* ---- The opening: words at the start, the doctor before the lotus at the end */
+.hr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  gap: clamp(32px, 4vw, 72px);
+  height: clamp(640px, 100svh, 900px);
+  padding: var(--nav-h) var(--gutter) 0;
+  overflow: clip;
+}
+.hr__rise { align-self: center; padding-block: 28px 44px; }
+.hr h1 {
+  margin-top: 20px;
+  font-size: clamp(2.7rem, 5.3vw, 5.4rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+[dir="rtl"] .hr h1 { text-align: right; line-height: 1.3; letter-spacing: 0; }
+.hr__role { margin-top: 16px; font-size: 1.45rem; font-weight: 600; line-height: 1.4; }
+.hr__text { max-width: 31rem; margin-top: 14px; font-size: var(--fs-body); line-height: 1.75; color: var(--ink-2); }
+.hr dl { display: flex; flex-wrap: wrap; gap: 14px 32px; margin-top: 26px; }
+.hr dl > div + div { padding-inline-start: 32px; border-inline-start: 1px solid var(--line); }
+.hr dt { font-size: 0.97rem; color: var(--ink-2); }
+.hr dd { margin-top: 2px; font-size: 1.12rem; font-weight: 600; }
+.hr__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 34px; }
+.hr__acts .tlink { font-size: 1rem; text-decoration: none; }
+
+.hr__art { position: relative; min-width: 0; container-type: size; }
+.hr__art > * { position: absolute; }
+/* Runs down into the light blue section, so the doctor stands on it. */
+.hr__panel { top: 9%; bottom: -1px; inset-inline: 13%; background: var(--tint); transform-origin: 50% 100%; }
+.hr__dots {
+  top: 24%;
+  inset-inline-end: calc(var(--gutter) * -1);
+  width: calc(var(--gutter) + 13%);
+  height: 34%;
+  background: url("/images/dot-field.svg") 0 0 / auto;
+}
+.hr__lotus { --w: min(112cqw, 100cqh); left: 50%; top: 9.5%; width: var(--w); height: auto; margin-left: calc(var(--w) / -2); overflow: visible; fill: var(--green); }
+.hr__middle { fill: var(--turquoise); }
+.hr__who { inset: 5% 0 0; display: flex; align-items: flex-end; justify-content: center; }
+.hr__who img { display: block; width: auto; height: auto; max-width: 96%; max-height: 100%; }
+.hr[data-photo="false"] .hr__lotus { --w: min(112cqw, 104cqh); top: auto; bottom: -9%; } /* grows out of the next section, so it is a picture and not a logo */
+
+/* ---- Services, on light blue ------------------------------------------- */
+.dr .dr__srv { padding-block: var(--air); background: var(--tint); }
+.dr__srv .ds__grid::before { content: none; }
+.dr__srv .ds__cut { background: var(--white); }
+
+/* ---- Achievements: years on one line ------------------------------------ */
+.dr .dr__ach { padding-block: var(--air); }
+.dr__ach .ab-head { margin-bottom: clamp(40px, 4.4vw, 68px); }
+.dr__years { position: relative; }
+.dr__years ol { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 52px 28px; }
+.dr__line { position: absolute; top: 0; inset-inline: 0 calc(var(--gutter) * -1); height: 1px; background: rgba(28, 26, 51, 0.24); }
+.dr__ach li { position: relative; padding-top: 38px; }
+.dr__tick { position: absolute; top: -3px; inset-inline-start: 0; width: 64px; height: var(--dash); background: var(--green); }
+.dr__year { font-size: clamp(2.6rem, 4.3vw, 4.2rem); font-weight: 300; line-height: 1; letter-spacing: -0.03em; }
+[dir="rtl"] .dr__year { line-height: 1.3; letter-spacing: 0; }
+.dr__ach h3 { margin: 26px 0 6px; font-size: 1.4rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; }
+.dr__ach h3 + p { font-size: 1.05rem; line-height: 1.6; color: var(--ink-2); }
+
+/* ---- Articles: three here, so the list and the paper are lower than on Media */
+@media (min-width: 900px) {
+  .dr .mr { --h: 490px; }
+  .dr .mr__abs { font-size: clamp(1.15rem, 1.6vw, 1.42rem); }
+}
+@media (min-width: 900px) and (max-width: 1359px) {
+  .dr :is(.mr__sheet, .mr__under) { padding: 24px 26px 20px; padding-inline-end: 142px; }
+  .dr .mr__strip { width: 116px; }
+}
+
+/* ---- Smaller screens ---------------------------------------------------- */
+@media (max-width: 1199px) {
+  .hr dl { gap: 16px 28px; }
+  .hr dl > div + div { padding: 0; border: 0; }
+}
+@media (max-width: 899px) {
+  .hr { grid-template-columns: 1fr; gap: 0; height: auto; }
+  .hr__rise { padding-block: 32px 8px; }
+  .hr__role { font-size: 1.25rem; }
+  .hr__art { height: clamp(380px, 108vw, 620px); }
+  .hr__panel { inset-inline: 8%; top: 14%; }
+  .hr__dots { width: calc(var(--gutter) + 8%); }
+  .dr__years ol { grid-template-columns: 1fr 1fr; gap: 36px 18px; }
+  .dr__line { display: none; }
+  .dr__ach li { padding-top: 26px; border-top: 1px solid rgba(28, 26, 51, 0.24); }
+  .dr__tick { width: 40px; }
+  .dr__ach h3 { margin-top: 14px; font-size: 1.2rem; }
+}
+@media (max-width: 699px) {
+  .dr .dr__srv { --h: 230px; }
+  .dr__srv .ds__grid { grid-template-columns: 1fr; gap: 34px; }
+}
