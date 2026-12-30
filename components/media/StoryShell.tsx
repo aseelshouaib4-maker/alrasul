@@ -4,6 +4,7 @@ import { useRef } from "react";
 import type { Locale } from "@/lib/content";
 import type { DETAIL_KINDS } from "@/lib/media";
 import { ARTICLE_PHOTOS, LEAFLET_IMAGES, MEDIA_IMAGES, TEST_CLIPS, VIDEO_STILLS } from "@/lib/testImages";
+import { LONG_PAGES } from "@/lib/longPages";
 import { VIDEO_PAGES } from "@/lib/videoPages";
 import { SiteProvider, useSite } from "../SiteContext";
 import { useReveals } from "../motion";
@@ -35,6 +36,7 @@ function Body({ kind, slug }: { kind: Kind; slug: string }) {
   const i = all.findIndex((x) => x.slug === slug);
   const it = all[i];
   const w = VIDEO_PAGES[locale];
+  const long = LONG_PAGES[`${kind}/${slug}`]?.[locale];
   const video = kind === "videos" ? m.videos.items[i] : undefined;
   const cards: StoryCard[] = [1, 2, 3].map((k) => all[(i + k) % all.length]).filter((x) => x.slug !== slug).map((x) => ({ href: detail(kind, x.slug), img: x.img, meta: x.card, title: x.title }));
   const leaflet = kind === "leaflets" ? m.leaflets.items.find((x) => x.slug === slug) : undefined;
@@ -49,8 +51,8 @@ function Body({ kind, slug }: { kind: Kind; slug: string }) {
           photo={it.img}
           film={video && { src: TEST_CLIPS[slug].src, play: `${m.videos.play}: ${video.title}`, watch: m.videos.watch, length: video.length }}
           lead={it.lead}
-          sections={kind === "videos" ? w.body[video!.series] : d.body[kind].sections}
-          quote={kind === "videos" ? undefined : d.body[kind].quote}
+          sections={long ?? (kind === "videos" ? w.body[video!.series] : d.body[kind].sections)}
+          quote={long || kind === "videos" ? undefined : d.body[kind].quote}
           side={
             leaflet ? (
               <Download l={leaflet} />
