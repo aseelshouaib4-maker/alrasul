@@ -937,3 +937,10 @@ Wanted: "make BCI a button like the main items with an external arrow icon near 
 Cause: client taste
 Weight: first time
 Pictures: none
+
+## L-135 · 2026-12-30
+Rule: Achievements in the bar opens a choice and is not a page itself: Success stories (إنجازات نوعية) and Certificates & recognitions (الشهادات والتقديرات). It is the bar's only dropdown.
+Wanted: "users must either select certificates & recognitions, or the achievements"
+Cause: client taste
+Weight: first time
+Pictures: none

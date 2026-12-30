@@ -92,11 +92,18 @@ const en = {
       { label: "About", href: about("/about") },
       { label: "Departments", href: dep("/departments") },
       { label: "Media", href: media("/media") },
+      {
+        label: "Achievements",
+        href: ach("/achievements"),
+        menu: [
+          { label: "Success stories", href: ach("/achievements/success-stories") },
+          { label: "Certificates & recognitions", href: ach("/achievements/certificates") },
+        ],
+      },
       { label: "Contact", href: con },
     ],
     /** Not in the bar (L-092); the menu lists them too, before Contact, so every page can be found. */
     more: [
-      { label: "Achievements", href: ach("/achievements") },
       { label: "Careers", href: car },
     ],
   },
@@ -284,10 +291,17 @@ const ar: Dict = {
       { label: "عن المستشفى", href: about("/about") },
       { label: "الأقسام الطبية", href: dep("/departments") },
       { label: "المركز الإعلامي", href: media("/media") },
+      {
+        label: "الإنجازات",
+        href: ach("/achievements"),
+        menu: [
+          { label: "إنجازات نوعية", href: ach("/achievements/success-stories") },
+          { label: "الشهادات والتقديرات", href: ach("/achievements/certificates") },
+        ],
+      },
       { label: "تواصل معنا", href: con },
     ],
     more: [
-      { label: "الإنجازات", href: ach("/achievements") },
       { label: "الوظائف", href: car },
     ],
   },

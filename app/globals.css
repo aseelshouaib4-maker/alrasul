@@ -630,7 +630,8 @@ ol {
 .nav__link[aria-current="true"]::after {
   transform: scaleX(1);
 }
-.nav__lang-pop {
+.nav__lang-pop,
+.nav__sub-pop {
   padding: 7.2px;
   background: rgba(255, 255, 255, 0.74);
   color: var(--ink);
@@ -638,7 +639,8 @@ ol {
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
 }
-.nav__lang-pop a {
+.nav__lang-pop a,
+.nav__sub-pop a {
   display: flex;
   align-items: center;
   gap: 10.8px;
@@ -647,7 +649,9 @@ ol {
   transition: background-color 0.25s ease, padding 0.5s var(--ease);
 }
 .nav__lang-pop a:hover,
-.nav__lang-pop a:focus-visible {
+.nav__lang-pop a:focus-visible,
+.nav__sub-pop a:hover,
+.nav__sub-pop a:focus-visible {
   background: rgba(71, 190, 191, 0.16);
   padding-inline-start: 18px;
 }
@@ -659,6 +663,57 @@ ol {
   gap: 3.6px;
   margin-inline-start: auto;
 }
+/* Achievements: the word opens its two pages. */
+.nav__sub {
+  position: relative;
+}
+.nav__sub > button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+:is(.nav__sub, .menu__sub) > button .ico {
+  flex: none;
+  transition: transform 0.5s var(--ease);
+}
+:is(.nav__sub, .menu__sub) > button[aria-expanded="true"] .ico {
+  transform: rotate(180deg);
+}
+.nav__sub-pop {
+  position: absolute;
+  top: calc(100% - 3.6px);
+  inset-inline-start: -19.8px; /* its words line up with the word above */
+  min-width: 234px;
+  white-space: nowrap;
+}
+.menu__sub > button {
+  width: 100%;
+  padding-inline: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  text-align: start;
+}
+.menu__sub .mask__in {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.menu__sub ul {
+  padding-block: 3.6px 9px;
+}
+.menu__sub li a {
+  display: block;
+  padding: 9px 0;
+  padding-inline-start: 18px;
+  border-inline-start: 2px solid var(--turquoise);
+  font-size: 1.125rem;
+}
+
 /* Beirut Cardiac Institution, the last of the links: red, with an arrow, as it leaves the site. */
 .nav__link--out,
 .menu__link--out {
@@ -693,6 +748,32 @@ ol {
   display: inline-block;
   margin-inline-start: 9px;
   vertical-align: -0.05em;
+}
+/* Seven links: they sit closer below 1600px, and the long name takes two lines below 1400px. */
+@media (max-width: 1599px) {
+  .nav__links {
+    padding-inline: 18px 10.8px;
+  }
+  .nav__links > ul {
+    gap: clamp(12.6px, 1.45vw, 23.4px);
+  }
+}
+@media (max-width: 1399px) {
+  .nav__link {
+    font-size: 0.875rem;
+  }
+  .nav__link--out span {
+    width: min-content;
+    min-width: 7.1em; /* "Beirut Cardiac" */
+    font-size: 0.8125rem;
+    line-height: 1.25;
+    white-space: normal;
+  }
+}
+@media (max-width: 1399px) {
+  [dir="rtl"] .nav__link--out span {
+    min-width: 5.3em;
+  }
 }
 /* Arabic labels run longer: on narrower desktops the links sit a little closer. */
 @media (max-width: 1399px) {
@@ -730,6 +811,7 @@ ol {
   min-width: 162px;
 }
 .nav__lang-pop a::before,
+.nav__sub-pop a::before,
 .menu__langs a::before {
   content: "";
   flex: none;
@@ -738,6 +820,7 @@ ol {
   background: transparent;
 }
 .nav__lang-pop a[aria-current="true"]::before,
+.nav__sub-pop a[aria-current="page"]::before,
 .menu__langs a[aria-current="true"]::before {
   background: var(--turquoise);
 }
@@ -977,7 +1060,7 @@ ol {
   padding-block: 9px;
 }
 
-@media (max-width: 1239px) {
+@media (max-width: 1279px) {
   .nav__links {
     display: none;
   }
@@ -3005,6 +3088,7 @@ main {
   .nav[data-scrolled="true"]::before,
   .nav[data-open]::before,
   .nav__lang-pop,
+  .nav__sub-pop,
   .nav__search {
     background-color: var(--white);
   }

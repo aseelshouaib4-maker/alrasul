@@ -20,7 +20,8 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
   const { t, locale, scrollTo, ready, home, href } = useSite();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [panel, setPanel] = useState<"search" | "lang" | null>(null);
+  const [panel, setPanel] = useState<"search" | "lang" | "sub" | null>(null);
+  const [unfolded, setUnfolded] = useState(false); // the phone menu's Achievements
   const [active, setActive] = useState(() => (current ? t.nav.items.findIndex((it) => it.href === current) : 0));
   const hdr = useRef<HTMLElement>(null);
   const menu = useRef<HTMLDivElement>(null);
@@ -96,7 +97,11 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
   // Panels close on Escape or a click outside the header.
   useEffect(() => {
     if (!panel) return;
-    const key = (e: KeyboardEvent) => e.key === "Escape" && setPanel(null);
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (panel === "sub") hdr.current?.querySelector<HTMLElement>(".nav__sub > button")?.focus();
+      setPanel(null);
+    };
     const down = (e: PointerEvent) => !hdr.current?.contains(e.target as Node) && setPanel(null);
     document.addEventListener("keydown", key);
     document.addEventListener("pointerdown", down);
@@ -173,7 +178,7 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
   ));
 
   // The menu has room for every page; the bar keeps to the approved five.
-  const pages = [...t.nav.items.slice(0, -1), ...t.nav.more, ...t.nav.items.slice(-1)];
+  const pages: { label: string; href: string; menu?: { label: string; href: string }[] }[] = [...t.nav.items.slice(0, -1), ...t.nav.more, ...t.nav.items.slice(-1)];
 
   return (
     <>
@@ -192,20 +197,53 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
             <ul>
               {t.nav.items.map((it, i) => (
                 <li className="nav__item" key={it.label}>
-                  <a
-                    className="nav__link"
-                    href={href(it.href)}
-                    aria-current={(home || current) && active === i ? "true" : undefined}
-                    onClick={(e) => go(e, it.href)}
-                  >
-                    {it.label}
-                  </a>
+                  {it.menu ? (
+                    // Two pages and none of its own: the word only opens the choice.
+                    <div className="nav__sub" onBlur={(e) => panel === "sub" && !e.currentTarget.contains(e.relatedTarget) && setPanel(null)}>
+                      <button
+                        type="button"
+                        className="nav__link"
+                        aria-expanded={panel === "sub"}
+                        aria-controls="nav-sub"
+                        aria-current={current && active === i ? "true" : undefined}
+                        onClick={() => setPanel(panel === "sub" ? null : "sub")}
+                        onKeyDown={(e) => {
+                          if (e.key !== "ArrowDown") return;
+                          e.preventDefault();
+                          const first = e.currentTarget.nextElementSibling;
+                          setPanel("sub");
+                          requestAnimationFrame(() => first?.querySelector("a")?.focus());
+                        }}
+                      >
+                        {it.label}
+                        <Icon name="chevron-down" size={16} stroke={1.75} />
+                      </button>
+                      <ul className="nav__sub-pop" id="nav-sub" hidden={panel !== "sub"}>
+                        {it.menu.map((m) => (
+                          <li key={m.label}>
+                            <a href={href(m.href)} aria-current={pathname === href(m.href) ? "page" : undefined} onClick={() => setPanel(null)}>
+                              {m.label}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : (
+                    <a
+                      className="nav__link"
+                      href={href(it.href)}
+                      aria-current={(home || current) && active === i ? "true" : undefined}
+                      onClick={(e) => go(e, it.href)}
+                    >
+                      {it.label}
+                    </a>
+                  )}
                 </li>
               ))}
               {/* The institution has a site of its own: a link like the others, red, its arrow pointing out. */}
               <li className="nav__item">
                 <a className="nav__link nav__link--out" href={BCI_URL} target="_blank" rel="noopener noreferrer" aria-label={t.nav.bciTitle}>
-                  {t.nav.bci}
+                  <span>{t.nav.bci}</span>
                   <Icon name="arrow-up-right" size={16} stroke={1.75} />
                 </a>
               </li>
@@ -284,13 +322,35 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
           {t.nav.searchTitle}
         </button>
         <nav className="menu__nav" aria-label={t.nav.menu}>
-          {pages.map((l) => (
-            <a key={l.label} className="menu__link" href={href(l.href)} onClick={(e) => go(e, l.href)}>
-              <span className="mask">
-                <span className="mask__in">{l.label}</span>
-              </span>
-            </a>
-          ))}
+          {pages.map((l) =>
+            l.menu ? (
+              <div key={l.label} className="menu__sub">
+                <button type="button" className="menu__link" aria-expanded={unfolded} aria-controls="menu-sub" onClick={() => setUnfolded(!unfolded)}>
+                  <span className="mask">
+                    <span className="mask__in">
+                      {l.label}
+                      <Icon name="chevron-down" size={24} stroke={1.5} />
+                    </span>
+                  </span>
+                </button>
+                <ul id="menu-sub" hidden={!unfolded}>
+                  {l.menu.map((m) => (
+                    <li key={m.label}>
+                      <a href={href(m.href)} onClick={(e) => go(e, m.href)}>
+                        {m.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : (
+              <a key={l.label} className="menu__link" href={href(l.href)} onClick={(e) => go(e, l.href)}>
+                <span className="mask">
+                  <span className="mask__in">{l.label}</span>
+                </span>
+              </a>
+            ),
+          )}
           <a className="menu__link menu__link--out" href={BCI_URL} target="_blank" rel="noopener noreferrer" aria-label={t.nav.bciTitle}>
             <span className="mask">
               <span className="mask__in">
