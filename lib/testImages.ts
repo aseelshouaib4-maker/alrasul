@@ -228,13 +228,14 @@ export const BLOG_FOCUS: Record<string, string> = {
 export const ACHIEVEMENT_IMAGES = {
   banner: A.surgeons,
   items: {
+    transplant: DEPARTMENT_IMAGES.transplant,
     "patient-safety": A.screen,
     valve: A.theatre,
     "infection-control": A.labCoat,
     nursing: A.nurse,
     laboratory: A.lab,
     triage: T.emergency,
-    renewal: T.hospital,
+    renewal: R.team,
     green: A.lobby,
     "heart-attack": A.pressure,
     "hybrid-theatre": A.emptyTheatre,
@@ -243,7 +244,6 @@ export const ACHIEVEMENT_IMAGES = {
     keyhole: T.surgery,
     experience: A.elderCare,
     "home-care": A.bedside,
-    pharmacy: A.pharmacist,
   } as Record<string, string>,
 };
 

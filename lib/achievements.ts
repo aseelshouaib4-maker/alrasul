@@ -4,18 +4,26 @@ import { DEPARTMENTS } from "./doctors";
 import type { DepartmentSlug } from "./departments";
 
 /**
- * The Achievements page (site map: Achievements). Every achievement below is
+ * Achievements (site map: Achievements), on two pages since 2026-12-30 (Bayan):
+ * Success stories (medical firsts, research) and Certificates & recognitions
+ * (certificates, awards). Every achievement below is
  * PLACEHOLDER content, to be replaced with RAH's own documented ones: the
  * brand guide (v1.3, pages 20 and 58) publishes no achievement or figure
  * without a source. Each is credited to a team, never to one person (page 60).
- * The statistics count them from this list, so they can never disagree with it.
+ * The heart transplant is Bayan's example of one (2026-12-30), not a confirmed fact.
  */
 export const CATEGORIES = ["cert", "award", "first", "research"] as const;
 export type Category = (typeof CATEGORIES)[number];
 
+/** Which kinds each of the two pages holds. */
+export const PAGES = { stories: ["first", "research"], certificates: ["cert", "award"] } as const satisfies Record<string, readonly Category[]>;
+export type AchievementsPage = keyof typeof PAGES;
+export const PAGE_PATHS: Record<AchievementsPage, string> = { stories: "/achievements/success-stories", certificates: "/achievements/certificates" };
+
 export type Achievement = { slug: string; cat: Category; year: number; title: string; team: string };
 
 const LIST: { slug: string; cat: Category; year: number; en: [title: string, team: string]; ar: [title: string, team: string] }[] = [
+  { slug: "transplant", cat: "first", year: 2026, en: ["First hospital to do a successful heart transplant", "Beirut Cardiac Institution"], ar: ["أول مستشفى يُجري عملية زراعة قلب ناجحة", "مركز بيروت للقلب"] },
   { slug: "patient-safety", cat: "cert", year: 2026, en: ["Patient safety accreditation", "Quality team"], ar: ["اعتماد سلامة المرضى", "فريق الجودة"] },
   { slug: "valve", cat: "first", year: 2026, en: ["First minimally invasive valve procedure", "Beirut Cardiac Institution"], ar: ["أول إجراء صمام بأقل تدخل جراحي", "مركز بيروت للقلب"] },
   { slug: "infection-control", cat: "cert", year: 2026, en: ["Infection control certificate", "Infection prevention team"], ar: ["شهادة مكافحة العدوى", "فريق الوقاية من العدوى"] },
@@ -31,7 +39,6 @@ const LIST: { slug: string; cat: Category; year: number; en: [title: string, tea
   { slug: "keyhole", cat: "first", year: 2022, en: ["First keyhole heart surgery", "Beirut Cardiac Institution"], ar: ["أول جراحة قلب بالمنظار", "مركز بيروت للقلب"] },
   { slug: "experience", cat: "award", year: 2022, en: ["Patient experience award", "Patient services"], ar: ["جائزة تجربة المريض", "خدمات المرضى"] },
   { slug: "home-care", cat: "first", year: 2021, en: ["First home-care team", "Nursing department"], ar: ["أول فريق رعاية منزلية", "قسم التمريض"] },
-  { slug: "pharmacy", cat: "cert", year: 2021, en: ["Medication safety certificate", "Pharmacy"], ar: ["شهادة سلامة الأدوية", "الصيدلية"] },
 ];
 
 /**
@@ -76,72 +83,34 @@ export const achievements = (l: Locale): Achievement[] => LIST.map((a) => ({ slu
 
 export const specialties = (l: Locale) => SPECIALTIES.map(({ key, icon }) => ({ key, icon, name: DEPARTMENTS.find((x) => x.en === key)![l] }));
 
-/** The hospital's own figures on the statistics board. PLACEHOLDER like the About page's, and read from there so the two always agree. */
-export function boardFigures(l: Locale) {
-  const { glance, year, people } = aboutDictionaries[l].numbers;
-  return {
-    satisfaction: glance.items[5].value,
-    doctors: glance.items[1].value,
-    nurses: people.items[1].value,
-    /** the last full year the volumes are for */
-    year: { of: 2025, items: year.items },
-  };
+/** What the hospital does in a year. PLACEHOLDER, read from the About page's figures so the two agree; the ones About itself shows (beds, doctors, theatres) are left to it. */
+export function yearFigures(l: Locale) {
+  const { glance, year } = aboutDictionaries[l].numbers;
+  const f = achievementsDictionaries[l].stats;
+  return [
+    ...year.items.map((x) => ({ label: x.label, value: x.value, unit: "" })),
+    { label: f.happy, value: glance.items[5].value, unit: "%" },
+  ];
 }
 
 const en = {
   title: "Achievements",
   banner: { lead: "Every one belongs to a team." },
   cats: { all: "All", cert: "Certificates", award: "Awards", first: "Medical firsts", research: "Research" },
-  all: { label: "All achievements", lines: ["Every step", "forward."], filter: "Category", strip: "Achievements, newest first", prev: "Previous", next: "Next" },
-  stats: {
-    label: "Statistics",
-    lines: ["Our work,", "in numbers."],
-    all: "Achievements",
-    fresh: "New in",
-    happy: "Patient satisfaction",
-    last: "Last full year",
-    team: "Doctors and nurses",
-    doctors: "Doctors",
-    nurses: "Nurses",
-    go: "Show",
-  },
-  rec: {
-    label: "Recognitions & certifications",
-    lines: ["Who is", "behind each."],
-    services: "Services",
-    doctors: "Doctors",
-    enlarge: "Enlarge certificate",
-    certificate: "Certificate",
-    close: "Close",
-  },
+  pages: { stories: "Success stories", certificates: "Certificates & recognitions" },
+  all: { label: "All stories", lines: ["Every step forward."], filter: "Show", year: "Year", years: "All years", more: "Show more", count: (n: number, of: number) => `${n} of ${of}` },
+  stats: { title: "A year at RAH", happy: "Patient satisfaction" },
+  rec: { label: "All certificates", lines: ["Certified care."], certificate: "Certificate", award: "Award", sample: "Sample" },
 };
 
 const ar: typeof en = {
   title: "الإنجازات",
   banner: { lead: "كل إنجاز ثمرة عمل فريق." },
   cats: { all: "الكل", cert: "شهادات", award: "جوائز", first: "إنجازات طبية أولى", research: "أبحاث" },
-  all: { label: "جميع الإنجازات", lines: ["خطوة", "بعد خطوة."], filter: "الفئة", strip: "الإنجازات من الأحدث إلى الأقدم", prev: "السابق", next: "التالي" },
-  stats: {
-    label: "إحصاءات",
-    lines: ["عملنا", "بالأرقام."],
-    all: "الإنجازات",
-    fresh: "إنجازات عام",
-    happy: "رضا المرضى",
-    last: "آخر سنة كاملة",
-    team: "الأطباء والممرضون",
-    doctors: "الأطباء",
-    nurses: "الممرضون",
-    go: "عرض",
-  },
-  rec: {
-    label: "التقديرات والشهادات",
-    lines: ["من يقف", "خلف كل شهادة."],
-    services: "الخدمات",
-    doctors: "الأطباء",
-    enlarge: "تكبير الشهادة",
-    certificate: "شهادة",
-    close: "إغلاق",
-  },
+  pages: { stories: "إنجازات نوعية", certificates: "الشهادات والتقديرات" },
+  all: { label: "جميع الإنجازات", lines: ["خطوة بعد خطوة."], filter: "عرض", year: "السنة", years: "كل السنوات", more: "عرض المزيد", count: (n: number, of: number) => `${n} من ${of}` },
+  stats: { title: "عام في المستشفى", happy: "رضا المرضى" },
+  rec: { label: "جميع الشهادات", lines: ["رعاية معتمدة."], certificate: "شهادة", award: "جائزة", sample: "نموذج" },
 };
 
 export const achievementsDictionaries: Record<Locale, typeof en> = { en, ar };

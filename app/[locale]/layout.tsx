@@ -6,7 +6,6 @@ import "../globals.css";
 import "../about.css";
 import "../departments.css";
 import "../media.css";
-import "../achievements.css";
 import "../contact.css";
 import "../careers.css";
 import "../portal.css";

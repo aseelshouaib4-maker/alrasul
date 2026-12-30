@@ -104,7 +104,7 @@ export default function Recognitions() {
           <BrandLabel index="05">{r.label}</BrandLabel>
           <Lines lines={r.title} className="h2" />
         </div>
-        <Cta href={href("/achievements")}>{r.cta}</Cta>
+        <Cta href={href("/achievements/certificates")}>{r.cta}</Cta>
       </header>
       <div className="au-rec__view">
         <ul className="au-rec__row">
