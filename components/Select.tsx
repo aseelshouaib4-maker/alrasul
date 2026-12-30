@@ -167,7 +167,7 @@ export default function Select({
                   onClick={() => pick(i)}
                 >
                   <span className="pop__opt-text">{o.label}</span>
-                  {o.value === value && <Icon name="check" size={16} className="pop__tick" />}
+                  {o.value === value && o.label !== placeholder && <Icon name="check" size={16} className="pop__tick" />}
                 </li>
               ))}
             </ul>

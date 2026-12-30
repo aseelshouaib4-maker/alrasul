@@ -1670,6 +1670,14 @@ main {
   border-color: var(--ink);
   box-shadow: 0 1px 0 var(--ink);
 }
+.cform__field .sel span {
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+.cform__field .sel[data-empty] .sel__value {
+  color: var(--ink-2);
+}
 .sel--line[aria-invalid="true"] {
   border-color: var(--red-text);
 }

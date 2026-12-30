@@ -7,10 +7,18 @@ import { useSite } from "../SiteContext";
 import { SecHead } from "../about/parts";
 import { Icon } from "../icons";
 import { Cta } from "../ui";
-import { Drop } from "./Drop";
+import { DatePicker } from "../Pickers";
+import Select from "../Select";
 
 const EMPTY = { name: "", phone: "", dept: "", date: "", msg: "" };
 type Key = keyof typeof EMPTY;
+
+/** The days a past visit can be: up to today. */
+const pastTwoYears = () => {
+  const d = new Date();
+  const rest = `-${String(d.getMonth() + 1).padStart(2, "0")}-${String(Math.min(28, d.getDate())).padStart(2, "0")}`;
+  return { min: `${d.getFullYear() - 2}${rest}`, max: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` };
+};
 
 /**
  * A few words on a light blue block, and the form on a white card over its
@@ -19,7 +27,7 @@ type Key = keyof typeof EMPTY;
  * connected: sending only shows the thanks.
  */
 export function Message({ index }: { index: string }) {
-  const { locale } = useSite();
+  const { t, locale } = useSite();
   const c = contactDictionaries[locale].form;
   const depts = departmentsDictionaries[locale].items;
   const [kind, setKind] = useState(0);
@@ -97,16 +105,41 @@ export function Message({ index }: { index: string }) {
         ) : (
             <form className="cform" ref={form} onSubmit={submit} noValidate aria-label={k.name}>
               <div className="cform__field cform__field--wide">
-                <Drop id="ct-kind" label={c.kind} value={String(kind)} options={c.types.map((t, i) => ({ value: String(i), label: t.name }))} onChange={(v) => setKind(Number(v))} />
+                <label htmlFor="ct-kind">
+                  <span>{c.kind}</span>
+                </label>
+                <Select line id="ct-kind" value={String(kind)} options={c.types.map((x, i) => ({ value: String(i), label: x.name }))} onChange={(v) => setKind(Number(v))} />
               </div>
               {field("name", c.name, (p) => <input autoComplete="name" required {...p} />)}
               {field("phone", c.phone, (p) => <input type="tel" inputMode="tel" autoComplete="tel" dir="ltr" required {...p} />)}
               {k.visit && (
                 <div className="cform__field">
-                  <Drop id="ct-dept" label={c.dept} value={data.dept} placeholder={c.deptPick} options={depts.map((d) => ({ value: d.slug, label: d.name }))} onChange={(dept) => setData({ ...data, dept })} />
+                  <label htmlFor="ct-dept">
+                    <span>{c.dept}</span>
+                  </label>
+                  <Select line id="ct-dept" value={data.dept} placeholder={c.deptPick} options={depts.map((d) => ({ value: d.slug, label: d.name }))} onChange={(dept) => setData({ ...data, dept })} />
                 </div>
               )}
-              {k.visit && field("date", c.date, (p) => <input type="date" {...p} />)}
+              {k.visit && (
+                <div className="cform__field">
+                  <label htmlFor="ct-date">
+                    <span>{c.date}</span>
+                  </label>
+                  <DatePicker
+                    line
+                    id="ct-date"
+                    name="date"
+                    label={c.date}
+                    placeholder={c.datePick}
+                    value={data.date}
+                    {...pastTwoYears()}
+                    locale={locale === "ar" ? "ar-LB-u-nu-latn" : "en-GB"}
+                    prevLabel={t.hero.booking.prevMonth}
+                    nextLabel={t.hero.booking.nextMonth}
+                    onChange={(date) => setData({ ...data, date })}
+                  />
+                </div>
+              )}
               {field("msg", k.msg, (p) => <textarea rows={k.visit ? 3 : 6} required {...p} />, true)}
               <Cta reveal="none" type="submit">
                 {k.send}

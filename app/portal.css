@@ -2550,3 +2550,9 @@
   flex: 1;
   height: 100%;
 }
+.fld__box .sel.sel:focus-visible {
+  outline: 0; /* the field's own line shows it */
+}
+.fld__box .dparts .sel.sel:is(:focus-visible, [aria-expanded="true"]) .sel__value {
+  color: var(--pp-acc);
+}
