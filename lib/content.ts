@@ -183,7 +183,6 @@ const en = {
     eyebrow: "Latest achievements",
     lines: ["Recognized for", "the care we give."],
     all: "All achievements",
-    certAlt: "Certificate",
     items: [
       { year: "2026", title: "Patient safety accreditation" },
       { year: "2026", title: "First minimally invasive valve procedure" },
@@ -374,7 +373,6 @@ const ar: Dict = {
     eyebrow: "أحدث الإنجازات",
     lines: ["تقدير لرعاية", "نقدّمها كل يوم."],
     all: "جميع الإنجازات",
-    certAlt: "شهادة",
     items: [
       { year: "2026", title: "اعتماد سلامة المرضى" },
       { year: "2026", title: "أول إجراء صمام بأقل تدخل جراحي" },

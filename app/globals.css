@@ -2499,7 +2499,7 @@ main {
   height: 34%;
   background: var(--turquoise);
 }
-/* Find care's dot field, behind the certificate's lower far corner. */
+/* Find care's dot field, behind the photo's lower far corner. */
 .ach__dots {
   position: absolute;
   z-index: -1;
@@ -2531,7 +2531,7 @@ main {
   z-index: 1;
 }
 .ach__sheet img {
-  object-fit: contain;
+  object-fit: cover;
 }
 .ach__list {
   border-top: 1px solid var(--line);

@@ -33,12 +33,6 @@ export const NEWS_IMAGES = [R.team, R.emergency, R.cardiology, R.maternity];
 /** Find a doctor: the large frame, then the small one */
 export const FIND_IMAGES = [R.team, R.cardiology];
 
-/**
- * Achievements: one sample certificate per entry (465 × 659), so the swap
- * between them can be judged. Generic, marked "sample", no real body's branding.
- */
-export const CERTIFICATE_IMAGES = [1, 2, 3, 4].map((n) => `/images/test/cert-${n}.svg`);
-
 /** Stand-ins the inner pages still use, until RAH's own photos cover them too. */
 const T = {
   hospital: "/images/hospital-photo.webp",
@@ -246,6 +240,14 @@ export const ACHIEVEMENT_IMAGES = {
     pharmacy: A.pharmacist,
   } as Record<string, string>,
 };
+
+/** Home's latest achievements: each entry's photo from the list above, one per entry in order. `at` is the part the portrait frame shows. */
+export const HOME_ACHIEVEMENT_IMAGES = [
+  { src: ACHIEVEMENT_IMAGES.items["patient-safety"], at: "76% 50%" },
+  { src: ACHIEVEMENT_IMAGES.items.valve, at: "50% 50%" },
+  { src: ACHIEVEMENT_IMAGES.items.nursing, at: "50% 30%" },
+  { src: ACHIEVEMENT_IMAGES.items.triage, at: "42% 50%" },
+];
 
 /** Contact and Careers pages: the banners (hands held in care; a surgical team looking down at you). */
 export const CONTACT_BANNER = A.hands;

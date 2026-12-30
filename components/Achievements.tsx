@@ -4,16 +4,15 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { SHOW_ACHIEVEMENTS } from "@/lib/content";
-import { CERTIFICATE_IMAGES } from "@/lib/testImages";
+import { HOME_ACHIEVEMENT_IMAGES } from "@/lib/testImages";
 import { useSite } from "./SiteContext";
-import { BrandLabel, Cta, Lines } from "./ui";
+import { BrandLabel, Cta, isRemote, Lines } from "./ui";
 
 /**
- * Achievements as an index and a viewer: the list on one side, the selected
- * certificate shown large in a plain rectangle on the other, a turquoise block
- * behind its top corner and Find care's dot field behind its lower far corner.
- * Pointing at or
- * focusing a row brings its certificate up.
+ * Latest achievements as an index and a viewer: the list on one side, the
+ * selected one's photo in a white mount on the other, a turquoise block behind
+ * its top corner and Find care's dot field behind its lower far corner.
+ * Pointing at or focusing a row brings its photo up.
  */
 export default function Achievements() {
   const { t, href } = useSite();
@@ -58,10 +57,12 @@ export default function Achievements() {
             {a.items.map((it, i) => (
               <div className="ach__sheet" key={it.title} aria-hidden={active !== i}>
                 <Image
-                  src={CERTIFICATE_IMAGES[i % CERTIFICATE_IMAGES.length]}
-                  alt={`${a.certAlt}: ${it.title}`}
+                  src={HOME_ACHIEVEMENT_IMAGES[i].src}
+                  alt={it.title}
                   fill
                   sizes="(max-width: 900px) 80vw, 32vw"
+                  unoptimized={isRemote(HOME_ACHIEVEMENT_IMAGES[i].src)}
+                  style={{ objectPosition: HOME_ACHIEVEMENT_IMAGES[i].at }}
                 />
               </div>
             ))}

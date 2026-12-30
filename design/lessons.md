@@ -929,3 +929,11 @@ Wrong: both moved the same cards, and filtered cards stopped partway.
 Cause: bug
 Weight: once
 Pictures: none (motion)
+
+## L-131 · 2026-12-30
+Rule: Home's "Latest achievements" shows a photo of each achievement, not a certificate. Certificates belong to the Achievements page's recognitions. The section's design stays as it is.
+Wrong: every achievement was shown as a sample certificate, so the section read as latest certificates.
+Wanted: "in the honepage, the sitemap says latest acheievemnts. In the current site we have lstest certifixates basically" · "We can keep the section design as is but change the image"
+Cause: the signed sitemap was not checked
+Weight: once
+Pictures: none
