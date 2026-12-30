@@ -930,18 +930,16 @@ Cause: bug
 Weight: once
 Pictures: none (motion)
 
-## L-131 · 2026-12-29
-Rule: A doctor's page opens calm, like Bayan's sample: a light plain ground, the doctor cut out of the photo at the end side (right in English, left in Arabic) before one simple solid shape, and at the start side only the name, the specialty and one sentence. The booking form lies across the foot. Never the logo as a decoration behind a person.
-Wrong: the logo's lotus behind the doctor, a panel, dots, a row of facts and two links: "too much chaos and text", "very dramatic", "looks like wings".
-Wanted: "something calmer", with a picture of the hero expected
+## L-131 · 2026-12-30
+Rule: A doctor's page opens on white. At the end side (right in English, left in Arabic) the doctor, cut out of the photo, stands directly on the section's bottom edge, before Featured services' shapes: light blue block, teal corner, green frame, dots. At the start side the specialty, small, light and teal, then the name as the title, a short introduction and Book now; no numbered label. Decoration comes only from shapes the site already has, never the logo behind a person.
+Wrong: the logo's lotus behind the doctor ("too much chaos", "looks like wings"); then a calm teal arch ("not this calm", "not an arc"); then a gap under the doctor.
 Cause: client taste
-Weight: first time
+Weight: three rounds
 Pictures: none
 
-## L-132 · 2026-12-29
-Rule: Below the opening, a doctor's page says each thing once and short: a service is a photo and its name, an achievement a year and a title, and articles and podcasts share one row of three cards. The full lists live on the Media pages.
-Wrong: five full sections, two of them Media's largest, each with its own text and button.
-Wanted: "doctors page is overdone... too much chaos and text"
+## L-132 · 2026-12-30
+Rule: Below the opening, a doctor's page keeps articles and podcasts as two separate sections. White and light blue alternate. Texts stay short.
+Wrong: both in one row of three cards.
 Cause: client taste
 Weight: first time
 Pictures: none

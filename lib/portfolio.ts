@@ -1,5 +1,6 @@
 import { SHOW_SAMPLES, type Locale } from "./content";
-import { directory, DOCTOR_SLUGS, slugOf, type Doctor } from "./directory";
+import { DEPARTMENTS as PAGES, type DepartmentSlug } from "./departments";
+import { directory, DOCTOR_SLUGS, slugOf, teamOf, type Doctor } from "./directory";
 import { DEPARTMENTS } from "./doctors";
 import { DEPARTMENT_IMAGES as D, HERO_IMAGES, SERVICE_IMAGES, TOPIC_IMAGES, MEDIA_IMAGES } from "./testImages";
 
@@ -348,12 +349,12 @@ const SPECIALTIES: Record<string, { on: Subject; does: Row[] }> = {
 /** Stand-ins, only while SHOW_SAMPLES is on. They say what goes there and nothing about the person. */
 const SAMPLE: Record<Locale, { intro: string; year: string; titles: string[] }> = {
   en: {
-    intro: "One or two sentences about the doctor go here.",
+    intro: "Two or three sentences to introduce the doctor go here: the years of experience, what they treat most often and how they work with patients.",
     year: "Year",
     titles: ["Award or recognition", "Certificate", "Published study", "Specialist board"],
   },
   ar: {
-    intro: "هنا جملة أو جملتان للتعريف بالطبيب.",
+    intro: "هنا جملتان أو ثلاث للتعريف بالطبيب: سنوات الخبرة وأكثر ما يعالجه وطريقة عمله مع المرضى.",
     year: "السنة",
     titles: ["جائزة أو تكريم", "شهادة", "دراسة منشورة", "شهادة اختصاص"],
   },
@@ -362,6 +363,8 @@ const SAMPLE: Record<Locale, { intro: string; year: string; titles: string[] }> 
 export type DoctorService = { photo: Shot; name: string; text: string };
 export type Portfolio = {
   doctor: Doctor;
+  /** the department page the services lead to */
+  department: DepartmentSlug;
   /** two or three lines about the person, if the hospital sent them */
   intro?: string;
   achievements: Achievement[];
@@ -392,6 +395,8 @@ export function portfolioOf(locale: Locale, slug: string): Portfolio | undefined
   const sample = SAMPLE[locale];
   return {
     doctor,
+    // The wards and the outpatient clinics list nearly everyone: the clinics are where one sees a doctor with no department of their own.
+    department: PAGES.find((d) => d !== "outpatient" && d !== "hospitalization" && [locale, other].some((l) => teamOf(l, d).some((x) => x.slug === slug))) ?? "outpatient",
     intro: facts.intro?.[locale] ?? (SHOW_SAMPLES ? sample.intro : undefined),
     achievements: facts.achievements?.[locale] ?? (SHOW_SAMPLES ? sample.titles.map((title) => ({ year: sample.year, title })) : []),
     services: spec.does.map((r) => ({ photo: PHOTOS[spec.on === "children" && r[1] === "visit" ? "child" : r[0]], name: r[at], text: r[at + 1] })),
@@ -400,18 +405,20 @@ export function portfolioOf(locale: Locale, slug: string): Portfolio | undefined
 }
 
 const en = {
-  about: "About the doctor",
+  book: "Book now",
   services: { label: "Services", lines: ["How we can help you."] },
   achievements: { label: "Achievements", lines: ["Milestones along the way."] },
-  media: { label: "Articles and podcasts", lines: ["Read and listen."], article: "Article", podcast: "Podcast" },
+  articles: { label: "Articles", lines: ["Worth reading."] },
+  podcasts: { label: "Podcasts", lines: ["Worth listening to."] },
 };
 export type PortfolioDict = typeof en;
 
 const ar: PortfolioDict = {
-  about: "نبذة",
+  book: "احجز الآن",
   services: { label: "الخدمات", lines: ["كيف يمكننا مساعدتكم."] },
   achievements: { label: "الإنجازات", lines: ["محطات على الطريق."] },
-  media: { label: "مقالات وبودكاست", lines: ["للقراءة والاستماع."], article: "مقال", podcast: "بودكاست" },
+  articles: { label: "مقالات", lines: ["للقراءة."] },
+  podcasts: { label: "بودكاست", lines: ["للاستماع."] },
 };
 
 export const portfolioDictionaries: Record<Locale, PortfolioDict> = { en, ar };
