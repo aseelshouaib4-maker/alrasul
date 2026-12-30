@@ -38,6 +38,8 @@ export type StoryProps = {
   quote?: { text: string; by: string };
   /** stands under the first lines: a leaflet's download, facts */
   side?: ReactNode;
+  /** closes the title card, under a line: a leaflet's download */
+  foot?: ReactNode;
   more: { label: string; title: string; cards: StoryCard[] };
 };
 
@@ -188,7 +190,7 @@ function runs(sections: StorySection[]): Run[] {
  * with Share beside the title; then the text; then three more. Goes inside <main>, before LetsConnect
  * (index "03"), under a Header that is not `solid`.
  */
-export function Story({ label, title, meta, photo, film, lead, sections, quote, side, more }: StoryProps) {
+export function Story({ label, title, meta, photo, film, lead, sections, quote, side, foot, more }: StoryProps) {
   const top = useRef<HTMLElement>(null);
   const [on, setOn] = useState(false);
   useEntrance(
@@ -229,6 +231,7 @@ export function Story({ label, title, meta, photo, film, lead, sections, quote, 
               <Share title={title} />
             </div>
             <Meta items={meta} />
+            {foot && <div className="st__foot">{foot}</div>}
           </div>
         </header>
         <div className="st__body">

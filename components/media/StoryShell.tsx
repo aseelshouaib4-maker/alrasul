@@ -54,16 +54,13 @@ function Body({ kind, slug }: { kind: Kind; slug: string }) {
           sections={long ?? (kind === "videos" ? w.body[video!.series] : d.body[kind].sections)}
           quote={kind === "videos" || (long && kind === "leaflets") ? undefined : d.body[kind].quote}
           side={
-            leaflet ? (
-              <Download l={leaflet} />
-            ) : (
-              video?.youtube && (
-                <a className="st__yt" href={video.youtube} target="_blank" rel="noreferrer">
-                  {w.youtube}
-                </a>
-              )
+            video?.youtube && (
+              <a className="st__yt" href={video.youtube} target="_blank" rel="noreferrer">
+                {w.youtube}
+              </a>
             )
           }
+          foot={leaflet && <Download l={leaflet} line />}
           more={kind === "videos" ? { ...w.more, cards } : { label: d.related[kind], title: d.relatedLines[kind].join(" "), cards }}
         />
         <LetsConnect index="03" />

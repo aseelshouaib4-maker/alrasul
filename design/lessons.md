@@ -1104,3 +1104,19 @@ Wanted: "Add a “” for the quotes", "the titles make them a bit bigger", "fol
 Cause: too little difference between levels
 Weight: first time
 Pictures: none
+
+## L-155 · 2026-12-30
+Rule: A leaflet's download on its own page is one underlined line with an icon, at the foot of the title card. No coloured block between the first lines and the text.
+Wrong: a wide teal block with two lines of text inside it.
+Wanted: "The download button is very ugly", "I dont like the leaflet inside"
+Cause: a heavy button in the middle of a page made for reading
+Weight: first time
+Pictures: none
+
+## L-156 · 2026-12-30
+Rule: Inside pages (news, leaflets, articles, videos, success stories) have the same margin left and right: one column in the middle, the title card centred over it, text, photos and videos all as wide as the card.
+Wrong: text starting at the page's edge with an empty area on the other side.
+Wanted: "Left and right margins should be the same, which is why i asked you to remove the box", "the title box should be aligned middle"
+Cause: the side box was taken out but the text stayed to one side
+Weight: second time asked
+Pictures: none

@@ -12,13 +12,13 @@ const Arrow = () => (
 );
 
 /**
- * The leaflet as a PDF, beside its text on its own page, or as the icon alone (`small`) on
- * its booklet. It becomes a link once the leaflet has its `file`.
+ * The leaflet as a PDF, beside its text on its own page, as the icon alone (`small`) on
+ * its booklet, or as an underlined line (`line`) in the title card of its page. It becomes a link once the leaflet has its `file`.
  */
-export function Download({ l, small }: { l: Leaflet; small?: boolean }) {
+export function Download({ l, small, line }: { l: Leaflet; small?: boolean; line?: boolean }) {
   const { locale } = useSite();
   const m = useMedia();
-  const props = { className: small ? "ldown ldown--small" : "ldown" };
+  const props = { className: small ? "ldown ldown--small" : line ? "st__pdf" : "ldown" };
   const words = small ? (
     <Arrow />
   ) : (

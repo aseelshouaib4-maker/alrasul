@@ -1,13 +1,19 @@
 /* The inside page of news, leaflets, articles and success stories (Story.tsx) */
 .st__top { position: relative; padding-bottom: 64px; }
 .st__photo { position: relative; height: clamp(440px, 74svh, 680px); overflow: hidden; background: var(--tint); }
-.st__card { position: absolute; bottom: 0; inset-inline-start: var(--gutter); width: min(800px, 100% - var(--gutter) * 2); padding: 32px 40px 30px; background: var(--white); box-shadow: var(--shadow); }
+.st__card { position: absolute; bottom: 0; inset-inline: 0; margin-inline: auto; width: min(820px, 100% - var(--gutter) * 2); padding: 32px 40px 30px; background: var(--white); box-shadow: var(--shadow); }
 .st h1 { margin: 14px 0 12px; font-size: clamp(2rem, 3.3vw, 3.2rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.025em; text-wrap: balance; }
 [dir="rtl"] .st h1 { line-height: 1.4; letter-spacing: 0; }
-/* The text keeps a comfortable line; photos and videos take the page's width */
-.st__text > :is(.st__lead, .st__side), .st__text section > :is(h2, h3, p, .st__quote) { max-width: 820px; }
+/* One column in the middle of the page, as wide as the title card: text, photos and videos share its edges */
+.st__text { max-width: 820px; margin-inline: auto; }
 .st__side { margin-top: 28px; }
-.st__side .ldown { width: 340px; max-width: 100%; }
+.st__foot { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.st__pdf { display: inline-flex; flex-direction: row-reverse; align-items: center; gap: 12px; color: var(--ink); }
+.st__pdf svg { flex: none; color: var(--turquoise-deep); transition: translate 0.4s var(--ease); }
+.st__pdf:hover svg { translate: 0 3px; }
+.st__pdf span { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
+.st__pdf b { font-weight: 600; text-decoration: underline; text-decoration-color: var(--turquoise-deep); text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.st__pdf small { font-size: 0.95rem; color: var(--ink-2); }
 /* Share: one icon, level with the title */
 .st__name { display: flex; align-items: flex-start; gap: 24px; }
 .st__name h1 { flex: 1; min-width: 0; }
@@ -37,19 +43,18 @@
 .st__more { border-top: 1px solid var(--line); }
 /* A film in the photo's place: once it plays, the card steps down from over it, clear of the controls */
 .st__top[data-film] { padding-bottom: 0; }
-.st__top[data-film] .st__card { position: relative; z-index: 2; inset: auto; margin: -120px var(--gutter) 0; transition: margin-top 0.8s var(--ease), box-shadow 0.8s; }
+.st__top[data-film] .st__card { position: relative; z-index: 2; inset: auto; margin: -120px auto 0; transition: margin-top 0.8s var(--ease), box-shadow 0.8s; }
 .st__top[data-film="on"] .st__card { margin-top: 0; box-shadow: none; }
 .st__top[data-film="on"] .st__photo { margin-top: 66px; background: rgb(28, 26, 51); }
 .st__photo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 /* The cover reads as a video at rest: dark, a large Play, a timeline along the foot. All of it is the button. */
-.mh .st__play { position: absolute; z-index: 1; inset: 0; width: 100%; padding: 0 0 70px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: rgba(28, 26, 51, 0.62); color: var(--white); transition: background-color 0.5s; }
+.mh .st__play { position: absolute; z-index: 1; inset: 0; width: 100%; padding: 20px 0 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: rgba(28, 26, 51, 0.62); color: var(--white); transition: background-color 0.5s; }
 .mh .st__play:hover { background: rgba(28, 26, 51, 0.5); }
 .st__play b { font-size: 1.2rem; font-weight: 600; }
 .st__mark { display: grid; place-items: center; width: 124px; height: 124px; background: var(--turquoise); color: var(--ink); transition: scale 0.5s var(--ease); }
 .st__mark svg { width: 52px; height: 52px; }
 .st__play:hover .st__mark { scale: 1.08; }
-.st__bar { position: absolute; bottom: 28px; inset-inline: calc(var(--gutter) + 840px) var(--gutter); display: flex; align-items: center; gap: 16px; }
-[dir="rtl"] .st__bar { inset-inline: var(--gutter) calc(var(--gutter) + 840px); }
+.st__bar { position: absolute; bottom: 146px; inset-inline: var(--gutter); display: flex; align-items: center; gap: 16px; }
 .st__bar i { flex: 1; height: 4px; background: linear-gradient(to right, var(--turquoise) 14px, rgba(255, 255, 255, 0.4) 14px); }
 @media (max-width: 1199px) { .st__bar { display: none; } }
 .mh .st__yt { display: inline-block; font-weight: 600; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--turquoise-deep); text-decoration-thickness: 2px; }
@@ -58,14 +63,14 @@
 .mh .st__read + .st__wide + .st__read { padding-top: clamp(40px, 4.4vw, 64px); }
 .st__read:has(+ .st__wide) { padding-bottom: clamp(40px, 4.4vw, 64px); }
 .st__shot { margin: 36px 0 0; }
-.st__shot > span { position: relative; display: block; height: min(46vw, 74svh); overflow: hidden; background: var(--tint); }
+.st__shot > span { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--tint); }
 .st__shot figcaption { margin-top: 10px; font-size: 0.98rem; line-height: 1.5; color: var(--ink-2); }
 .st__wide { margin: 0; }
-.st__wide > span { height: clamp(360px, 72svh, 660px); }
-.st__wide figcaption { padding-inline: var(--gutter); }
+.st__wide > span { aspect-ratio: auto; height: clamp(360px, 72svh, 660px); }
+.st__wide figcaption { padding-inline: var(--gutter); text-align: center; }
 .st__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 36px; }
 .st__pair .st__shot { margin: 0; }
-.st__pair .st__shot > span { height: min(32vw, 62svh); }
+.st__pair .st__shot > span { aspect-ratio: 4 / 3; }
 .st__film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: rgb(28, 26, 51); }
 .mh .st__filmplay { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; width: 100%; background: rgba(28, 26, 51, 0.5); transition: background-color 0.5s; }
 .st__filmplay i { display: grid; place-items: center; width: 84px; height: 84px; background: var(--turquoise); color: var(--ink); transition: scale 0.5s var(--ease); }
@@ -81,10 +86,9 @@
   .st__top[data-film] .st__card { margin: -70px 16px 0; }
   .st__top[data-film="on"] .st__card { margin-top: 0; }
   .st__top[data-film="on"] .st__photo { height: auto; aspect-ratio: 16 / 9; }
-  .mh .st__play { padding-top: 64px; }
+  .mh .st__play { padding: 64px 0 70px; }
   .st__mark { width: 96px; height: 96px; }
   .st__mark svg { width: 40px; height: 40px; }
-  .st__shot > span, .st__pair .st__shot > span { height: 60vw; }
   .st__wide > span { height: 300px; }
   .st__name { gap: 14px; }
   .st__pair { grid-template-columns: 1fr; gap: 24px; }
