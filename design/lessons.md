@@ -1043,3 +1043,10 @@ Applies to: Media, the podcasts pages, a doctor's page.
 Rule: In a grid of cards the gap is the same across and down; the cards take the size that leaves.
 Why: Bayan, on the health topics.
 Applies to: every grid of photo cards.
+
+## L-147 · 2026-12-30
+Rule: Filter tags: the chosen one is light blue with dark blue text; the others are outlined with teal text, in --turquoise-text, the teal dark enough for small words. Adds to L-140.
+Wanted: "the solid fill to be light blue and the text on it dark blue.. and the outlined ones make the text teal"
+Cause: client taste
+Weight: second time on these tags
+Pictures: none
