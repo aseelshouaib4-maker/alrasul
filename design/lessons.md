@@ -980,3 +980,11 @@ Wrong: both in one row of three cards.
 Cause: client taste
 Weight: first time
 Pictures: none
+
+## L-138 · 2026-12-30
+Rule: On Contact, the map runs across the screen and the details stand on a white card before it, every detail in one text size: no phone number set larger than the email and address beside it.
+Wrong: the main number set almost twice as large as the rest of the card.
+Wanted: "i'd go with the first option C1 but make the number font size similar to the rest not bigger"
+Cause: client taste
+Weight: first time
+Pictures: none

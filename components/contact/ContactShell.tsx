@@ -10,9 +10,10 @@ import Header from "../Header";
 import Footer from "../Footer";
 import LetsConnect from "../LetsConnect";
 import { Curtain, PageBanner } from "../about/parts";
-import { Reach } from "./Reach";
-import { Write } from "./Write";
-import { Faqs } from "./Faqs";
+import { Questions } from "../service/Questions";
+import { Emergency } from "./Emergency";
+import { Info } from "./Info";
+import { Message } from "./Message";
 
 function Body() {
   const root = useRef<HTMLElement>(null);
@@ -22,11 +23,12 @@ function Body() {
 
   return (
     <>
-      <main ref={root} className="ab md ct" id="top">
+      <main ref={root} className="ab sv ct" id="top">
         <PageBanner crumb={c.title} image={CONTACT_BANNER} />
-        <Reach />
-        <Write />
-        <Faqs />
+        <Emergency />
+        <Info />
+        <Message index="02" />
+        <Questions index="03" label={c.faqs.label} lines={[c.faqs.title]} faqs={{ items: c.faqs.items, photo: { src: "/images/rah/service-maternity.jpg", at: "60% 30%" } }} />
         <LetsConnect index="04" contact="#message" />
       </main>
       <Footer />
@@ -34,7 +36,7 @@ function Body() {
   );
 }
 
-/** The Contact page: how to reach the hospital, the map beside a message form, then the questions people ask most. */
+/** The Contact page (site map: contact info, map, submit a complaint, FAQs, emergency contact info). */
 export default function ContactShell({ locale }: { locale: Locale }) {
   return (
     <SiteProvider locale={locale}>
