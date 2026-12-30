@@ -931,7 +931,7 @@ Weight: once
 Pictures: none (motion)
 
 ## L-131 · 2026-12-30
-Rule: A doctor's page opens on white. At the end side (right in English, left in Arabic) the doctor, cut out of the photo, stands directly on the section's bottom edge, before Featured services' shapes: light blue block, teal corner, green frame, dots. At the start side the specialty, small, light and teal, then the name as the title, a short introduction and Book now; no numbered label. Decoration comes only from shapes the site already has, never the logo behind a person.
+Rule: A doctor's page opens on white. At the end side (right in English, left in Arabic) the doctor, cut out of the photo, stands directly on the section's bottom edge, before Featured services' shapes: light blue block, teal corner, green frame, dots. At the start side the specialty, small, light and dark gray with the teal dash before it, then the name as the title, a short introduction and Book now; no numbered label. Decoration comes only from shapes the site already has, never the logo behind a person.
 Wrong: the logo's lotus behind the doctor ("too much chaos", "looks like wings"); then a calm teal arch ("not this calm", "not an arc"); then a gap under the doctor.
 Cause: client taste
 Weight: three rounds
