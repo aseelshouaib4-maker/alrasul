@@ -74,3 +74,20 @@
 @media (max-width: 699px) {
   .dr .ds .ds__grid { grid-template-columns: 1fr; }
 }
+
+/* Small screens: the pile of papers first, the titles under it (Bayan, 2026-12-30). */
+@media (max-width: 899px) {
+  .mr--own .mr__grid { gap: 34px; }
+  .mr--own .mr__side { display: block; order: -1; }
+  .mr--own .mr__desk { height: 352px; scroll-margin-top: 84px; }
+  .mr--own .mr__sheet, .mr--own .mr__under { padding: 18px 18px 14px; padding-inline-end: calc(27% + 16px); }
+  .mr--own .mr__strip { display: block; width: 27%; }
+  .mr--own .mr__top { padding-bottom: 12px; }
+  .mr--own .mr__kind { margin-top: 14px; }
+  .mr--own .mr__label { margin-top: 10px; }
+  .mr--own .mr__abs { margin-block: 6px 10px; font-size: 1.05rem; line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 8; overflow: hidden; }
+  .mr--own .mr__foot { padding-top: 10px; font-size: 0.86rem; white-space: nowrap; }
+  .mr--own .mr__row > a { padding-block: 13px; -webkit-tap-highlight-color: transparent; }
+  .mr--own .mr__fold p { display: none; }
+  .mr--own .mr__read { padding: 0 0 14px; }
+}

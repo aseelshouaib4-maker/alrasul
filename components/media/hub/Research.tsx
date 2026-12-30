@@ -34,6 +34,7 @@ function Page({ it }: { it: Article }) {
  * at a title and its paper comes to the front. Without a pointer, and on small
  * screens, the first tap opens the summary under the title.
  * `own` is for a doctor's page: that doctor's papers instead of the hospital's, with a photo each.
+ * There the pile stays on small screens too, above the titles, and a tap brings the paper forward.
  */
 export function Research({ index, own, head }: { index: string; own?: (Article & { photo: string })[]; head?: Head }) {
   const m = useMedia();
@@ -71,12 +72,15 @@ export function Research({ index, own, head }: { index: string; own?: (Article &
     if (matchMedia("(hover: hover) and (min-width: 900px)").matches || i === at) return;
     e.preventDefault();
     show(i);
+    // A doctor's pile stands above the titles on small screens: bring it back if it has scrolled away.
+    const desk = own && root.current?.querySelector(".mr__desk");
+    if (desk && desk.getBoundingClientRect().top < 0) desk.scrollIntoView({ block: "start", behavior: motionOk() ? "smooth" : "auto" });
   };
   const cur = items[at];
   const old = items[was];
 
   return (
-    <section className="sec mr" id="articles" ref={root}>
+    <section className={own ? "sec mr mr--own" : "sec mr"} id="articles" ref={root}>
       <SecHead index={index} label={head?.label ?? m.hub.articles.eyebrow} lines={head?.lines ?? [m.hub.articles.lines.join(" ")]}>
         {!own && <Cta href={href("articles")}>{m.hub.articles.all}</Cta>}
       </SecHead>
