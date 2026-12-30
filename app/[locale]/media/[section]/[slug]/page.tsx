@@ -9,7 +9,7 @@ import PodcastShell from "@/components/media/PodcastShell";
 type Props = { params: Promise<{ locale: string; section: string; slug: string }> };
 
 /** The kinds that open the shared inside page (components/media/Story.tsx). */
-const STORY: string[] = ["news"];
+const STORY: string[] = ["news", "leaflets"];
 
 type DetailKind = Exclude<AnyKind, "blogs">;
 
