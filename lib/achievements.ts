@@ -98,7 +98,7 @@ const en = {
   banner: { lead: "Every one belongs to a team." },
   cats: { all: "All", cert: "Certificates", award: "Awards", first: "Medical firsts", research: "Research" },
   pages: { stories: "Success stories", certificates: "Certificates & recognitions" },
-  all: { label: "All stories", lines: ["Every step forward."], filter: "Show", year: "Year", years: "All years", more: "Show more", count: (n: number, of: number) => `${n} of ${of}` },
+  all: { label: "All stories", lines: ["Every step forward."], filter: "Show", year: "Year", years: "All years", more: "Show more", pages: "Pages", page: "Page", prev: "Previous page", next: "Next page", count: (n: number, of: number) => `${n} of ${of}` },
   stats: { title: "A year at RAH", happy: "Patient satisfaction" },
   rec: { label: "All certificates", lines: ["Certified care."], certificate: "Certificate", award: "Award", sample: "Sample" },
 };
@@ -108,7 +108,7 @@ const ar: typeof en = {
   banner: { lead: "كل إنجاز ثمرة عمل فريق." },
   cats: { all: "الكل", cert: "شهادات", award: "جوائز", first: "إنجازات طبية أولى", research: "أبحاث" },
   pages: { stories: "إنجازات نوعية", certificates: "الشهادات والتقديرات" },
-  all: { label: "جميع الإنجازات", lines: ["خطوة بعد خطوة."], filter: "عرض", year: "السنة", years: "كل السنوات", more: "عرض المزيد", count: (n: number, of: number) => `${n} من ${of}` },
+  all: { label: "جميع الإنجازات", lines: ["خطوة بعد خطوة."], filter: "عرض", year: "السنة", years: "كل السنوات", more: "عرض المزيد", pages: "الصفحات", page: "صفحة", prev: "الصفحة السابقة", next: "الصفحة التالية", count: (n: number, of: number) => `${n} من ${of}` },
   stats: { title: "عام في المستشفى", happy: "رضا المرضى" },
   rec: { label: "جميع الشهادات", lines: ["رعاية معتمدة."], certificate: "شهادة", award: "جائزة", sample: "نموذج" },
 };

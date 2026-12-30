@@ -32,20 +32,27 @@
 .ac-pic { position: relative; height: clamp(420px, 68svh, 680px); overflow: hidden; }
 .ac-pic .photo { transition: scale 1.2s var(--ease); }
 .ac-grid article:hover .photo { scale: 1.05; }
-/* The words stand in a white corner cut out of the photo, on the page's margin. */
-.ac-cut { position: absolute; bottom: 0; inset-inline-start: 0; width: min(74%, 500px); padding-block: 24px 20px; padding-inline: 30px; background: var(--white); transition: padding 0.6s var(--ease); }
-.ac-grid li:nth-child(odd) .ac-cut { width: min(84%, 560px); padding-inline-start: var(--gutter); }
-.ac-grid article:hover .ac-cut { padding-top: 38px; }
+/* The words stand on a white card inside the photo, clear of its edges so it never runs into the white around it. In the first column they keep to the page's margin. */
+.ac-cut { --pad: 28px; position: absolute; bottom: 32px; inset-inline-start: 32px; width: fit-content; min-width: min(56%, 400px); max-width: calc(100% - 64px); padding: 22px 34px 22px var(--pad); background: var(--white); transition: translate 0.6s var(--ease); }
+[dir="rtl"] .ac-cut { padding: 22px var(--pad) 22px 34px; }
+.ac-grid li:nth-child(odd) .ac-cut { inset-inline-start: calc(var(--gutter) - var(--pad)); max-width: min(560px, calc(100% - var(--gutter))); }
+.ac-grid article:hover .ac-cut { translate: 0 -8px; }
 .ac-cut p { font-size: 1.1rem; color: var(--ink-2); }
 .ac .ac-cut h3 { display: flex; gap: 16px; margin-top: 6px; font-size: clamp(1.4rem, 1.9vw, 2rem); }
 .ac-cut h3 > span:last-child { text-wrap: balance; }
 /* The green dash, as beside a news title. */
 .ac-bar { flex: none; width: var(--dash); margin-block: 0.25em; background: var(--green); }
 
-.ac-more { display: flex; flex-direction: column; align-items: center; gap: 14px; padding-block: 44px 52px; }
-/* All of them are showing: the count is only read out. */
-.ac-more[data-end] { height: 0; padding: 0; overflow: hidden; }
-.ac-more p { font-size: 1.05rem; color: var(--ink-2); }
+.ac-more { display: flex; justify-content: center; padding-block: 36px 40px; }
+[data-page="certificates"] .ac-more { padding-top: 0; }
+.ac-pager { display: flex; align-items: center; gap: 6px; }
+.ac-pager > * { display: grid; place-items: center; min-width: 44px; height: 44px; font-size: 1.12rem; color: var(--ink-2); }
+.ac-pager button { background: none; border: 0; transition: color 0.3s, box-shadow 0.3s; }
+.ac-pager button:hover { color: var(--ink); }
+.ac-pager button[aria-current] { color: var(--ink); font-weight: 600; box-shadow: inset 0 -3px var(--turquoise); }
+.ac-pager button:disabled { opacity: 0.35; pointer-events: none; }
+[dir="rtl"] .ac-pager svg { scale: -1 1; }
+.ac-pager button:focus-visible { outline: 2px solid var(--turquoise-deep); outline-offset: 2px; }
 
 /* ---- The year in numbers, a slim row on the banner's foot ---- */
 .ac-num { position: relative; z-index: 2; margin-top: -58px; padding-inline: var(--gutter); }
@@ -86,7 +93,7 @@
   .ac-year svg { inset-inline-end: 24px; }
   .ac-grid { grid-template-columns: minmax(0, 1fr); }
   .ac-pic { height: 380px; }
-  .ac-grid li:nth-child(n) .ac-cut { width: 84%; padding: 18px var(--gutter) 14px; }
+  .ac-grid li:nth-child(n) .ac-cut { --pad: 18px; bottom: 18px; inset-inline-start: 18px; min-width: 62%; max-width: calc(100% - 36px); padding-block: 14px 16px; }
   .ac .ac-cut h3 { gap: 12px; }
   .ac-num { margin-top: -40px; }
   .ac-num dl { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 16px; }

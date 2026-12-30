@@ -1,7 +1,7 @@
 "use client";
 
 import "./achievements-page.css";
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Locale } from "@/lib/content";
 import { achievements, achievementsDictionaries, PAGES, yearFigures, type Achievement, type AchievementsPage, type Category } from "@/lib/achievements";
 import { ACHIEVEMENT_IMAGES } from "@/lib/testImages";
@@ -15,8 +15,52 @@ import { Icon } from "../icons";
 import { Cta, Photo } from "../ui";
 import { Curtain, PageBanner, SecHead } from "../about/parts";
 
-/** How many show at first, and how many Show more adds: three rows of stories, two of certificates. */
+/** How many a page holds (on phones: how many Show more adds): three rows of stories, two of certificates. */
 const STEP: Record<AchievementsPage, number> = { stories: 6, certificates: 8 };
+
+const PHONE = "(max-width: 899px)";
+const onPhone = (fn: () => void) => {
+  const mq = matchMedia(PHONE);
+  mq.addEventListener("change", fn);
+  return () => mq.removeEventListener("change", fn);
+};
+const usePhone = () =>
+  useSyncExternalStore(
+    onPhone,
+    () => matchMedia(PHONE).matches,
+    () => false,
+  );
+
+/** The page numbers to offer: the first, the last and those around the current one; 0 stands for a gap. */
+function pageList(at: number, last: number) {
+  const near = Array.from({ length: last }, (_, i) => i + 1).filter((n) => n === 1 || n === last || Math.abs(n - at) <= 1);
+  return near.flatMap((n, i) => (i && n - near[i - 1] > 1 ? [0, n] : [n]));
+}
+
+function Pager({ at, last, onGo }: { at: number; last: number; onGo: (n: number) => void }) {
+  const { all } = achievementsDictionaries[useSite().locale];
+  return (
+    <nav className="ac-pager" aria-label={all.pages}>
+      <button type="button" aria-label={all.prev} disabled={at === 1} onClick={() => onGo(at - 1)}>
+        <Icon name="chevron-left" size={22} />
+      </button>
+      {pageList(at, last).map((n, i) =>
+        n ? (
+          <button key={n} type="button" aria-label={`${all.page} ${n}`} aria-current={n === at ? "page" : undefined} onClick={() => onGo(n)}>
+            {n}
+          </button>
+        ) : (
+          <span key={`gap-${i}`} aria-hidden>
+            …
+          </span>
+        ),
+      )}
+      <button type="button" aria-label={all.next} disabled={at === last} onClick={() => onGo(at + 1)}>
+        <Icon name="chevron-right" size={22} />
+      </button>
+    </nav>
+  );
+}
 
 /** The year in numbers: one slim row of figures standing on the banner's foot, so the photos below still come early. */
 function Numbers() {
@@ -83,25 +127,27 @@ function Certificate({ item }: { item: Achievement }) {
   );
 }
 
-/** 01: everything the page holds, newest first, a few at a time, by kind and by year, so it stays short however many there are. */
+/** 01: everything the page holds, newest first, by kind and by year, on numbered pages (on phones, Show more), so it stays short however many there are. */
 function All({ page }: { page: AchievementsPage }) {
-  const { locale } = useSite();
+  const { locale, scrollTo } = useSite();
+  const phone = usePhone();
   const a = achievementsDictionaries[locale];
   const kinds: readonly Category[] = PAGES[page];
   const items = useMemo(() => achievements(locale).filter((x) => (PAGES[page] as readonly Category[]).includes(x.cat)), [locale, page]);
   const step = STEP[page];
   const [cat, setCat] = useState<Category | "all">("all");
   const [year, setYear] = useState(0); // 0: every year
-  const [limit, setLimit] = useState(step);
+  const [at, setAt] = useState(1);
   const scope = useRef<HTMLElement>(null);
   const list = useRef<HTMLUListElement>(null);
-  const key = `${cat}-${year}-${limit}`;
+  const key = `${cat}-${year}-${at}-${phone}`;
   const change = useFlipList(list, key);
   useListReveal(scope, "[data-item]", key);
 
   const of = (c: Category | "all", y: number) => items.filter((x) => (c === "all" || x.cat === c) && (!y || x.year === y));
   const found = of(cat, year);
-  const shown = found.slice(0, limit);
+  const last = Math.ceil(found.length / step);
+  const shown = found.slice(phone ? 0 : (at - 1) * step, at * step);
   const years = [...new Set(items.map((x) => x.year))];
   const choose = (c: Category | "all", y: number) => {
     if (c === cat && y === year) return;
@@ -110,10 +156,15 @@ function All({ page }: { page: AchievementsPage }) {
       () => {
         setCat(c);
         setYear(y);
-        setLimit(step);
+        setAt(1);
       },
       Array.from(list.current?.children ?? []).filter((li) => !keep.has((li as HTMLElement).dataset.slug!)),
     );
+  };
+  const go = (n: number) => {
+    if (n === at) return;
+    change(() => setAt(n), Array.from(list.current?.children ?? []));
+    scrollTo(scope.current!.getBoundingClientRect().top + window.scrollY - 40, { duration: 0.9 });
   };
   const head = page === "stories" ? a.all : a.rec;
 
@@ -148,14 +199,20 @@ function All({ page }: { page: AchievementsPage }) {
           </li>
         ))}
       </ul>
-      <div className="ac-more" data-end={shown.length === found.length || undefined}>
-        {shown.length < found.length && (
-          <Cta type="button" reveal="none" onClick={() => change(() => setLimit((n) => n + step))}>
-            {a.all.more}
-          </Cta>
-        )}
-        <p aria-live="polite">{a.all.count(shown.length, found.length)}</p>
-      </div>
+      {last > 1 && (!phone || at < last) && (
+        <div className="ac-more">
+          {phone ? (
+            <Cta type="button" reveal="none" onClick={() => change(() => setAt(at + 1))}>
+              {a.all.more}
+            </Cta>
+          ) : (
+            <Pager at={at} last={last} onGo={go} />
+          )}
+        </div>
+      )}
+      <p className="sr-only" aria-live="polite">
+        {a.all.count(shown.length, found.length)}
+      </p>
     </section>
   );
 }
