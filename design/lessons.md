@@ -1066,3 +1066,10 @@ Wanted: "make them bigger everywhere like they were before, but leave the colors
 Cause: client taste
 Weight: third time on these filters
 Pictures: none
+
+## L-150 · 2026-12-30
+Rule: On a light blue section the white, unselected filters have no outline. On white the outline stays.
+Wanted: "When we have blue bg remove the stroke from the white buttons"
+Cause: client taste
+Weight: first time
+Pictures: none

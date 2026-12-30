@@ -52,13 +52,17 @@
 }
 
 /* Filters (L-149): a fine teal outline and teal words; the chosen one is filled
-   light blue, its words dark blue. On a light blue section the others are white. */
+   light blue, its words dark blue. On a light blue section the others are white, without the outline. */
 .mfilter {
   --tag-on: color-mix(in srgb, var(--turquoise) 32%, transparent); /* see-through, so it stands out on a light blue section too */
   --tag-off: none;
+  --tag-line: color-mix(in srgb, var(--turquoise-text) 45%, transparent);
+  --tag-line-up: var(--turquoise-text);
   gap: 9px;
 }
 :is(.aa, .jobs) .mfilter {
+  --tag-line: transparent;
+  --tag-line-up: transparent;
   --tag-off: var(--white); /* the light blue sections with filters: All articles, Open positions */
 }
 .mfilter .mfilter__mark {
@@ -67,14 +71,17 @@
 .mfilter .mfilter__chip.mfilter__chip {
   height: 44px;
   padding: 0 18px;
-  border: 1px solid color-mix(in srgb, var(--turquoise-text) 45%, transparent);
+  border: 1px solid var(--tag-line);
   background: var(--tag-off);
   color: var(--turquoise-text);
   font-size: 1rem;
   text-align: center;
 }
 .mfilter .mfilter__chip.mfilter__chip:hover {
-  border-color: var(--turquoise-text);
+  border-color: var(--tag-line-up);
+}
+:is(.aa, .jobs) .mfilter .mfilter__chip.mfilter__chip:not([aria-pressed="true"]):hover {
+  color: var(--ink); /* no outline to darken there */
 }
 .mfilter .mfilter__chip.mfilter__chip[aria-pressed="true"] {
   border-color: transparent;
