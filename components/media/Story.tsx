@@ -18,8 +18,8 @@ export type StoryProps = {
   /** small facts under the title: date, team, minutes */
   meta: ReactNode[];
   photo: string;
-  /** a film in the photo's place, which stays as its cover until Play; `play` is the button's name */
-  film?: { src: string; play: string };
+  /** a film in the photo's place, which stays as its cover until Play; `play` is the button's name, `watch` the words under it */
+  film?: { src: string; play: string; watch: string; length: string };
   lead: string;
   sections: { title: string; text: string[] }[];
   quote?: { text: string; by: string };
@@ -94,7 +94,15 @@ export function Story({ label, title, meta, photo, film, lead, sections, quote, 
             )}
             {film && !on && (
               <button type="button" className="st__play" aria-label={film.play} onClick={() => setOn(true)}>
-                <PlayMark />
+                <span className="st__mark">
+                  <PlayMark />
+                </span>
+                <b>{film.watch}</b>
+                <span className="st__bar" dir="ltr">
+                  <span>0:00</span>
+                  <i />
+                  <span>{film.length}</span>
+                </span>
               </button>
             )}
           </div>
