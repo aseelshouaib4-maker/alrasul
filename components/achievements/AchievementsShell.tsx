@@ -3,7 +3,7 @@
 import "./achievements-page.css";
 import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Locale } from "@/lib/content";
-import { achievements, achievementsDictionaries, PAGES, yearFigures, type Achievement, type AchievementsPage, type Category } from "@/lib/achievements";
+import { achievements, achievementsDictionaries, PAGE_PATHS, PAGES, yearFigures, type Achievement, type AchievementsPage, type Category } from "@/lib/achievements";
 import { ACHIEVEMENT_IMAGES } from "@/lib/testImages";
 import { SiteProvider, useSite } from "../SiteContext";
 import { useReveals } from "../motion";
@@ -87,10 +87,12 @@ function Numbers() {
   );
 }
 
-/** A story: a large photo, its words in a white corner cut out of it (Bayan's pick 1J). It becomes a link once the story pages exist. */
+/** A story: a large photo, its words in a white corner cut out of it (Bayan's pick 1J). It opens the story. */
 function Story({ item }: { item: Achievement }) {
+  const { locale } = useSite();
   return (
     <article data-item="">
+      <a href={`/${locale}${PAGE_PATHS.stories}/${item.slug}`}>
       <div className="ac-pic">
         <Photo src={ACHIEVEMENT_IMAGES.items[item.slug]} sizes="(max-width: 899px) 100vw, 50vw" />
       </div>
@@ -101,6 +103,7 @@ function Story({ item }: { item: Achievement }) {
           <span>{item.title}</span>
         </h3>
       </div>
+      </a>
     </article>
   );
 }

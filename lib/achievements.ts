@@ -83,6 +83,36 @@ export const achievements = (l: Locale): Achievement[] => LIST.map((a) => ({ slu
 
 export const specialties = (l: Locale) => SPECIALTIES.map(({ key, icon }) => ({ key, icon, name: DEPARTMENTS.find((x) => x.en === key)![l] }));
 
+/**
+ * A success story's own page. SAMPLE: the first lines only explain, in general, what
+ * the subject is; the rest says what the hospital will tell there. No claim is made.
+ */
+const STORY_LEADS: Record<string, [en: string, ar: string]> = {
+  transplant: ["A heart transplant replaces a failing heart with a healthy one from a donor.", "زراعة القلب هي استبدال قلب عاجز بقلب سليم من متبرّع."],
+  valve: ["A minimally invasive valve procedure reaches the heart through a small opening instead of open surgery.", "يصل إجراء الصمام بأقل تدخل جراحي إلى القلب عبر فتحة صغيرة بدل الجراحة المفتوحة."],
+  triage: ["Triage is how an emergency department decides who needs care first.", "الفرز هو الطريقة التي يحدد بها قسم الطوارئ من يحتاج إلى الرعاية أولًا."],
+  "heart-attack": ["In a heart attack, every minute before the artery is reopened matters.", "في النوبة القلبية، كل دقيقة قبل إعادة فتح الشريان لها أهميتها."],
+  "hybrid-theatre": ["A hybrid operating theatre brings surgery and live imaging together in one room.", "تجمع غرفة العمليات الهجينة بين الجراحة والتصوير المباشر في غرفة واحدة."],
+  "low-dose": ["A lower-dose CT scan uses less radiation while keeping the image clear enough to read.", "يستخدم التصوير المقطعي بجرعة أقل إشعاعًا أقل مع صورة واضحة تكفي للقراءة."],
+  keyhole: ["Keyhole heart surgery is done through small cuts, guided by a camera.", "تُجرى جراحة القلب بالمنظار عبر شقوق صغيرة وبتوجيه من كاميرا."],
+  "home-care": ["Home care brings nurses to patients who find it hard to come to the hospital.", "تصل الرعاية المنزلية بالممرضين إلى المرضى الذين يصعب عليهم الحضور إلى المستشفى."],
+};
+const STORY_PARTS: Record<Locale, { title: string; text: string[] }[]> = {
+  en: [
+    { title: "How it happened", text: ["Sample text. The hospital will tell here how the work began, what made it difficult and how it was carried out, in a few short paragraphs."] },
+    { title: "The team behind it", text: ["Sample text. The departments and teams who took part will be credited here."] },
+    { title: "What it means for patients", text: ["Sample text. This part will explain what has changed for patients, and who to contact to know more."] },
+  ],
+  ar: [
+    { title: "كيف تحقق ذلك", text: ["نص تجريبي. سيروي المستشفى هنا كيف بدأ العمل، وما الذي جعله صعبًا، وكيف أُنجز، في بضع فقرات قصيرة."] },
+    { title: "الفريق وراء الإنجاز", text: ["نص تجريبي. ستُذكر هنا الأقسام والفرق التي شاركت."] },
+    { title: "ماذا يعني ذلك للمرضى", text: ["نص تجريبي. سيوضح هذا الجزء ما الذي تغيّر للمرضى، وبمن يمكن الاتصال لمعرفة المزيد."] },
+  ],
+};
+/** Every story, newest first, and one story with its text. */
+export const stories = (l: Locale) => achievements(l).filter((x) => (PAGES.stories as readonly Category[]).includes(x.cat));
+export const storyText = (l: Locale, slug: string) => ({ lead: STORY_LEADS[slug]?.[l === "en" ? 0 : 1] ?? "", parts: STORY_PARTS[l] });
+
 /** What the hospital does in a year. PLACEHOLDER, read from the About page's figures so the two agree; the ones About itself shows (beds, doctors, theatres) are left to it. */
 export function yearFigures(l: Locale) {
   const { glance, year } = aboutDictionaries[l].numbers;
@@ -100,6 +130,7 @@ const en = {
   pages: { stories: "Success stories", certificates: "Certificates & recognitions" },
   all: { label: "All stories", lines: ["Every step forward."], filter: "Show", year: "Year", years: "All years", more: "Show more", pages: "Pages", page: "Page", prev: "Previous page", next: "Next page", count: (n: number, of: number) => `${n} of ${of}` },
   stats: { title: "A year at RAH", happy: "Patient satisfaction" },
+  story: { more: "More stories", sample: "Sample story" },
   rec: { label: "All certificates", lines: ["Certified care."], certificate: "Certificate", award: "Award", sample: "Sample" },
 };
 
@@ -110,6 +141,7 @@ const ar: typeof en = {
   pages: { stories: "إنجازات نوعية", certificates: "الشهادات والتقديرات" },
   all: { label: "جميع الإنجازات", lines: ["خطوة بعد خطوة."], filter: "عرض", year: "السنة", years: "كل السنوات", more: "عرض المزيد", pages: "الصفحات", page: "صفحة", prev: "الصفحة السابقة", next: "الصفحة التالية", count: (n: number, of: number) => `${n} من ${of}` },
   stats: { title: "عام في المستشفى", happy: "رضا المرضى" },
+  story: { more: "المزيد من الإنجازات", sample: "قصة تجريبية" },
   rec: { label: "جميع الشهادات", lines: ["رعاية معتمدة."], certificate: "شهادة", award: "جائزة", sample: "نموذج" },
 };
 
