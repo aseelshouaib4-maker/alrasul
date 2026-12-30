@@ -12,6 +12,7 @@ import { Curtain, PageBanner } from "../about/parts";
 import { Timeline } from "./Timeline";
 import { Statistics } from "./Statistics";
 import { Recognitions } from "./Recognitions";
+import { placeOf } from "../frames";
 
 function Body() {
   const root = useRef<HTMLElement>(null);
@@ -35,12 +36,12 @@ function Body() {
             setTarget(slug);
             // To the year and the photos, past the title, so the name is on screen on a laptop too.
             const head = root.current!.querySelector("#all .ab-head")!;
-            scrollTo(head.getBoundingClientRect().bottom + window.scrollY - 60, { duration: 1.2 });
+            scrollTo(placeOf(head) + head.getBoundingClientRect().height - 60, { duration: 1.2 });
           }}
           onCategory={(c) => {
             setCat(c);
             // To the choices, so it is clear which one is on.
-            scrollTo(root.current!.querySelector("#all .ab-head")!.getBoundingClientRect().top + window.scrollY - 100, { duration: 1.2 });
+            scrollTo(placeOf(root.current!.querySelector("#all .ab-head")!) - 100, { duration: 1.2 });
           }}
         />
         <Recognitions items={items} />

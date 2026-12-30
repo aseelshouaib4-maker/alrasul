@@ -13,6 +13,7 @@ import { BrandLabel, Photo } from "../ui";
 import { Icon } from "../icons";
 import { Curtain, PageBanner, SecHead, Title } from "../about/parts";
 import { useListReveal } from "../media/parts";
+import { Pager, usePages } from "../pages";
 import { DoctorList } from "./DoctorList";
 import { Go, useCarry } from "./parts";
 
@@ -32,13 +33,17 @@ function ObjectCards() {
   const { locale } = useSite();
   const d = departmentsDictionaries[locale];
   const root = useRef<HTMLElement>(null);
-  useListReveal(root, ".dob__item", locale);
+  const list = useRef<HTMLUListElement>(null);
+  const pages = usePages(list, d.items.length, 6, { name: "departments" });
+  useListReveal(root, ".dob__item", `${locale}-${pages.start}-${pages.paged}`);
 
   return (
     <section className="dep sec" id="list" ref={root}>
-      <SecHead index="01" label={d.list.eyebrow} lines={d.list.lines} />
-      <ul className="dob">
-        {d.items.map((it) => {
+      <SecHead index="01" label={d.list.eyebrow} lines={d.list.lines}>
+        <Pager of={pages} />
+      </SecHead>
+      <ul className="dob" ref={list}>
+        {d.items.slice(pages.start, pages.end).map((it) => {
           const doctors = teamOf(locale, it.slug).length;
           const p = DEPARTMENT_CARDS[it.slug];
           return (

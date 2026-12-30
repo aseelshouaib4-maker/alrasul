@@ -9,7 +9,7 @@ import { useReveals } from "../motion";
 import Header from "../Header";
 import Footer from "../Footer";
 import { Curtain } from "../about/parts";
-import { Player, Reader } from "../media/sections";
+import { ArticleCards, Player, Reader } from "../media/sections";
 import { pad } from "../media/parts";
 import { Info } from "./Info";
 import { Milestones } from "./Milestones";
@@ -17,6 +17,9 @@ import { Offers } from "./Offers";
 import { Appointment } from "./Appointment";
 
 const STRIPS = 5;
+
+/** Articles have two designs: true, the Media page's photo cards; false, the earlier list beside a sheet of paper. */
+const CARDS: boolean = true;
 
 /**
  * How one section gives way to the next. Each coloured section has its ground
@@ -66,6 +69,7 @@ function Body({ slug }: { slug: string }) {
   };
 
   // The numbers follow the sections that are there: a doctor without achievements yet has five.
+  const Articles = CARDS ? ArticleCards : Reader;
   let n = 1;
   const next = () => pad(++n);
 
@@ -85,7 +89,7 @@ function Body({ slug }: { slug: string }) {
               book();
             }}
           />
-          <Reader only={p.articles} head={{ index: next(), ...t.articles }} />
+          <Articles only={p.articles} head={{ index: next(), ...t.articles }} />
           <Appointment p={p} index={next()} service={service} setService={setService} ground={<Ground way="side" />} />
         </div>
       </main>

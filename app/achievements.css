@@ -10,7 +10,7 @@
   --cat: var(--turquoise);
 }
 .av [data-cat="award"] {
-  --cat: var(--turquoise-deep);
+  --cat: var(--turquoise);
 }
 .av [data-cat="first"] {
   --cat: var(--green);
@@ -148,7 +148,7 @@
   font-size: clamp(3.5rem, 7.4vw, 7.25rem);
   font-weight: 700;
   letter-spacing: -0.04em;
-  color: var(--turquoise-deep);
+  color: var(--ink);
 }
 .av-tl__rail {
   --p: 0;
@@ -221,7 +221,7 @@
 
 /* ---- 02 Statistics: a board of small charts ------------------------------ */
 .av-st {
-  --pale: #bfe6e7; /* turquoise stepped back: what a bar or a figure is measured against */
+  --pale: var(--light); /* turquoise stepped back: what a bar or a figure is measured against */
   background: var(--tint);
 }
 .av-st .ab-head {
@@ -387,8 +387,8 @@
   width: max-content;
   max-width: 198px;
   padding: 9px 12.6px;
-  background: var(--ground);
-  color: var(--white);
+  border: 1px solid var(--line);
+  background: var(--white);
   font-size: 0.8125rem;
   font-weight: 600;
   line-height: 1.35;
@@ -500,7 +500,7 @@
   transition: transform 0.8s var(--ease) 0.25s;
 }
 .st-split > span + span {
-  background: var(--ground);
+  background: var(--green);
   transform-origin: var(--end);
 }
 .stc[data-in="false"] .st-split > span {
@@ -661,7 +661,7 @@
   inset-inline: 0;
   bottom: 0;
   height: 2px;
-  background: var(--turquoise-deep);
+  background: var(--turquoise);
   transform: scaleX(0);
   transform-origin: var(--start) center;
   transition: transform 0.4s var(--ease);
@@ -699,10 +699,10 @@
   margin-top: 3.6px;
 }
 .av-node a:hover {
-  color: var(--turquoise-deep);
+  color: var(--ink);
 }
 .av-node .ico {
-  color: var(--turquoise-deep);
+  color: var(--turquoise);
 }
 @media (max-width: 899px) {
   .av-web {

@@ -9,6 +9,7 @@ import { useSite } from "../SiteContext";
 import { BrandLabel, Cta, LogoMark, Photo } from "../ui";
 import { Icon, type IconName } from "../icons";
 import { Title } from "../about/parts";
+import { startAt } from "../frames";
 
 if (typeof window !== "undefined") gsap.registerPlugin(Flip);
 
@@ -37,7 +38,7 @@ export const FIELD_TONES: Record<Field, string> = {
   heart: "red",
   emergency: "turquoise",
   children: "green",
-  diagnostics: "turquoise-deep",
+  diagnostics: "light",
   medicine: "turquoise",
   surgery: "turquoise",
 };
@@ -66,7 +67,7 @@ export function useListReveal(scope: React.RefObject<HTMLElement | null>, select
         first.current = false;
         gsap.set(waiting, { opacity: 0, y: 56 });
         const batch = ScrollTrigger.batch(els, {
-          start: "top 90%",
+          start: startAt(90),
           onEnter: (b) => {
             const hidden = b.filter((el) => Number(gsap.getProperty(el, "opacity")) < 1);
             gsap.to(b, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, overwrite: true });

@@ -5,7 +5,7 @@
  * service's name says what it is.
  */
 const T = "var(--turquoise)";
-const D = "var(--turquoise-deep)";
+const D = "var(--ink-2)";
 const G = "var(--green)";
 /** The light second tone: green, thinned with white. */
 const Y = "color-mix(in srgb, var(--green) 55%, var(--white))";

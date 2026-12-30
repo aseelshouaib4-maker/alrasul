@@ -105,7 +105,7 @@
 .dep__shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(13, 52, 53, 0.94) 0%, rgba(13, 52, 53, 0.74) 28%, rgba(13, 52, 53, 0.12) 66%, rgba(13, 52, 53, 0) 100%);
+  background: linear-gradient(to top, rgba(28, 26, 51, 0.94) 0%, rgba(28, 26, 51, 0.74) 28%, rgba(28, 26, 51, 0.12) 66%, rgba(28, 26, 51, 0) 100%);
 }
 .dep__foot {
   display: flex;
@@ -522,7 +522,7 @@
   position: absolute;
   z-index: -1;
   inset: 32% 0 0;
-  background: linear-gradient(to top, rgba(13, 52, 53, 0.95) 0%, rgba(13, 52, 53, 0.8) 34%, rgba(13, 52, 53, 0) 100%);
+  background: linear-gradient(to top, rgba(28, 26, 51, 0.95) 0%, rgba(28, 26, 51, 0.8) 34%, rgba(28, 26, 51, 0) 100%);
 }
 .doc__card::after {
   content: "";
@@ -626,7 +626,7 @@
   --c: var(--green);
 }
 .srv:nth-child(3n) {
-  --c: var(--turquoise-deep);
+  --c: var(--turquoise);
 }
 /* The drawing over the card's start corner, the words at the foot. */
 .srv__card {
@@ -723,7 +723,7 @@
   font-size: 1.125rem;
 }
 .dhelp__call .ico {
-  color: var(--turquoise-deep);
+  color: var(--turquoise);
 }
 
 /* ---- A department's page ----------------------------------------------- */
@@ -1055,18 +1055,18 @@
   background: linear-gradient(
     115deg,
     var(--tint) 0%,
-    color-mix(in srgb, var(--turquoise) 55%, var(--white)) 38%,
+    var(--light) 38%,
     var(--turquoise) 68%,
-    color-mix(in srgb, var(--turquoise-deep) 70%, var(--turquoise)) 100%
+    var(--turquoise) 100%
   );
 }
 [dir="rtl"] .fg {
   background: linear-gradient(
     -115deg,
     var(--tint) 0%,
-    color-mix(in srgb, var(--turquoise) 55%, var(--white)) 38%,
+    var(--light) 38%,
     var(--turquoise) 68%,
-    color-mix(in srgb, var(--turquoise-deep) 70%, var(--turquoise)) 100%
+    var(--turquoise) 100%
   );
 }
 .fg__who {
@@ -1199,7 +1199,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  color: var(--turquoise-deep);
+  color: var(--ink);
 }
 .srv__tile {
   display: grid;
@@ -1238,7 +1238,7 @@
 .srv__n {
   width: fit-content;
   padding-inline-end: 0.08em;
-  background: linear-gradient(100deg, var(--turquoise-deep), var(--turquoise));
+  background: linear-gradient(100deg, var(--turquoise), var(--turquoise));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

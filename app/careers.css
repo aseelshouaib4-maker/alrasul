@@ -155,9 +155,8 @@
   border-color: var(--ink);
 }
 .rj__tabs button[aria-pressed="true"] {
-  border-color: var(--ink);
-  background: var(--ground);
-  color: var(--white);
+  border-color: var(--turquoise);
+  background: var(--turquoise);
 }
 .rj__view {
   display: flex;
@@ -338,7 +337,7 @@
   transition: background-color 0.35s ease;
 }
 .jc:hover .jc__go {
-  background: var(--turquoise-deep);
+  background: var(--light);
 }
 /* The position needed most, on a card of the section's full width. */
 .jc--top {
@@ -561,7 +560,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: color-mix(in srgb, var(--turquoise) 46%, var(--white));
+  background: var(--light);
   mix-blend-mode: multiply;
   pointer-events: none;
 }
@@ -617,14 +616,7 @@
   translate: calc(var(--dir) * 8px) 0;
 }
 .op--lead .op__row--dark {
-  background: var(--ground);
-  color: var(--white);
-}
-.op--lead .op__row--dark p {
-  color: var(--white);
-}
-.op--lead .op__row--dark :is(.op__go, .op__top) {
-  color: var(--turquoise);
+  background: var(--turquoise);
 }
 .op__top {
   position: absolute;
@@ -657,7 +649,7 @@
   --foot: calc(clamp(25.2px, 2.6vw, 45px) - 0.05 * var(--row));
 }
 .op--lead .op__row[data-at] {
-  background: color-mix(in srgb, var(--turquoise) 48%, var(--white));
+  background: var(--light);
   color: var(--ink);
 }
 .op--lead .op__row[data-at] :is(p, .op__top, .op__go) {
@@ -713,7 +705,7 @@
   animation: rs-in 0.7s var(--ease);
 }
 .rs::backdrop {
-  background: rgba(13, 52, 53, 0.6);
+  background: rgba(28, 26, 51, 0.6);
   animation: rs-fade 0.4s ease;
 }
 .rs[data-leaving] {
@@ -832,8 +824,7 @@
   background: var(--turquoise);
 }
 .how__card:nth-child(3) {
-  background: var(--ground);
-  color: var(--white);
+  background: var(--light);
 }
 .how__card h3 {
   font-size: clamp(1.5rem, 2.3vw, 2.375rem);
@@ -882,7 +873,7 @@
 }
 
 /* The steps as a staircase (STAIRS): the title stands over the two low steps,
-   and each step is taller and deeper than the last, from light turquoise to ink. */
+   and each step is taller and deeper than the last, from light turquoise to the full one; the last is green. */
 .stair {
   --tall: clamp(540px, min(48vw, 100svh - 126px), 756px);
   display: grid;
@@ -911,14 +902,13 @@
   background: var(--tint);
 }
 .stair__step:nth-child(2) {
-  background: color-mix(in srgb, var(--turquoise) 48%, var(--white));
+  background: var(--light);
 }
 .stair__step:nth-child(3) {
   background: var(--turquoise);
 }
 .stair__step:nth-child(4) {
-  background: var(--ground);
-  color: var(--white);
+  background: var(--green);
 }
 .stair__n {
   display: block;
@@ -1045,7 +1035,7 @@
   bottom: 0;
   inset-inline-start: 10.7px;
   width: 2px;
-  background: rgba(13, 52, 53, 0.14);
+  background: rgba(28, 26, 51, 0.14);
 }
 .apl__rail li:not(:last-child) > *::after {
   background: var(--turquoise);
@@ -1075,7 +1065,7 @@
   background: var(--turquoise);
 }
 .apl__rail [data-state="now"] .apl__node {
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--turquoise) 24%, var(--white));
+  box-shadow: 0 0 0 4px var(--tint);
 }
 .apl__n {
   font-size: 1.375rem;
@@ -1114,7 +1104,7 @@
 .apl__bar {
   display: none;
   height: 4px;
-  background: color-mix(in srgb, var(--turquoise) 28%, var(--white));
+  background: var(--tint);
 }
 .apl__bar > span {
   display: block;
@@ -1212,7 +1202,7 @@
     border-color 0.3s ease;
 }
 .ag__add:hover {
-  border-color: var(--turquoise-deep);
+  border-color: var(--turquoise);
   background: var(--tint);
 }
 .ag__add span {
@@ -1277,7 +1267,7 @@
   box-shadow: 0 1px 0 var(--ink);
 }
 .af__sel select[aria-invalid="true"] {
-  border-color: var(--red-text);
+  border-color: var(--bad);
 }
 .af__sel .ico {
   position: absolute;
@@ -1288,7 +1278,7 @@
 }
 .af__bad {
   margin-top: 5.4px;
-  color: var(--red-text);
+  color: var(--bad);
   font-size: 0.875rem;
   font-style: normal;
 }
@@ -1300,7 +1290,7 @@
   border-bottom: 1px solid rgba(28, 26, 51, 0.32);
 }
 .af--role .bw__field[aria-invalid="true"] {
-  border-color: var(--red-text);
+  border-color: var(--bad);
 }
 .af--role .bw__label .ico {
   display: none;
@@ -1352,7 +1342,7 @@
     border-color 0.3s ease;
 }
 .af--choice label:hover span {
-  border-color: var(--turquoise-deep);
+  border-color: var(--turquoise);
 }
 .cform .af--choice input:checked + span {
   border-color: var(--turquoise);
@@ -1402,11 +1392,11 @@
   content: "";
   width: 100%;
   height: 9px;
-  background: rgba(13, 52, 53, 0.14);
+  background: rgba(28, 26, 51, 0.14);
   transition: background-color 0.3s ease;
 }
 .af--level label:hover::before {
-  background: rgba(13, 52, 53, 0.32);
+  background: rgba(28, 26, 51, 0.32);
 }
 .af--level label[data-on="true"]::before {
   background: var(--turquoise);
@@ -1428,11 +1418,11 @@
     border-color 0.3s ease;
 }
 .cvdrop:hover {
-  border-color: var(--turquoise-deep);
+  border-color: var(--turquoise);
   background: var(--tint);
 }
 .cvdrop[data-over="true"] {
-  border-color: var(--turquoise-deep);
+  border-color: var(--turquoise);
   background: var(--turquoise);
 }
 .cvdrop[data-full="true"] {
@@ -1440,7 +1430,7 @@
   border-color: var(--turquoise);
 }
 .cvdrop[data-bad] {
-  border-color: var(--red-text);
+  border-color: var(--bad);
 }
 .cform .cvdrop input {
   position: absolute;
@@ -1455,7 +1445,7 @@
 }
 .cvdrop .ico {
   flex: none;
-  color: var(--turquoise-deep);
+  color: var(--turquoise);
 }
 .cvdrop[data-over="true"] .ico {
   color: var(--ink);
@@ -1474,7 +1464,7 @@
   color: var(--ink-2);
 }
 .cvdrop[data-bad] small {
-  color: var(--red-text);
+  color: var(--bad);
 }
 .cvdrop__x {
   margin-top: 12.6px;

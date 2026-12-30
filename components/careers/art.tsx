@@ -4,7 +4,7 @@
  * brand turquoise with ink. Each is drawn on a 120 grid. Decorative.
  */
 const T = "var(--turquoise)";
-const D = "var(--turquoise-deep)";
+const D = "var(--ink-2)";
 const K = "var(--ink)";
 const L = "var(--tint)";
 const W = "var(--white)";

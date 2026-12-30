@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!SHOW_ABOUT || !isLocale(locale)) return {};
   const a = aboutDictionaries[locale];
-  return { title: `${a.common.about} · ${dictionaries[locale].name}`, description: a.overview.lead };
+  return { title: `${a.common.about} · ${dictionaries[locale].name}`, description: a.overview.about };
 }
 
 export default async function Page({ params }: Props) {

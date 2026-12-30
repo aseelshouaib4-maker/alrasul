@@ -41,7 +41,7 @@
   background: none;
 }
 .pf .mpod > .pf__ground {
-  background: var(--ground);
+  background: var(--turquoise);
 }
 .pf__ground[data-way="strips"] {
   display: grid;
@@ -128,7 +128,280 @@
   font-size: 0.9375rem;
 }
 
+/* The glass (GLASS in Info.tsx): Find a doctor's (.fg, departments.css), one screen high with everything on it. */
+.pi.pi--glass {
+  min-height: clamp(520px, 100svh, 1080px);
+  padding-top: calc(var(--nav-clear) + clamp(14.4px, 3svh, 28.8px));
+}
+.pi--glass .drs__crumbs {
+  margin-bottom: auto;
+  padding-bottom: 14.4px;
+}
+.pi--glass .drs__crumbs ol {
+  color: var(--ink);
+}
+.pi--glass .fg__who {
+  width: auto;
+  height: calc(100% - var(--nav-clear) - clamp(14.4px, 3svh, 32.4px));
+  aspect-ratio: auto;
+}
+/* Sized by the room above the glass (--glass is about the glass's own height). */
+.pi.pi--glass .pi__plain {
+  --glass: 351px;
+  top: calc(var(--nav-clear) + 18px);
+  bottom: auto;
+  height: clamp(420px, (100svh - var(--nav-clear) - var(--glass)) * 3, 1200px);
+  fill: rgba(255, 255, 255, 0.78);
+}
+.pi__glass {
+  grid-template: none / minmax(0, 1fr);
+  gap: clamp(18px, 3.6svh, 39.6px);
+}
+.pi__glass .pi__role {
+  margin-top: 5.4px;
+  color: var(--ink);
+}
+/* As the search bar there: white, the facts side by side, the button at the end. */
+.pi__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14.4px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10.8px;
+  border-radius: var(--curve);
+  background: var(--white);
+}
+.pi__bar:has(.pi__facts > :nth-child(3)) {
+  width: 100%;
+}
+.pi__facts {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+}
+.pi__facts > div {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  padding: 3.6px clamp(14.4px, 1.8vw, 32.4px);
+}
+.pi__facts > div + div {
+  border-inline-start: 1px solid var(--line);
+}
+.pi__facts dd {
+  order: -1;
+  margin: 0;
+  font-size: clamp(1.0625rem, 1.3vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.pi__facts dt {
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+.pi.pi--glass .cta {
+  flex: none;
+  margin-top: 0;
+}
+
 /* ---- 02 Achievements ------------------------------------------------------ */
+/* The years (ROLL in Milestones.tsx). Without motion: a plain list. */
+.yr {
+  background: var(--white);
+}
+.yr__stage {
+  padding: var(--sec-y) var(--gutter);
+}
+.yr__list {
+  display: grid;
+  gap: 32.4px;
+}
+.yr__when {
+  color: var(--ink-2);
+}
+.yr__one h3 {
+  font-size: clamp(1.5rem, 2.3vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.yr__one p:last-child {
+  max-width: 27rem;
+  margin-top: 7.2px;
+  color: var(--ink-2);
+}
+.yr__nav,
+.yr__wheel {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .yr {
+    height: calc(100svh + var(--n) * 75svh);
+  }
+  .yr__stage {
+    position: sticky;
+    top: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 54vw;
+    column-gap: clamp(21.6px, 3vw, 57.6px);
+    height: 100svh;
+    padding: 0;
+    padding-inline-start: var(--gutter);
+    overflow: hidden;
+  }
+  .yr__side {
+    display: flex;
+    flex-direction: column;
+    padding-block: calc(var(--nav-clear) + clamp(14.4px, 5svh, 57.6px)) clamp(21.6px, 5svh, 57.6px);
+  }
+  .yr__side .ab-head {
+    margin-bottom: auto;
+  }
+  /* All in one place, one shown at a time. */
+  .yr__list {
+    align-items: end;
+    gap: 0;
+  }
+  .yr__one {
+    grid-area: 1 / 1;
+  }
+  .yr__when {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .yr__nav {
+    display: flex;
+    gap: clamp(14.4px, 1.8vw, 28.8px);
+    margin-top: clamp(18px, 4svh, 39.6px);
+  }
+  .yr__nav button {
+    position: relative;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink-2);
+    font: inherit;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: color 0.35s ease;
+  }
+  .yr__nav button::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 5.4px;
+    height: 3px;
+    background: var(--turquoise);
+    transform: scaleX(0);
+    transform-origin: var(--start) center;
+    transition: transform 0.6s var(--ease);
+  }
+  .yr__nav button:is(:hover, [aria-current]) {
+    color: var(--ink);
+  }
+  .yr__nav [aria-current]::after {
+    transform: none;
+  }
+  /* A digit on each column; the columns climb toward the page's edge, in one hue.
+     Each stands between --low (just over its digit) and --tall, as far as --grow (0 to 1) says. */
+  .yr__wheel {
+    --grow: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: end;
+    height: 100%;
+    direction: ltr;
+    font-size: min(19.8vw, 44svh);
+    font-weight: 600;
+    line-height: 1.12;
+    font-variant-numeric: tabular-nums;
+  }
+  .yr__col {
+    --tall: 58%;
+    --step: 0;
+    --low: calc(1.12em + 4svh + var(--step) * 2.6svh);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: calc(var(--low) + (var(--tall) - var(--low)) * var(--grow));
+    margin-inline-end: -1px;
+    background: var(--tint);
+  }
+  .yr__col:nth-child(2) {
+    --tall: 70%;
+    --step: 1;
+    background: var(--light);
+  }
+  .yr__col:nth-child(3) {
+    --tall: 82%;
+    --step: 2;
+    background: color-mix(in srgb, var(--turquoise) 74%, var(--white));
+  }
+  .yr__col:nth-child(4) {
+    --tall: 100%;
+    --step: 3;
+    background: var(--turquoise);
+  }
+  [dir="rtl"] .yr__col:nth-child(1) {
+    --tall: 100%;
+    --step: 3;
+    background: var(--turquoise);
+  }
+  [dir="rtl"] .yr__col:nth-child(2) {
+    --tall: 82%;
+    --step: 2;
+    background: color-mix(in srgb, var(--turquoise) 74%, var(--white));
+  }
+  [dir="rtl"] .yr__col:nth-child(3) {
+    --tall: 70%;
+    --step: 1;
+    background: var(--light);
+  }
+  [dir="rtl"] .yr__col:nth-child(4) {
+    --tall: 58%;
+    --step: 0;
+    background: var(--tint);
+  }
+  .yr__win {
+    height: 1.12em;
+    margin-bottom: clamp(7.2px, 2svh, 21.6px);
+    overflow: hidden;
+  }
+  .yr__strip,
+  .yr__strip > span {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 899px) {
+  .yr__stage {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    row-gap: 14.4px;
+    padding-inline-start: 0;
+  }
+  .yr__side {
+    padding: calc(var(--nav-clear) + 21.6px) var(--gutter) 0;
+  }
+  .yr__side .ab-head {
+    margin-bottom: clamp(18px, 4svh, 36px);
+  }
+  .yr__list {
+    align-items: start;
+  }
+  .yr__nav {
+    gap: 25.2px;
+    margin-top: 10.8px;
+  }
+  .yr__wheel {
+    font-size: min(36vw, 26svh);
+  }
+}
+
+/* The earlier panels. */
 .ms {
   position: relative;
 }
@@ -163,7 +436,7 @@
   transition: background-color 0.6s ease;
 }
 .ms__one:not([data-on="true"]):hover .ms__in {
-  background: color-mix(in srgb, var(--turquoise) 26%, var(--white));
+  background: var(--tint);
 }
 .ms__one[data-on="true"] .ms__in {
   background: var(--turquoise);
@@ -257,6 +530,43 @@
 }
 
 /* ---- 04 Services --------------------------------------------------------- */
+/* The list (LIST in Offers.tsx). */
+.of--list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  column-gap: clamp(28.8px, 5vw, 100.8px);
+  align-items: start;
+}
+.of--list .ab-head {
+  margin-bottom: 0;
+}
+.of__list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 28.8px;
+  padding-block: clamp(21.6px, 2.1vw, 34.2px);
+  border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.of__list > li:last-child {
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.of__list h3 {
+  font-size: clamp(1.3125rem, 1.9vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.of__list p {
+  grid-column: 1;
+  margin-top: 3.6px;
+  color: var(--ink-2);
+  font-size: var(--fs-body);
+}
+.of__list .cta {
+  grid-area: 1 / 2 / span 2;
+}
+
+/* The earlier cards. */
 .of__row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -317,6 +627,168 @@
 }
 
 /* ---- 06 Book Appointment -------------------------------------------------- */
+/* On the hospital's photo (PHOTO in Appointment.tsx): who with at the start, the white form at the end. */
+.vst {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr);
+  column-gap: clamp(28.8px, 5vw, 100.8px);
+  min-height: min(100svh, 900px);
+  padding: clamp(64.8px, 7vw, 115.2px) var(--gutter);
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--white);
+}
+.vst__photo {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+}
+.vst__photo > .photo {
+  position: absolute;
+  inset: 0;
+}
+.vst__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(28, 26, 51, 0.62);
+}
+.vst__side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28.8px;
+}
+.vst .ab-head {
+  margin-bottom: 0;
+}
+.vst .bl,
+.vst .bl__idx {
+  color: var(--white);
+}
+.vst__name {
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.vst__form {
+  align-self: center;
+  padding: clamp(21.6px, 2.6vw, 43.2px);
+  background: var(--white);
+  color: var(--ink);
+}
+.vst .cform {
+  gap: clamp(18px, 3.2svh, 28.8px) clamp(18px, 2vw, 32.4px);
+  margin-top: 0;
+}
+.vst__pick {
+  grid-column: 1 / -1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.vst__pick legend {
+  margin-bottom: 7.2px;
+  padding: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.vst__opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7.2px;
+}
+.vst__days {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  min-height: 79.2px; /* the days are worked out in the browser; their room is kept */
+}
+.vst__opt {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+.cform .vst__opt input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.vst__opt > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  height: 100%;
+  padding: 7.2px 14.4px;
+  border-radius: var(--r-btn);
+  background: var(--tint);
+  font-weight: 500;
+  transition: background-color 0.35s ease;
+}
+.vst__days .vst__opt > span {
+  flex-direction: column;
+  padding: 7.2px 3.6px;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+.vst__days b {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.vst__opt:hover > span {
+  background: var(--light);
+}
+.vst__opt input:checked + span {
+  background: var(--turquoise);
+}
+.vst__opt input:focus-visible + span {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.vst .af--role .bw__field {
+  padding-bottom: 10.8px;
+}
+.vst__acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14.4px 28.8px;
+}
+.vst__acts .cta {
+  margin-top: 0;
+}
+@media (max-width: 899px) {
+  .vst {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 36px;
+    min-height: 0;
+  }
+}
+@media (max-width: 599px) {
+  .vst {
+    padding-inline: 14.4px;
+  }
+  .vst__side {
+    padding-inline: calc(var(--gutter) - 14.4px);
+  }
+  .vst .cform {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .vst__days {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    min-height: 165.6px;
+  }
+}
+
+/* The earlier turquoise side. */
 .apt {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
@@ -386,6 +858,40 @@
   }
 }
 @media (max-width: 899px) {
+  .of--list {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32.4px;
+  }
+  /* The glass on small screens: the facts in pairs, the button under them. */
+  .pi.pi--glass {
+    min-height: max(100svh, 600px);
+  }
+  .pi--glass .fg__who {
+    top: auto;
+    bottom: 0;
+    height: calc(100% - var(--nav-clear) - 54px);
+  }
+  .pi.pi--glass .pi__plain {
+    --glass: 495px;
+    top: calc(var(--nav-clear) + 54px);
+  }
+  .pi__bar,
+  .pi__bar:has(.pi__facts > :nth-child(3)) {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .pi__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.4rem, 1fr));
+    gap: 10.8px 0;
+  }
+  .pi__facts > div {
+    padding-inline: 9px;
+  }
+  .pi__facts > div + div {
+    border-inline-start: 0;
+  }
   /* The panels are a list: every one open, nothing to press. */
   .ms__go {
     display: none;

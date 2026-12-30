@@ -18,7 +18,7 @@
   --tone: var(--green);
 }
 .rch__ways li:nth-child(3) {
-  --tone: var(--turquoise-deep);
+  --tone: var(--turquoise);
 }
 .rch__way {
   position: relative;
@@ -166,7 +166,7 @@
 .wrt__bad {
   padding-top: 5.4px;
   font-size: 0.875rem;
-  color: var(--red-text);
+  color: var(--bad);
 }
 .wrt__thanks {
   outline: 0;

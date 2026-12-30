@@ -5,6 +5,7 @@ import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { dictionaries, siteHref, type Dict, type Locale } from "@/lib/content";
 import { setLenis, LERP } from "@/lib/lenis";
+import { stopFor } from "./frames";
 
 type SiteCtx = {
   locale: Locale;
@@ -114,7 +115,9 @@ export function SiteProvider({ locale, home = false, children }: { locale: Local
   }, [ready]);
 
   const scrollTo = useCallback(
-    (target: number | string, opts?: { immediate?: boolean; duration?: number; onComplete?: () => void }) => {
+    (to: number | string, opts?: { immediate?: boolean; duration?: number; onComplete?: () => void }) => {
+      const el = typeof to === "string" ? document.querySelector(to) : null;
+      const target = el ? stopFor(el) : to;
       const lenis = lenisRef.current;
       if (lenis) {
         // Lenis skips the first native scroll event after one of its own glides, so a

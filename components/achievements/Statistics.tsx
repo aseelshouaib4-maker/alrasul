@@ -7,6 +7,7 @@ import { useSite } from "../SiteContext";
 import { Icon } from "../icons";
 import { SecHead } from "../about/parts";
 import { Roll } from "./Roll";
+import { startAt } from "../frames";
 
 /** Half a ring, from `from` to `to` (0 to 1), with a hair of ground left between neighbours. */
 const R = 78;
@@ -69,7 +70,7 @@ export function Statistics({ items, onPick, onCategory }: { items: Achievement[]
           els.forEach((el) => ((el as HTMLElement).dataset.in = String(on)));
           gsap.to(els, { y: on ? 0 : 56, opacity: on ? 1 : 0, duration: on ? 0.9 : 0.4, ease: on ? "expo.out" : "power2.in", stagger: on ? 0.09 : 0, overwrite: true });
         };
-        ScrollTrigger.batch(cards, { start: "top 84%", onEnter: (els) => show(els, true), onLeaveBack: (els) => show(els, false) });
+        ScrollTrigger.batch(cards, { start: startAt(84), onEnter: (els) => show(els, true), onLeaveBack: (els) => show(els, false) });
         return () => cards.forEach((el) => delete el.dataset.in);
       });
     },

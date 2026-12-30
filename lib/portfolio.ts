@@ -319,6 +319,8 @@ export type Portfolio = {
   languages: string[];
   /** short names of the days, first to last */
   days: string[];
+  /** the same days as numbers, 0 is Sunday */
+  weekdays: number[];
   services: DoctorService[];
   episodes: number[];
   articles: string[];
@@ -351,6 +353,7 @@ export function portfolioOf(locale: Locale, slug: string): Portfolio | undefined
     achievements: facts.achievements?.[locale] ?? (SHOW_SAMPLES ? SAMPLE[locale](doctor.roles[0]) : []),
     languages: facts.languages?.[locale] ?? (SHOW_SAMPLES ? SAMPLE_LANGUAGES[locale] : []),
     days: days.map((d) => t.week[d]),
+    weekdays: days,
     services: spec.does.map((r) => ({ art: r[0], kind: t.kinds[r[1]], name: r[at], text: r[at + 1] })),
     ...MEDIA[spec.on],
   };
@@ -380,6 +383,7 @@ const en = {
     lines: ["Choose a day.", "We’ll call you."],
     service: "Service",
     servicePh: "Choose a service",
+    day: "Day",
     find: "Search services",
     name: "Full name",
     submit: "Send request",
@@ -415,6 +419,7 @@ const ar: PortfolioDict = {
     lines: ["اختاروا اليوم،", "ونتصل بكم."],
     service: "الخدمة",
     servicePh: "اختر خدمة",
+    day: "اليوم",
     find: "ابحث في الخدمات",
     name: "الاسم الكامل",
     submit: "إرسال الطلب",

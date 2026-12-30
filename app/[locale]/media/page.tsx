@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   if (!SHOW_MEDIA || !isLocale(locale)) return {};
   const m = mediaDictionaries[locale];
-  return { title: `${m.title} · ${dictionaries[locale].name}`, description: m.hub.banner.lead };
+  return { title: `${m.title} · ${dictionaries[locale].name}`, description: m.hub.banner.about };
 }
 
 export default async function Page({ params }: Props) {

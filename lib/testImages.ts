@@ -189,6 +189,13 @@ export const MEDIA_IMAGES = {
     "door-to-balloon": R.cathLab,
     "triage-study": R.emergency,
     "neonatal-jaundice": R.maternity,
+    // The rest show on the doctors' pages, three at a time.
+    "valve-procedure": R.cardiology,
+    "low-dose-ct": R.diagnostics,
+    "surgical-checklist": R.surgery,
+    "sepsis-bundle": DEPARTMENT_IMAGES["intensive-care"],
+    "anaemia-pregnancy": A.lab,
+    "diabetes-clinic": unsplash("1512621776951-a57141f2eefd"), // a bowl of vegetables
   } as Record<string, string>,
   /** The blog, in RAH's own photos too. */
   blogs: {

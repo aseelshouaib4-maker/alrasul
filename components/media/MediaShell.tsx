@@ -11,6 +11,7 @@ import Footer from "../Footer";
 import { BrandLabel, Cta } from "../ui";
 import { Icon } from "../icons";
 import { Curtain, PageBanner, SecHead, Title } from "../about/parts";
+import { Pager, usePages } from "../pages";
 import { Cover, EpisodeRow, FIELD_TONES, Filter, Marked, NewsCard, Press, SERIES_ICONS, pad, useFlipList, useListReveal, useDetailHref, useMedia, type MediaTab } from "./parts";
 import { Films } from "./Films";
 import { Reel } from "./Reel";
@@ -24,7 +25,7 @@ function Overview() {
   const scope = useRef<HTMLDivElement>(null);
   useListReveal(scope, "[data-item]", "overview");
   return (
-    <div ref={scope}>
+    <div ref={scope} className="md__part">
       <NewsPanels />
       <Videos index="02" id="videos" all />
       <ArticleCards />
@@ -47,12 +48,13 @@ function NewsPage() {
   const [cat, setCat] = useState<NewsCat | "all">("all");
   const [shown, setShown] = useState(NEWS_STEP);
   const list = useMemo(() => n.items.filter((it) => cat === "all" || it.cat === cat), [n, cat]);
-  const visible = list.slice(0, shown);
   const grid = useRef<HTMLUListElement>(null);
-  const scope = useRef<HTMLElement>(null);
+  const pages = usePages(grid, list.length, 3, { about: cat, name: "news", whole: true });
+  const visible = pages.paged ? list.slice(pages.start, pages.end) : list.slice(0, shown);
+  const scope = useRef<HTMLDivElement>(null);
   const focusFrom = useRef<number | null>(null);
   const change = useFlipList(grid, `${cat}-${shown}`);
-  useListReveal(scope, "[data-item]", `${cat}-${shown}`);
+  useListReveal(scope, "[data-item]", `${cat}-${shown}-${pages.start}-${pages.paged}`);
 
   const cats = (["hospital", "heart", "community", "events"] as NewsCat[]).filter((c) => n.items.some((it) => it.cat === c));
   const options = [
@@ -87,40 +89,45 @@ function NewsPage() {
   }, [shown]);
 
   return (
-    <section className="sec mnews" id="all" ref={scope}>
-      <div className="nfeat" data-item="">
-        <LeadStories />
-      </div>
-
-      <div className="mnews__head">
-        <div>
-          <BrandLabel index="01">{n.eyebrow}</BrandLabel>
-          <Title lines={n.lines} className="h2" />
+    <div ref={scope} className="md__part">
+      <section className="sec mnews mnews--lead">
+        <div className="nfeat" data-item="">
+          <LeadStories />
         </div>
-        <Filter label={n.filter} options={options} value={cat} onChange={choose} />
-      </div>
+      </section>
 
-      <p className="sr-only" aria-live="polite">
-        {m.common.count(visible.length, list.length)}
-      </p>
-      <ul className="ngrid" ref={grid}>
-        {visible.map((it) => (
-          <li key={it.slug} data-slug={it.slug} data-flip-id={it.slug}>
-            <div data-item="">
-              <NewsCard item={it} />
-            </div>
-          </li>
-        ))}
-      </ul>
-      {!list.length && <p className="mempty">{n.empty}</p>}
-      {visible.length < list.length && (
-        <div className="mmore">
-          <Cta type="button" size="sm" reveal="none" onClick={more}>
-            {m.common.loadMore}
-          </Cta>
+      <section className="sec mnews" id="all">
+        <div className="mnews__head">
+          <div>
+            <BrandLabel index="01">{n.eyebrow}</BrandLabel>
+            <Title lines={n.lines} className="h2" />
+          </div>
+          <Filter label={n.filter} options={options} value={cat} onChange={choose} />
         </div>
-      )}
-    </section>
+
+        <p className="sr-only" aria-live="polite">
+          {m.common.count(visible.length, list.length)}
+        </p>
+        <ul className="ngrid" ref={grid}>
+          {visible.map((it) => (
+            <li key={it.slug} data-slug={it.slug} data-flip-id={it.slug}>
+              <div data-item="">
+                <NewsCard item={it} />
+              </div>
+            </li>
+          ))}
+        </ul>
+        {!list.length && <p className="mempty">{n.empty}</p>}
+        <Pager of={pages} />
+        {!pages.paged && visible.length < list.length && (
+          <div className="mmore">
+            <Cta type="button" size="sm" reveal="none" onClick={more}>
+              {m.common.loadMore}
+            </Cta>
+          </div>
+        )}
+      </section>
+    </div>
   );
 }
 
@@ -140,8 +147,9 @@ function ArticlesPage() {
   const match = (it: (typeof a.items)[number], f: Field | "all", s: string) =>
     (f === "all" || it.field === f) && (!s || `${it.title} ${it.abstract} ${it.kind} ${it.by}`.toLowerCase().includes(s));
   const items = a.items.filter((it) => match(it, field, q));
+  const pages = usePages(list, items.length, 3, { about: `${field}|${q}`, name: "articles", whole: true });
   const change = useFlipList(list, `${field}|${q}`);
-  useListReveal(scope, "[data-item]", `${field}|${q}`);
+  useListReveal(scope, "[data-item]", `${field}|${q}|${pages.start}|${pages.paged}`);
 
   const fields = (Object.keys(a.fields) as Field[]).filter((f) => a.items.some((it) => it.field === f));
   const options = [
@@ -153,36 +161,43 @@ function ArticlesPage() {
     return Array.from(list.current?.children ?? []).filter((li) => !keep.has((li as HTMLElement).dataset.slug!));
   };
 
+  const search = (
+    <label className="msearch">
+      <span className="sr-only">{a.search}</span>
+      <Icon name="search" size={20} />
+      <input
+        type="search"
+        value={query}
+        placeholder={a.searchPh}
+        onChange={(e) => {
+          const v = e.target.value;
+          change(() => setQuery(v));
+        }}
+      />
+      {query && (
+        <button type="button" className="msearch__clear" aria-label={a.clear} onClick={() => change(() => setQuery(""))}>
+          <Icon name="close" size={18} />
+        </button>
+      )}
+    </label>
+  );
+
   return (
     <section className="sec marts" id="all" ref={scope}>
-      <SecHead index="01" label={a.eyebrow} lines={a.lines} lead={a.lead} />
+      <SecHead index="01" label={a.eyebrow} lines={a.lines} lead={pages.paged ? undefined : a.lead}>
+        {pages.paged && search}
+      </SecHead>
       <div className="marts__tools" data-reveal="">
-        <label className="msearch">
-          <span className="sr-only">{a.search}</span>
-          <Icon name="search" size={20} />
-          <input
-            type="search"
-            value={query}
-            placeholder={a.searchPh}
-            onChange={(e) => {
-              const v = e.target.value;
-              change(() => setQuery(v));
-            }}
-          />
-          {query && (
-            <button type="button" className="msearch__clear" aria-label={a.clear} onClick={() => change(() => setQuery(""))}>
-              <Icon name="close" size={18} />
-            </button>
-          )}
-        </label>
+        {!pages.paged && search}
         <Filter label={a.filter} options={options} value={field} onChange={(f) => f !== field && change(() => setField(f), leavingFor(f, q))} />
+        <Pager of={pages} />
       </div>
 
       <p className="marts__count" aria-live="polite">
         {m.common.count(items.length, a.items.length)}
       </p>
       <ol className="alist" ref={list}>
-        {items.map((it) => {
+        {items.slice(pages.start, pages.end).map((it) => {
           const i = a.items.indexOf(it);
           return (
             <li key={it.slug} data-slug={it.slug} data-flip-id={it.slug}>
@@ -307,7 +322,16 @@ function PodcastsPage() {
   const p = m.podcasts;
   const s = p.show;
   const scope = useRef<HTMLElement>(null);
-  useListReveal(scope, "[data-item]", "eps");
+  const list = useRef<HTMLOListElement>(null);
+  const pages = usePages(list, p.items.length, 3, { whole: true });
+  useListReveal(scope, "[data-item]", `eps-${pages.start}-${pages.paged}`);
+  // Sent here for one episode ("#ep-9"): the page it stands on.
+  const { paged, show } = pages;
+  useEffect(() => {
+    const i = p.items.findIndex((ep) => `#ep-${ep.n}` === location.hash);
+    if (paged && i > 0) show(Math.floor(i / 3));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [paged]);
 
   return (
     <>
@@ -348,9 +372,11 @@ function PodcastsPage() {
       </section>
 
       <section className="sec meps" id="episodes" ref={scope}>
-        <SecHead index="02" label={p.episodes.eyebrow} lines={p.episodes.lines} />
-        <ol className="eps">
-          {p.items.map((ep) => (
+        <SecHead index="02" label={p.episodes.eyebrow} lines={p.episodes.lines}>
+          <Pager of={pages} />
+        </SecHead>
+        <ol className="eps" ref={list}>
+          {p.items.slice(pages.start, pages.end).map((ep) => (
             <li key={ep.n} id={`ep-${ep.n}`} data-item="">
               <EpisodeRow ep={ep} />
             </li>

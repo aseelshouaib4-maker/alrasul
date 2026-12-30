@@ -8,6 +8,7 @@ import { getLenis } from "@/lib/lenis";
 import { useSite } from "../SiteContext";
 import { Icon } from "../icons";
 import { SecHead, useAbout } from "./parts";
+import { startAt } from "../frames";
 
 /**
  * 05 · Recognitions opens on its numbered header and the wall: certificates hung at different heights, as in a gallery, each in a
@@ -48,13 +49,7 @@ function Wall() {
         ))}
       </ul>
 
-      <dialog
-        className="cert"
-        ref={dialog}
-        aria-labelledby="cert-title"
-        onClose={() => getLenis()?.start()}
-        onClick={(e) => e.target === e.currentTarget && close()}
-      >
+      <dialog className="cert" ref={dialog} aria-labelledby="cert-title" onClose={() => getLenis()?.start()} onClick={(e) => e.target === e.currentTarget && close()}>
         <div className="cert__in">
           <div className="cert__mat">
             <Image src={CERTIFICATE_IMAGES[open]} alt={`${t.achievements.certAlt}: ${w.items[open].title}`} fill sizes="(max-width: 900px) 90vw, 40vw" />
@@ -91,7 +86,7 @@ function Index() {
       mm.add(MOTION_OK, () => {
         gsap.utils.toArray<HTMLElement>(".rix__group", root.current).forEach((g) => {
           gsap
-            .timeline({ scrollTrigger: { trigger: g, start: "top 82%", toggleActions: "play none none reverse" } })
+            .timeline({ scrollTrigger: { trigger: g, start: startAt(82), toggleActions: "play none none reverse" } })
             .from(g.querySelector(".rix__rule"), { scaleX: 0, duration: 1.3, ease: "expo.inOut" })
             .from(g.querySelectorAll(".rix__digit"), { yPercent: 115, duration: 1.1, ease: "expo.out", stagger: 0.08 }, 0.2)
             .from(g.querySelectorAll(".rix__line"), { scaleX: 0, duration: 1.1, ease: "expo.inOut", stagger: 0.12 }, 0.35)

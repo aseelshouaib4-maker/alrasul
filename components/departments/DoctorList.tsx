@@ -11,7 +11,9 @@ import { cameBack, useSite } from "../SiteContext";
 import { Cta, Photo } from "../ui";
 import { Icon } from "../icons";
 import { SecHead } from "../about/parts";
+import { Pager, usePages } from "../pages";
 import { Filter, motionOk, useFlipList, useListReveal } from "../media/parts";
+import { placeOf } from "../frames";
 
 /** The opening of Find a doctor has two designs: true, a glass panel in front of the doctor; false, the earlier one on the light tint. */
 const GLASS: boolean = true;
@@ -26,7 +28,7 @@ const FIRST = 8;
 /** Up to this many specialties are chips; more are a list to pick from. */
 const CHIPS = 7;
 /** The guide's frame colours, in turn from card to card. */
-const FRAMES = ["green", "turquoise-deep", "turquoise"];
+const FRAMES = ["green", "light", "turquoise"];
 
 /** Where a doctor's photo is not in yet: the guide's plain figure. */
 export const Outline = () => (
@@ -213,7 +215,6 @@ export function DoctorList({ doctors, specialties, search = false }: { doctors: 
   const { locale } = useSite();
   const t = departmentsDictionaries[locale].find;
   const root = useRef<HTMLDivElement>(null);
-  const list = useRef<HTMLUListElement>(null);
   const [q, setQ] = useState("");
   const [role, setRole] = useState("");
   const [all, setAll] = useState(false);
@@ -230,7 +231,9 @@ export function DoctorList({ doctors, specialties, search = false }: { doctors: 
     return (!role || d.roles.includes(role)) && words.every((w) => text.includes(w));
   });
   const open = !search || !ON_SEARCH || asked || !!role || words.length > 0;
-  const shown = !open ? [] : all ? found : found.slice(0, FIRST);
+  const list = useRef<HTMLUListElement>(null);
+  const pages = usePages(list, found.length, 4, { about: `${role}|${q}`, name: "doctors" });
+  const shown = !open ? [] : pages.paged ? found.slice(pages.start, pages.end) : all ? found : found.slice(0, FIRST);
 
   const key = shown.map((d) => d.id).join();
   const change = useFlipList(list, key);
@@ -274,8 +277,8 @@ export function DoctorList({ doctors, specialties, search = false }: { doctors: 
     const offset = -(document.querySelector<HTMLElement>(".nav")?.offsetHeight ?? 0) - 40;
     const lenis = getLenis();
     lenis?.resize(); // the page has just grown by the list
-    if (lenis) lenis.scrollTo(el, { offset, immediate: !motionOk() });
-    else window.scrollTo({ top: el.getBoundingClientRect().top + scrollY + offset });
+    if (lenis) lenis.scrollTo(placeOf(el) + offset, { immediate: !motionOk() });
+    else window.scrollTo({ top: placeOf(el) + offset });
   };
   const go = (e: React.FormEvent) => {
     e.preventDefault();
@@ -357,7 +360,8 @@ export function DoctorList({ doctors, specialties, search = false }: { doctors: 
           {t.clear}
         </button>
       )}
-      {open && shown.length < found.length && (
+      {open && <Pager of={pages} className="docs__pager" />}
+      {open && !pages.paged && shown.length < found.length && (
         <p className="docs__more">
           <button type="button" className="tlink" onClick={showAll}>
             {t.showAll} ({found.length})

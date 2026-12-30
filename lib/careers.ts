@@ -363,7 +363,7 @@ export const APPLICATION: Part[] = [
 
 const en = {
   title: "Careers",
-  banner: { title: ["Join", "the team."], lead: "Look after Beirut with us." },
+  banner: { title: ["Join the team."], lead: "Look after Beirut with us." },
   fields: { all: "All", nursing: "Nursing", medical: "Medical", technical: "Technical", admin: "Administration" } as Record<Field | "all", string>,
   why: {
     label: "Why join us",
@@ -445,7 +445,7 @@ const en = {
 
 const ar: typeof en = {
   title: "الوظائف",
-  banner: { title: ["انضمّوا", "إلى الفريق."], lead: "لنرعَ بيروت معًا." },
+  banner: { title: ["انضمّوا إلينا."], lead: "لنرعَ بيروت معًا." },
   fields: { all: "الكل", nursing: "التمريض", medical: "الطب", technical: "التقني", admin: "الإدارة" },
   why: {
     label: "لماذا نحن",

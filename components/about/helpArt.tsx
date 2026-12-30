@@ -3,7 +3,7 @@
  * positions' drawings (components/careers/jobArt.tsx): ink, with one stroke of
  * the brand turquoise. Drawn on a 120 grid. Decorative.
  */
-const A = { stroke: "var(--turquoise-deep)" } as const;
+const A = { stroke: "var(--ink-2)" } as const;
 
 const HELP_ART: Record<string, React.ReactNode> = {
   // two speech bubbles

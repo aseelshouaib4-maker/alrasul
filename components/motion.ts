@@ -3,6 +3,7 @@
 import type { RefObject } from "react";
 import { SplitText } from "gsap/SplitText";
 import { gsap, useGSAP, ScrollTrigger, MOTION_OK } from "@/lib/gsap";
+import { startAt, useFrames } from "./frames";
 
 if (typeof window !== "undefined") gsap.registerPlugin(SplitText);
 
@@ -53,7 +54,7 @@ export function useReveals(scope: RefObject<HTMLElement | null>, enabled = true)
           gsap.fromTo(
             el.querySelectorAll(".mask__in"),
             { yPercent: 112 },
-            { yPercent: 0, duration: 1.2, ease: "expo.out", stagger: 0.1, scrollTrigger: { trigger: el, start: "top 88%", toggleActions: replay } },
+            { yPercent: 0, duration: 1.2, ease: "expo.out", stagger: 0.1, scrollTrigger: { trigger: el, start: startAt(88), toggleActions: replay } },
           );
         });
 
@@ -70,7 +71,7 @@ export function useReveals(scope: RefObject<HTMLElement | null>, enabled = true)
                 duration: 1.15,
                 ease: "expo.out",
                 stagger: 0.045,
-                scrollTrigger: { trigger: el, start: "top 88%", toggleActions: replay },
+                scrollTrigger: { trigger: el, start: startAt(88), toggleActions: replay },
               }),
           });
         });
@@ -89,7 +90,7 @@ export function useReveals(scope: RefObject<HTMLElement | null>, enabled = true)
                   duration: 0.7,
                   ease: "power2.out",
                   stagger: { amount: Math.min(1.4, self.words.length * 0.03) },
-                  scrollTrigger: { trigger: el, start: "top 84%", toggleActions: replay },
+                  scrollTrigger: { trigger: el, start: startAt(84), toggleActions: replay },
                 },
               ),
           });
@@ -108,7 +109,7 @@ export function useReveals(scope: RefObject<HTMLElement | null>, enabled = true)
                 duration: 1.2,
                 ease: "expo.out",
                 stagger: 0.06,
-                scrollTrigger: { trigger: el, start: "top 86%", toggleActions: replay },
+                scrollTrigger: { trigger: el, start: startAt(86), toggleActions: replay },
               }),
           });
         });
@@ -125,7 +126,7 @@ export function useReveals(scope: RefObject<HTMLElement | null>, enabled = true)
               const near = rtl ? "right center" : "left center";
               const far = rtl ? "left center" : "right center";
               gsap.set(self.words, { autoAlpha: 0 });
-              const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 78%", toggleActions: replay } });
+              const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: startAt(78), toggleActions: replay } });
               self.lines.forEach((line, i) => {
                 const bar = document.createElement("span");
                 bar.className = "sw__bar";
@@ -147,13 +148,13 @@ export function useReveals(scope: RefObject<HTMLElement | null>, enabled = true)
             duration: 1,
             ease: "expo.out",
             delay: Number(el.dataset.close || 0.55),
-            scrollTrigger: { trigger: el, start: "top 94%", toggleActions: replay },
+            scrollTrigger: { trigger: el, start: startAt(94), toggleActions: replay },
           });
         });
 
         q("[data-bl]").forEach((el) => {
           gsap
-            .timeline({ scrollTrigger: { trigger: el, start: "top 90%", toggleActions: replay } })
+            .timeline({ scrollTrigger: { trigger: el, start: startAt(90), toggleActions: replay } })
             .fromTo(el.querySelector(".bl__bar"), { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: "expo.out" })
             .fromTo(el.querySelector(".bl__text"), { xPercent: rtl ? 105 : -105 }, { xPercent: 0, duration: 0.9, ease: "expo.out" }, 0.15);
         });
@@ -202,7 +203,7 @@ export function useReveals(scope: RefObject<HTMLElement | null>, enabled = true)
           gsap.fromTo(
             el,
             { clipPath: rtl ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)" },
-            { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.inOut", scrollTrigger: { trigger: el, start: "top 82%", toggleActions: replay } },
+            { clipPath: "inset(0% 0% 0% 0%)", duration: 1.4, ease: "expo.inOut", scrollTrigger: { trigger: el, start: startAt(82), toggleActions: replay } },
           );
         });
 
@@ -231,7 +232,7 @@ export function useReveals(scope: RefObject<HTMLElement | null>, enabled = true)
         const reveals = q("[data-reveal]");
         gsap.set(reveals, { autoAlpha: 0, x: (_: number, el: Element) => fromX(el), y: (_: number, el: Element) => fromY(el) });
         ScrollTrigger.batch(reveals, {
-          start: "top 90%",
+          start: startAt(90),
           onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, x: 0, y: 0, duration: 1.15, ease: "expo.out", stagger: 0.09, overwrite: true }),
           onLeaveBack: (batch) =>
             gsap.to(batch, {
@@ -249,7 +250,7 @@ export function useReveals(scope: RefObject<HTMLElement | null>, enabled = true)
 
       // Calls to action draw themselves out of their brand bar (CSS does the drawing).
       ScrollTrigger.batch(q("[data-cta]"), {
-        start: "top 94%",
+        start: startAt(94),
         onEnter: (batch) => batch.forEach((el, i) => setTimeout(() => el.classList.add("is-in"), i * 90)),
         onLeaveBack: (batch) => batch.forEach((el) => el.classList.remove("is-in")),
       });
@@ -257,4 +258,5 @@ export function useReveals(scope: RefObject<HTMLElement | null>, enabled = true)
     },
     { scope, dependencies: [enabled] },
   );
+  useFrames(scope, enabled);
 }

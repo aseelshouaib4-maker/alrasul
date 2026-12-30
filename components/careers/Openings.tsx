@@ -10,6 +10,8 @@ import { Icon } from "../icons";
 import { useListReveal } from "../media/parts";
 import { JobArt } from "./jobArt";
 import { RoleSheet } from "./Roles";
+import { placeOf } from "../frames";
+import { Pager, usePages } from "../pages";
 
 const FIRST = 3;
 
@@ -40,14 +42,18 @@ export function Openings({ items }: { items: Vacancy[] }) {
   const root = useRef<HTMLElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const turned = useRef(false);
-  useListReveal(root, LEAD ? ".op__list" : ".op__row", `${locale} ${all}`); // one piece rises as one piece
+  // All of them, on a computer: three at a time, so the section stays one screen tall.
+  const pages = usePages(list, sorted.length + 1, FIRST);
+  const from = all ? pages.start : 0;
+  const to = all ? pages.end : FIRST;
+  useListReveal(root, LEAD ? ".op__list" : ".op__row", `${locale} ${all} ${from}`); // one piece rises as one piece
 
   // Opened, the first new row takes the focus; closed, the section comes back into view.
   useLayoutEffect(() => {
     if (!turned.current) return;
     turned.current = false;
-    if (all) list.current?.querySelectorAll<HTMLElement>(".op__row :is(a, button)")[FIRST]?.focus({ preventScroll: true });
-    else if (root.current) scrollTo(root.current.getBoundingClientRect().top + scrollY - 60, { duration: 0.8 });
+    if (all) list.current?.querySelectorAll<HTMLElement>(".op__row :is(a, button)")[pages.paged ? 0 : FIRST]?.focus({ preventScroll: true });
+    else if (root.current) scrollTo(placeOf(root.current), { duration: 0.8 });
     ScrollTrigger.refresh();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [all]);
@@ -97,25 +103,28 @@ export function Openings({ items }: { items: Vacancy[] }) {
           </div>
         </div>
         <ul className="op__list" id="op-list" ref={list} data-all={all ? "" : undefined} onPointerLeave={() => setAt(null)}>
-          {(all ? sorted : sorted.slice(0, FIRST)).map((x, i) => (
-            <li key={x.slug} className={i < FIRST ? undefined : "op__new"} style={{ "--i": i - FIRST } as React.CSSProperties}>
-              {row(
-                x.slug,
-                <button type="button" aria-haspopup="dialog" onClick={() => setOpen(x)}>
-                  {x.title}
-                </button>,
-                x.line,
-                LEAD && i === 0 && x.urgent,
-              )}
-            </li>
-          ))}
-          {all && (
+          {sorted.map((x, i) =>
+            i < from || i >= to ? null : (
+              <li key={x.slug} className={i < FIRST ? undefined : "op__new"} style={{ "--i": i - FIRST } as React.CSSProperties}>
+                {row(
+                  x.slug,
+                  <button type="button" aria-haspopup="dialog" onClick={() => setOpen(x)}>
+                    {x.title}
+                  </button>,
+                  x.line,
+                  LEAD && i === 0 && x.urgent,
+                )}
+              </li>
+            ),
+          )}
+          {all && to > sorted.length && (
             <li className="op__new" style={{ "--i": sorted.length - FIRST } as React.CSSProperties}>
               {row("other", <a href={`/${locale}/careers/apply`}>{t.other}</a>, t.otherText)}
             </li>
           )}
         </ul>
       </div>
+      {all && <Pager of={pages} />}
       <Cta
         type="button"
         className="op__all"
@@ -124,6 +133,7 @@ export function Openings({ items }: { items: Vacancy[] }) {
         onClick={() => {
           turned.current = true;
           setAll(!all);
+          pages.show(all ? 0 : 1);
         }}
       >
         {all ? t.fewer : t.viewAll}

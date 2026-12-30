@@ -90,7 +90,7 @@ export function boardFigures(l: Locale) {
 
 const en = {
   title: "Achievements",
-  banner: { title: ["Earned", "together."], lead: "Every one belongs to a team." },
+  banner: { title: ["Earned together."], lead: "The work of our teams." },
   cats: { all: "All", cert: "Certificates", award: "Awards", first: "Medical firsts", research: "Research" },
   all: { label: "All achievements", lines: ["Every step", "forward."], filter: "Category", strip: "Achievements, newest first", prev: "Previous", next: "Next" },
   stats: {
@@ -118,7 +118,7 @@ const en = {
 
 const ar: typeof en = {
   title: "الإنجازات",
-  banner: { title: ["إنجازات", "نصنعها معًا."], lead: "كل إنجاز ثمرة عمل فريق." },
+  banner: { title: ["نصنعها معًا."], lead: "ثمرة عمل فرقنا." },
   cats: { all: "الكل", cert: "شهادات", award: "جوائز", first: "إنجازات طبية أولى", research: "أبحاث" },
   all: { label: "جميع الإنجازات", lines: ["خطوة", "بعد خطوة."], filter: "الفئة", strip: "الإنجازات من الأحدث إلى الأقدم", prev: "السابق", next: "التالي" },
   stats: {

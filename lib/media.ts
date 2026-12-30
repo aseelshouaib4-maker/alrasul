@@ -66,7 +66,11 @@ const en = {
     podcasts: { label: "Podcasts", count: "episodes" },
   },
   hub: {
-    banner: { title: ["Stories, research", "and voices."], lead: "News from the hospital, research by our teams, and videos and podcasts that explain care in plain words." },
+    banner: {
+      title: ["Our stories."],
+      lead: "News, research and videos.",
+      about: "News from the hospital, research by our teams, and videos and podcasts that explain care in plain words.",
+    },
     news: { eyebrow: "Latest news", lines: ["What's new", "at RAH."], all: "All news", more: "Latest posts" },
     articles: { eyebrow: "Scientific articles", lines: ["Research from", "our teams."], all: "All articles" },
     blogs: { eyebrow: "Our blog", lines: ["Advice to read", "and to keep."] },
@@ -373,7 +377,11 @@ const en = {
     } as Record<DetailKind, DetailBody>,
   },
   news: {
-    banner: { title: ["News from", "the hospital."], lead: "New services, milestones and events at Al-Rassoul Al-Aazam Hospital, and what they mean for our patients." },
+    banner: {
+      title: ["Hospital news."],
+      lead: "The latest from RAH.",
+      about: "New services, milestones and events at Al-Rassoul Al-Aazam Hospital, and what they mean for our patients.",
+    },
     eyebrow: "All news",
     lines: ["Every story,", "newest first."],
     filter: "Show news about",
@@ -468,7 +476,11 @@ const en = {
     ] as NewsItem[],
   },
   articles: {
-    banner: { title: ["Research from", "our teams."], lead: "Studies, reviews and case reports written by RAH's doctors, nurses and scientists, with a short summary of each." },
+    banner: {
+      title: ["Our research."],
+      lead: "Written by our teams.",
+      about: "Studies, reviews and case reports written by RAH's doctors, nurses and scientists, with a short summary of each.",
+    },
     eyebrow: "Scientific articles",
     lines: ["Read the", "research."],
     lead: "Filter by field, or search for a subject.",
@@ -591,8 +603,9 @@ const en = {
   },
   videos: {
     banner: {
-      title: ["Care, explained", "on screen."],
-      lead: "Short films that show you around the hospital, help you prepare for a visit, and let our doctors explain common conditions.",
+      title: ["Care on screen."],
+      lead: "Short films from the hospital.",
+      about: "Short films that show you around the hospital, help you prepare for a visit, and let our doctors explain common conditions.",
     },
     room: { eyebrow: "Our videos", lines: ["See inside."] },
     watch: "Watch video",
@@ -683,7 +696,11 @@ const en = {
     ] as Video[],
   },
   podcasts: {
-    banner: { title: ["Health talk,", "in your ears."], lead: "Conversations with our doctors and nurses about the questions patients and families bring to us every day." },
+    banner: {
+      title: ["Health talk."],
+      lead: "Listen to our doctors.",
+      about: "Conversations with our doctors and nurses about the questions patients and families bring to us every day.",
+    },
     show: {
       eyebrow: "The show",
       name: "RAH Health Talk",
@@ -801,7 +818,7 @@ const ar: MediaDict = {
     podcasts: { label: "البودكاست", count: "حلقة" },
   },
   hub: {
-    banner: { title: ["قصص وأبحاث", "وأصوات."], lead: "أخبار المستشفى، وأبحاث فرقنا، وفيديوهات وحلقات بودكاست تشرح الرعاية بكلمات بسيطة." },
+    banner: { title: ["قصصنا."], lead: "أخبار وأبحاث وفيديوهات.", about: "أخبار المستشفى، وأبحاث فرقنا، وفيديوهات وحلقات بودكاست تشرح الرعاية بكلمات بسيطة." },
     news: {
       eyebrow: "أحدث الأخبار",
       lines: ["الجديد في", "المستشفى."],
@@ -1085,7 +1102,7 @@ const ar: MediaDict = {
     },
   },
   news: {
-    banner: { title: ["أخبار", "المستشفى."], lead: "خدمات جديدة وإنجازات وفعاليات في مستشفى الرسول الأعظم، وما تعنيه لمرضانا." },
+    banner: { title: ["أخبار المستشفى."], lead: "آخر المستجدات.", about: "خدمات جديدة وإنجازات وفعاليات في مستشفى الرسول الأعظم، وما تعنيه لمرضانا." },
     eyebrow: "كل الأخبار",
     lines: ["كل الأخبار،", "الأحدث أولًا."],
     filter: "عرض الأخبار عن",
@@ -1180,7 +1197,7 @@ const ar: MediaDict = {
     ],
   },
   articles: {
-    banner: { title: ["أبحاث من", "فرقنا."], lead: "دراسات ومراجعات وتقارير حالات كتبها أطباء المستشفى وممرضوه وعلماؤه، مع ملخص قصير لكل منها." },
+    banner: { title: ["أبحاثنا."], lead: "بأقلام فرقنا.", about: "دراسات ومراجعات وتقارير حالات كتبها أطباء المستشفى وممرضوه وعلماؤه، مع ملخص قصير لكل منها." },
     eyebrow: "المقالات العلمية",
     lines: ["اقرأ", "الأبحاث."],
     lead: "اختر المجال، أو ابحث عن موضوع.",
@@ -1294,7 +1311,11 @@ const ar: MediaDict = {
     ],
   },
   videos: {
-    banner: { title: ["الرعاية،", "على الشاشة."], lead: "أفلام قصيرة تأخذك في جولة داخل المستشفى، وتساعدك على الاستعداد لزيارتك، ويشرح فيها أطباؤنا الحالات الشائعة." },
+    banner: {
+      title: ["الرعاية على الشاشة."],
+      lead: "أفلام قصيرة من المستشفى.",
+      about: "أفلام قصيرة تأخذك في جولة داخل المستشفى، وتساعدك على الاستعداد لزيارتك، ويشرح فيها أطباؤنا الحالات الشائعة.",
+    },
     room: { eyebrow: "أفلامنا", lines: ["شاهد عن قرب."] },
     watch: "شاهد الفيديو",
     all: "كل الفيديوهات",
@@ -1384,7 +1405,7 @@ const ar: MediaDict = {
     ],
   },
   podcasts: {
-    banner: { title: ["حديث الصحة،", "على مسمعك."], lead: "حوارات مع أطبائنا وممرضينا عن الأسئلة التي يحملها إلينا المرضى وعائلاتهم كل يوم." },
+    banner: { title: ["حديث الصحة."], lead: "استمعوا إلى أطبائنا.", about: "حوارات مع أطبائنا وممرضينا عن الأسئلة التي يحملها إلينا المرضى وعائلاتهم كل يوم." },
     show: {
       eyebrow: "البرنامج",
       name: "حديث الصحة",

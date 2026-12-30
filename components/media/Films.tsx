@@ -9,8 +9,10 @@ import { useSite } from "../SiteContext";
 import { SecHead } from "../about/parts";
 import { Cta, Photo } from "../ui";
 import { Icon } from "../icons";
+import { Pager, usePages } from "../pages";
 import { FilmScreen } from "./FilmScreen";
 import { motionOk, useMedia } from "./parts";
+import { startAt } from "../frames";
 
 /* ===========================================================================
    The films, two beside each other, each framed as the brand guide frames RAH's
@@ -61,6 +63,16 @@ export function Films({
   // On the Videos page the films stand series by series, so one follows on from another.
   const items = useMemo(() => (latest ? v.items.slice(0, shown) : (Object.keys(v.series) as Series[]).flatMap((s) => v.items.filter((it) => it.series === s))), [v, latest, shown]);
 
+  // The films follow one another down the page (client, 2026-12-30). Without `whole` four stand there at a time, and are turned.
+  const pages = usePages(root, items.length, STEP, { whole: true });
+  const from = !pages.paged ? 0 : latest ? Math.max(0, items.length - STEP) : pages.start;
+  const to = pages.paged ? from + STEP : items.length;
+  const { show } = pages;
+  useEffect(() => {
+    if (open !== null && open >= 0 && !latest) show(Math.floor(open / STEP));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
   useEffect(() => {
     if (play) play.current = (slug) => setOpen(items.findIndex((it) => it.slug === slug));
   }, [play, items]);
@@ -79,7 +91,7 @@ export function Films({
     was.current = shown;
     ScrollTrigger.getAll().forEach((t) => t.trigger && !t.trigger.isConnected && t.kill());
     ScrollTrigger.refresh();
-    if (toFocus.current !== null) root.current?.children[toFocus.current]?.querySelector<HTMLButtonElement>(".vf__hit")?.focus({ preventScroll: true });
+    if (toFocus.current !== null) root.current?.children[toFocus.current - from]?.querySelector<HTMLButtonElement>(".vf__hit")?.focus({ preventScroll: true });
     toFocus.current = null;
   }, [shown]);
 
@@ -96,7 +108,7 @@ export function Films({
           const q = gsap.utils.selector(el);
           const tl = gsap
             .timeline({
-              scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play none none reverse" },
+              scrollTrigger: { trigger: el, start: startAt(85), toggleActions: "play none none reverse" },
               delay: matchMedia(CARD === "safe" ? "(min-width: 900px)" : "(min-width: 1100px)").matches ? (i % (CARD === "safe" ? ROW : 4)) * 0.12 : 0,
               defaults: { ease: "expo.out" },
             })
@@ -113,7 +125,7 @@ export function Films({
       });
       return () => done.clear();
     },
-    { scope: root, dependencies: [ready, items.length] },
+    { scope: root, dependencies: [ready, items.length, from, to] },
   );
 
   return (
@@ -124,9 +136,11 @@ export function Films({
             {v.all}
           </a>
         )}
+        {!latest && <Pager of={pages} />}
       </SecHead>
       <ul className={CARD === "frame" ? "vf" : CARD === "safe" ? `vf vf--safe${ROW === 3 ? " vf--three" : ""}` : `vf vf--big vf--${CARD}`} ref={root}>
         {items.map((it, i) => {
+          if (i < from || i >= to) return null;
           const clip = TEST_CLIPS[it.slug];
           return (
             <li key={it.slug}>
@@ -217,7 +231,7 @@ export function Films({
         <FilmScreen
           items={items}
           at={open}
-          card={(i) => root.current!.children[i] as HTMLElement}
+          card={(i) => (root.current!.children[i - from] ?? root.current!.firstElementChild) as HTMLElement}
           onTurn={setOpen}
           onClose={() => {
             setHot(null);

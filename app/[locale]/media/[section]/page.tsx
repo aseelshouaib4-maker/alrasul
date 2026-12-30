@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, section } = await params;
   if (!SHOW_MEDIA || !isLocale(locale) || !isPage(section)) return {};
   const m = mediaDictionaries[locale];
-  return { title: `${m.tabs[section].label} · ${m.title} · ${dictionaries[locale].name}`, description: m[section].banner.lead };
+  return { title: `${m.tabs[section].label} · ${m.title} · ${dictionaries[locale].name}`, description: m[section].banner.about };
 }
 
 /** One Media listing page: News, Scientific articles, Videos or Podcasts. */

@@ -12,6 +12,7 @@ import "../careers.css";
 import "../portal.css";
 import "../portfolio.css";
 import "../buttons.css";
+import "../frame.css";
 
 // Brand typeface: Frutiger LT Arabic (licensed, not in the repo yet).
 // Until its web fonts are added to public/fonts (see globals.css), Noto Kufi

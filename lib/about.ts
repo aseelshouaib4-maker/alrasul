@@ -35,8 +35,9 @@ const en = {
   ],
 
   overview: {
-    title: ["A hospital", "built around people."],
-    lead: "A general hospital in Beirut, caring for families from the city and from across Lebanon.",
+    title: ["Built around people."],
+    lead: "Your hospital in Beirut.",
+    about: "A general hospital in Beirut, caring for families from the city and from across Lebanon.",
     brief: {
       text: "Al-Rassoul Al-Aazam Hospital is a general hospital on Airport Road in Beirut. Over 30 specialties, a 24-hour emergency department and a dedicated Heart Center work side by side, so families find the care they need in one place, close to home.",
     },
@@ -243,8 +244,9 @@ const ar: AboutDict = {
   ],
 
   overview: {
-    title: ["مستشفى", "يتمحور حول الإنسان."],
-    lead: "مستشفى عام في بيروت، يرعى العائلات من المدينة ومن مختلف المناطق اللبنانية.",
+    title: ["الإنسان أولًا."],
+    lead: "مستشفاكم في بيروت.",
+    about: "مستشفى عام في بيروت، يرعى العائلات من المدينة ومن مختلف المناطق اللبنانية.",
     brief: {
       text: "مستشفى الرسول الأعظم مستشفى عام على طريق المطار في بيروت. أكثر من 30 اختصاصًا، وقسم طوارئ على مدار الساعة، ومركز متخصّص للقلب تعمل جنبًا إلى جنب، لتجد العائلات الرعاية التي تحتاجها في مكان واحد، قريبًا من منازلها.",
     },

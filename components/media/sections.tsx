@@ -10,6 +10,7 @@ import { Cta, LogoMark, Photo } from "../ui";
 import { Icon, type IconName } from "../icons";
 import { SecHead } from "../about/parts";
 import { Cover, FIELD_TONES, Wave, motionOk, pad, useDetailHref, useMedia, useMediaHref } from "./parts";
+import { startAt } from "../frames";
 
 const replay = "play none none reverse";
 type Head = { index: string; label: string; lines: string[] };
@@ -252,7 +253,8 @@ export function LeadStories() {
 /** Small cards close together, the title to their left (client, 2026-12-26). `false`: the large cards under the title. */
 const ARTICLES_SMALL: boolean = true;
 
-export function ArticleCards() {
+/** `only` and `head`: on a doctor's page, the articles on their subject under that page's own title. */
+export function ArticleCards({ only, head }: { only?: string[]; head?: Head } = {}) {
   const m = useMedia();
   const a = m.articles;
   const href = useMediaHref();
@@ -269,7 +271,7 @@ export function ArticleCards() {
           const q = gsap.utils.selector(el);
           gsap
             .timeline({
-              scrollTrigger: { trigger: el, start: "top 82%", toggleActions: replay },
+              scrollTrigger: { trigger: el, start: startAt(82), toggleActions: replay },
               delay: matchMedia("(min-width: 900px)").matches ? i * 0.14 : 0,
               defaults: { ease: "expo.out" },
             })
@@ -285,9 +287,9 @@ export function ArticleCards() {
   return (
     <section className="sec mhub-art" id="articles" ref={root}>
       <div className={ARTICLES_SMALL ? "aps-in aps-in--small" : "aps-in"}>
-        <SecHead index="03" label={m.hub.articles.eyebrow} lines={m.hub.articles.lines} />
+        <SecHead index={head?.index ?? "03"} label={head?.label ?? m.hub.articles.eyebrow} lines={head?.lines ?? m.hub.articles.lines} />
         <ul className="aps">
-          {a.items.slice(0, 3).map((it) => (
+          {(only ? only.map((s) => a.items.find((it) => it.slug === s)!) : a.items.slice(0, 3)).map((it) => (
             <li key={it.slug}>
               <article className="ap">
                 <div className="ap__ph" aria-hidden>

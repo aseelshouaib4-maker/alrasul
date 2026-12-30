@@ -14,7 +14,7 @@ export type Faq = { q: string; a: string; link?: { label: string; href: string }
 
 const en = {
   title: "Contact us",
-  banner: { title: ["Talk", "to us."], lead: "One number, day and night." },
+  banner: { title: ["Talk to us."], lead: "Day and night." },
   about: "Call, write or visit us. The phone is answered day and night.",
   address: "Imam Khomeini Road, Burj el-Barajneh, Beirut",
   reach: { title: "Contact info", lines: ["Call, write", "or visit."], phone: "Phone", email: "Email", address: "Address" },
@@ -50,7 +50,7 @@ const en = {
 
 const ar: typeof en = {
   title: "تواصل معنا",
-  banner: { title: ["تحدّثوا", "إلينا."], lead: "رقم واحد، ليلًا ونهارًا." },
+  banner: { title: ["تحدّثوا إلينا."], lead: "ليلًا ونهارًا." },
   about: "اتصلوا بنا أو راسلونا أو زورونا. نردّ على الهاتف ليلًا ونهارًا.",
   address: "طريق الإمام الخميني، برج البراجنة، بيروت",
   reach: { title: "معلومات التواصل", lines: ["اتصلوا، راسلونا", "أو زورونا."], phone: "الهاتف", email: "البريد الإلكتروني", address: "العنوان" },

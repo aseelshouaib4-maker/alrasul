@@ -147,7 +147,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: clamp(460px, 74svh, 760px);
+  min-height: clamp(340px, 54svh, 560px); /* a band, not a screen (client, 2026-12-30) */
   overflow: hidden;
   background: var(--ground);
   color: var(--white);
@@ -168,22 +168,22 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: radial-gradient(ellipse 62% 58% at 50% 54%, rgba(13, 52, 53, 0.5) 0%, rgba(13, 52, 53, 0) 100%),
-    linear-gradient(to bottom, rgba(13, 52, 53, 0.62) 0%, rgba(13, 52, 53, 0.48) 40%, rgba(13, 52, 53, 0.66) 100%);
+  background: radial-gradient(ellipse 62% 58% at 50% 54%, rgba(28, 26, 51, 0.5) 0%, rgba(28, 26, 51, 0) 100%),
+    linear-gradient(to bottom, rgba(28, 26, 51, 0.62) 0%, rgba(28, 26, 51, 0.48) 40%, rgba(28, 26, 51, 0.66) 100%);
 }
 /* The homepage hero's veil, weighted towards the foot where the title sits. */
 .pv__veil {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(13, 52, 53, 0.55) 0%, rgba(13, 52, 53, 0) 26%),
-    linear-gradient(to top, rgba(13, 52, 53, 0.9) 0%, rgba(13, 52, 53, 0.6) 36%, rgba(13, 52, 53, 0) 72%),
-    linear-gradient(to right, rgba(13, 52, 53, 0.5) 0%, rgba(13, 52, 53, 0) 62%);
+  background: linear-gradient(to bottom, rgba(28, 26, 51, 0.55) 0%, rgba(28, 26, 51, 0) 26%),
+    linear-gradient(to top, rgba(28, 26, 51, 0.9) 0%, rgba(28, 26, 51, 0.6) 36%, rgba(28, 26, 51, 0) 72%),
+    linear-gradient(to right, rgba(28, 26, 51, 0.5) 0%, rgba(28, 26, 51, 0) 62%);
 }
 [dir="rtl"] .pv__veil {
-  background: linear-gradient(to bottom, rgba(13, 52, 53, 0.55) 0%, rgba(13, 52, 53, 0) 26%),
-    linear-gradient(to top, rgba(13, 52, 53, 0.9) 0%, rgba(13, 52, 53, 0.6) 36%, rgba(13, 52, 53, 0) 72%),
-    linear-gradient(to left, rgba(13, 52, 53, 0.5) 0%, rgba(13, 52, 53, 0) 62%);
+  background: linear-gradient(to bottom, rgba(28, 26, 51, 0.55) 0%, rgba(28, 26, 51, 0) 26%),
+    linear-gradient(to top, rgba(28, 26, 51, 0.9) 0%, rgba(28, 26, 51, 0.6) 36%, rgba(28, 26, 51, 0) 72%),
+    linear-gradient(to left, rgba(28, 26, 51, 0.5) 0%, rgba(28, 26, 51, 0) 62%);
 }
 .bn__in {
   display: flex;
@@ -217,15 +217,15 @@
 }
 /* All white, as in the homepage's hero (L-052). */
 .bn__title {
-  max-width: 16ch;
-  margin-top: clamp(14.4px, 1.8vw, 25.2px);
-  font-size: clamp(2.5rem, 5vw, 5rem);
+  text-wrap: balance;
+  margin-top: clamp(10.8px, 1.2vw, 18px);
+  font-size: clamp(2rem, 3.7vw, 3.5rem);
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.035em;
 }
 [dir="rtl"] .bn__title {
-  font-size: clamp(2.2rem, 4.3vw, 4.3rem);
+  font-size: clamp(1.9rem, 3.3vw, 3.1rem);
   line-height: 1.35;
   letter-spacing: 0;
 }
@@ -239,7 +239,7 @@
 }
 .bn__lead {
   max-width: 36rem;
-  margin-top: clamp(18px, 2vw, 27px);
+  margin-top: clamp(9px, 1vw, 14.4px);
   font-size: clamp(1rem, 1.2vw, 1.1875rem);
   line-height: 1.65;
   color: rgba(255, 255, 255, 0.92);
@@ -252,7 +252,7 @@
 }
 @media (max-width: 899px) {
   .bn {
-    min-height: clamp(420px, 68svh, 620px);
+    min-height: clamp(320px, 46svh, 440px);
   }
 }
 
@@ -549,7 +549,7 @@
 .fc__veil {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(13, 52, 53, 0.86) 0%, rgba(13, 52, 53, 0.4) 38%, rgba(13, 52, 53, 0) 64%);
+  background: linear-gradient(to top, rgba(28, 26, 51, 0.86) 0%, rgba(28, 26, 51, 0.4) 38%, rgba(28, 26, 51, 0) 64%);
 }
 .fc__cap {
   position: absolute;
@@ -791,7 +791,7 @@
 }
 .dial__track {
   position: relative;
-  height: calc(100svh + (var(--n) - 1) * 55svh + 30svh);
+  height: calc(100svh + (var(--n) - 1) * 75svh + 30svh);
 }
 .dial__stage {
   position: sticky;
@@ -889,7 +889,7 @@
   inset-inline: 0;
   display: flex;
   flex-direction: column;
-  height: calc(var(--n) * 55svh);
+  height: calc(var(--n) * 75svh);
   visibility: hidden;
   pointer-events: none;
 }
@@ -1441,7 +1441,7 @@
   overflow: visible;
 }
 .cert::backdrop {
-  background: rgba(13, 52, 53, 0.72);
+  background: rgba(28, 26, 51, 0.72);
 }
 .cert[open] .cert__in {
   animation: cert-in 0.5s var(--ease);

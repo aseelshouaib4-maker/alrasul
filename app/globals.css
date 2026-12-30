@@ -33,11 +33,12 @@
             or wipes from behind them. One ease, three durations.
    ========================================================================== */
 :root {
-  --turquoise: #47bebf;
-  --green: #70b947;
+  /* The designer's five colours (client, 2026-12-30): nothing else is used. The
+     lighter steps are the same colours over white; to do without them, set each to var(--white). */
+  --turquoise: #47bebf; /* 1, leads */
+  --green: #70b947; /* 2, supports */
   --ink: #1c1a33; /* color.text.primary */
-  --turquoise-deep: #2b9d9e;
-  --ground: #0d3435; /* dark sections and photo fades on the inner pages: deep teal, in place of the navy ink (client: no navy, L-089) */
+  --ground: var(--ink); /* photo fades, and what is behind a photo while it loads */
   /* Glass: one material for the navbar, its menus and the buttons. */
   --glass-blur: blur(18px) saturate(170%);
   --glass-light: rgba(255, 255, 255, 0.5); /* frosted white, mostly clear: the nav bar */
@@ -46,10 +47,14 @@
   --glass-dark: rgba(28, 26, 51, 0.2); /* frosted ink, over the hero photo */
   --glass-edge: rgba(255, 255, 255, 0.6);
   --ink-2: #5e5b73; /* color.text.secondary */
-  --tint: #e2f2f3; /* the guide's light turquoise */
-  --white: #fff;
-  --red: #e63946;
-  --red-text: #cf2c3a; /* red that passes 4.5:1 on white */
+  --tint: color-mix(in srgb, var(--turquoise) 16%, var(--white));
+  --light: color-mix(in srgb, var(--turquoise) 48%, var(--white));
+  --tint-green: color-mix(in srgb, var(--green) 16%, var(--white));
+  --veil: color-mix(in srgb, var(--ink) 5%, var(--white)); /* a control that is off */
+  --white: #ffffff;
+  --red: #e63946; /* the Heart Center and BCI only (client, 2026-12-30); nothing else on the site is red */
+  --red-text: #cf2c3a; /* red that passes 4.5:1 on white, and under white */
+  --bad: var(--ink); /* a field to correct: a dark line and a line of text */
   --line: rgba(28, 26, 51, 0.12);
 
   --font: "Frutiger LT Arabic", var(--font-kufi), "Segoe UI", Tahoma, Arial, sans-serif;
@@ -258,10 +263,10 @@ ol {
   --h: 48.6px;
   --rad: var(--r-btn);
   --pane: var(--turquoise);
-  --fill-hover: var(--turquoise-deep);
+  --fill-hover: var(--light);
   --glow: rgba(255, 255, 255, 0.42);
   --hi: rgba(255, 255, 255, 0.45);
-  --lift: 0 14px 24px -14px rgba(43, 157, 158, 0.75), 0 2px 5px -2px rgba(28, 26, 51, 0.24);
+  --lift: 0 14px 24px -14px rgba(71, 190, 191, 0.75), 0 2px 5px -2px rgba(28, 26, 51, 0.24);
   position: relative;
   isolation: isolate;
   display: inline-flex;
@@ -316,7 +321,7 @@ ol {
     transform: translate(-50%, -50%) scale(1);
   }
   .cta:hover {
-    --lift: 0 18px 28px -14px rgba(43, 157, 158, 0.85), 0 2px 5px -2px rgba(28, 26, 51, 0.24);
+    --lift: 0 18px 28px -14px rgba(71, 190, 191, 0.85), 0 2px 5px -2px rgba(28, 26, 51, 0.24);
   }
 }
 .cta:active {
@@ -334,7 +339,7 @@ ol {
   --fill-hover: rgba(71, 190, 191, 0.2);
   --glow: transparent;
   --hi: transparent;
-  --lift: 0 14px 24px -14px rgba(0, 0, 0, 0.5);
+  --lift: 0 14px 24px -14px rgba(28, 26, 51, 0.5);
   color: var(--ink);
 }
 /* Red: the Heart Center's way to BCI. White label (5:1 on this red). */
@@ -392,7 +397,7 @@ ol {
   transform: translateY(-100%);
 }
 .cta:focus-visible {
-  outline: 2px solid var(--turquoise-deep);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 .cta--light:focus-visible {
@@ -642,7 +647,7 @@ ol {
   inset-inline: 0;
   bottom: 13px; /* a clear gap under the letters */
   height: 2px;
-  background: var(--turquoise-deep);
+  background: var(--turquoise);
   transform: scaleX(0);
   transform-origin: var(--start) center;
   transition: transform 0.5s var(--ease);
@@ -1191,7 +1196,7 @@ main {
   color: var(--ink-2);
 }
 .bw__sub[data-error] {
-  color: var(--red-text);
+  color: var(--bad);
 }
 .bw__row {
   display: grid;
@@ -1238,7 +1243,7 @@ main {
   color: var(--turquoise);
 }
 .bw__field[aria-invalid="true"] .bw__label {
-  color: var(--red-text);
+  color: var(--bad);
 }
 .bw__value {
   grid-area: value;
@@ -1543,7 +1548,7 @@ main {
   outline: none;
 }
 .svc__card-link:focus-visible::after {
-  outline: 2px solid var(--turquoise-deep);
+  outline: 2px solid var(--ink);
   outline-offset: 4px;
 }
 .svc__card-media {
@@ -1624,7 +1629,7 @@ main {
     color: var(--ink);
   }
   .svc__row:focus-visible {
-    outline: 2px solid var(--turquoise-deep);
+    outline: 2px solid var(--ink);
     outline-offset: 2px;
   }
   .svc__row[aria-current="true"] {
@@ -2223,7 +2228,7 @@ main {
   cursor: pointer;
 }
 .heart__spike:focus-visible {
-  outline: 2px solid var(--red-text);
+  outline: 2px solid var(--ink);
   outline-offset: -2px;
 }
 .heart__ecg svg {
@@ -2270,12 +2275,12 @@ main {
   gap: 27px 36px;
   min-width: min(100%, 288px);
 }
-/* From the guide's "voice" poster: a small green bar beside the name. */
+/* From the guide's "voice" poster: a small bar beside the name, red in this section. */
 .heart__row {
   display: flex;
   flex-direction: column;
   padding-inline-start: 14.4px;
-  border-inline-start: var(--dash) solid var(--green);
+  border-inline-start: var(--dash) solid var(--red);
 }
 .heart__row-num {
   font-size: clamp(2.4rem, 6vw, 4.5rem);
@@ -2389,7 +2394,7 @@ main {
   }
   .heart__caption {
     padding-inline-start: 16.2px;
-    border-inline-start: var(--dash) solid var(--green);
+    border-inline-start: var(--dash) solid var(--red);
   }
   .heart__labels {
     display: grid;
@@ -2801,7 +2806,7 @@ main {
   box-shadow: 0 1px 0 var(--ink);
 }
 .cform [aria-invalid="true"] {
-  border-color: var(--red-text);
+  border-color: var(--bad);
 }
 .cform .cta {
   justify-self: start;
@@ -2988,7 +2993,7 @@ main {
   width: 54px;
   height: 54px;
   background: var(--tint);
-  color: var(--turquoise-deep);
+  color: var(--turquoise);
 }
 .portal__name {
   grid-area: name;
