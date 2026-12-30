@@ -1,0 +1,38 @@
+/* The inside page of news, leaflets, articles and success stories (Story.tsx) */
+.st__top { position: relative; padding-bottom: 64px; }
+.st__photo { position: relative; height: clamp(440px, 74svh, 680px); overflow: hidden; background: var(--tint); }
+.st__card { position: absolute; bottom: 0; inset-inline-start: var(--gutter); width: min(720px, 100% - var(--gutter) * 2); padding: 32px 40px 30px; background: var(--white); box-shadow: var(--shadow); }
+.st h1 { margin: 14px 0 12px; font-size: clamp(1.9rem, 3vw, 2.8rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.025em; text-wrap: balance; }
+[dir="rtl"] .st h1 { line-height: 1.4; letter-spacing: 0; }
+.mh .st__read { display: grid; grid-template-columns: 270px minmax(0, 760px); gap: clamp(48px, 7.6vw, 110px); }
+.st__read aside > * + * { margin-top: 36px; }
+.st__read aside .ldown { width: 100%; }
+.st__share h2 { padding-bottom: 12px; font-size: 1.05rem; font-weight: 600; }
+.mh .st__share button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 0; border-top: 1px solid var(--line); }
+.st__share button:last-child { border-bottom: 1px solid var(--line); }
+.st__share button:hover { color: var(--turquoise-deep); }
+.st__share svg { color: var(--turquoise-deep); }
+.st__lead { font-size: 1.38rem; line-height: 1.6; text-wrap: pretty; }
+.st__text section { margin-top: 38px; }
+.st__text h2 { font-size: 1.6rem; font-weight: 600; line-height: 1.35; letter-spacing: -0.015em; }
+[dir="rtl"] .st__text h2 { letter-spacing: 0; }
+.st__text section > p { margin-top: 12px; font-size: 1.1rem; line-height: 1.75; color: var(--ink-2); }
+.st__text figure { margin: 34px 0 0; padding-inline-start: 26px; border-inline-start: var(--dash) solid var(--green); }
+.st__text blockquote { margin: 0; font-size: 1.5rem; font-weight: 600; line-height: 1.45; }
+.st__text figcaption { margin-top: 8px; color: var(--ink-2); }
+.st__more { border-top: 1px solid var(--line); }
+@media (min-width: 900px) {
+  .st__read aside { position: sticky; top: 120px; align-self: start; }
+}
+@media (max-width: 899px) {
+  .st__top { padding-bottom: 0; }
+  .st__photo { height: 380px; }
+  .st__card { position: relative; inset: auto; width: auto; margin: -70px 16px 0; padding: 22px 22px 24px; }
+  .mh .st__read { grid-template-columns: minmax(0, 1fr); }
+  .st__read aside { order: 2; }
+  .st__lead { font-size: 1.2rem; }
+}
+@media print {
+  .st__share, .st__more, .st__photo { display: none; }
+  .st__card { position: static; box-shadow: none; }
+}

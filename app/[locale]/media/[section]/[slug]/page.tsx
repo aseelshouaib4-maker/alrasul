@@ -3,9 +3,13 @@ import { notFound } from "next/navigation";
 import { dictionaries, isLocale, SHOW_MEDIA, type Locale } from "@/lib/content";
 import { DETAIL_KINDS, mediaDictionaries, podcastAt, seriesOf, type DetailKind as AnyKind } from "@/lib/media";
 import Details from "@/components/media/Details";
+import StoryShell from "@/components/media/StoryShell";
 import PodcastShell from "@/components/media/PodcastShell";
 
 type Props = { params: Promise<{ locale: string; section: string; slug: string }> };
+
+/** The kinds that open the shared inside page (components/media/Story.tsx). */
+const STORY: string[] = ["news"];
 
 type DetailKind = Exclude<AnyKind, "blogs">;
 
@@ -39,5 +43,6 @@ export default async function Page({ params }: Props) {
   const { locale, section, slug } = await params;
   if (SHOW_MEDIA && isLocale(locale) && section === "podcasts" && podcastAt(mediaDictionaries[locale].podcasts, slug)) return <PodcastShell locale={locale} slug={slug} />;
   if (!SHOW_MEDIA || !isLocale(locale) || !isKind(section) || !find(locale, section, slug)) notFound();
+  if (STORY.includes(section)) return <StoryShell locale={locale} kind={section} slug={slug} />;
   return <Details locale={locale} kind={section} slug={slug} />;
 }
