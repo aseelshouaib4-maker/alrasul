@@ -11,7 +11,7 @@ import LetsConnect from "../LetsConnect";
 import { Curtain, PageBanner } from "../about/parts";
 import { useMedia, type MediaTab } from "./parts";
 import { ArticlesArchive } from "./archives/Articles";
-import { EpisodesArchive } from "./archives/Episodes";
+import { PodcastsArchive } from "./archives/Podcasts";
 import { NewsArchive } from "./archives/News";
 import { VideosArchive } from "./archives/Videos";
 import Hub from "./hub/Hub";
@@ -36,8 +36,8 @@ function Body({ page }: { page: MediaTab }) {
         {page === "news" && <NewsArchive />}
         {page === "articles" && <ArticlesArchive />}
         {page === "videos" && <VideosArchive />}
-        {page === "podcasts" && <EpisodesArchive />}
-        <LetsConnect index={page === "overview" ? "07" : "02"} />
+        {page === "podcasts" && <PodcastsArchive />}
+        <LetsConnect index={page === "overview" ? "07" : page === "podcasts" ? "03" : "02"} />
       </main>
       <Footer />
     </>

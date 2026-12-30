@@ -319,14 +319,10 @@ export const DOCTOR_CUTS: Record<string, { src: string; w: number; h: number; ne
   ].map(([w, h, near], i) => [DOCTOR_IMAGES[i], { src: `/images/test/doctors/${i}.webp`, w, h, near }]),
 );
 
-/** One stand-in photo per episode, by number. */
-export const EPISODE_IMAGES: Record<number, string> = {
-  14: DOCTOR_IMAGES[1],
-  13: DEPARTMENT_IMAGES.pediatrics,
-  12: DOCTOR_IMAGES[6],
-  11: DEPARTMENT_IMAGES.physiotherapy,
-  10: DOCTOR_IMAGES[5],
-  9: DOCTOR_IMAGES[2],
-  8: MEDIA_IMAGES.news["pharmacy-24h"],
-  7: SERVICE_IMAGES[3],
+/** One stand-in cover per podcast series. */
+export const SERIES_COVERS: Record<string, string> = {
+  health: DOCTOR_IMAGES[1],
+  heart: TOPIC_IMAGES.heart.src,
+  "little-ones": DEPARTMENT_IMAGES.pediatrics,
+  pharmacist: TOPIC_IMAGES.medicines.src,
 };

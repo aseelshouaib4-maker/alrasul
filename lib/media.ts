@@ -44,12 +44,27 @@ export type TopicRef = { kind: "articles" | "blogs" | "news"; slug: string } | {
 export type Topic = { slug: string; icon: string; name: string; text: string; refs: TopicRef[] };
 
 /** The kinds that have a details page (/media/<kind>/<slug>). */
+/** Every podcast series, the main show first. */
+export const seriesOf = (p: MediaDict["podcasts"]): PodcastSeries[] => [{ slug: "health", name: p.show.name, text: p.show.text, count: p.items[0].n, items: p.items }, ...p.more];
+/** A series or an episode by its address: "heart", "heart-8". */
+export function podcastAt(p: MediaDict["podcasts"], slug: string) {
+  for (const s of seriesOf(p)) {
+    if (s.slug === slug) return { s, ep: null };
+    const ep = s.items.find((e) => `${s.slug}-${e.n}` === slug);
+    if (ep) return { s, ep };
+  }
+  return null;
+}
+
 export const DETAIL_KINDS = ["news", "articles", "leaflets"] as const;
 /** The blog posts became the leaflets (Bayan, 2026-12-29). Their copy is kept, but they have no pages and nothing links to them. */
 export type DetailKind = (typeof DETAIL_KINDS)[number] | "blogs";
 export type DetailBody = { sections: { title: string; text: string[] }[]; quote: { text: string; by: string }; facts: { label: string; value: string }[] };
 
-export type Episode = { n: number; title: string; guest: string; date: string; minutes: number; text: string };
+/** A podcast series: its episodes, newest first, and how many it has in all. */
+export type PodcastSeries = { slug: string; name: string; text: string; count: number; items: (Omit<Episode, "text"> & { text?: string })[] };
+/** `at` is the day it was published, for sorting; `date` is how it is written. */
+export type Episode = { n: number; title: string; guest: string; at: string; date: string; minutes: number; text: string };
 
 const en = {
   title: "Media",
@@ -75,7 +90,7 @@ const en = {
     news: { eyebrow: "Latest news", lines: ["What's new", "at RAH."], all: "All news", more: "Latest posts" },
     articles: { eyebrow: "Scientific articles", lines: ["Research from", "our teams."], all: "All articles" },
     blogs: { eyebrow: "Our blog", lines: ["Advice to read", "and to keep."] },
-    podcasts: { eyebrow: "Recent podcasts", lines: ["Listen to", "our doctors."], all: "All episodes" },
+    podcasts: { eyebrow: "Recent podcasts", lines: ["Listen to", "our doctors."], all: "All series" },
     topics: { eyebrow: "Health topics", lines: ["Start with what", "matters to you."] },
     readArticle: "Read the article",
   },
@@ -691,7 +706,7 @@ const en = {
       eyebrow: "The show",
       name: "RAH Health Talk",
       lines: ["Health talk,", "every fortnight."],
-      text: "Each episode takes one subject, from sleep to heart health, and talks it through with the team who treats it. About half an hour, in Arabic and English.",
+      text: "One subject each time, from sleep to flu, talked through with the team who treats it.",
       facts: [
         { value: "14", label: "episodes" },
         { value: "2", label: "new each month" },
@@ -710,6 +725,7 @@ const en = {
         n: 14,
         title: "Winter flu: who needs the vaccine?",
         guest: "Internal medicine team",
+        at: "2026-12-10",
         date: "10 Dec 2026",
         minutes: 28,
         text: "Who is most at risk this winter, when to get vaccinated, and how to tell flu from a cold.",
@@ -718,6 +734,7 @@ const en = {
         n: 13,
         title: "Raising a child with asthma",
         guest: "Paediatrics team",
+        at: "2026-11-25",
         date: "25 Nov 2026",
         minutes: 34,
         text: "Inhalers, triggers at home and at school, and a plan for the nights it gets worse.",
@@ -726,6 +743,7 @@ const en = {
         n: 12,
         title: "Sleep and heart health",
         guest: "Beirut Cardiac Institution",
+        at: "2026-10-28",
         date: "28 Oct 2026",
         minutes: 31,
         text: "Why short or broken sleep strains the heart, and what helps you sleep better tonight.",
@@ -734,6 +752,7 @@ const en = {
         n: 11,
         title: "After a stroke: the first three months",
         guest: "Neurology and rehabilitation",
+        at: "2026-10-14",
         date: "14 Oct 2026",
         minutes: 37,
         text: "What recovery looks like week by week, and how families can help at home.",
@@ -742,6 +761,7 @@ const en = {
         n: 10,
         title: "Back pain: rest or move?",
         guest: "Physiotherapy team",
+        at: "2026-09-30",
         date: "30 Sep 2026",
         minutes: 26,
         text: "Most back pain gets better with movement. When to rest, when to move and when to see a doctor.",
@@ -750,6 +770,7 @@ const en = {
         n: 9,
         title: "Your first prenatal visit",
         guest: "Women's health clinics",
+        at: "2026-09-16",
         date: "16 Sep 2026",
         minutes: 29,
         text: "The tests, the questions and the plan you will leave with after the first appointment.",
@@ -758,6 +779,7 @@ const en = {
         n: 8,
         title: "Antibiotics: when they help and when they don't",
         guest: "Pharmacy and infection control",
+        at: "2026-09-02",
         date: "2 Sep 2026",
         minutes: 24,
         text: "Why antibiotics don't treat a cold, and how to take them right when you need them.",
@@ -766,11 +788,51 @@ const en = {
         n: 7,
         title: "Blood tests without the worry",
         guest: "Laboratory",
+        at: "2026-08-19",
         date: "19 Aug 2026",
         minutes: 22,
         text: "Fasting, timing and reading your results online, explained by the people who run the tests.",
       },
     ] as Episode[],
+    // The other series: samples, until the hospital names its own.
+    more: [
+      {
+        slug: "heart",
+        name: "Heart to Heart",
+        text: "Beirut Cardiac Institution's doctors on living well with your heart, before and after treatment.",
+        count: 8,
+        items: [
+          { n: 8, title: "Life after a stent", guest: "Cardiology team", at: "2026-12-03", date: "3 Dec 2026", minutes: 26 },
+          { n: 7, title: "Is it your heart, or stress?", guest: "Emergency and cardiology", at: "2026-11-12", date: "12 Nov 2026", minutes: 24 },
+          { n: 6, title: "Exercise after a heart attack", guest: "Cardiac rehabilitation", at: "2026-10-22", date: "22 Oct 2026", minutes: 29 },
+          { n: 5, title: "Salt, and where it hides", guest: "Nutrition team", at: "2026-10-01", date: "1 Oct 2026", minutes: 21 },
+        ],
+      },
+      {
+        slug: "little-ones",
+        name: "Little Ones",
+        text: "For parents: our paediatrics team on the questions of the first years.",
+        count: 10,
+        items: [
+          { n: 10, title: "Fever at night: what to do first", guest: "Paediatrics team", at: "2026-12-07", date: "7 Dec 2026", minutes: 19 },
+          { n: 9, title: "The first week at home", guest: "Neonatal unit", at: "2026-11-20", date: "20 Nov 2026", minutes: 23 },
+          { n: 8, title: "Vaccines, month by month", guest: "Paediatrics team", at: "2026-11-02", date: "2 Nov 2026", minutes: 25 },
+          { n: 7, title: "When a child won't eat", guest: "Nutrition team", at: "2026-10-15", date: "15 Oct 2026", minutes: 20 },
+        ],
+      },
+      {
+        slug: "pharmacist",
+        name: "Ask the Pharmacist",
+        text: "Short answers about medicines: what to take, when, and what not to mix.",
+        count: 6,
+        items: [
+          { n: 6, title: "Painkillers: which one, and when", guest: "Pharmacy team", at: "2026-11-30", date: "30 Nov 2026", minutes: 12 },
+          { n: 5, title: "Can I stop when I feel better?", guest: "Pharmacy team", at: "2026-11-09", date: "9 Nov 2026", minutes: 11 },
+          { n: 4, title: "Medicines and coffee", guest: "Pharmacy team", at: "2026-10-19", date: "19 Oct 2026", minutes: 9 },
+          { n: 3, title: "Travelling with your medicines", guest: "Pharmacy team", at: "2026-09-28", date: "28 Sep 2026", minutes: 13 },
+        ],
+      },
+    ] as PodcastSeries[],
   },
   press: {
     eyebrow: "Press office",
@@ -813,7 +875,7 @@ const ar: MediaDict = {
     },
     articles: { eyebrow: "المقالات العلمية", lines: ["أبحاث من", "فرقنا."], all: "كل المقالات" },
     blogs: { eyebrow: "المدونة", lines: ["نصائح تقرأها", "وتحتفظ بها."] },
-    podcasts: { eyebrow: "أحدث حلقات البودكاست", lines: ["استمع إلى", "أطبائنا."], all: "كل الحلقات" },
+    podcasts: { eyebrow: "أحدث حلقات البودكاست", lines: ["استمع إلى", "أطبائنا."], all: "كل السلاسل" },
     topics: { eyebrow: "مواضيع صحية", lines: ["ابدأ بما", "يهمّك."] },
     readArticle: "اقرأ المقال",
   },
@@ -1391,7 +1453,7 @@ const ar: MediaDict = {
       eyebrow: "البرنامج",
       name: "حديث الصحة",
       lines: ["حديث الصحة،", "كل أسبوعين."],
-      text: "كل حلقة تتناول موضوعًا واحدًا، من النوم إلى صحة القلب، وتناقشه مع الفريق الذي يعالجه. نحو نصف ساعة، بالعربية والإنجليزية.",
+      text: "موضوع واحد في كل مرة، من النوم إلى الإنفلونزا، مع الفريق الذي يعالجه.",
       facts: [
         { value: "14", label: "حلقة" },
         { value: "2", label: "جديدتان كل شهر" },
@@ -1410,6 +1472,7 @@ const ar: MediaDict = {
         n: 14,
         title: "إنفلونزا الشتاء: من يحتاج إلى اللقاح؟",
         guest: "فريق الطب الداخلي",
+        at: "2026-12-10",
         date: "10 كانون الأول 2026",
         minutes: 28,
         text: "من الأكثر عرضة هذا الشتاء، ومتى تأخذ اللقاح، وكيف تميّز الإنفلونزا من الزكام.",
@@ -1418,6 +1481,7 @@ const ar: MediaDict = {
         n: 13,
         title: "تربية طفل مصاب بالربو",
         guest: "فريق طب الأطفال",
+        at: "2026-11-25",
         date: "25 تشرين الثاني 2026",
         minutes: 34,
         text: "البخاخات، والمحفزات في البيت والمدرسة، وخطة لليالي التي تسوء فيها الحالة.",
@@ -1426,6 +1490,7 @@ const ar: MediaDict = {
         n: 12,
         title: "النوم وصحة القلب",
         guest: "مركز بيروت للقلب",
+        at: "2026-10-28",
         date: "28 تشرين الأول 2026",
         minutes: 31,
         text: "لماذا يُجهد النوم القصير أو المتقطع القلب، وما الذي يساعدك على نوم أفضل الليلة.",
@@ -1434,6 +1499,7 @@ const ar: MediaDict = {
         n: 11,
         title: "بعد الجلطة الدماغية: الأشهر الثلاثة الأولى",
         guest: "الأعصاب والتأهيل",
+        at: "2026-10-14",
         date: "14 تشرين الأول 2026",
         minutes: 37,
         text: "كيف يبدو التعافي أسبوعًا بعد أسبوع، وكيف تساعد العائلة في البيت.",
@@ -1442,6 +1508,7 @@ const ar: MediaDict = {
         n: 10,
         title: "ألم الظهر: الراحة أم الحركة؟",
         guest: "فريق العلاج الفيزيائي",
+        at: "2026-09-30",
         date: "30 أيلول 2026",
         minutes: 26,
         text: "معظم آلام الظهر تتحسن بالحركة. متى ترتاح، ومتى تتحرك، ومتى ترى الطبيب.",
@@ -1450,6 +1517,7 @@ const ar: MediaDict = {
         n: 9,
         title: "زيارتك الأولى لمتابعة الحمل",
         guest: "عيادات صحة المرأة",
+        at: "2026-09-16",
         date: "16 أيلول 2026",
         minutes: 29,
         text: "الفحوص والأسئلة والخطة التي تخرجين بها بعد الموعد الأول.",
@@ -1458,11 +1526,51 @@ const ar: MediaDict = {
         n: 8,
         title: "المضادات الحيوية: متى تفيد ومتى لا تفيد",
         guest: "الصيدلية ومكافحة العدوى",
+        at: "2026-09-02",
         date: "2 أيلول 2026",
         minutes: 24,
         text: "لماذا لا تعالج المضادات الحيوية الزكام، وكيف تأخذها بالشكل الصحيح عند الحاجة.",
       },
-      { n: 7, title: "فحوص الدم من دون قلق", guest: "المختبر", date: "19 آب 2026", minutes: 22, text: "الصيام والتوقيت وقراءة نتائجك عبر الإنترنت، يشرحها من يجرون الفحوص." },
+      { n: 7, title: "فحوص الدم من دون قلق", guest: "المختبر", at: "2026-08-19", date: "19 آب 2026", minutes: 22, text: "الصيام والتوقيت وقراءة نتائجك عبر الإنترنت، يشرحها من يجرون الفحوص." },
+    ],
+    // The other series: samples, until the hospital names its own.
+    more: [
+      {
+        slug: "heart",
+        name: "من القلب إلى القلب",
+        text: "أطباء مركز بيروت للقلب عن العيش بقلب سليم، قبل العلاج وبعده.",
+        count: 8,
+        items: [
+          { n: 8, title: "الحياة بعد الدعامة", guest: "فريق أمراض القلب", at: "2026-12-03", date: "3 كانون الأول 2026", minutes: 26 },
+          { n: 7, title: "هل هو القلب أم التوتر؟", guest: "الطوارئ وأمراض القلب", at: "2026-11-12", date: "12 تشرين الثاني 2026", minutes: 24 },
+          { n: 6, title: "الرياضة بعد النوبة القلبية", guest: "التأهيل القلبي", at: "2026-10-22", date: "22 تشرين الأول 2026", minutes: 29 },
+          { n: 5, title: "الملح، وأين يختبئ", guest: "فريق التغذية", at: "2026-10-01", date: "1 تشرين الأول 2026", minutes: 21 },
+        ],
+      },
+      {
+        slug: "little-ones",
+        name: "صغارنا",
+        text: "للأهل: فريق طب الأطفال يجيب عن أسئلة السنوات الأولى.",
+        count: 10,
+        items: [
+          { n: 10, title: "حرارة في الليل: ماذا تفعل أولًا", guest: "فريق طب الأطفال", at: "2026-12-07", date: "7 كانون الأول 2026", minutes: 19 },
+          { n: 9, title: "الأسبوع الأول في البيت", guest: "وحدة حديثي الولادة", at: "2026-11-20", date: "20 تشرين الثاني 2026", minutes: 23 },
+          { n: 8, title: "اللقاحات شهرًا بشهر", guest: "فريق طب الأطفال", at: "2026-11-02", date: "2 تشرين الثاني 2026", minutes: 25 },
+          { n: 7, title: "حين يرفض الطفل الطعام", guest: "فريق التغذية", at: "2026-10-15", date: "15 تشرين الأول 2026", minutes: 20 },
+        ],
+      },
+      {
+        slug: "pharmacist",
+        name: "اسأل الصيدلي",
+        text: "إجابات قصيرة عن الأدوية: ماذا تأخذ، ومتى، وما الذي لا تجمعه.",
+        count: 6,
+        items: [
+          { n: 6, title: "مسكّنات الألم: أيها ومتى", guest: "فريق الصيدلة", at: "2026-11-30", date: "30 تشرين الثاني 2026", minutes: 12 },
+          { n: 5, title: "هل أوقف الدواء حين أتحسن؟", guest: "فريق الصيدلة", at: "2026-11-09", date: "9 تشرين الثاني 2026", minutes: 11 },
+          { n: 4, title: "الأدوية والقهوة", guest: "فريق الصيدلة", at: "2026-10-19", date: "19 تشرين الأول 2026", minutes: 9 },
+          { n: 3, title: "السفر مع أدويتك", guest: "فريق الصيدلة", at: "2026-09-28", date: "28 أيلول 2026", minutes: 13 },
+        ],
+      },
     ],
   },
   press: {

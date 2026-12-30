@@ -132,8 +132,18 @@ a:is(:hover, :focus-visible) .mh-line { background-size: 100% 2px; }
 .mp__back { position: absolute; inset: 0 0 90px; inset-inline-end: 60px; background: var(--tint); transform-origin: bottom; }
 .mp__photo { position: absolute; inset: 34px 0 56px; inset-inline-start: 34px; overflow: hidden; }
 .mp__name { position: absolute; bottom: 0; inset-inline-end: 0; width: min(330px, 80%); padding: 28px 32px; background: var(--white); box-shadow: var(--shadow); }
-.mp__name h3 { margin: 12px 0 2px; font-size: 2rem; }
+.mp__name :is(h2, h3) { margin: 12px 0 2px; font-weight: 600; line-height: 1.35; letter-spacing: -0.015em; font-size: 1.75rem; }
+[dir="rtl"] .mp__name :is(h2, h3) { font-size: 1.65rem; }
 .mp__name p { color: var(--ink-2); font-size: 1.02rem; }
+/* One cover and one name per series, stacked; the open episode's series shows. */
+.mp__art { position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s var(--ease); }
+.mp__art .photo__in { scale: 1.12; transition: scale 1.4s var(--ease); }
+.mp__art[data-on="true"] { opacity: 1; }
+.mp__art[data-on="true"] .photo__in { scale: 1; }
+.mp__name { display: grid; }
+.mp__show { grid-area: 2 / 1; opacity: 0; translate: 0 14px; transition: opacity 0.25s, translate 0.7s var(--ease); }
+.mp__show[data-on="true"] { opacity: 1; translate: 0 0; transition-delay: 0.2s; }
+.mp__what strong { font-weight: 500; color: var(--turquoise-deep); }
 .mp__ep { border-top: 1px solid var(--line); }
 .mp__ep:last-child { border-bottom: 1px solid var(--line); }
 .mh .mp__row { display: grid; grid-template-columns: 52px 1fr auto; gap: 20px; align-items: start; width: 100%; padding: 16px 0; }
@@ -151,6 +161,9 @@ a:is(:hover, :focus-visible) .mh-line { background-size: 100% 2px; }
 .mp__ep[data-on="true"] .mp__fold { grid-template-rows: 1fr; }
 .mp__player { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 20px; padding-bottom: 20px; }
 .mh .mp__play { display: grid; place-items: center; width: 52px; height: 52px; background: var(--turquoise); }
+.mp__more { display: inline-block; margin: -8px 0 18px; margin-inline-start: 72px; font-size: 0.97rem; color: var(--ink-2); }
+.mh .mp__more { text-decoration: underline; text-decoration-color: var(--turquoise); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.mp__more:hover { color: var(--ink); }
 .mp__wave { position: relative; display: flex; align-items: center; gap: 2px; height: 42px; min-width: 0; }
 .mp__wave i { flex: 1 1 0; min-width: 0; background: rgba(28, 26, 51, 0.2); }
 .mp__wave i[data-p] { background: var(--turquoise); }
@@ -163,7 +176,7 @@ a:is(:hover, :focus-visible) .mh-line { background-size: 100% 2px; }
 /* ---- 06 Health topics ---------------------------------------------------- */
 .mh .mt { padding-block: clamp(40px, 5.4svh, 72px); }
 .mh .mt .ab-head { margin-bottom: 28px; }
-.mt__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px clamp(16px, 3.4vw, 70px); }
+.mt__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(16px, 1.7vw, 32px); }
 .mt__tile { --in: 12px; --foot: 34px; position: relative; height: clamp(236px, 33svh, 420px); overflow: hidden; color: var(--white); }
 .mt__veil { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(28, 26, 51, 0.82), rgba(28, 26, 51, 0.5) 30%, rgba(28, 26, 51, 0.08) 65%); }
 .mt__veil::after { content: ""; position: absolute; inset: 0; background: rgba(28, 26, 51, 0.62); opacity: 0; transition: opacity 0.45s; }
@@ -232,11 +245,15 @@ a:is(:hover, :focus-visible) .mh-line { background-size: 100% 2px; }
   .mh .mv__play { width: 64px; height: 64px; }
   .mv__list { grid-template-columns: repeat(5, 200px); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; }
   .mp__cover { min-height: 400px; }
+  .mh .mp__name :is(h2, h3) { font-size: 1.5rem; }
   .mh .mp__row { grid-template-columns: 44px 1fr auto; gap: 14px; }
   .mp__what b { font-size: 1.18rem; }
+  .mp__what .mh-meta { flex-direction: column; }
+  .mp__what .mh-meta > span + span::before { display: none; }
   .mp__player { grid-template-columns: 44px 1fr; gap: 6px 14px; }
   .mh .mp__play { width: 44px; height: 44px; }
   .mp__time { grid-column: 2; }
+  .mp__more { margin-inline-start: 58px; }
   .mt__grid { grid-template-columns: 1fr 1fr; gap: 12px; }
   .mt__tile { --in: 9px; --foot: 28px; height: 244px; }
   .mt__tile h3 { font-size: 1.04rem; }
@@ -245,5 +262,5 @@ a:is(:hover, :focus-visible) .mh-line { background-size: 100% 2px; }
   .mt__fold p { font-size: 0.9rem; line-height: 1.4; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mb__book, .mb__back, .mt__frame, .mt__in, .mt__tile h3::before, .mt__tile h3::after { transition: none; }
+  .mp__art, .mp__art .photo__in, .mp__show, .mb__book, .mb__back, .mt__frame, .mt__in, .mt__tile h3::before, .mt__tile h3::after { transition: none; }
 }
