@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { Fragment, useRef, useState, type ReactNode } from "react";
 import { useSite } from "../SiteContext";
 import { BrandLabel, Photo } from "../ui";
 import { Icon } from "../icons";
@@ -11,6 +11,19 @@ import "./archives/archives.css";
 import "./story.css";
 
 export type StoryCard = { href: string; img: string; meta: ReactNode[]; title: string };
+/** What can stand in the text, between two parts. Captions are optional everywhere. */
+export type StoryBlock =
+  /** a photo across the whole page, or across the text */
+  | { type: "photo"; src: string; caption?: string; wide?: boolean }
+  /** two photos side by side, one under the other on a phone */
+  | { type: "pair"; photos: { src: string; caption?: string }[] }
+  /** a video, behind its cover until Play; `play` is the button's name */
+  | { type: "film"; src: string; cover: string; caption?: string; play: string }
+  /** a smaller heading, with its text */
+  | { type: "sub"; title: string; text: string[] }
+  /** one sentence to remember: the page's own words, nobody's quote */
+  | { type: "highlight"; text: string };
+export type StorySection = { title: string; text: string[]; blocks?: StoryBlock[] };
 export type StoryProps = {
   /** what it is, beside the green dash: a category, "Success stories"... */
   label: string;
@@ -21,7 +34,7 @@ export type StoryProps = {
   /** a film in the photo's place, which stays as its cover until Play; `play` is the button's name, `watch` the words under it */
   film?: { src: string; play: string; watch: string; length: string };
   lead: string;
-  sections: { title: string; text: string[] }[];
+  sections: StorySection[];
   quote?: { text: string; by: string };
   /** stands above Share, beside the text: a leaflet's download, facts */
   side?: ReactNode;
@@ -64,6 +77,77 @@ function Share({ title }: { title: string }) {
       </button>
     </div>
   );
+}
+
+const Shot = ({ src, caption, sizes, className }: { src: string; caption?: string; sizes: string; className?: string }) => (
+  <figure className={className ? `st__shot ${className}` : "st__shot"}>
+    <span>
+      <Photo src={src} sizes={sizes} />
+    </span>
+    {caption && <figcaption>{caption}</figcaption>}
+  </figure>
+);
+
+function Film({ b }: { b: Extract<StoryBlock, { type: "film" }> }) {
+  const [on, setOn] = useState(false);
+  return (
+    <figure className="st__shot st__film">
+      <span>
+        {on ? (
+          <video src={b.src} controls autoPlay playsInline tabIndex={0} ref={(v) => v?.focus({ preventScroll: true })} />
+        ) : (
+          <>
+            <Photo src={b.cover} sizes="(max-width: 899px) 100vw, 760px" />
+            <button type="button" className="st__filmplay" aria-label={b.play} onClick={() => setOn(true)}>
+              <i>
+                <PlayMark />
+              </i>
+            </button>
+          </>
+        )}
+      </span>
+      {b.caption && <figcaption>{b.caption}</figcaption>}
+    </figure>
+  );
+}
+
+function Block({ b }: { b: StoryBlock }) {
+  if (b.type === "photo") return <Shot src={b.src} caption={b.caption} sizes="(max-width: 899px) 100vw, 760px" />;
+  if (b.type === "film") return <Film b={b} />;
+  if (b.type === "highlight") return <p className="st__key">{b.text}</p>;
+  if (b.type === "pair")
+    return (
+      <div className="st__pair">
+        {b.photos.map((x) => (
+          <Shot key={x.src} {...x} sizes="(max-width: 899px) 100vw, 380px" />
+        ))}
+      </div>
+    );
+  return (
+    <>
+      <h3>{b.title}</h3>
+      {b.text.map((t) => (
+        <p key={t}>{t}</p>
+      ))}
+    </>
+  );
+}
+
+/** The text in runs: a photo across the whole page ends one, and the text goes on under it. */
+type Run = { parts: { title?: string; text: string[]; blocks: StoryBlock[]; first?: boolean }[]; wide?: Extract<StoryBlock, { type: "photo" }> };
+function runs(sections: StorySection[]): Run[] {
+  const all: Run[] = [{ parts: [] }];
+  sections.forEach((s, i) => {
+    let part: Run["parts"][number] = { title: s.title, text: s.text, blocks: [], first: i === 0 };
+    all[all.length - 1].parts.push(part);
+    (s.blocks ?? []).forEach((b, k, list) => {
+      if (b.type !== "photo" || !b.wide) return void part.blocks.push(b);
+      all[all.length - 1].wide = b;
+      all.push({ parts: [] });
+      if (k < list.length - 1) all[all.length - 1].parts.push((part = { text: [], blocks: [] }));
+    });
+  });
+  return all.filter((r) => r.parts.length || r.wide);
 }
 
 /**
@@ -112,28 +196,40 @@ export function Story({ label, title, meta, photo, film, lead, sections, quote, 
             <Meta items={meta} />
           </div>
         </header>
-        <div className="sec st__read">
-          <aside>
-            {side}
-            <Share title={title} />
-          </aside>
-          <div className="st__text">
-            <p className="st__lead">{lead}</p>
-            {sections.map((s, i) => (
-              <section key={s.title}>
-                <h2>{s.title}</h2>
-                {s.text.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-                {i === 0 && quote && (
-                  <figure>
-                    <blockquote>{quote.text}</blockquote>
-                    <figcaption>{quote.by}</figcaption>
-                  </figure>
+        <div className="st__body">
+          {runs(sections).map((r, n) => (
+            <Fragment key={n}>
+              <div className="sec st__read">
+                {n === 0 && (
+                  <aside>
+                    {side}
+                    <Share title={title} />
+                  </aside>
                 )}
-              </section>
-            ))}
-          </div>
+                <div className="st__text">
+                  {n === 0 && <p className="st__lead">{lead}</p>}
+                  {r.parts.map((s, i) => (
+                    <section key={s.title ?? i}>
+                      {s.title && <h2>{s.title}</h2>}
+                      {s.text.map((p) => (
+                        <p key={p}>{p}</p>
+                      ))}
+                      {s.first && quote && (
+                        <figure className="st__quote">
+                          <blockquote>{quote.text}</blockquote>
+                          <figcaption>{quote.by}</figcaption>
+                        </figure>
+                      )}
+                      {s.blocks.map((b, k) => (
+                        <Block key={k} b={b} />
+                      ))}
+                    </section>
+                  ))}
+                </div>
+              </div>
+              {r.wide && <Shot src={r.wide.src} caption={r.wide.caption} sizes="100vw" className="st__wide" />}
+            </Fragment>
+          ))}
         </div>
       </article>
       <section className="sec st__more">

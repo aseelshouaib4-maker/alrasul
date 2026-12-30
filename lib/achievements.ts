@@ -1,3 +1,5 @@
+import type { StorySection } from "@/components/media/Story";
+import { STORY_MEDIA } from "./testImages";
 import type { Locale } from "./content";
 import { aboutDictionaries } from "./about";
 import { DEPARTMENTS } from "./doctors";
@@ -109,9 +111,62 @@ const STORY_PARTS: Record<Locale, { title: string; text: string[] }[]> = {
     { title: "ماذا يعني ذلك للمرضى", text: ["نص تجريبي. سيوضح هذا الجزء ما الذي تغيّر للمرضى، وبمن يمكن الاتصال لمعرفة المزيد."] },
   ],
 };
+/** One sample story with everything a story can hold: photos, a pair, a video, a subheading, a highlight. */
+const FULL_STORY: Record<Locale, StorySection[]> = {
+  en: [
+    {
+      title: "How it happened",
+      text: [
+        "Sample text. The hospital will tell here how the work began: what patients needed, what was missing before, and what the first step was.",
+        "Sample text. A second paragraph can follow the preparation, from the first meeting to the day itself. It can be as long as the story needs.",
+      ],
+      blocks: [
+        { type: "highlight", text: "Sample highlight. The one sentence readers should remember stands out here." },
+        { type: "photo", wide: true, src: STORY_MEDIA.wide, caption: "Sample photo, across the whole page. Its caption goes here." },
+      ],
+    },
+    {
+      title: "Step by step",
+      text: ["Sample text. This part can take the reader through the work, one stage at a time, with photos beside each other where they help."],
+      blocks: [
+        { type: "sub", title: "Before", text: ["Sample text. How the patient and the team were prepared."] },
+        { type: "pair", photos: [{ src: STORY_MEDIA.pair[0], caption: "Sample photo: getting ready." }, { src: STORY_MEDIA.pair[1], caption: "Sample photo: time with the patient." }] },
+        { type: "sub", title: "On the day", text: ["Sample text. What happened on the day, told simply and with the patient's consent."] },
+        { type: "film", ...STORY_MEDIA.film, play: "Play the video", caption: "Sample video. The hospital's own film will play here." },
+      ],
+    },
+    { title: "The team behind it", text: ["Sample text. The departments and teams who took part will be credited here."], blocks: [{ type: "photo", src: STORY_MEDIA.photo, caption: "Sample photo, as wide as the text." }] },
+    { title: "What it means for patients", text: ["Sample text. This part will explain what has changed for patients, and who to contact to know more."] },
+  ],
+  ar: [
+    {
+      title: "كيف تحقق ذلك",
+      text: [
+        "نص تجريبي. سيروي المستشفى هنا كيف بدأ العمل: ما الذي احتاج إليه المرضى، وما الذي كان ينقص من قبل، وما كانت الخطوة الأولى.",
+        "نص تجريبي. يمكن أن تتناول فقرة ثانية مرحلة التحضير، من الاجتماع الأول إلى يوم العمل نفسه، وبالطول الذي تحتاج إليه القصة.",
+      ],
+      blocks: [
+        { type: "highlight", text: "جملة تجريبية بارزة. هنا تظهر الجملة التي نريد أن يتذكرها القارئ." },
+        { type: "photo", wide: true, src: STORY_MEDIA.wide, caption: "صورة تجريبية بعرض الصفحة كلها، ويظهر شرحها هنا." },
+      ],
+    },
+    {
+      title: "خطوة بخطوة",
+      text: ["نص تجريبي. يمكن أن يرافق هذا الجزء القارئ في مراحل العمل واحدة تلو الأخرى، مع صور متجاورة حيث تفيد."],
+      blocks: [
+        { type: "sub", title: "قبل العملية", text: ["نص تجريبي. كيف جرى تحضير المريض والفريق."] },
+        { type: "pair", photos: [{ src: STORY_MEDIA.pair[0], caption: "صورة تجريبية: التحضير." }, { src: STORY_MEDIA.pair[1], caption: "صورة تجريبية: مع المريض." }] },
+        { type: "sub", title: "يوم العملية", text: ["نص تجريبي. ما الذي حدث في ذلك اليوم، بأسلوب بسيط وبموافقة المريض."] },
+        { type: "film", ...STORY_MEDIA.film, play: "تشغيل الفيديو", caption: "فيديو تجريبي. سيُعرض هنا فيلم المستشفى." },
+      ],
+    },
+    { title: "الفريق وراء الإنجاز", text: ["نص تجريبي. ستُذكر هنا الأقسام والفرق التي شاركت."], blocks: [{ type: "photo", src: STORY_MEDIA.photo, caption: "صورة تجريبية بعرض النص." }] },
+    { title: "ماذا يعني ذلك للمرضى", text: ["نص تجريبي. سيوضح هذا الجزء ما الذي تغيّر للمرضى، وبمن يمكن الاتصال لمعرفة المزيد."] },
+  ],
+};
 /** Every story, newest first, and one story with its text. */
 export const stories = (l: Locale) => achievements(l).filter((x) => (PAGES.stories as readonly Category[]).includes(x.cat));
-export const storyText = (l: Locale, slug: string) => ({ lead: STORY_LEADS[slug]?.[l === "en" ? 0 : 1] ?? "", parts: STORY_PARTS[l] });
+export const storyText = (l: Locale, slug: string) => ({ lead: STORY_LEADS[slug]?.[l === "en" ? 0 : 1] ?? "", parts: slug === "transplant" ? FULL_STORY[l] : STORY_PARTS[l] });
 
 /** What the hospital does in a year. PLACEHOLDER, read from the About page's figures so the two agree; the ones About itself shows (beds, doctors, theatres) are left to it. */
 export function yearFigures(l: Locale) {

@@ -238,6 +238,14 @@ export const ACHIEVEMENT_IMAGES = {
   } as Record<string, string>,
 };
 
+/** The photos and the video inside a story's text, on the one sample story that shows them all. */
+export const STORY_MEDIA = {
+  wide: A.emptyTheatre,
+  pair: [DEPARTMENT_IMAGES["intensive-care"], A.hands],
+  film: { src: TEST_CLIPS["before-surgery"].src, cover: SERVICE_IMAGES[4] },
+  photo: A.ward,
+};
+
 /** Home's latest news, one per entry in order. None of them is in Find care, which follows. */
 export const NEWS_IMAGES = [
   { src: MEDIA_IMAGES.news["cardiac-rehab-unit"], at: "50% 50%" },

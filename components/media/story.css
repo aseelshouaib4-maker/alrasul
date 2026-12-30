@@ -17,9 +17,9 @@
 .st__text h2 { font-size: 1.6rem; font-weight: 600; line-height: 1.35; letter-spacing: -0.015em; }
 [dir="rtl"] .st__text h2 { letter-spacing: 0; }
 .st__text section > p { margin-top: 12px; font-size: 1.1rem; line-height: 1.75; color: var(--ink-2); }
-.st__text figure { margin: 34px 0 0; padding-inline-start: 26px; border-inline-start: var(--dash) solid var(--green); }
+.st__quote { margin: 34px 0 0; padding-inline-start: 26px; border-inline-start: var(--dash) solid var(--green); }
 .st__text blockquote { margin: 0; font-size: 1.5rem; font-weight: 600; line-height: 1.45; }
-.st__text figcaption { margin-top: 8px; color: var(--ink-2); }
+.st__quote figcaption { margin-top: 8px; color: var(--ink-2); }
 .st__more { border-top: 1px solid var(--line); }
 /* A film in the photo's place: once it plays, the card steps down from over it, clear of the controls */
 .st__top[data-film] { padding-bottom: 0; }
@@ -39,6 +39,28 @@
 .st__bar i { flex: 1; height: 4px; background: linear-gradient(to right, var(--turquoise) 14px, rgba(255, 255, 255, 0.4) 14px); }
 @media (max-width: 1199px) { .st__bar { display: none; } }
 .mh .st__yt { display: inline-block; font-weight: 600; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--turquoise-deep); text-decoration-thickness: 2px; }
+/* What can stand in the text: photos, a pair of them, a video, a smaller heading, a sentence to remember */
+.st__text > section:first-child:not(:has(> h2)) { margin-top: 0; }
+.mh .st__read + .st__wide + .st__read { padding-top: clamp(40px, 4.4vw, 64px); }
+.st__read:has(+ .st__wide) { padding-bottom: clamp(40px, 4.4vw, 64px); }
+.st__read > .st__text { grid-column: 2; }
+.st__shot { margin: 36px 0 0; }
+.st__shot > span { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--tint); }
+.st__shot figcaption { margin-top: 10px; font-size: 0.98rem; line-height: 1.5; color: var(--ink-2); }
+.st__wide { margin: 0; }
+.st__wide > span { aspect-ratio: auto; height: clamp(360px, 72svh, 660px); }
+.st__wide figcaption { padding-inline: var(--gutter); }
+.st__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 36px; }
+.st__pair .st__shot { margin: 0; }
+.st__pair .st__shot > span { aspect-ratio: 4 / 3; }
+.st__film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: rgb(28, 26, 51); }
+.mh .st__filmplay { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; width: 100%; background: rgba(28, 26, 51, 0.5); transition: background-color 0.5s; }
+.st__filmplay i { display: grid; place-items: center; width: 84px; height: 84px; background: var(--turquoise); color: var(--ink); transition: scale 0.5s var(--ease); }
+.st__filmplay svg { width: 28px; height: 28px; }
+.mh .st__filmplay:hover { background: rgba(28, 26, 51, 0.38); }
+.st__filmplay:hover i { scale: 1.08; }
+.st__text h3 { margin-top: 34px; font-size: 1.28rem; }
+.st__text section > .st__key { margin-top: 36px; padding: 28px 32px; background: var(--tint); border-inline-start: var(--dash) solid var(--green); font-size: 1.45rem; font-weight: 600; line-height: 1.5; color: var(--ink); text-wrap: pretty; }
 @media (min-width: 900px) {
   .st__read aside { position: sticky; top: 120px; align-self: start; }
 }
@@ -53,10 +75,21 @@
   .st__mark { width: 96px; height: 96px; }
   .st__mark svg { width: 40px; height: 40px; }
   .mh .st__read { grid-template-columns: minmax(0, 1fr); }
+  .st__read > .st__text { grid-column: 1; }
+  /* Share comes after the last of the text, wherever photos cut it */
+  .st__body { display: flex; flex-direction: column; }
+  .st__body:has(.st__wide) .st__read { display: contents; }
+  .st__body:has(.st__wide) :is(.st__text, aside) { padding-inline: var(--gutter); }
+  .st__body:has(.st__wide) .st__text { padding-block: 40px; }
+  .st__body:has(.st__wide) aside { padding-bottom: 56px; }
   .st__read aside { order: 2; }
+  .st__wide > span { height: 300px; }
+  .st__pair { grid-template-columns: 1fr; gap: 24px; }
+  .st__filmplay i { width: 68px; height: 68px; }
+  .st__text section > .st__key { padding: 22px 22px; font-size: 1.25rem; }
   .st__lead { font-size: 1.2rem; }
 }
 @media print {
-  .st__share, .st__more, .st__photo { display: none; }
+  .st__share, .st__more, .st__photo, .st__film { display: none; }
   .st__card { position: static; box-shadow: none; }
 }
