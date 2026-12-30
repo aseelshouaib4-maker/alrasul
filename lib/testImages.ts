@@ -227,8 +227,6 @@ export const BLOG_FOCUS: Record<string, string> = {
 /** Achievements page: the banner, then one photo per achievement (L-031). The brand guide asks for RAH's own photos here, not stock. */
 export const ACHIEVEMENT_IMAGES = {
   banner: A.surgeons,
-  /** behind the numbers: RAH's own cath lab, as the closing section already shows the front desk */
-  numbers: HERO_IMAGES[2],
   items: {
     transplant: DEPARTMENT_IMAGES.transplant,
     "patient-safety": A.screen,
@@ -246,7 +244,6 @@ export const ACHIEVEMENT_IMAGES = {
     keyhole: T.surgery,
     experience: A.elderCare,
     "home-care": A.bedside,
-    pharmacy: A.pharmacist,
   } as Record<string, string>,
 };
 

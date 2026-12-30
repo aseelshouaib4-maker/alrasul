@@ -1,5 +1,4 @@
 /* Achievements page (ac-). News has three small photos to a row; here two large ones fill the screen's width. */
-.ac .sec { padding-block: clamp(56px, 4.6vw, 84px); }
 .ac .ab-head { margin-bottom: clamp(26px, 2.8vw, 42px); }
 .ac .h2 { text-wrap: balance; }
 .ac ul { list-style: none; }
@@ -48,29 +47,25 @@
 .ac-more[data-end] { height: 0; padding: 0; overflow: hidden; }
 .ac-more p { font-size: 1.05rem; color: var(--ink-2); }
 
-/* ---- 02 A year in numbers ---- */
-.ac-num { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: min(100svh, 900px); padding: clamp(56px, 4.6vw, 84px) var(--gutter) clamp(40px, 4vw, 64px); }
-.ac-num__photo { position: absolute; z-index: -1; inset: 0; overflow: hidden; }
-/* The homepage hero's overlay. */
-.ac-num__veil { position: absolute; inset: 0; background: linear-gradient(calc(var(--dir) * 90deg), rgba(28, 26, 51, 0.82), rgba(28, 26, 51, 0.55) 34%, rgba(28, 26, 51, 0.1) 75%); }
-.ac-num :is(.bl, .h2) { color: var(--white); }
-.ac-num dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.ac-num dl > div { position: relative; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 10px; padding: 28px 28px 26px; background: var(--white); }
-.ac-num dl > div::after { content: ""; position: absolute; inset: auto 0 0; height: 4px; background: var(--green); scale: 0 1; transform-origin: var(--start); transition: scale 0.6s var(--ease); }
-.ac-num dl > div:hover::after { scale: 1; }
-.ac-num dd { font-size: clamp(2.1rem, 3.1vw, 3.3rem); font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+/* ---- The year in numbers, a slim row on the banner's foot ---- */
+.ac-num { position: relative; z-index: 2; margin-top: -58px; padding-inline: var(--gutter); }
+.ac-num__in { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(28px, 3.4vw, 56px); padding: 26px clamp(24px, 2.4vw, 38px); background: var(--white); box-shadow: var(--shadow); }
+.ac .ac-num h2 { max-width: 6em; text-wrap: balance; padding-inline-start: 16px; border-inline-start: var(--dash) solid var(--green); font-size: 1.32rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; }
+.ac-num dl { display: flex; justify-content: space-between; gap: 20px; }
+.ac-num dl > div { display: flex; flex-direction: column-reverse; gap: 7px; }
+.ac-num dd { font-size: clamp(1.6rem, 2.3vw, 2.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
 [dir="rtl"] .ac-num dd { text-align: right; }
-.ac-num dt { font-size: 1.08rem; line-height: 1.4; color: var(--ink-2); }
+.ac-num dt { font-size: 1.02rem; line-height: 1.35; color: var(--ink-2); }
 
-/* ---- 03 Certificates ---- */
-.ac-cert ul { --out: 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 56px; padding-inline-start: var(--out); }
+/* ---- Certificates ---- */
+.ac-cert { --out: 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 56px; margin-inline: var(--gutter); padding: 0 0 clamp(48px, 4.4vw, 72px); padding-inline-start: var(--out); }
 .ac-cert__box { position: relative; isolation: isolate; margin-bottom: calc(var(--out) + 24px); }
 /* The site's thin green frame: the certificate's own size, moved toward the start and down, as in Find care. */
 .ac-cert__box::before { content: ""; position: absolute; z-index: -1; inset-block: var(--out) calc(var(--out) * -1); inset-inline: calc(var(--out) * -1) var(--out); border: 1.5px solid var(--green); transition: translate 0.6s var(--ease); }
 .ac-sheet { aspect-ratio: 1 / 1.414; padding: 5%; background: var(--white); box-shadow: var(--shadow); container-type: inline-size; transition: translate 0.6s var(--ease); }
 .ac-cert li:hover .ac-sheet { translate: calc(var(--dir) * 5px) -5px; }
 .ac-cert li:hover .ac-cert__box::before { translate: calc(var(--dir) * -3px) 3px; }
-.ac-cert li > p { margin-top: 4px; font-size: 1.05rem; color: var(--ink-2); }
+.ac-cert article > p { margin-top: 4px; font-size: 1.05rem; color: var(--ink-2); }
 .ac-sheet > div { display: flex; flex-direction: column; align-items: center; height: 100%; padding: 12% 10% 11%; border: 1px solid var(--line); text-align: center; color: var(--ink); }
 .ac-sheet small { font-size: 3.6cqi; color: var(--ink-2); }
 .ac-sheet b { margin-top: 13cqi; font-size: 9cqi; font-weight: 300; line-height: 1.3; }
@@ -79,14 +74,10 @@
 .ac-sheet i + i { width: 40%; }
 .ac-sheet span { width: 11cqi; height: 11cqi; margin-top: auto; background: var(--turquoise); }
 
-@media (prefers-reduced-motion: no-preference) {
-  .ac-cert li[data-new] { animation: ac-in 0.9s var(--ease) both; }
-}
-@keyframes ac-in { from { opacity: 0; translate: 0 50px; } }
-
 @media (max-width: 1199px) {
-  .ac-num dl { grid-template-columns: 1fr 1fr; }
-  .ac-cert ul { grid-template-columns: 1fr 1fr; }
+  .ac-num__in { grid-template-columns: 1fr; }
+  .ac .ac-num h2 { max-width: none; }
+  .ac-cert { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 899px) {
   .ac-kinds { flex-wrap: nowrap; gap: 24px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); max-width: 100vw; }
@@ -97,7 +88,7 @@
   .ac-pic { height: 380px; }
   .ac-grid li:nth-child(n) .ac-cut { width: 84%; padding: 18px var(--gutter) 14px; }
   .ac .ac-cut h3 { gap: 12px; }
-  .ac-num dl { gap: 8px; margin-top: 90px; }
-  .ac-num dl > div { padding: 20px 18px; }
-  .ac-cert ul { --out: 10px; gap: 34px 28px; }
+  .ac-num { margin-top: -40px; }
+  .ac-num dl { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 16px; }
+  .ac-cert { --out: 10px; gap: 34px 28px; }
 }

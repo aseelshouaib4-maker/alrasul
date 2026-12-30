@@ -50,7 +50,7 @@ const en = {
   recognitions: {
     label: "Recognitions",
     title: ["Standards we meet,", "awards we earned."],
-    cta: "All achievements",
+    cta: "All certificates",
     items: [
       { year: "2026", title: "Patient safety accreditation" },
       { year: "2026", title: "First minimally invasive valve procedure" },
@@ -116,7 +116,7 @@ const ar: AboutUs = {
   recognitions: {
     label: "التقديرات والشهادات",
     title: ["معايير نلتزم بها،", "وجوائز نلناها."],
-    cta: "جميع الإنجازات",
+    cta: "جميع الشهادات",
     items: [
       { year: "2026", title: "اعتماد سلامة المرضى" },
       { year: "2026", title: "أول إجراء صمام بأقل تدخل جراحي" },

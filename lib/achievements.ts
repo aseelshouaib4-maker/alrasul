@@ -4,7 +4,9 @@ import { DEPARTMENTS } from "./doctors";
 import type { DepartmentSlug } from "./departments";
 
 /**
- * The Achievements page (site map: Achievements). Every achievement below is
+ * Achievements (site map: Achievements), on two pages since 2026-12-30 (Bayan):
+ * Success stories (medical firsts, research) and Certificates & recognitions
+ * (certificates, awards). Every achievement below is
  * PLACEHOLDER content, to be replaced with RAH's own documented ones: the
  * brand guide (v1.3, pages 20 and 58) publishes no achievement or figure
  * without a source. Each is credited to a team, never to one person (page 60).
@@ -12,6 +14,11 @@ import type { DepartmentSlug } from "./departments";
  */
 export const CATEGORIES = ["cert", "award", "first", "research"] as const;
 export type Category = (typeof CATEGORIES)[number];
+
+/** Which kinds each of the two pages holds. */
+export const PAGES = { stories: ["first", "research"], certificates: ["cert", "award"] } as const satisfies Record<string, readonly Category[]>;
+export type AchievementsPage = keyof typeof PAGES;
+export const PAGE_PATHS: Record<AchievementsPage, string> = { stories: "/achievements/success-stories", certificates: "/achievements/certificates" };
 
 export type Achievement = { slug: string; cat: Category; year: number; title: string; team: string };
 
@@ -32,7 +39,6 @@ const LIST: { slug: string; cat: Category; year: number; en: [title: string, tea
   { slug: "keyhole", cat: "first", year: 2022, en: ["First keyhole heart surgery", "Beirut Cardiac Institution"], ar: ["أول جراحة قلب بالمنظار", "مركز بيروت للقلب"] },
   { slug: "experience", cat: "award", year: 2022, en: ["Patient experience award", "Patient services"], ar: ["جائزة تجربة المريض", "خدمات المرضى"] },
   { slug: "home-care", cat: "first", year: 2021, en: ["First home-care team", "Nursing department"], ar: ["أول فريق رعاية منزلية", "قسم التمريض"] },
-  { slug: "pharmacy", cat: "cert", year: 2021, en: ["Medication safety certificate", "Pharmacy"], ar: ["شهادة سلامة الأدوية", "الصيدلية"] },
 ];
 
 /**
@@ -77,15 +83,13 @@ export const achievements = (l: Locale): Achievement[] => LIST.map((a) => ({ slu
 
 export const specialties = (l: Locale) => SPECIALTIES.map(({ key, icon }) => ({ key, icon, name: DEPARTMENTS.find((x) => x.en === key)![l] }));
 
-/** What the hospital does in a year, and its people. PLACEHOLDER, read from the About page's figures so the two agree; the ones About itself shows (beds, doctors, theatres) are left to it. */
+/** What the hospital does in a year. PLACEHOLDER, read from the About page's figures so the two agree; the ones About itself shows (beds, doctors, theatres) are left to it. */
 export function yearFigures(l: Locale) {
-  const { glance, year, people } = aboutDictionaries[l].numbers;
+  const { glance, year } = aboutDictionaries[l].numbers;
   const f = achievementsDictionaries[l].stats;
   return [
     ...year.items.map((x) => ({ label: x.label, value: x.value, unit: "" })),
     { label: f.happy, value: glance.items[5].value, unit: "%" },
-    { label: f.staff, value: people.items[0].value, unit: "" },
-    { label: f.nurses, value: people.items[1].value, unit: "" },
   ];
 }
 
@@ -93,18 +97,20 @@ const en = {
   title: "Achievements",
   banner: { lead: "Every one belongs to a team." },
   cats: { all: "All", cert: "Certificates", award: "Awards", first: "Medical firsts", research: "Research" },
-  all: { label: "All achievements", lines: ["Every step forward."], filter: "Show", year: "Year", years: "All years", more: "Show more", count: (n: number, of: number) => `${n} of ${of}` },
-  stats: { label: "Statistics", lines: ["A year at RAH, in numbers."], happy: "Patient satisfaction", staff: "Staff members", nurses: "Nurses" },
-  rec: { label: "Certifications", lines: ["Certified care."], certificate: "Certificate", sample: "Sample", all: "Show all", fewer: "Show fewer" },
+  pages: { stories: "Success stories", certificates: "Certificates & recognitions" },
+  all: { label: "All stories", lines: ["Every step forward."], filter: "Show", year: "Year", years: "All years", more: "Show more", count: (n: number, of: number) => `${n} of ${of}` },
+  stats: { title: "A year at RAH", happy: "Patient satisfaction" },
+  rec: { label: "All certificates", lines: ["Certified care."], certificate: "Certificate", award: "Award", sample: "Sample" },
 };
 
 const ar: typeof en = {
   title: "الإنجازات",
   banner: { lead: "كل إنجاز ثمرة عمل فريق." },
   cats: { all: "الكل", cert: "شهادات", award: "جوائز", first: "إنجازات طبية أولى", research: "أبحاث" },
+  pages: { stories: "إنجازات نوعية", certificates: "الشهادات والتقديرات" },
   all: { label: "جميع الإنجازات", lines: ["خطوة بعد خطوة."], filter: "عرض", year: "السنة", years: "كل السنوات", more: "عرض المزيد", count: (n: number, of: number) => `${n} من ${of}` },
-  stats: { label: "إحصاءات", lines: ["عام في المستشفى، بالأرقام."], happy: "رضا المرضى", staff: "موظف وموظفة", nurses: "ممرّض وممرّضة" },
-  rec: { label: "الشهادات", lines: ["رعاية معتمدة."], certificate: "شهادة", sample: "نموذج", all: "عرض الكل", fewer: "عرض أقل" },
+  stats: { title: "عام في المستشفى", happy: "رضا المرضى" },
+  rec: { label: "جميع الشهادات", lines: ["رعاية معتمدة."], certificate: "شهادة", award: "جائزة", sample: "نموذج" },
 };
 
 export const achievementsDictionaries: Record<Locale, typeof en> = { en, ar };
