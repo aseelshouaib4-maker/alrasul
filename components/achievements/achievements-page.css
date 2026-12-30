@@ -26,6 +26,8 @@
 
 .ac-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ac-grid article { position: relative; }
+.ac-grid a { display: block; color: inherit; }
+.ac-grid a:focus-visible { outline: 3px solid var(--turquoise-deep); outline-offset: -3px; }
 .ac-grid li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .ac-pic { position: relative; height: clamp(420px, 68svh, 680px); overflow: hidden; }
 .ac-pic .photo { transition: scale 1.2s var(--ease); }
