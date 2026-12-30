@@ -1058,3 +1058,11 @@ Wanted: "it will just be an ypload cv button", "basically the careers are job po
 Cause: client taste
 Weight: stated as a rule
 Pictures: none
+
+## L-149 · 2026-12-30
+Rule: Filters are 44px high with 16px text, not small tags. Colours as in L-147. On a light blue section the unselected ones are filled white, and the chosen one is a slightly stronger light blue. Replaces the size in L-140.
+Wrong: small tags; unselected ones see-through on a light blue section.
+Wanted: "make them bigger everywhere like they were before, but leave the colors unless we have blue background. Then the fill color of the unselected ones would be white."
+Cause: client taste
+Weight: third time on these filters
+Pictures: none
