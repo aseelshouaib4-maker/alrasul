@@ -1,7 +1,8 @@
 /* ==========================================================================
-   Careers page (components/careers): the open positions as posting cards,
-   and work with us. White, light blue and ink; green for the bars
-   and the frame; turquoise on the buttons only.
+   Careers page (components/careers): the open positions as posting cards, and
+   work with us; then a job's own page (.jp), and the application (.apl).
+   White, light blue and ink; green for the bars and the frame; teal in the
+   numbers, the lines and whatever is being filled in.
    ========================================================================== */
 .cr > :is(.jn, .jobs) {
   --pad: clamp(56px, 5.4vw, 84px);
@@ -151,14 +152,39 @@
   font-size: var(--fs-small);
   line-height: 1.55;
 }
-.jc__foot .ucv {
-  max-width: 100%;
+/* The title is the link, and the whole card is its touch area. */
+.jc h3 a::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
 }
-/* With a CV added, its name takes a row of its own under the terms. */
-.ucv:has(.ucv__file) {
-  flex: 1 0 100%;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
+.jc h3 a:focus-visible {
+  outline: 0;
+}
+.jc h3 a:focus-visible::after {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.jc__go {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  white-space: nowrap;
+}
+.jc__go .ico {
+  margin-top: 2px;
+  color: var(--turquoise-deep);
+  transition: translate 0.5s var(--ease);
+}
+[dir="rtl"] .jc__go .ico {
+  scale: -1 1;
+}
+.jc:is(:hover, :focus-within) .jc__go .ico {
+  translate: calc(5px * var(--dir)) 0;
+}
+.jc:is(:hover, :focus-within) .jc__go .tlink::after {
+  transform: scaleX(1);
 }
 /* The last card, for whoever finds nothing: a photo under the hero's overlay. */
 .jc--other {
@@ -182,15 +208,11 @@
 .jc--other > p {
   color: inherit;
 }
-.jc--other > .ucv {
+.jc--other > .jc__go {
   margin-top: 18px;
 }
-.jc--other .ucv:has(.ucv__file) {
-  flex: none;
-  border-color: rgba(255, 255, 255, 0.4);
-}
-.jc--other :is(.ucv__file bdi, .ucv__file > svg, .ucv__note) {
-  color: inherit !important;
+.jc--other .jc__go .ico {
+  color: inherit;
 }
 .jobs__none {
   margin-bottom: 24px;
@@ -198,57 +220,607 @@
   font-size: var(--fs-body);
 }
 
-/* ---- The button, then the file's name in its place ------------------------ */
-.ucv__note {
-  margin-top: 10px;
+/* ---- A job's own page ---------------------------------------------------- */
+.jp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 0.46fr);
+  gap: clamp(40px, 6vw, 100px);
+  align-items: start;
+  padding: clamp(48px, 5vw, 76px) var(--gutter) clamp(56px, 6vw, 92px);
+}
+.jp > aside {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+  order: 1;
+  padding: 28px 30px 32px;
+  background: var(--tint);
+}
+.jp dl > div {
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.jp dl > div:first-child {
+  padding-top: 0;
+}
+.jp dt {
   color: var(--ink-2);
   font-size: var(--fs-small);
 }
-.ucv__note[role="alert"] {
-  color: var(--red-text);
-}
-.ucv__file {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-align: start;
-}
-.ucv__file > svg {
-  flex: none;
-  color: #4c8a2c;
-}
-.ucv__file span {
-  flex: 1;
-  min-width: 0;
-  font-size: var(--fs-small);
-  line-height: 1.45;
-}
-.ucv__file b {
-  display: block;
+.jp dd {
   font-weight: 600;
 }
-.ucv__file bdi {
+.jp > aside .cta {
+  width: 100%;
+  margin-top: 26px;
+}
+.jp__text {
+  max-width: 44rem;
+  font-size: var(--fs-body);
+  line-height: 1.7;
+}
+.jp__text h2 {
+  margin-top: 38px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.jp__text h2:first-child {
+  margin-top: 0;
+}
+.jp__text > p {
+  margin-top: 10px;
+}
+.jp__text ul {
+  margin-top: 10px;
+  padding-inline-start: 1.15em;
+  list-style: square;
+}
+.jp__text li {
+  padding-inline-start: 4px;
+}
+.jp__text li + li {
+  margin-top: 4px;
+}
+.jp__text li::marker {
+  color: var(--turquoise-deep);
+}
+.jp__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+  margin-top: 40px;
+}
+
+/* ---- The application's own page ------------------------------------------ */
+.apl {
+  padding-top: calc(var(--nav-h) + clamp(25.2px, 2.8vw, 43.2px));
+  padding-bottom: clamp(56px, 6vw, 92px);
+}
+.apl__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7.2px 28.8px;
+  align-items: baseline;
+  margin-bottom: clamp(21.6px, 2.4vw, 36px);
+}
+.apl__top > nav {
+  grid-column: 1 / -1;
+}
+.apl__facts {
+  display: flex;
+  flex-wrap: wrap;
+}
+.apl__facts span + span {
+  margin-inline-start: 10.8px;
+  padding-inline-start: 10.8px;
+  border-inline-start: 1px solid rgba(28, 26, 51, 0.32);
+}
+/* The parts down one side on light blue, the questions of the present one on the other. */
+.apl__sheet {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.4fr) minmax(0, 1fr);
+  background: var(--white);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.apl__rail {
+  padding-block: 30px;
+  background: var(--tint);
+  list-style: none;
+}
+.apl__rail > li > * {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr) auto;
+  align-items: start;
+  width: 100%;
+  padding: 13px 28px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+.apl__rail button {
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.apl__rail button:hover {
+  background: color-mix(in srgb, var(--white) 55%, transparent);
+}
+.apl__rail button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+.apl__rail li[data-state="now"] > * {
+  background: var(--white);
+}
+.apl__rail li[data-state="now"] > *::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--dash);
+  background: var(--green);
+}
+.apl__n {
+  color: var(--turquoise-text);
+  font-weight: 600;
+  line-height: 24px;
+  font-variant-numeric: tabular-nums;
+}
+.apl__t {
+  min-width: 0;
+  font-weight: 600;
+  line-height: 24px;
+}
+.apl__t small {
   display: block;
-  max-width: 100%;
   overflow: hidden;
   color: var(--ink-2);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-[dir="rtl"] .ucv__file bdi {
-  text-align: right; /* a Latin file name still starts under the Arabic line above it */
+.apl__rail [data-state="later"] .apl__t {
+  color: var(--ink-2);
 }
-.ucv__file .tlink {
+.apl__rail [data-state="done"] small,
+.apl__tick {
+  color: var(--turquoise-text);
+}
+.apl__tick {
+  margin-top: 3px;
+}
+
+.apl__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: clip;
+  border-inline-start: 1px solid var(--line);
+}
+/* On a small screen only, in place of the list. */
+.apl__bar {
+  display: none;
+  height: 4px;
+  background: color-mix(in srgb, var(--turquoise) 28%, var(--white));
+}
+.apl__bar > span {
+  display: block;
+  height: 100%;
+  background: var(--turquoise);
+  transform-origin: var(--start) center;
+  transition: transform 0.8s var(--ease);
+}
+.apl__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(23.4px, 3.2vw, 50.4px);
+}
+.apl__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+}
+.apl__head h2,
+.apl__done h2 {
+  font-size: clamp(1.5rem, 2.2vw, 2.125rem);
+  font-weight: 600;
+  line-height: 1.25;
+  outline: 0;
+}
+.apl__head p {
   flex: none;
-  margin-inline-start: 6px;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+.apl__groups {
+  display: grid;
+  gap: clamp(32.4px, 3.2vw, 46.8px);
+  margin-top: clamp(25.2px, 2.6vw, 36px);
+}
+.ag {
+  display: grid;
+  gap: 28.8px;
+  min-width: 0;
+}
+.ag__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14.4px;
+  margin-bottom: 18px;
+  padding-bottom: 7.2px;
+  border-bottom: 1px solid var(--line);
+}
+.ag__head h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.ag:has(> .ag__head) {
+  gap: 0;
+}
+/* A lone entry whose name is the part's own title does not say it twice. */
+.ag__head[data-same="true"] h3 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.ag__head[data-same="true"] .tlink {
+  margin-inline-start: auto;
+}
+.ag__head[data-same="true"]:not(:has(.tlink)) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.ag__hint {
+  color: var(--ink-2);
+}
+.ag__add {
+  display: inline-flex;
+  align-items: flex-start;
+  justify-self: start;
+  gap: 9px;
+  min-height: 40px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.ag__add > span:first-child {
+  color: var(--turquoise-text);
+  font-size: 1.375rem;
+  line-height: 1;
+}
+.ag__add:is(:hover, :focus-visible) .tlink::after {
+  transform: scaleX(1);
+}
+
+/* The questions. */
+.ag__grid.cform {
+  gap: 25.2px clamp(18px, 2vw, 32.4px);
+  margin-top: 0;
+}
+.ag__grid[data-cols="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.af {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.af small {
+  color: var(--ink-2);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+.af :is(input, .sel) {
+  min-height: 45px;
+}
+.af__bad {
+  margin-top: 5.4px;
+  color: var(--red-text);
+  font-size: 0.875rem;
+  font-style: normal;
+}
+/* The booking widget's picker, set as one of these fields. */
+.af--role .bw__field {
+  width: 100%;
+  padding: 0 0 9px;
+  border: 0;
+  border-bottom: 1px solid rgba(28, 26, 51, 0.32);
+}
+.af--role .bw__field[aria-invalid="true"] {
+  border-color: var(--red-text);
+}
+.af--role .bw__label .ico {
+  display: none;
+}
+.af--role .bw__label {
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.af--role .bw__value {
+  font-size: 1.0625rem;
+}
+.af :is(legend, .af__label),
+.af__label {
+  margin-bottom: 9px;
+  padding: 0;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+/* A field comes alive as it is used: its label, its line and what is typed turn
+   teal, and the line draws itself across. Once filled, the line stays teal and
+   the words go back to ink. */
+.af :is(input:not([type="radio"], [type="file"]), .sel--line, .bw__field) {
+  background: linear-gradient(var(--turquoise-text), var(--turquoise-text)) no-repeat var(--start) bottom / 0 2px;
+  caret-color: var(--turquoise-text);
+  transition:
+    background-size 0.6s var(--ease),
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+.af > span:first-child,
+.af > legend,
+.af .bw__label {
+  transition: color 0.3s ease;
+}
+.af :is(input:not([type="radio"], [type="file"]), .sel--line, .bw__field):not([aria-invalid="true"]) {
+  border-color: color-mix(in srgb, var(--turquoise-text) 42%, var(--white));
+}
+.af[data-full] :is(input, .sel--line, .bw__field):not([aria-invalid="true"]) {
+  border-color: var(--turquoise);
+}
+.apl .af :is(input:not([type="radio"], [type="file"]):focus, .sel--line:is(:focus-visible, [aria-expanded="true"]), .bw__field:is(:focus-visible, [aria-expanded="true"])) {
+  outline: 0;
+  border-color: var(--turquoise-text);
+  background-size: 100% 2px;
+  box-shadow: none;
+  color: var(--turquoise-text);
+}
+.af :is(.sel--line, .bw__field):is(:focus-visible, [aria-expanded="true"]) :is(.sel__value, .bw__value, .ico) {
+  color: var(--turquoise-text);
+}
+.cform .af:is(:focus-within, :has([aria-expanded="true"])) > :is(span:first-child, legend),
+.af--role:is(:focus-within, :has([aria-expanded="true"])) .bw__label {
+  color: var(--turquoise-text);
+}
+.af :is(input, .sel--line, .bw__field):hover {
+  border-color: var(--turquoise-deep);
+}
+
+/* One of a few: the site's filters' look, the chosen one light blue. */
+.af--choice > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.af--choice label {
+  position: relative;
+}
+.cform :is(.af--choice, .af--level) input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.cform .af--choice label span {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 18px;
+  border: 1px solid color-mix(in srgb, var(--turquoise-text) 45%, transparent);
+  color: var(--turquoise-text);
+  font-size: 1rem;
+  font-weight: 400;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+.cform .af--choice label:hover span {
+  border-color: var(--turquoise-text);
+}
+.cform .af--choice input:checked + span {
+  border-color: transparent;
+  background: color-mix(in srgb, var(--turquoise) 32%, var(--white));
+  color: var(--ink);
+}
+.af--choice input:focus-visible + span,
+.af--level label:has(input:focus-visible) {
+  outline: 2px solid var(--turquoise-text);
+  outline-offset: 2.7px;
+}
+/* Fair, good, excellent: bars that fill up to the answer. */
+.apl__groups[data-part="skills"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(21.6px, 3vw, 46.8px);
+}
+.apl__groups[data-part="skills"] .cform {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+}
+.apl__groups[data-part="skills"] .ag__head {
+  margin-bottom: 9px;
+}
+.af--level {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 4.4em;
+  align-items: center;
+  gap: 10.8px;
+}
+.af.af--level legend {
+  float: inline-start; /* a legend joins the row only when floated */
+  margin: 0;
+  font-weight: 400;
+}
+.af--level > div {
+  display: flex;
+  gap: 3.6px;
+}
+.af--level label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 44px;
+}
+.af--level label::before {
+  content: "";
+  width: 100%;
+  height: 9px;
+  background: color-mix(in srgb, var(--turquoise) 24%, var(--white));
+  transition: background-color 0.3s ease;
+}
+.af--level label:hover::before {
+  background: color-mix(in srgb, var(--turquoise) 55%, var(--white));
+}
+.af--level label[data-on="true"]::before {
+  background: var(--turquoise);
+}
+.af--level output {
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+.cvdrop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 21.6px;
+  border: 1.5px dashed var(--turquoise);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.cvdrop:is(:hover, [data-over="true"], [data-full="true"]) {
+  background: var(--tint);
+}
+.cvdrop[data-full="true"] {
+  border-style: solid;
+}
+.cvdrop[data-bad] {
+  border-color: var(--red-text);
+}
+.cform .cvdrop input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.cvdrop:has(input:focus-visible) {
+  outline: 2px solid var(--turquoise-text);
+  outline-offset: 2.7px;
+}
+.cvdrop .ico {
+  flex: none;
+  color: var(--turquoise-text);
+}
+.cvdrop__t {
+  min-width: 0;
+}
+.cvdrop__t strong {
+  display: block;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+}
+.cvdrop__t small {
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+.cvdrop[data-bad] small {
+  color: var(--red-text);
+}
+.cvdrop__x {
+  margin-top: 12.6px;
+}
+.apl__foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 28.8px;
+  margin-top: auto; /* the buttons keep to the sheet's foot */
+  padding-top: clamp(28.8px, 3vw, 43.2px);
+}
+.apl__foot .tlink {
+  min-height: 32.4px;
+}
+.apl__done {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7.2px;
+  min-height: 396px;
+  text-align: center;
+}
+.apl__done .cta {
+  margin-top: 21.6px;
+}
+.apl__head b {
+  color: var(--turquoise-text);
+  font-weight: 600;
 }
 
 @media (max-width: 1099px) {
   .jobs > ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .ag__grid[data-cols="3"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 @media (max-width: 899px) {
+  .jp {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding-top: 32px;
+  }
+  .jp > aside {
+    position: static;
+    order: 0;
+    padding: 22px 22px 26px;
+  }
+  .jp dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+  }
+  .jp dl > div:first-child {
+    padding-top: 12px;
+  }
+  /* The list of parts gives way to the bar over the questions and its count. */
+  .apl__sheet {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .apl__rail {
+    display: none;
+  }
+  .apl__bar {
+    display: block;
+  }
+  .apl__panel {
+    border: 0;
+  }
   .jn {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -276,7 +848,21 @@
     min-height: 230px;
   }
 }
+@media (max-width: 559px) {
+  .apl {
+    padding-inline: 0;
+  }
+  .apl__top {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: var(--gutter);
+  }
+  .apl__groups[data-part="skills"],
+  .ag__grid[data-cols="3"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
+  .apl__bar > span,
   .jc::before {
     transition: none;
   }

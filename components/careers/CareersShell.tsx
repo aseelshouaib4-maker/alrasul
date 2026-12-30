@@ -32,7 +32,7 @@ function Body() {
   );
 }
 
-/** The Careers page (site map: available vacancies, sending a CV). There is no application form: the CV is all that is asked (Bayan, 2026-12-30). */
+/** The Careers page: the open positions, each with its own page (JobShell) and application (ApplyShell). */
 export default function CareersShell({ locale }: { locale: Locale }) {
   return (
     <SiteProvider locale={locale}>
