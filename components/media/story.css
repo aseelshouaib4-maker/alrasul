@@ -1,8 +1,8 @@
 /* The inside page of news, leaflets, articles and success stories (Story.tsx) */
 .st__top { position: relative; padding-bottom: 64px; }
 .st__photo { position: relative; height: clamp(440px, 74svh, 680px); overflow: hidden; background: var(--tint); }
-.st__card { position: absolute; bottom: 0; inset-inline-start: var(--gutter); width: min(720px, 100% - var(--gutter) * 2); padding: 32px 40px 30px; background: var(--white); box-shadow: var(--shadow); }
-.st h1 { margin: 14px 0 12px; font-size: clamp(1.9rem, 3vw, 2.8rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.025em; text-wrap: balance; }
+.st__card { position: absolute; bottom: 0; inset-inline-start: var(--gutter); width: min(800px, 100% - var(--gutter) * 2); padding: 32px 40px 30px; background: var(--white); box-shadow: var(--shadow); }
+.st h1 { margin: 14px 0 12px; font-size: clamp(2rem, 3.3vw, 3.2rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.025em; text-wrap: balance; }
 [dir="rtl"] .st h1 { line-height: 1.4; letter-spacing: 0; }
 /* The text keeps a comfortable line; photos and videos take the page's width */
 .st__text > :is(.st__lead, .st__side), .st__text section > :is(h2, h3, p, .st__quote) { max-width: 820px; }
@@ -21,14 +21,18 @@
 .st__sharelist svg { color: var(--turquoise-deep); }
 .st__lead { font-size: 1.38rem; line-height: 1.6; text-wrap: pretty; }
 .st__text section { margin-top: 38px; }
-.st__text h2 { font-size: 1.6rem; font-weight: 600; line-height: 1.35; letter-spacing: -0.015em; }
+/* Sizes step as on most blogs: text 1, small headings 1.35, headings 1.75, the page title about 2.8 */
+.st__text h2 { font-size: 2rem; font-weight: 600; line-height: 1.35; letter-spacing: -0.015em; }
 [dir="rtl"] .st__text h2 { letter-spacing: 0; }
 /* The green dash beside a major heading, as tall as its lines */
 .st__text h2 { position: relative; padding-inline-start: 20px; }
 .st__text h2::before { content: ""; position: absolute; inset-block: 0.22em; inset-inline-start: 0; width: var(--dash); background: var(--green); }
-.st__text section > p { margin-top: 12px; font-size: 1.1rem; line-height: 1.75; color: var(--ink-2); }
+.st__text section > p { margin-top: 14px; font-size: 1.15rem; line-height: 1.75; color: var(--ink-2); }
 .st__quote { margin: 34px 0 0; padding-inline-start: 26px; border-inline-start: var(--dash) solid var(--green); }
-.st__text blockquote { margin: 0; font-size: 1.5rem; font-weight: 600; line-height: 1.45; }
+.st__text blockquote { margin: 0; quotes: "“" "”"; font-size: 1.65rem; font-weight: 600; line-height: 1.45; }
+.st__text blockquote::before { content: open-quote; }
+.st__text blockquote::after { content: close-quote; }
+[dir="rtl"] .st__text blockquote { quotes: "”" "“"; }
 .st__quote figcaption { margin-top: 8px; color: var(--ink-2); }
 .st__more { border-top: 1px solid var(--line); }
 /* A film in the photo's place: once it plays, the card steps down from over it, clear of the controls */
@@ -44,8 +48,8 @@
 .st__mark { display: grid; place-items: center; width: 124px; height: 124px; background: var(--turquoise); color: var(--ink); transition: scale 0.5s var(--ease); }
 .st__mark svg { width: 52px; height: 52px; }
 .st__play:hover .st__mark { scale: 1.08; }
-.st__bar { position: absolute; bottom: 28px; inset-inline: calc(var(--gutter) + 760px) var(--gutter); display: flex; align-items: center; gap: 16px; }
-[dir="rtl"] .st__bar { inset-inline: var(--gutter) calc(var(--gutter) + 760px); }
+.st__bar { position: absolute; bottom: 28px; inset-inline: calc(var(--gutter) + 840px) var(--gutter); display: flex; align-items: center; gap: 16px; }
+[dir="rtl"] .st__bar { inset-inline: var(--gutter) calc(var(--gutter) + 840px); }
 .st__bar i { flex: 1; height: 4px; background: linear-gradient(to right, var(--turquoise) 14px, rgba(255, 255, 255, 0.4) 14px); }
 @media (max-width: 1199px) { .st__bar { display: none; } }
 .mh .st__yt { display: inline-block; font-weight: 600; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--turquoise-deep); text-decoration-thickness: 2px; }
@@ -68,7 +72,7 @@
 .st__filmplay svg { width: 28px; height: 28px; }
 .mh .st__filmplay:hover { background: rgba(28, 26, 51, 0.38); }
 .st__filmplay:hover i { scale: 1.08; }
-.st__text h3 { margin-top: 34px; font-size: 1.28rem; }
+.st__text h3 { margin-top: 36px; font-size: 1.55rem; }
 .st__text section > .st__key { margin-top: 36px; padding: 28px 32px; background: var(--tint); font-size: 1.45rem; font-weight: 600; line-height: 1.5; color: var(--ink); text-wrap: pretty; }
 @media (max-width: 899px) {
   .st__top { padding-bottom: 0; }
@@ -86,7 +90,12 @@
   .st__pair { grid-template-columns: 1fr; gap: 24px; }
   .st__filmplay i { width: 68px; height: 68px; }
   .st__text section > .st__key { padding: 22px 22px; font-size: 1.25rem; }
-  .st__lead { font-size: 1.2rem; }
+  .st__lead { font-size: 1.25rem; }
+  .st h1 { font-size: 1.9rem; }
+  .st__text h2 { font-size: 1.6rem; }
+  .st__text h3 { font-size: 1.3rem; }
+  .st__text section > p { font-size: 1.1rem; }
+  .st__text blockquote { font-size: 1.4rem; }
 }
 @media print {
   .st__share, .st__more, .st__photo, .st__film { display: none; }

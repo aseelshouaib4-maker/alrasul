@@ -1,14 +1,14 @@
 import type { StorySection } from "@/components/media/Story";
 import type { Locale } from "./content";
-import { ABOUT_IMAGES, DEPARTMENT_IMAGES, TEST_CLIPS, VIDEO_STILLS } from "./testImages";
+import { ABOUT_IMAGES, DEPARTMENT_IMAGES, MEDIA_IMAGES, TEST_CLIPS, VIDEO_STILLS } from "./testImages";
 
 const [bedside, , pharmacist, theatre, , elderCare] = ABOUT_IMAGES.quality;
-const N = { wide: ABOUT_IMAGES.overview.story, pair: [bedside, elderCare], film: { src: TEST_CLIPS["emergency-day"].src, cover: VIDEO_STILLS["emergency-day"] }, photo: DEPARTMENT_IMAGES.hospitalization };
+const N = { wide: MEDIA_IMAGES.articles["triage-study"], pair: [bedside, elderCare], film: { src: TEST_CLIPS["emergency-day"].src, cover: VIDEO_STILLS["emergency-day"] }, photo: DEPARTMENT_IMAGES.hospitalization };
 const L = { wide: DEPARTMENT_IMAGES.hospitalization, pair: [pharmacist, DEPARTMENT_IMAGES.outpatient], film: { src: TEST_CLIPS["before-surgery"].src, cover: theatre }, photo: elderCare };
 
 /**
  * One news story and one leaflet written out long, with photos and a video in the text, to show
- * how a full page looks. PLACEHOLDER words and pictures, by `kind/slug`; the other pages keep the shared text.
+ * how a full page looks. The news story also carries the quote its kind shares; the leaflet has a highlight instead. PLACEHOLDER words and pictures, by `kind/slug`; the other pages keep the shared text.
  */
 export const LONG_PAGES: Record<string, Record<Locale, StorySection[]>> = {
   "news/emergency-expands": {
@@ -17,8 +17,7 @@ export const LONG_PAGES: Record<string, Record<Locale, StorySection[]>> = {
         title: "What it means for patients",
         text: ["For patients and families, the aim is simple: shorter waits, clearer information and a team that already knows their history.", "Nothing changes in the way you reach us. The emergency department stays open day and night, through the same entrance."],
         blocks: [
-          { type: "highlight", text: "More room to be seen, and more room for families to stay close." },
-          { type: "photo", wide: true, src: N.wide, caption: "Sample photo: a reception with more space." },
+          { type: "photo", wide: true, src: N.wide, caption: "Sample photo: the emergency reception." },
         ],
       },
       {
@@ -39,8 +38,7 @@ export const LONG_PAGES: Record<string, Record<Locale, StorySection[]>> = {
         title: "ماذا يعني ذلك للمرضى",
         text: ["الهدف بسيط للمرضى وعائلاتهم: انتظار أقصر، ومعلومات أوضح، وفريق يعرف تاريخهم الصحي.", "لا يتغير شيء في طريقة الوصول إلينا. يبقى قسم الطوارئ مفتوحًا ليلًا ونهارًا، ومن المدخل نفسه."],
         blocks: [
-          { type: "highlight", text: "مساحة أكبر لاستقبال المرضى، ومساحة أكبر لتبقى العائلات قريبة منهم." },
-          { type: "photo", wide: true, src: N.wide, caption: "صورة تجريبية: استقبال أوسع." },
+          { type: "photo", wide: true, src: N.wide, caption: "صورة تجريبية: استقبال الطوارئ." },
         ],
       },
       {

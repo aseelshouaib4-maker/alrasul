@@ -52,7 +52,7 @@ function Body({ kind, slug }: { kind: Kind; slug: string }) {
           film={video && { src: TEST_CLIPS[slug].src, play: `${m.videos.play}: ${video.title}`, watch: m.videos.watch, length: video.length }}
           lead={it.lead}
           sections={long ?? (kind === "videos" ? w.body[video!.series] : d.body[kind].sections)}
-          quote={long || kind === "videos" ? undefined : d.body[kind].quote}
+          quote={kind === "videos" || (long && kind === "leaflets") ? undefined : d.body[kind].quote}
           side={
             leaflet ? (
               <Download l={leaflet} />

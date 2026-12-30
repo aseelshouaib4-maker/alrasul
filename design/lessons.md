@@ -1096,3 +1096,11 @@ Wanted: "I want the banner to appear like a video with dark overlay and the play
 Cause: the cover did not say what it was
 Weight: first time
 Pictures: none
+
+## L-154 · 2026-12-30
+Rule: On inside pages a quote stands between “ ” marks, in both languages, and the titles step in size as on most blogs: text, small headings about 1.35 times it, headings about 1.75, the page title about 2.8.
+Wrong: quotes without marks, and headings barely larger than the text.
+Wanted: "Add a “” for the quotes", "the titles make them a bit bigger", "follow whatever standard procedure for blogs is"
+Cause: too little difference between levels
+Weight: first time
+Pictures: none
