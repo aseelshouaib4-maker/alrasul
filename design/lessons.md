@@ -975,8 +975,8 @@ Weight: three rounds
 Pictures: none
 
 ## L-137 · 2026-12-30
-Rule: Below the opening, a doctor's page uses the full designs other pages already have, not shortened copies: the department page's service cards, the Achievements page's large photo cards, Media's research section with five titles, and the podcasts page (series covers, then newest episodes). Articles and podcasts stay apart.
-Wrong: short versions made for this page: "they felt stripped out"; articles and podcasts in one row.
+Rule: Below the opening, a doctor's page uses the full designs other pages already have, not shortened copies: the department page's service cards, the Achievements page's large photo cards, Media's research section and its podcasts. The designs are the reference, not the content: every paper is written by this doctor and every episode is with this doctor, and it shows (name in the title, on the paper, on each episode, portrait on the cover). Articles and podcasts stay apart.
+Wrong: the hospital's general podcasts and articles copied in; short versions made for this page: "they felt stripped out"; articles and podcasts in one row.
 Cause: client taste
 Weight: twice
 Pictures: none

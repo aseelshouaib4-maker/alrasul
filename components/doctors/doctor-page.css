@@ -8,9 +8,9 @@
 .dr > .sec:nth-child(even) { background: var(--tint); }
 .dr > .sec:nth-child(odd) { background: var(--white); }
 
-/* The podcasts bring their own two sections; without achievements they fall on light blue. */
-.dr > .mh:nth-child(even) { background: var(--tint); }
-.dr > .mh:nth-child(even) .mp__back { background: var(--white); }
+.dr > .mp:nth-child(even) .mp__back { background: var(--white); }
+
+.dr .mp__photo .photo__img { scale: var(--zoom, 1); transform-origin: var(--from, 50%) 22%; }
 
 /* ---- The opening -------------------------------------------------------- */
 .hr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); column-gap: clamp(32px, 5vw, 88px); height: clamp(600px, 100svh - 50px, 820px); padding: var(--nav-h) var(--gutter) 0; overflow: hidden; }
