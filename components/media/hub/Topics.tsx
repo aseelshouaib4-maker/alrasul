@@ -25,7 +25,7 @@ export function Topics({ index }: { index: string }) {
       .from(q(".mt__frame"), { clipPath: "inset(0% 0% 100% 0%)", duration: 0.9, ease: "expo.inOut", stagger: order, clearProps: "clipPath" }, 0.7);
   });
 
-  const link = (r: TopicRef) => (r.kind === "podcasts" ? `${href("podcasts")}#ep-${r.n}` : detail(r.kind, r.slug));
+  const link = (r: TopicRef) => (r.kind === "podcasts" ? `${href("podcasts")}/health-${r.n}` : detail(r.kind, r.slug));
   const tile = (t: Topic) => (
     <li key={t.slug} className="mt__tile" data-on={at === t.slug} style={{ "--at": TOPIC_IMAGES[t.slug].at ?? "50% 50%" } as React.CSSProperties}>
       <Photo src={TOPIC_IMAGES[t.slug].src} sizes="(max-width: 899px) 50vw, 20vw" />

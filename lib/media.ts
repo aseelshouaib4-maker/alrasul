@@ -44,13 +44,25 @@ export type TopicRef = { kind: "articles" | "blogs" | "news"; slug: string } | {
 export type Topic = { slug: string; icon: string; name: string; text: string; refs: TopicRef[] };
 
 /** The kinds that have a details page (/media/<kind>/<slug>). */
+/** Every podcast series, the main show first. */
+export const seriesOf = (p: MediaDict["podcasts"]): PodcastSeries[] => [{ slug: "health", name: p.show.name, text: p.show.text, count: p.items[0].n, items: p.items }, ...p.more];
+/** A series or an episode by its address: "heart", "heart-8". */
+export function podcastAt(p: MediaDict["podcasts"], slug: string) {
+  for (const s of seriesOf(p)) {
+    if (s.slug === slug) return { s, ep: null };
+    const ep = s.items.find((e) => `${s.slug}-${e.n}` === slug);
+    if (ep) return { s, ep };
+  }
+  return null;
+}
+
 export const DETAIL_KINDS = ["news", "articles", "leaflets"] as const;
 /** The blog posts became the leaflets (Bayan, 2026-12-29). Their copy is kept, but they have no pages and nothing links to them. */
 export type DetailKind = (typeof DETAIL_KINDS)[number] | "blogs";
 export type DetailBody = { sections: { title: string; text: string[] }[]; quote: { text: string; by: string }; facts: { label: string; value: string }[] };
 
 /** A podcast series: its episodes, newest first, and how many it has in all. */
-export type PodcastSeries = { slug: string; name: string; text: string; count: number; items: Omit<Episode, "text">[] };
+export type PodcastSeries = { slug: string; name: string; text: string; count: number; items: (Omit<Episode, "text"> & { text?: string })[] };
 /** `at` is the day it was published, for sorting; `date` is how it is written. */
 export type Episode = { n: number; title: string; guest: string; at: string; date: string; minutes: number; text: string };
 
@@ -694,7 +706,7 @@ const en = {
       eyebrow: "The show",
       name: "RAH Health Talk",
       lines: ["Health talk,", "every fortnight."],
-      text: "Each episode takes one subject, from sleep to heart health, and talks it through with the team who treats it. About half an hour, in Arabic and English.",
+      text: "One subject each time, from sleep to flu, talked through with the team who treats it.",
       facts: [
         { value: "14", label: "episodes" },
         { value: "2", label: "new each month" },
@@ -1441,7 +1453,7 @@ const ar: MediaDict = {
       eyebrow: "البرنامج",
       name: "حديث الصحة",
       lines: ["حديث الصحة،", "كل أسبوعين."],
-      text: "كل حلقة تتناول موضوعًا واحدًا، من النوم إلى صحة القلب، وتناقشه مع الفريق الذي يعالجه. نحو نصف ساعة، بالعربية والإنجليزية.",
+      text: "موضوع واحد في كل مرة، من النوم إلى الإنفلونزا، مع الفريق الذي يعالجه.",
       facts: [
         { value: "14", label: "حلقة" },
         { value: "2", label: "جديدتان كل شهر" },

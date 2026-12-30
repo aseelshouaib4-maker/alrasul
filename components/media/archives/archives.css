@@ -59,24 +59,39 @@
   .av__grid > li:not(:first-child) .av__card:not(:hover, :focus-visible) .av__play { width: 0; margin: 0; opacity: 0; }
 }
 
-/* ---- Episodes ------------------------------------------------------------ */
-.mh .ae { display: grid; grid-template-columns: minmax(0, 1fr) clamp(280px, 25vw, 400px); gap: clamp(40px, 5.6vw, 84px); }
-.ae__ep { scroll-margin-top: 140px; }
-.mh .ae__row { display: grid; grid-template-columns: 34px 80px 1fr auto; gap: 22px; align-items: center; width: 100%; padding: 13px 0; }
-.ae__row .mp__n, .ae__row .mp__min { padding-top: 0; }
-.ae__row:hover b { color: var(--turquoise-deep); }
-.ae__photo { position: relative; height: 62px; overflow: hidden; }
-.ae .mp__player { padding: 4px 0 20px; }
-.ae__show { margin-block: calc(clamp(56px, 4.4vw, 84px) * -1); margin-inline-end: calc(var(--gutter) * -1); padding: clamp(56px, 4.4vw, 84px) 0; padding-inline: 48px var(--gutter); background: var(--tint); }
-.ae__show > div { position: sticky; top: 130px; }
-.ae__show h2 { margin: 18px 0 10px; font-size: 2rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
-[dir="rtl"] .ae__show h2 { letter-spacing: 0; }
-.ae__show p { line-height: 1.7; color: var(--ink-2); }
-.ae__show h3 { margin: 36px 0 6px; font-size: 1.05rem; }
-.ae__show ul li { padding: 13px 0; border-bottom: 1px solid var(--line); }
+/* ---- Podcasts ------------------------------------------------------------ */
+.ps__shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 36px; }
+.ps__shelf > li { position: relative; }
+.ps__shelf .mp__cover { min-height: 0; height: clamp(360px, 48svh, 440px); }
+.ps__shelf .mp__back { inset: 0 0 90px; inset-inline-end: 34px; }
+.ps__shelf .mp__photo { inset: 20px 0 46px; inset-inline-start: 20px; }
+.ps__shelf .mp__name { width: 84%; padding: 20px 22px; transition: translate 0.7s var(--ease); }
+.mh .ps__shelf .mp__name :is(h2, h3) { margin-top: 10px; font-size: 1.34rem; }
+.ps__shelf a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.mh .ps__shelf a:focus-visible { outline: 0; }
+.ps__shelf li:has(a:focus-visible) .mp__name { outline: 2px solid var(--turquoise-deep); outline-offset: 4px; }
+.ps__shelf li:is(:hover, :focus-within) .photo__in { scale: 1.06; }
+.ps__shelf li:is(:hover, :focus-within) .mp__name { translate: 0 -10px; }
+.ps__shelf li > p { margin-top: 18px; padding-inline-start: 20px; line-height: 1.65; color: var(--ink-2); }
+/* The rows are as wide here as in the Media page's own podcasts. */
+.ps__list { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(40px, 5.6vw, 84px); }
+.ps__list .ab-head { position: sticky; top: 130px; align-self: start; margin: 0; }
+.mh .ps__shelved { padding-bottom: clamp(24px, 2vw, 36px); }
+/* A series' page and an episode's open the same way: words on one side, the cover on the other. */
+.mh .po { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: clamp(40px, 5.6vw, 84px); align-items: center; min-height: min(100svh, 860px); padding-top: calc(var(--nav-h) + 48px); }
+.po h1 { margin: 16px 0 14px; font-size: clamp(2rem, 3.1vw, 2.9rem); font-weight: 600; line-height: 1.18; letter-spacing: -0.025em; text-wrap: balance; }
+[dir="rtl"] .po h1 { line-height: 1.4; letter-spacing: 0; }
+.po__text { margin: 22px 0 30px; font-size: 1.3rem; line-height: 1.6; text-wrap: pretty; }
+.po .mp__cover { height: clamp(480px, 68svh, 620px); }
+.po .mp__name a::after { content: ""; position: absolute; inset: 0; }
+.po .mp__name a:hover { color: var(--turquoise-deep); }
+.po .mp__player { padding: 0; }
+.po__apps { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 30px; color: var(--ink-2); }
+.po__apps b { color: var(--ink); }
 
 @media (max-width: 1199px) {
   .aa__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ps__shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* ---- Small screens ------------------------------------------------------- */
@@ -84,7 +99,11 @@
   .an__grid { grid-template-columns: minmax(0, 1fr); gap: 34px; }
   .an__photo { height: 220px; }
   .aa .msearch { flex: 1 1 100%; width: 100%; }
-  .mh .ae { grid-template-columns: minmax(0, 1fr); }
+  .ps__shelf, .ps__list, .mh .po { grid-template-columns: minmax(0, 1fr); }
+  .ps__shelf .mp__cover { height: 340px; }
+  .ps__list .ab-head { position: static; }
+  .mh .po { min-height: 0; }
+  .po .mp__cover { height: 400px; }
   .aa__grid { grid-template-columns: minmax(0, 1fr); gap: 34px; }
   .aa__paper { height: 350px; margin-inline: 8px; }
   .av__grid { grid-template-columns: minmax(0, 1fr); --row: 230px; gap: 12px; }
@@ -92,12 +111,7 @@
   .av__grid[data-n] > li:nth-child(n) { grid-area: auto; }
   .av__grid > li:first-child .av__words { inset: auto 20px 18px; }
   .av__grid > li:first-child b { font-size: 1.3rem; }
-  .mh .ae__row { grid-template-columns: 26px 60px 1fr auto; gap: 12px; }
-  .ae__photo { height: 54px; }
-  .ae__row .mp__min .mh-play { display: none; }
-  .ae__show { margin-inline: calc(var(--gutter) * -1); margin-top: 0; padding-inline: var(--gutter); }
-  .ae__show > div { position: static; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .aa__under, .aa__sheet, .av__play { transition: none; }
+  .aa__under, .aa__sheet, .av__play, .ps__shelf .mp__name { transition: none; }
 }
