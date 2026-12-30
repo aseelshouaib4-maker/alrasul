@@ -222,7 +222,7 @@
   flex: none;
   pointer-events: none;
 }
-.docs__field :is(input, select) {
+.docs__field :is(input, .sel) {
   flex: 1;
   width: 100%;
   min-width: 0;
@@ -238,14 +238,6 @@
 .docs__field input::placeholder {
   color: var(--ink-2);
   opacity: 1;
-}
-.docs__field select {
-  /* It runs under its arrow, so a click there opens it. */
-  margin-inline-end: -28.8px;
-  padding-inline-end: 28.8px;
-  appearance: none;
-  text-overflow: ellipsis;
-  cursor: pointer;
 }
 .docs__none {
   margin-block: clamp(36px, 4vw, 57.6px) 10.8px;

@@ -6,7 +6,7 @@ import { BLOODS, digits, EMPTY, JOIN, portalDictionaries, type Cond, type JoinSt
 import { useSite } from "../SiteContext";
 import { Icon, type IconName } from "../icons";
 import { motionOk } from "../media/parts";
-import { Choice, Field, Pick } from "./fields";
+import { Birthday, Choice, Field, Pick } from "./fields";
 import { Frame } from "./Frame";
 
 type Key = Exclude<keyof Profile, "email" | "file" | "meds">;
@@ -195,7 +195,7 @@ export function Join({ email, name, onDone }: { email: string; name: string; onD
           {step === "you" && (
             <>
               {text("name", { hint: t.nameHint, autoComplete: "name" })}
-              {text("birth", { type: "date", min: "1900-01-01", max: today(), autoComplete: "bday" })}
+              <Birthday id="jn-birth" label={t.birth} icon="calendar" value={p.birth} bad={bad("birth")} locale={locale} onChange={put("birth")} />
               <Choice id="jn-gender" label={t.gender} value={p.gender} options={list(t.genders)} bad={bad("gender")} onChange={put("gender")} />
               {text("idNo", { dir: "ltr" })}
               {text("file", { dir: "ltr", inputMode: "numeric", hint: t.fileHint, aside: extra })}

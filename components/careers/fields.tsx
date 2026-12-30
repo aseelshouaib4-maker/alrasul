@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import { careersDictionaries, LEVELS, type FieldDef, type Vacancy } from "@/lib/careers";
 import { useSite } from "../SiteContext";
 import { Icon } from "../icons";
+import DateParts from "../DateParts";
+import Select from "../Select";
 import { ListPicker } from "../Pickers";
 
 const MAX = 5 * 1024 * 1024;
@@ -109,21 +111,27 @@ export function Field({ f, id, value, onChange, wrong, items, cv, setCv }: Props
 
   if (f.type === "file") return <CvDrop id={id} label={label} cv={cv} setCv={setCv} />;
 
+  if (f.type === "date")
+    return (
+      <div className={cls} data-key={id}>
+        <span>{label}</span>
+        <DateParts line value={value} onChange={onChange} from={f.auto === "bday" ? 1940 : 1970} to={Number(today().slice(0, 4))} locale={locale} label={f.label[locale]} {...a11y} />
+        {bad}
+      </div>
+    );
+
   return (
     <label className={cls} data-key={id}>
       <span>{label}</span>
       {f.type === "select" ? (
-        <span className="af__sel">
-          <select value={value} onChange={(e) => onChange(e.target.value)} data-empty={!value || undefined} {...a11y}>
-            <option value="">{t.choose}</option>
-            {f.options!.map((x) => (
-              <option key={x.v} value={x.v}>
-                {x.l[locale]}
-              </option>
-            ))}
-          </select>
-          <Icon name="chevron-down" size={16} stroke={1.25} />
-        </span>
+        <Select
+          line
+          value={value}
+          placeholder={t.choose}
+          options={[{ value: "", label: t.choose }, ...f.options!.map((x) => ({ value: x.v, label: x.l[locale] }))]}
+          onChange={onChange}
+          {...a11y}
+        />
       ) : (
         <input
           type={f.type ?? "text"}
@@ -132,7 +140,6 @@ export function Field({ f, id, value, onChange, wrong, items, cv, setCv }: Props
           autoComplete={f.auto ?? "off"}
           inputMode={f.type === "tel" ? "tel" : undefined}
           dir={f.type === "tel" || f.type === "email" ? "ltr" : undefined}
-          max={f.type === "date" ? today() : undefined}
           data-empty={!value || undefined}
           {...a11y}
         />

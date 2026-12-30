@@ -11,6 +11,7 @@ import { about, bare, matches } from "@/lib/search";
 import { cameBack, useSite } from "../SiteContext";
 import { Cta } from "../ui";
 import { Icon } from "../icons";
+import Select from "../Select";
 import { SecHead } from "../about/parts";
 import { motionOk } from "../media/parts";
 
@@ -214,13 +215,7 @@ export default function FindDoctor({ index }: { index: string }) {
             </ul>
           </div>
           <label className="fnd__field">
-            <select value={role} onChange={(e) => setRole(e.target.value)} aria-label={t.specialty}>
-              <option value="">{t.all}</option>
-              {roles.map((r) => (
-                <option key={r.name}>{r.name}</option>
-              ))}
-            </select>
-            <Icon name="chevron-down" size={18} />
+            <Select value={role} onChange={setRole} aria-label={t.specialty} options={[{ value: "", label: t.all }, ...roles.map((r) => ({ value: r.name, label: r.name }))]} />
           </label>
           <Cta type="submit" reveal="none">
             {t.go}

@@ -19,12 +19,10 @@
 .ac-kinds button:disabled { opacity: 0.45; pointer-events: none; }
 /* The year: one short list, however many years there are. */
 .ac-year { position: relative; display: inline-flex; align-items: center; margin-inline-start: 6px; padding-inline-start: 30px; border-inline-start: 1px solid var(--line); color: var(--ink-2); }
-.ac-year select { appearance: none; field-sizing: content; padding-block: 6px; padding-inline: 0 26px; background: none; border: 0; border-radius: 0; font: inherit; font-size: 1.12rem; color: inherit; cursor: pointer; }
-.ac-year select:focus-visible { outline: 2px solid var(--turquoise-deep); outline-offset: 4px; }
-.ac-year option { color: var(--ink); }
-.ac-year svg { position: absolute; inset-inline-end: 0; pointer-events: none; }
+.ac-year .sel { gap: 8px; padding: 6px 0; font-size: 1.12rem; font-weight: 400; color: inherit; }
+.ac-year .sel:focus-visible { outline: 2px solid var(--turquoise-deep); outline-offset: 4px; }
 .ac-year:hover, .ac-year[data-on] { color: var(--ink); }
-.ac-year[data-on] select { font-weight: 600; box-shadow: inset 0 -3px var(--turquoise); }
+.ac-year[data-on] .sel { font-weight: 600; box-shadow: inset 0 -3px var(--turquoise); }
 
 .ac-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ac-grid article { position: relative; }

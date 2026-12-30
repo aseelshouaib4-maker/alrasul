@@ -2,6 +2,9 @@
 
 import { useState, type InputHTMLAttributes, type ReactNode, type Ref } from "react";
 import { Icon, type IconName } from "../icons";
+import type { Locale } from "@/lib/content";
+import DateParts from "../DateParts";
+import Select from "../Select";
 
 /** What went wrong, in words, under the field it belongs to. */
 export function Bad({ id, children }: { id: string; children?: ReactNode }) {
@@ -88,6 +91,23 @@ export function Password({ show, hide, ...props }: FieldProps & { show: string; 
   );
 }
 
+/** A date years back: day, month and year from our own lists. */
+export function Birthday({ id, label, icon, value, bad, locale, onChange }: { id: string; label: string; icon: IconName; value: string; bad?: string | false; locale: Locale; onChange: (v: string) => void }) {
+  return (
+    <div className="fld">
+      <div className="fld__box" data-bad={bad ? "" : undefined} data-on="">
+        <Icon name={icon} size={20} className="fld__ico" />
+        <span className="fld__in">
+          <label htmlFor={id}>{label}</label>
+          <DateParts id={id} label={label} value={value} from={1910} to={new Date().getFullYear()} locale={locale} aria-invalid={bad ? true : undefined} aria-describedby={`${id}-bad`} onChange={onChange} />
+        </span>
+        {value && !bad && <Tick />}
+      </div>
+      <Bad id={`${id}-bad`}>{bad}</Bad>
+    </div>
+  );
+}
+
 /** A choice from a list. */
 export function Pick({
   id,
@@ -114,19 +134,9 @@ export function Pick({
         <Icon name={icon} size={20} className="fld__ico" />
         <span className="fld__in">
           <label htmlFor={id}>{label}</label>
-          <select id={id} value={value} aria-invalid={bad ? true : undefined} aria-describedby={`${id}-bad`} onChange={(e) => onChange(e.target.value)}>
-            <option value="" disabled>
-              {first}
-            </option>
-            {options.map(([k, v]) => (
-              <option key={k} value={k}>
-                {v}
-              </option>
-            ))}
-          </select>
+          <Select id={id} value={value} placeholder={first} chevron={16} aria-invalid={bad ? true : undefined} aria-describedby={`${id}-bad`} options={options.map(([k, v]) => ({ value: k, label: v }))} onChange={onChange} />
         </span>
         {value && !bad && <Tick />}
-        <Icon name="chevron-down" size={16} className="fld__chev" />
       </div>
       <Bad id={`${id}-bad`}>{bad}</Bad>
     </div>

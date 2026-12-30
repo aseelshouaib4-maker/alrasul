@@ -980,3 +980,10 @@ Wrong: both in one row of three cards.
 Cause: client taste
 Weight: first time
 Pictures: none
+
+## L-141 · 2026-12-30
+Rule: No browser dropdowns or browser calendars anywhere. A choice from a list is Select (components/Select.tsx), a long list with a search is ListPicker, a day in the coming or recent months is DatePicker, an older date such as a birthday is DateParts.
+Wanted: "across the site any drop down should be designed and not using native browser drop down"
+Cause: client taste
+Weight: first time
+Pictures: none

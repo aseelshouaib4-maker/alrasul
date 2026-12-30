@@ -8,7 +8,7 @@ import { Icon, type IconName } from "./icons";
    Shared popover: rendered into <body> so no section's overflow can clip it,
    and kept glued to its field while the page scrolls.
    -------------------------------------------------------------------------- */
-function usePopover(open: boolean, close: (refocus: boolean) => void) {
+export function usePopover(open: boolean, close: (refocus: boolean) => void) {
   const anchor = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
 
@@ -276,6 +276,10 @@ export function DatePicker({
   nextLabel,
   invalid,
   triggerRef,
+  min: first,
+  max: last,
+  line = false,
+  id,
 }: {
   name: string;
   label: string;
@@ -287,6 +291,12 @@ export function DatePicker({
   nextLabel: string;
   invalid?: boolean;
   triggerRef?: React.RefObject<HTMLButtonElement | null>;
+  /** First and last day offered ("2026-12-30"); without them, today to six months ahead. */
+  min?: string;
+  max?: string;
+  /** The forms' look, a thin line under it; its label is then the form's own. */
+  line?: boolean;
+  id?: string;
 }) {
   const uid = useId().replace(/:/g, "");
   const [open, setOpen] = useState(false);
@@ -308,10 +318,11 @@ export function DatePicker({
     return new Date(n.getFullYear(), n.getMonth(), n.getDate());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
-  const max = useMemo(() => addMonths(today, 6), [today]);
-  const clamp = (d: Date) => (d < today ? today : d > max ? max : d);
+  const min = useMemo(() => (first ? fromIso(first) : today), [first, today]);
+  const max = useMemo(() => (last ? fromIso(last) : addMonths(today, 6)), [last, today]);
+  const clamp = (d: Date) => (d < min ? min : d > max ? max : d);
 
-  const fmt = useMemo(() => new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "long" }), [locale]);
+  const fmt = useMemo(() => new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "long", year: first ? "numeric" : undefined }), [locale, first]);
   const monthFmt = useMemo(() => new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }), [locale]);
   const dayFmt = useMemo(() => new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" }), [locale]);
   const wdFmt = useMemo(() => new Intl.DateTimeFormat(locale, { weekday: "short" }), [locale]);
@@ -364,7 +375,7 @@ export function DatePicker({
     if (!panel.current?.contains(e.relatedTarget as Node) && e.relatedTarget !== anchor.current) close(false);
   };
 
-  const canPrev = focus && new Date(focus.getFullYear(), focus.getMonth(), 1) > today;
+  const canPrev = focus && new Date(focus.getFullYear(), focus.getMonth(), 1) > min;
   const canNext = focus && new Date(focus.getFullYear(), focus.getMonth() + 1, 1) <= max;
 
   return (
@@ -372,21 +383,23 @@ export function DatePicker({
       <button
         ref={anchor}
         type="button"
-        className="bw__field bw__trigger"
+        id={id}
+        className={line ? "sel sel--line" : "bw__field bw__trigger"}
+        data-empty={!value || undefined}
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-invalid={invalid || undefined}
         aria-labelledby={`${uid}-l ${uid}-v`}
         onClick={() => (open ? close(false) : setOpen(true))}
       >
-        <span className="bw__label" id={`${uid}-l`}>
-          <Icon name="calendar" size={14} />
+        <span className={line ? "sr-only" : "bw__label"} id={`${uid}-l`}>
+          {!line && <Icon name="calendar" size={14} />}
           {label}
         </span>
-        <span className="bw__value" id={`${uid}-v`} data-empty={!value || undefined}>
+        <span className={line ? "sel__value" : "bw__value"} id={`${uid}-v`} data-empty={!value || undefined}>
           {value ? fmt.format(fromIso(value)) : placeholder}
         </span>
-        <Icon name="chevron-down" size={14} stroke={1} className="bw__chev" />
+        {line ? <Icon name="calendar" size={18} stroke={1.5} className="sel__cal" /> : <Icon name="chevron-down" size={14} stroke={1} className="bw__chev" />}
       </button>
       <input type="hidden" name={name} value={value} />
 
@@ -417,7 +430,7 @@ export function DatePicker({
                   {wk.map((d) => {
                     const key = iso(d);
                     const out = d.getMonth() !== focus.getMonth();
-                    const disabled = d < today || d > max;
+                    const disabled = d < min || d > max;
                     const isFocus = key === iso(focus);
                     return (
                       <span role="gridcell" key={key} aria-selected={key === value}>

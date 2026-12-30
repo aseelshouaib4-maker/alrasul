@@ -137,7 +137,7 @@ export function Apply({ items, role, setRole }: { items: Vacancy[]; role: string
       .filter((x): x is readonly [string, Wrong] => !!x[1]);
     setWrong(Object.fromEntries(found));
     if (found.length) {
-      panel.current?.querySelector<HTMLElement>(`[data-key="${found[0][0]}"] :is(input:not([type="hidden"]), select, button)`)?.focus();
+      panel.current?.querySelector<HTMLElement>(`[data-key="${found[0][0]}"] :is(input:not([type="hidden"]), button)`)?.focus();
       return;
     }
     if (to <= LAST) goTo(to);
@@ -149,7 +149,7 @@ export function Apply({ items, role, setRole }: { items: Vacancy[]; role: string
     setRows({ ...rows, [g.key]: n + 1 });
     requestAnimationFrame(() => {
       const row = panel.current?.querySelector<HTMLElement>(`[data-row="${g.key}.${n}"]`);
-      row?.querySelector<HTMLElement>("input, select")?.focus({ preventScroll: true });
+      row?.querySelector<HTMLElement>("input, .sel")?.focus({ preventScroll: true });
       if (row && motionOk()) gsap.from(row, { opacity: 0, y: 32, duration: 0.7, ease: "expo.out", clearProps: "transform,opacity" });
       ScrollTrigger.refresh();
     });
