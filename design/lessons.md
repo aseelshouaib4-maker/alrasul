@@ -980,3 +980,10 @@ Wrong: both in one row of three cards.
 Cause: client taste
 Weight: first time
 Pictures: none
+
+## L-139 · 2026-12-30
+Rule: The English bar says BCI, and its full name shows on hover and keyboard focus; the phone menu, with no hover, keeps the full name. The Arabic bar keeps مركز بيروت للقلب, and calls the About page من نحن.
+Wanted: "in english, use BCI and on hover it shows the full name. In arabic, من نحن instead of the current one"
+Cause: client taste
+Weight: first time
+Pictures: none

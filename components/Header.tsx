@@ -243,8 +243,13 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
               {/* The institution has a site of its own: a link like the others, red, its arrow pointing out. */}
               <li className="nav__item">
                 <a className="nav__link nav__link--out" href={BCI_URL} target="_blank" rel="noopener noreferrer" aria-label={t.nav.bciTitle}>
-                  <span>{t.nav.bci}</span>
+                  <span>{t.nav.bciShort || t.nav.bci}</span>
                   <Icon name="arrow-up-right" size={16} stroke={1.75} />
+                  {t.nav.bciShort && (
+                    <span className="nav__full" aria-hidden="true">
+                      {t.nav.bci}
+                    </span>
+                  )}
                 </a>
               </li>
             </ul>

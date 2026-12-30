@@ -749,7 +749,29 @@ ol {
   margin-inline-start: 9px;
   vertical-align: -0.05em;
 }
-/* Seven links: they sit closer below 1600px, and the long name takes two lines below 1400px. */
+/* English says BCI; its full name opens under it when pointed at or reached with the keyboard. */
+.nav__link--out .nav__full {
+  position: absolute;
+  top: calc(100% - 3.6px);
+  inset-inline-start: 50%;
+  padding: 9px 16.2px;
+  background: var(--white);
+  color: var(--red-text);
+  box-shadow: var(--shadow);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: 0;
+  transform: translate(-50%, 5.4px);
+  transition: opacity 0.25s ease, transform 0.5s var(--ease), visibility 0.25s;
+}
+.nav__link--out:is(:hover, :focus-visible) .nav__full {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+/* Seven links: they sit closer below 1600px, and the long Arabic name takes two lines below 1400px. */
 @media (max-width: 1599px) {
   .nav__links {
     padding-inline: 18px 10.8px;
@@ -762,17 +784,12 @@ ol {
   .nav__link {
     font-size: 0.875rem;
   }
-  .nav__link--out span {
+  [dir="rtl"] .nav__link--out span {
     width: min-content;
-    min-width: 7.1em; /* "Beirut Cardiac" */
+    min-width: 5.3em;
     font-size: 0.8125rem;
     line-height: 1.25;
     white-space: normal;
-  }
-}
-@media (max-width: 1399px) {
-  [dir="rtl"] .nav__link--out span {
-    min-width: 5.3em;
   }
 }
 /* Arabic labels run longer: on narrower desktops the links sit a little closer. */

@@ -85,7 +85,9 @@ const en = {
     language: "Language",
     languages: LANGUAGES,
     bci: "Beirut Cardiac Institution",
-    bciTitle: "Beirut Cardiac Institution website (opens in a new tab)",
+    /** In the bar; the full name shows when it is pointed at. Empty where the bar uses the full name. */
+    bciShort: "BCI",
+    bciTitle: "BCI, Beirut Cardiac Institution website (opens in a new tab)",
     account: "Patient portal",
     items: [
       { label: "Home", href: "#top" },
@@ -282,11 +284,12 @@ const ar: Dict = {
     language: "اللغة",
     languages: LANGUAGES,
     bci: "مركز بيروت للقلب",
+    bciShort: "",
     bciTitle: "موقع مركز بيروت للقلب (يفتح في نافذة جديدة)",
     account: "بوابة المريض",
     items: [
       { label: "الرئيسية", href: "#top" },
-      { label: "عن المستشفى", href: about("/about") },
+      { label: "من نحن", href: about("/about") },
       { label: "الأقسام الطبية", href: dep("/departments") },
       { label: "المركز الإعلامي", href: media("/media") },
       {
