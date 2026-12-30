@@ -988,3 +988,19 @@ Wanted: "i'd go with the first option C1 but make the number font size similar t
 Cause: client taste
 Weight: first time
 Pictures: none
+
+## L-139 · 2026-12-30
+Rule: A choice inside a form is one neat designed dropdown on the fields' thin line, never a row of boxes. No dropdown on the site is the browser's own.
+Wrong: Question, Complaint and Thank you as three outlined boxes; a native select for the department.
+Wanted: "dont put the choices in boxes but in neat drop down" and "across the site any drop down should be designed and not using native browser drop down"
+Cause: client taste
+Weight: stated as a rule
+Pictures: none
+
+## L-140 · 2026-12-30
+Rule: Beside a form stand only the title and one short line. No list of steps explaining what happens after sending.
+Wrong: "What happens next" with three numbered steps beside the contact form.
+Wanted: "no need to put what happens next.. unneeded chaos"
+Cause: client taste
+Weight: first time
+Pictures: none

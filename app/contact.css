@@ -149,19 +149,19 @@
 .msg {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   align-items: center;
   gap: clamp(48px, 7vw, 112px);
-  margin-block: var(--half) calc(var(--half) + 40px);
+  margin-block: var(--half);
   padding-inline: var(--gutter);
 }
-/* A light blue block behind the form, out to the screen's edge. */
+/* A light blue block from the screen's edge, under the words and the form's near side. */
 .msg::before {
   content: "";
   position: absolute;
   z-index: -1;
-  inset-block: 56px -40px;
-  inset-inline: 62% 0;
+  inset-block: 48px;
+  inset-inline: 0 34%;
   background: var(--tint);
 }
 .msg__text {
@@ -171,87 +171,86 @@
   line-height: 1.7;
   color: var(--ink-2);
 }
-.msg h3 {
-  margin-top: 38px;
-  font-size: 1.0625rem;
-  font-weight: 600;
-}
-.msg ol {
-  margin-top: 12px;
-}
-.msg li {
-  display: flex;
-  align-items: baseline;
-  gap: 22px;
-  padding-block: 14px;
-  border-top: 1px solid var(--line);
-}
-.msg li > span {
-  width: 22px;
-  font-size: 1.5rem;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--green);
-}
-.msg li b {
-  font-size: 1.125rem;
-  font-weight: 600;
-}
-.msg li p {
-  color: var(--ink-2);
-}
 .msg__card {
-  min-height: 520px; /* holds its height as the kind changes */
+  min-height: 566px; /* holds its height as the kind changes */
   padding: 44px 48px 48px;
   background: var(--white);
   box-shadow: var(--shadow);
 }
-/* Outlined, only the chosen one filled, as the doctors' filters. */
-.msg__kinds {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.msg__kinds button {
-  height: 42px;
-  padding-inline: 20px;
-  border: 1px solid var(--turquoise);
-  background: none;
-  font-size: 1rem;
-  font-weight: 500;
-  transition: border-color 0.3s, background 0.3s;
-}
-.msg__kinds button:hover {
-  border-color: var(--ink);
-}
-.msg__kinds button[aria-pressed="true"] {
-  border-color: var(--turquoise);
-  background: var(--turquoise);
-}
 .msg .cform {
   gap: 24px 28px;
-  margin-top: 30px;
+  margin-top: 0;
 }
-.msg select {
+/* A dropdown on the fields' thin line; its list opens under it on a white sheet. */
+.drop {
+  position: relative;
+}
+.cform .drop__label {
+  display: block;
+}
+.drop__btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   width: 100%;
+  min-height: 2.9rem;
   padding: 7.2px 0 10.8px;
-  padding-inline-end: 24px;
   border: 0;
   border-bottom: 1px solid rgba(28, 26, 51, 0.32);
   outline: 0;
-  appearance: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%231c1a33' stroke-width='1.5'%3E%3Cpath d='m1.5 1.5 5.5 5.5 5.5-5.5'/%3E%3C/svg%3E") right 2px center no-repeat;
+  background: none;
   font-size: 1.0625rem;
+  text-align: start;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
-[dir="rtl"] .msg select {
-  background-position: left 2px center;
-}
-.msg select:focus {
+.drop__btn:focus-visible,
+.drop[data-open] .drop__btn {
   border-color: var(--ink);
   box-shadow: 0 1px 0 var(--ink);
 }
+.cform .drop__none {
+  font-size: inherit;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+.drop__chev {
+  flex: none;
+  transition: rotate 0.4s var(--ease);
+}
+.drop[data-open] .drop__chev {
+  rotate: 180deg;
+}
+.drop__list {
+  position: absolute;
+  z-index: 3;
+  inset-inline: 0;
+  top: calc(100% + 6px);
+  max-height: 272px;
+  padding: 7.2px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  animation: drop-in 0.35s var(--ease);
+}
+.cform .drop__list span {
+  font-size: 1rem;
+  font-weight: 400;
+}
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drop__list {
+    animation: none;
+  }
+}
 .msg input[type="date"] {
-  min-height: 2.9rem;
+  height: 2.9rem;
   appearance: none;
 }
 .msg__bad {
@@ -319,20 +318,15 @@
   .msg {
     grid-template-columns: minmax(0, 1fr);
   }
+  .msg {
+    gap: 36px;
+    padding-top: 56px;
+  }
   .msg::before {
-    inset: 52% 0 -32px;
+    inset: 0 0 45%;
   }
   .msg__card {
     min-height: 0;
     padding: 28px 22px 32px;
-  }
-}
-@media (max-width: 559px) {
-  .msg__kinds {
-    gap: 8px;
-  }
-  .msg__kinds button {
-    padding-inline: 12px;
-    font-size: 0.9375rem;
   }
 }

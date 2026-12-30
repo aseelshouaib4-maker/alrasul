@@ -7,15 +7,16 @@ import { useSite } from "../SiteContext";
 import { SecHead } from "../about/parts";
 import { Icon } from "../icons";
 import { Cta } from "../ui";
+import { Drop } from "./Drop";
 
 const EMPTY = { name: "", phone: "", dept: "", date: "", msg: "" };
 type Key = keyof typeof EMPTY;
 
 /**
- * NOT PICKED YET (option F1): what happens after a message, beside the form on
- * a white card. One form for a question, a complaint or a thank you; the last
- * two also ask for the department and the day. The form is not connected:
- * sending only shows the thanks.
+ * A few words on a light blue block, and the form on a white card over its
+ * edge. A dropdown says whether it is a question, a complaint or a thank you;
+ * the last two also ask for the department and the day. The form is not
+ * connected: sending only shows the thanks.
  */
 export function Message({ index }: { index: string }) {
   const { locale } = useSite();
@@ -33,7 +34,7 @@ export function Message({ index }: { index: string }) {
   // The thanks takes the focus; writing again gives it back to the first field.
   useEffect(() => {
     if (sent) thanks.current?.focus({ preventScroll: true });
-    else if (was.current) form.current?.querySelector("input")?.focus({ preventScroll: true });
+    else if (was.current) form.current?.querySelector<HTMLElement>("#ct-kind")?.focus({ preventScroll: true });
     was.current = sent;
   }, [sent]);
 
@@ -60,7 +61,7 @@ export function Message({ index }: { index: string }) {
           value: data[key],
           "aria-invalid": no || undefined,
           "aria-describedby": no ? `ct-${key}-bad` : undefined,
-          onChange: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+          onChange: (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
             setData({ ...data, [key]: e.target.value });
             setBad(bad.filter((b) => b !== key));
           },
@@ -81,18 +82,6 @@ export function Message({ index }: { index: string }) {
         <p className="msg__text" data-reveal="">
           {c.text}
         </p>
-        <h3 data-reveal="">{c.next}</h3>
-        <ol>
-          {c.steps.map((s, i) => (
-            <li key={s.t} data-reveal="">
-              <span aria-hidden>{i + 1}</span>
-              <div>
-                <b>{s.t}</b>
-                <p>{s.d}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
       </div>
       <div className="msg__card" data-reveal="">
         {sent ? (
@@ -106,35 +95,23 @@ export function Message({ index }: { index: string }) {
             </button>
           </div>
         ) : (
-          <>
-            <div className="msg__kinds" role="group" aria-label={c.label}>
-              {c.types.map((t, i) => (
-                <button type="button" key={t.name} aria-pressed={kind === i} onClick={() => setKind(i)}>
-                  {t.name}
-                </button>
-              ))}
-            </div>
             <form className="cform" ref={form} onSubmit={submit} noValidate aria-label={k.name}>
+              <div className="cform__field cform__field--wide">
+                <Drop id="ct-kind" label={c.kind} value={String(kind)} options={c.types.map((t, i) => ({ value: String(i), label: t.name }))} onChange={(v) => setKind(Number(v))} />
+              </div>
               {field("name", c.name, (p) => <input autoComplete="name" required {...p} />)}
               {field("phone", c.phone, (p) => <input type="tel" inputMode="tel" autoComplete="tel" dir="ltr" required {...p} />)}
-              {k.visit &&
-                field("dept", c.dept, (p) => (
-                  <select {...p}>
-                    <option value="">{c.deptPick}</option>
-                    {depts.map((d) => (
-                      <option key={d.slug} value={d.slug}>
-                        {d.name}
-                      </option>
-                    ))}
-                  </select>
-                ))}
+              {k.visit && (
+                <div className="cform__field">
+                  <Drop id="ct-dept" label={c.dept} value={data.dept} placeholder={c.deptPick} options={depts.map((d) => ({ value: d.slug, label: d.name }))} onChange={(dept) => setData({ ...data, dept })} />
+                </div>
+              )}
               {k.visit && field("date", c.date, (p) => <input type="date" {...p} />)}
               {field("msg", k.msg, (p) => <textarea rows={k.visit ? 3 : 6} required {...p} />, true)}
               <Cta reveal="none" type="submit">
                 {k.send}
               </Cta>
             </form>
-          </>
         )}
       </div>
     </section>

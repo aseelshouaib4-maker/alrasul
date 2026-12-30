@@ -6,8 +6,7 @@ import { PLACE } from "./map";
  * (alrassoul.org, read 2026-12-29): the two phone numbers and the visiting hours.
  * TO BE CONFIRMED by the hospital: the address (other pages of this site say
  * Airport Road), the email (their site shows info@alrassoul.com), a direct
- * emergency number (the main line stands in), who handles complaints, the three
- * steps after a message, and every FAQ answer except the visiting hours.
+ * emergency number (the main line stands in), who handles complaints, and every FAQ answer except the visiting hours.
  */
 export const PHONE = { label: "01 456 456", tel: "+9611456456" };
 export const CLINICS = { label: "01 452 715", tel: "+9611452715" };
@@ -32,6 +31,7 @@ const en = {
     label: "Messages and complaints",
     title: "We're listening.",
     text: "Ask a question, tell us what went wrong, or thank someone who helped you.",
+    kind: "Type of message",
     types: [
       { name: "Question", msg: "Your question", send: "Send question" },
       { name: "Complaint", msg: "What happened?", send: "Send complaint", visit: true },
@@ -46,12 +46,6 @@ const en = {
     badPhone: "Enter a full phone number.",
     sent: "Thank you. We have your message, and we'll call you back.",
     again: "Send another",
-    next: "What happens next",
-    steps: [
-      { t: "We read it", d: "Your message goes to patient relations." },
-      { t: "We look into it", d: "With the department and the people involved." },
-      { t: "We call you back", d: "With an answer, on the number you leave." },
-    ],
   },
   faqs: {
     label: "FAQs",
@@ -80,6 +74,7 @@ const ar: typeof en = {
     label: "الرسائل والشكاوى",
     title: "نحن نصغي إليكم.",
     text: "اطرحوا سؤالًا، أو أخبرونا بما لم يكن على ما يرام، أو اشكروا من ساعدكم.",
+    kind: "نوع الرسالة",
     types: [
       { name: "سؤال", msg: "سؤالكم", send: "إرسال السؤال" },
       { name: "شكوى", msg: "ماذا حدث؟", send: "إرسال الشكوى", visit: true },
@@ -94,12 +89,6 @@ const ar: typeof en = {
     badPhone: "أدخلوا رقم هاتف كاملًا.",
     sent: "شكرًا لكم. وصلتنا رسالتكم، وسنتصل بكم.",
     again: "إرسال رسالة أخرى",
-    next: "ما الذي يحدث بعد ذلك",
-    steps: [
-      { t: "نقرأها", d: "تصل رسالتكم إلى قسم علاقات المرضى." },
-      { t: "نتحقّق من الأمر", d: "مع القسم والأشخاص المعنيين." },
-      { t: "نتصل بكم", d: "لنردّ عليكم، على الرقم الذي تتركونه." },
-    ],
   },
   faqs: {
     label: "الأسئلة الشائعة",
