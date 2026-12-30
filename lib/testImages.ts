@@ -246,6 +246,7 @@ export const ACHIEVEMENT_IMAGES = {
     keyhole: T.surgery,
     experience: A.elderCare,
     "home-care": A.bedside,
+    pharmacy: A.pharmacist,
   } as Record<string, string>,
 };
 

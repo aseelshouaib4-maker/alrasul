@@ -32,6 +32,7 @@ const LIST: { slug: string; cat: Category; year: number; en: [title: string, tea
   { slug: "keyhole", cat: "first", year: 2022, en: ["First keyhole heart surgery", "Beirut Cardiac Institution"], ar: ["أول جراحة قلب بالمنظار", "مركز بيروت للقلب"] },
   { slug: "experience", cat: "award", year: 2022, en: ["Patient experience award", "Patient services"], ar: ["جائزة تجربة المريض", "خدمات المرضى"] },
   { slug: "home-care", cat: "first", year: 2021, en: ["First home-care team", "Nursing department"], ar: ["أول فريق رعاية منزلية", "قسم التمريض"] },
+  { slug: "pharmacy", cat: "cert", year: 2021, en: ["Medication safety certificate", "Pharmacy"], ar: ["شهادة سلامة الأدوية", "الصيدلية"] },
 ];
 
 /**
@@ -92,18 +93,18 @@ const en = {
   title: "Achievements",
   banner: { lead: "Every one belongs to a team." },
   cats: { all: "All", cert: "Certificates", award: "Awards", first: "Medical firsts", research: "Research" },
-  all: { label: "All achievements", lines: ["Every step forward."], filter: "Show", count: (n: number) => (n === 1 ? "1 achievement" : `${n} achievements`) },
+  all: { label: "All achievements", lines: ["Every step forward."], filter: "Show", year: "Year", years: "All years", more: "Show more", count: (n: number, of: number) => `${n} of ${of}` },
   stats: { label: "Statistics", lines: ["A year at RAH, in numbers."], happy: "Patient satisfaction", staff: "Staff members", nurses: "Nurses" },
-  rec: { label: "Certifications", lines: ["Certified care."], certificate: "Certificate", sample: "Sample" },
+  rec: { label: "Certifications", lines: ["Certified care."], certificate: "Certificate", sample: "Sample", all: "Show all", fewer: "Show fewer" },
 };
 
 const ar: typeof en = {
   title: "الإنجازات",
   banner: { lead: "كل إنجاز ثمرة عمل فريق." },
   cats: { all: "الكل", cert: "شهادات", award: "جوائز", first: "إنجازات طبية أولى", research: "أبحاث" },
-  all: { label: "جميع الإنجازات", lines: ["خطوة بعد خطوة."], filter: "عرض", count: (n: number) => `عدد الإنجازات: ${n}` },
+  all: { label: "جميع الإنجازات", lines: ["خطوة بعد خطوة."], filter: "عرض", year: "السنة", years: "كل السنوات", more: "عرض المزيد", count: (n: number, of: number) => `${n} من ${of}` },
   stats: { label: "إحصاءات", lines: ["عام في المستشفى، بالأرقام."], happy: "رضا المرضى", staff: "موظف وموظفة", nurses: "ممرّض وممرّضة" },
-  rec: { label: "الشهادات", lines: ["رعاية معتمدة."], certificate: "شهادة", sample: "نموذج" },
+  rec: { label: "الشهادات", lines: ["رعاية معتمدة."], certificate: "شهادة", sample: "نموذج", all: "عرض الكل", fewer: "عرض أقل" },
 };
 
 export const achievementsDictionaries: Record<Locale, typeof en> = { en, ar };

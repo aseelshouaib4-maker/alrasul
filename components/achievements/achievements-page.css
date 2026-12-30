@@ -17,6 +17,16 @@
 .ac-kinds button:hover { color: var(--ink); }
 .ac-kinds button:focus-visible { outline: 2px solid var(--turquoise-deep); outline-offset: 4px; }
 
+.ac-kinds button:disabled { opacity: 0.45; pointer-events: none; }
+/* The year: one short list, however many years there are. */
+.ac-year { position: relative; display: inline-flex; align-items: center; margin-inline-start: 6px; padding-inline-start: 30px; border-inline-start: 1px solid var(--line); color: var(--ink-2); }
+.ac-year select { appearance: none; field-sizing: content; padding-block: 6px; padding-inline: 0 26px; background: none; border: 0; border-radius: 0; font: inherit; font-size: 1.12rem; color: inherit; cursor: pointer; }
+.ac-year select:focus-visible { outline: 2px solid var(--turquoise-deep); outline-offset: 4px; }
+.ac-year option { color: var(--ink); }
+.ac-year svg { position: absolute; inset-inline-end: 0; pointer-events: none; }
+.ac-year:hover, .ac-year[data-on] { color: var(--ink); }
+.ac-year[data-on] select { font-weight: 600; box-shadow: inset 0 -3px var(--turquoise); }
+
 .ac-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ac-grid article { position: relative; }
 .ac-grid li:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -32,6 +42,11 @@
 .ac-cut h3 > span:last-child { text-wrap: balance; }
 /* The green dash, as beside a news title. */
 .ac-bar { flex: none; width: var(--dash); margin-block: 0.25em; background: var(--green); }
+
+.ac-more { display: flex; flex-direction: column; align-items: center; gap: 14px; padding-block: 44px 52px; }
+/* All of them are showing: the count is only read out. */
+.ac-more[data-end] { height: 0; padding: 0; overflow: hidden; }
+.ac-more p { font-size: 1.05rem; color: var(--ink-2); }
 
 /* ---- 02 A year in numbers ---- */
 .ac-num { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: min(100svh, 900px); padding: clamp(56px, 4.6vw, 84px) var(--gutter) clamp(40px, 4vw, 64px); }
@@ -64,13 +79,20 @@
 .ac-sheet i + i { width: 40%; }
 .ac-sheet span { width: 11cqi; height: 11cqi; margin-top: auto; background: var(--turquoise); }
 
+@media (prefers-reduced-motion: no-preference) {
+  .ac-cert li[data-new] { animation: ac-in 0.9s var(--ease) both; }
+}
+@keyframes ac-in { from { opacity: 0; translate: 0 50px; } }
+
 @media (max-width: 1199px) {
   .ac-num dl { grid-template-columns: 1fr 1fr; }
   .ac-cert ul { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 899px) {
   .ac-kinds { flex-wrap: nowrap; gap: 24px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); max-width: 100vw; }
-  .ac-kinds button { flex: none; }
+  .ac-kinds > * { flex: none; }
+  .ac-year { order: -1; margin: 0; padding-inline: 0 24px; border: 0; border-inline-end: 1px solid var(--line); }
+  .ac-year svg { inset-inline-end: 24px; }
   .ac-grid { grid-template-columns: minmax(0, 1fr); }
   .ac-pic { height: 380px; }
   .ac-grid li:nth-child(n) .ac-cut { width: 84%; padding: 18px var(--gutter) 14px; }
