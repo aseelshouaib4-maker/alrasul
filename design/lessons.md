@@ -1050,3 +1050,11 @@ Wanted: "the solid fill to be light blue and the text on it dark blue.. and the 
 Cause: client taste
 Weight: second time on these tags
 Pictures: none
+
+## L-148 · 2026-12-30
+Rule: Careers is a page of job postings: they come first, as white cards three in a row on a fully light blue section, each with its department, date, title, one line, terms and its own Upload CV button. Applying is that button only: no application form.
+Wrong: a list beside a photo, a seven-part form on its own page, light blue behind only half of the cards.
+Wanted: "it will just be an ypload cv button", "basically the careers are job postings", "make the whole bg blue behind it not just half"
+Cause: client taste
+Weight: stated as a rule
+Pictures: none

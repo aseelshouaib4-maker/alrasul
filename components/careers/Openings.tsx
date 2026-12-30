@@ -1,134 +1,95 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
-import { careersDictionaries, type Vacancy } from "@/lib/careers";
-import { CAREERS_FOCUS, CAREERS_IMAGES } from "@/lib/testImages";
-import { ScrollTrigger } from "@/lib/gsap";
+import { useRef, useState } from "react";
+import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from "@/lib/gsap";
+import { careersDictionaries, FIELDS, type Field, type Vacancy } from "@/lib/careers";
+import { CAREERS_OTHER } from "@/lib/testImages";
 import { useSite } from "../SiteContext";
-import { BrandLabel, Cta, Lines, Photo } from "../ui";
-import { Icon } from "../icons";
-import { useListReveal } from "../media/parts";
-import { JobArt } from "./jobArt";
-import { RoleSheet } from "./Roles";
-
-const FIRST = 3;
-
-/** One list flush with a single-colour photo, the most needed position on a dark block (client, 2026-12-26). `false` brings back the separate rows with a line drawing each. */
-const LEAD: boolean = true;
-/** The most needed position on ink. `false` (client, 2026-12-26): white like the rest, still the large one. */
-const TOP_DARK: boolean = false;
-/** The photo the section opens on. */
-const OPENS_ON = "pharmacist";
+import { Photo } from "../ui";
+import { SecHead } from "../about/parts";
+import { Filter, useFlipList } from "../media/parts";
+import { UploadCv } from "./UploadCv";
 
 /**
- * 02 · Open positions, as the client's reference: a tall photo, and beside it
- * one wide row per position with a line drawing, its name, a line about the
- * work and an arrow. The most needed comes first, then the newest. The photo is
- * that of the row pointed at. Three rows show; the button under them opens the
- * rest, the last of which is for whoever finds nothing on the list. The
- * previous design is Roles, kept: see JOBS_WITH_PHOTO in CareersShell.
+ * 01 · Open positions: job postings as cards, three in a row, any number of
+ * them, the most needed first and then the newest. Each says where, when it was
+ * posted, what the work is and its terms, and takes a CV by its own button. The
+ * last card is for whoever finds nothing on the list.
  */
 export function Openings({ items }: { items: Vacancy[] }) {
-  const { locale, rtl, scrollTo } = useSite();
-  const t = careersDictionaries[locale].jobs;
-  const sorted = [...items].sort((a, b) => Number(b.urgent) - Number(a.urgent) || b.posted.localeCompare(a.posted));
-  const [all, setAll] = useState(false);
-  const [seen, setSeen] = useState(LEAD && sorted.some((x) => x.slug === OPENS_ON) ? OPENS_ON : sorted[0]?.slug);
-  // The row pointed at (or reached with the keyboard): it grows and turns light turquoise while the others make room.
-  const [at, setAt] = useState<string | null>(null);
-  const [open, setOpen] = useState<Vacancy | null>(null);
+  const { locale, ready } = useSite();
+  const c = careersDictionaries[locale];
+  const t = c.jobs;
+  const [field, setField] = useState<Field | "all">("all");
+  // Kept here, by position, so that a CV already added survives the filter.
+  const [cvs, setCvs] = useState<Record<string, File | undefined>>({});
   const root = useRef<HTMLElement>(null);
   const list = useRef<HTMLUListElement>(null);
-  const turned = useRef(false);
-  useListReveal(root, LEAD ? ".op__list" : ".op__row", `${locale} ${all}`); // one piece rises as one piece
+  const change = useFlipList(list, field);
 
-  // Opened, the first new row takes the focus; closed, the section comes back into view.
-  useLayoutEffect(() => {
-    if (!turned.current) return;
-    turned.current = false;
-    if (all) list.current?.querySelectorAll<HTMLElement>(".op__row :is(a, button)")[FIRST]?.focus({ preventScroll: true });
-    else if (root.current) scrollTo(root.current.getBoundingClientRect().top + scrollY - 60, { duration: 0.8 });
-    ScrollTrigger.refresh();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [all]);
-
-  const row = (key: string, name: React.ReactNode, line: string, top = false) => (
-    <article
-      className={`op__row ${top ? "op__row--top" : ""} ${top && TOP_DARK ? "op__row--dark" : ""}`}
-      data-at={LEAD && at === key ? "" : undefined}
-      onPointerEnter={(e) => {
-        if (CAREERS_IMAGES[key]) setSeen(key);
-        if (e.pointerType === "mouse") setAt(key);
-      }}
-      onFocus={(e) => {
-        if (CAREERS_IMAGES[key]) setSeen(key);
-        if (e.target.matches(":focus-visible")) setAt(key);
-      }}
-      onBlur={() => setAt(null)}
-    >
-      {!LEAD && <JobArt slug={key} className="op__art" />}
-      {top && <span className="op__top">{t.top}</span>}
-      <div>
-        <h3>{name}</h3>
-        <p>{line}</p>
-      </div>
-      <span className="op__go" aria-hidden>
-        {LEAD ? <Icon name="arrow-right" size={28} stroke={1.5} /> : <Icon name={rtl ? "chevron-left" : "chevron-right"} size={20} stroke={1.75} />}
-      </span>
-    </article>
+  // The cards rise in once, row by row. From then on only the filter moves them:
+  // a reveal that plays again would stop a card halfway to its new place.
+  useGSAP(
+    () => {
+      if (!ready) return;
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        gsap.set("[data-item]", { opacity: 0, y: 56 });
+        ScrollTrigger.batch("[data-item]", {
+          start: "top 92%",
+          once: true,
+          onEnter: (b) => gsap.to(b, { opacity: 1, y: 0, duration: 1.1, ease: "expo.out", stagger: 0.08, clearProps: "opacity,transform" }),
+        });
+      });
+    },
+    { scope: root, dependencies: [ready] },
   );
 
+  const sorted = [...items].sort((a, b) => Number(b.urgent) - Number(a.urgent) || b.posted.localeCompare(a.posted));
+  const shown = sorted.filter((x) => field === "all" || x.field === field);
+  const fields = FIELDS.filter((f) => items.some((x) => x.field === f));
+  const cv = (job: string, about?: string) => <UploadCv job={job} about={about} cv={cvs[job]} setCv={(f) => setCvs((all) => ({ ...all, [job]: f }))} />;
+  const pick = (f: Field | "all") =>
+    f !== field &&
+    change(
+      () => setField(f),
+      f === "all" ? [] : Array.from(list.current?.querySelectorAll("[data-field]") ?? []).filter((el) => (el as HTMLElement).dataset.field !== f),
+    );
+
   return (
-    <section className={`sec rj op ${LEAD ? "op--lead" : ""}`} id="vacancies" ref={root}>
-      <header className="op__head">
-        <BrandLabel index="02">{t.label}</BrandLabel>
-        <Lines lines={t.rowLines} className="h2" />
-      </header>
-      <div className="op__grid">
-        <div className="op__side" data-reveal="" aria-hidden>
-          <div className="op__photos">
-            {sorted
-              .filter((x) => CAREERS_IMAGES[x.slug])
-              .map((x) => (
-                <div key={x.slug} className="op__ph" data-on={x.slug === seen} style={{ "--at": CAREERS_FOCUS[x.slug] } as React.CSSProperties}>
-                  <Photo src={CAREERS_IMAGES[x.slug]} sizes="(max-width: 899px) 100vw, 30vw" />
-                </div>
-              ))}
-          </div>
-        </div>
-        <ul className="op__list" id="op-list" ref={list} data-all={all ? "" : undefined} onPointerLeave={() => setAt(null)}>
-          {(all ? sorted : sorted.slice(0, FIRST)).map((x, i) => (
-            <li key={x.slug} className={i < FIRST ? undefined : "op__new"} style={{ "--i": i - FIRST } as React.CSSProperties}>
-              {row(
-                x.slug,
-                <button type="button" aria-haspopup="dialog" onClick={() => setOpen(x)}>
-                  {x.title}
-                </button>,
-                x.line,
-                LEAD && i === 0 && x.urgent,
-              )}
-            </li>
-          ))}
-          {all && (
-            <li className="op__new" style={{ "--i": sorted.length - FIRST } as React.CSSProperties}>
-              {row("other", <a href={`/${locale}/careers/apply`}>{t.other}</a>, t.otherText)}
-            </li>
-          )}
-        </ul>
-      </div>
-      <Cta
-        type="button"
-        className="op__all"
-        aria-expanded={all}
-        aria-controls="op-list"
-        onClick={() => {
-          turned.current = true;
-          setAll(!all);
-        }}
-      >
-        {all ? t.fewer : t.viewAll}
-      </Cta>
-      <RoleSheet role={open} onClose={() => setOpen(null)} />
+    <section className="jobs" id="vacancies" ref={root}>
+      <SecHead index="01" label={t.label} lines={t.lines}>
+        {fields.length > 1 && <Filter label={t.filter} value={field} onChange={pick} options={(["all", ...fields] as const).map((f) => ({ key: f, label: c.fields[f] }))} />}
+      </SecHead>
+      {!items.length && <p className="jobs__none">{t.none}</p>}
+      <ul ref={list}>
+        {shown.map((x) => (
+          <li key={x.slug} className="jc" data-item="" data-field={x.field} data-flip-id={x.slug}>
+            <p className="jc__top">
+              <b>{x.dept}</b>
+              <span>
+                {t.posted} <time dateTime={x.posted}>{x.date}</time>
+              </span>
+            </p>
+            <h3>{x.title}</h3>
+            <p>{x.line}</p>
+            <div className="jc__foot">
+              <ul className="jc__terms">
+                <li>{x.part ? t.part : t.full}</li>
+                <li>{x.hours}</li>
+                <li>{x.needs}</li>
+              </ul>
+              {cv(x.slug, x.title)}
+            </div>
+          </li>
+        ))}
+        <li className="jc jc--other" data-item="" data-flip-id="other" key="other">
+          <Photo src={CAREERS_OTHER} sizes="(max-width: 699px) 100vw, 33vw" />
+          <h3>{c.send.title}</h3>
+          <p>{c.send.text}</p>
+          {cv("")}
+        </li>
+      </ul>
     </section>
   );
 }

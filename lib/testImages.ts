@@ -259,20 +259,9 @@ export const HOME_ACHIEVEMENT_IMAGES = [
 export const CONTACT_BANNER = A.hands;
 export const CAREERS_BANNER = unsplash("1579684385127-1ef15d508118");
 
-/** Careers: the team beside the four reasons, then one photo per open position. */
-export const CAREERS_TEAM = unsplash("1685022036532-ea7e3b114578"); // two colleagues in white coats, arms crossed, smiling
-export const CAREERS_IMAGES: Record<string, string> = {
-  "icu-nurse": unsplash("1622253694238-3b22139576c6"), // a man in blue scrubs, smiling
-  pharmacist: unsplash("1576091358783-a212ec293ff3"), // a pharmacist showing a customer their medicine
-  "er-physician": T.emergency,
-  "lab-tech": unsplash("1760074032600-36943c264fbf"), // two scientists at the bench
-  admissions: unsplash("1691934286085-70d08eecebd7"), // a woman at a desk and computer
-  midwife: T.newborn,
-  biomedical: unsplash("1580983218765-f663bec07b37"), // a woman smiling, setting up a machine
-  "radiology-tech": T.scanner,
-};
-/** Which part of a position's photo is shown when the position is opened. */
-export const CAREERS_FOCUS: Record<string, string> = { "icu-nurse": "50% 0%", "lab-tech": "50% 46%", midwife: "50% 40%", pharmacist: "70% 30%", biomedical: "100% 50%" };
+/** Careers: RAH's own team at the desk; the photo on the last card. */
+export const CAREERS_TEAM = "/images/rah/find-team.jpg";
+export const CAREERS_OTHER = "/images/rah/service-surgery.jpg";
 
 /** Patient portal: the hospital, beside the log-in (the banner's photo; FOCUS there is the whole building). */
 export const PORTAL_PHOTO = T.hospital;
