@@ -47,7 +47,7 @@ function Body({ kind, slug }: { kind: Kind; slug: string }) {
           title={it.title}
           meta={it.meta}
           photo={it.img}
-          film={video && { src: TEST_CLIPS[slug].src, play: `${m.videos.play}: ${video.title}` }}
+          film={video && { src: TEST_CLIPS[slug].src, play: `${m.videos.play}: ${video.title}`, watch: m.videos.watch, length: video.length }}
           lead={it.lead}
           sections={kind === "videos" ? w.body[video!.series] : d.body[kind].sections}
           quote={kind === "videos" ? undefined : d.body[kind].quote}
@@ -75,7 +75,7 @@ export default function StoryShell({ locale, kind, slug }: { locale: Locale; kin
   return (
     <SiteProvider locale={locale}>
       <Curtain />
-      <Header current="/media" />
+      <Header current="/media" solid={kind === "videos"} />
       <Body kind={kind} slug={slug} />
     </SiteProvider>
   );

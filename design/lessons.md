@@ -1088,3 +1088,11 @@ Wanted: "when we click on a field to fill it, let's make the text teal", "they s
 Cause: client taste
 Weight: first time
 Pictures: none
+
+## L-153 · 2026-12-30
+Rule: A video's own page opens with a cover that already reads as a video: dark overlay, a large Play in the middle, a timeline along the foot. The whole cover plays it.
+Wrong: a bright photo with a small play button, which read as a news photo.
+Wanted: "I want the banner to appear like a video with dark overlay and the play button obvious"
+Cause: the cover did not say what it was
+Weight: first time
+Pictures: none
