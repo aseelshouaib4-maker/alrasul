@@ -967,14 +967,14 @@ Wanted: "we have why RAH with reasons.. what we currently have in the jomepage i
 Cause: the signed sitemap was not checked
 Weight: once
 
-## L-131 · 2026-12-30
+## L-136 · 2026-12-30
 Rule: A doctor's page opens on white. At the end side (right in English, left in Arabic) the doctor, cut out of the photo, stands directly on the section's bottom edge, before Featured services' shapes: light blue block, teal corner, green frame, dots. At the start side the specialty, small, light and dark gray, then the name as the title with the teal dash beside the name only, a short introduction and Book now; no numbered label. Decoration comes only from shapes the site already has, never the logo behind a person.
 Wrong: the logo's lotus behind the doctor ("too much chaos", "looks like wings"); then a calm teal arch ("not this calm", "not an arc"); then a gap under the doctor.
 Cause: client taste
 Weight: three rounds
 Pictures: none
 
-## L-132 · 2026-12-30
+## L-137 · 2026-12-30
 Rule: Below the opening, a doctor's page keeps articles and podcasts as two separate sections. White and light blue alternate. Texts stay short.
 Wrong: both in one row of three cards.
 Cause: client taste
