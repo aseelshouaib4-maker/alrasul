@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Episode } from "@/lib/media";
-import { DOCTOR_IMAGES } from "@/lib/testImages";
+import type { Episode, PodcastSeries } from "@/lib/media";
+import { SERIES_COVERS } from "@/lib/testImages";
 import { SecHead } from "../../about/parts";
 import { useSite } from "../../SiteContext";
 import { Cta, LogoMark, Photo } from "../../ui";
 import { useMedia, useMediaHref } from "../parts";
-import { PlayMark, two, useEntrance, type Head } from "./shared";
+import { Meta, PlayMark, two, useEntrance, type Head } from "./shared";
 
 const BARS = 84;
 const height = (i: number, seed: number) => Math.round(18 + 80 * Math.abs(Math.sin(i * 0.7 + seed) * Math.cos(i * 0.23 + seed * 2)));
@@ -18,7 +18,7 @@ const SEEK = { en: "Place in the episode", ar: "الموضع في الحلقة" 
  * The player inside an open episode. There is no recording yet, so Play only
  * runs the clock and the wave; put an <audio> behind it when the files come.
  */
-export function Player({ ep, live }: { ep: Episode; live: boolean }) {
+export function Player({ ep, live }: { ep: Omit<Episode, "text">; live: boolean }) {
   const m = useMedia();
   const { locale } = useSite();
   const total = ep.minutes * 60;
@@ -51,19 +51,39 @@ export function Player({ ep, live }: { ep: Episode; live: boolean }) {
   );
 }
 
+const COUNT = { en: (n: number) => `${n} episodes`, ar: (n: number) => (n <= 10 ? `${n} حلقات` : `${n} حلقة`) };
+
+/** Every series, the main show first. */
+export function useSeries(): PodcastSeries[] {
+  const p = useMedia().podcasts;
+  return [{ slug: "health", name: p.show.name, text: p.show.text, count: p.items[0].n, items: p.items }, ...p.more];
+}
+
 /**
- * Podcasts: the show's cover on one side, its latest episodes on the other. The
+ * Podcasts: the newest episodes of every series on one side, each naming its
+ * series; on the other, the cover of the series whose episode is open. The
  * episode's number stands small before the title on every row, so nothing
  * moves when a row opens and its player unfolds under the title, level with the wave.
+ * `only` names episodes of the main show; `cover` puts one photo in place of the series' own.
  */
-export function Podcasts({ index, only, head, cover = DOCTOR_IMAGES[1] }: { index: string; only?: number[]; head?: Head; cover?: string }) {
+export function Podcasts({ index, only, head, cover }: { index: string; only?: number[]; head?: Head; cover?: string }) {
   const m = useMedia();
   const p = m.podcasts;
+  const { locale } = useSite();
+  const series = useSeries();
   const href = useMediaHref();
   const root = useRef<HTMLElement>(null);
   const [at, setAt] = useState(0);
   // `only`: episode numbers; they keep the order of the list, newest first.
-  const items = only ? p.items.filter((ep) => only.includes(ep.n)) : p.items.slice(0, 4);
+  const all = series.flatMap((s) => s.items.map((ep) => ({ ...ep, s })));
+  const items = only ? all.filter((ep) => ep.s.slug === "health" && only.includes(ep.n)) : all.sort((a, b) => b.at.localeCompare(a.at)).slice(0, 4);
+  // The cover stays on the last series opened when every row is closed.
+  const [shown, setShown] = useState(items[0].s.slug);
+  const toggle = (i: number) => {
+    setAt(i === at ? -1 : i);
+    setShown(items[i].s.slug);
+  };
+  const covers = series.filter((s) => items.some((ep) => ep.s.slug === s.slug));
 
   useEntrance(root, (tl, q) => {
     tl.from(q(".mp__back"), { scaleY: 0, duration: 1.3, ease: "expo.inOut" })
@@ -79,14 +99,14 @@ export function Podcasts({ index, only, head, cover = DOCTOR_IMAGES[1] }: { inde
         <SecHead index={index} label={head?.label ?? m.hub.podcasts.eyebrow} lines={head?.lines ?? [m.hub.podcasts.lines.join(" ")]} />
         <ol>
           {items.map((ep, i) => (
-            <li key={ep.n} className="mp__ep" data-on={i === at}>
-              <button type="button" className="mp__row" aria-expanded={i === at} onClick={() => setAt(i === at ? -1 : i)}>
+            <li key={`${ep.s.slug}-${ep.n}`} className="mp__ep" data-on={i === at}>
+              <button type="button" className="mp__row" aria-expanded={i === at} onClick={() => toggle(i)}>
                 <span className="mp__n" aria-label={`${p.ep} ${ep.n}`}>
                   {two(ep.n)}
                 </span>
                 <span className="mp__what">
                   <b>{ep.title}</b>
-                  <span>{ep.guest}</span>
+                  <Meta items={[<strong key="series">{ep.s.name}</strong>, ep.guest]} />
                 </span>
                 <span className="mp__min">
                   {ep.minutes} {m.common.min}
@@ -108,14 +128,24 @@ export function Podcasts({ index, only, head, cover = DOCTOR_IMAGES[1] }: { inde
       <div className="mp__cover">
         <span className="mp__back" />
         <span className="mp__photo">
-          <Photo src={cover} sizes="(max-width: 899px) 100vw, 40vw" />
+          {cover ? (
+            <Photo src={cover} sizes="(max-width: 899px) 100vw, 40vw" />
+          ) : (
+            covers.map((s) => (
+              <span key={s.slug} className="mp__art" data-on={s.slug === shown}>
+                <Photo src={SERIES_COVERS[s.slug]} sizes="(max-width: 899px) 100vw, 40vw" />
+              </span>
+            ))
+          )}
         </span>
         <div className="mp__name">
           <LogoMark height={30} />
-          <h3>{p.show.name}</h3>
-          <p>
-            {p.show.facts[0].value} {p.show.facts[0].label}
-          </p>
+          {covers.map((s) => (
+            <div key={s.slug} className="mp__show" data-on={s.slug === shown} aria-hidden={s.slug !== shown}>
+              <h3>{s.name}</h3>
+              <p>{COUNT[locale](s.count)}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

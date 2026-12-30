@@ -132,8 +132,18 @@ a:is(:hover, :focus-visible) .mh-line { background-size: 100% 2px; }
 .mp__back { position: absolute; inset: 0 0 90px; inset-inline-end: 60px; background: var(--tint); transform-origin: bottom; }
 .mp__photo { position: absolute; inset: 34px 0 56px; inset-inline-start: 34px; overflow: hidden; }
 .mp__name { position: absolute; bottom: 0; inset-inline-end: 0; width: min(330px, 80%); padding: 28px 32px; background: var(--white); box-shadow: var(--shadow); }
-.mp__name h3 { margin: 12px 0 2px; font-size: 2rem; }
+.mp__name h3 { margin: 12px 0 2px; font-size: 1.75rem; }
+[dir="rtl"] .mp__name h3 { font-size: 1.65rem; }
 .mp__name p { color: var(--ink-2); font-size: 1.02rem; }
+/* One cover and one name per series, stacked; the open episode's series shows. */
+.mp__art { position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s var(--ease); }
+.mp__art .photo__in { scale: 1.12; transition: scale 1.4s var(--ease); }
+.mp__art[data-on="true"] { opacity: 1; }
+.mp__art[data-on="true"] .photo__in { scale: 1; }
+.mp__name { display: grid; }
+.mp__show { grid-area: 2 / 1; opacity: 0; translate: 0 14px; transition: opacity 0.25s, translate 0.7s var(--ease); }
+.mp__show[data-on="true"] { opacity: 1; translate: 0 0; transition-delay: 0.2s; }
+.mp__what strong { font-weight: 500; color: var(--turquoise-deep); }
 .mp__ep { border-top: 1px solid var(--line); }
 .mp__ep:last-child { border-bottom: 1px solid var(--line); }
 .mh .mp__row { display: grid; grid-template-columns: 52px 1fr auto; gap: 20px; align-items: start; width: 100%; padding: 16px 0; }
@@ -232,8 +242,11 @@ a:is(:hover, :focus-visible) .mh-line { background-size: 100% 2px; }
   .mh .mv__play { width: 64px; height: 64px; }
   .mv__list { grid-template-columns: repeat(5, 200px); margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; }
   .mp__cover { min-height: 400px; }
+  .mh .mp__name h3 { font-size: 1.5rem; }
   .mh .mp__row { grid-template-columns: 44px 1fr auto; gap: 14px; }
   .mp__what b { font-size: 1.18rem; }
+  .mp__what .mh-meta { flex-direction: column; }
+  .mp__what .mh-meta > span + span::before { display: none; }
   .mp__player { grid-template-columns: 44px 1fr; gap: 6px 14px; }
   .mh .mp__play { width: 44px; height: 44px; }
   .mp__time { grid-column: 2; }
@@ -245,5 +258,5 @@ a:is(:hover, :focus-visible) .mh-line { background-size: 100% 2px; }
   .mt__fold p { font-size: 0.9rem; line-height: 1.4; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mb__book, .mb__back, .mt__frame, .mt__in, .mt__tile h3::before, .mt__tile h3::after { transition: none; }
+  .mp__art, .mp__art .photo__in, .mp__show, .mb__book, .mb__back, .mt__frame, .mt__in, .mt__tile h3::before, .mt__tile h3::after { transition: none; }
 }
