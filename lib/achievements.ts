@@ -135,7 +135,7 @@ const FULL_STORY: Record<Locale, StorySection[]> = {
         { type: "film", ...STORY_MEDIA.film, play: "Play the video", caption: "Sample video. The hospital's own film will play here." },
       ],
     },
-    { title: "The team behind it", text: ["Sample text. The departments and teams who took part will be credited here."], blocks: [{ type: "photo", src: STORY_MEDIA.photo, caption: "Sample photo, as wide as the text." }] },
+    { title: "The team behind it", text: ["Sample text. The departments and teams who took part will be credited here."], blocks: [{ type: "photo", src: STORY_MEDIA.photo, caption: "Sample photo. Its caption goes here." }] },
     { title: "What it means for patients", text: ["Sample text. This part will explain what has changed for patients, and who to contact to know more."] },
   ],
   ar: [
@@ -160,7 +160,7 @@ const FULL_STORY: Record<Locale, StorySection[]> = {
         { type: "film", ...STORY_MEDIA.film, play: "تشغيل الفيديو", caption: "فيديو تجريبي. سيُعرض هنا فيلم المستشفى." },
       ],
     },
-    { title: "الفريق وراء الإنجاز", text: ["نص تجريبي. ستُذكر هنا الأقسام والفرق التي شاركت."], blocks: [{ type: "photo", src: STORY_MEDIA.photo, caption: "صورة تجريبية بعرض النص." }] },
+    { title: "الفريق وراء الإنجاز", text: ["نص تجريبي. ستُذكر هنا الأقسام والفرق التي شاركت."], blocks: [{ type: "photo", src: STORY_MEDIA.photo, caption: "صورة تجريبية، ويظهر شرحها هنا." }] },
     { title: "ماذا يعني ذلك للمرضى", text: ["نص تجريبي. سيوضح هذا الجزء ما الذي تغيّر للمرضى، وبمن يمكن الاتصال لمعرفة المزيد."] },
   ],
 };

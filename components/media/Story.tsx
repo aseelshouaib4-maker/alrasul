@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { useSite } from "../SiteContext";
 import { BrandLabel, Photo } from "../ui";
 import { Icon } from "../icons";
@@ -36,7 +36,7 @@ export type StoryProps = {
   lead: string;
   sections: StorySection[];
   quote?: { text: string; by: string };
-  /** stands above Share, beside the text: a leaflet's download, facts */
+  /** stands under the first lines: a leaflet's download, facts */
   side?: ReactNode;
   more: { label: string; title: string; cards: StoryCard[] };
 };
@@ -46,35 +46,67 @@ const W = {
   ar: { share: "مشاركة", copy: "نسخ الرابط", copied: "تم نسخ الرابط", email: "إرسال بالبريد", print: "طباعة" },
 };
 
-/** Copy the address, send it by email, or print the page. */
+/** One small icon in the title card. A phone opens its own share sheet; a computer, three choices. */
 function Share({ title }: { title: string }) {
   const { locale } = useSite();
   const w = W[locale];
+  const box = useRef<HTMLDivElement>(null);
+  const [open, setOpen] = useState(false);
   const [done, setDone] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => !box.current?.contains(e.target as Node) && setOpen(false);
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      box.current?.querySelector("button")?.focus();
+    };
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("keydown", key);
+    return () => {
+      document.removeEventListener("pointerdown", away);
+      document.removeEventListener("keydown", key);
+    };
+  }, [open]);
+  const press = () => {
+    if (typeof navigator.share === "function" && matchMedia("(pointer: coarse)").matches) return void navigator.share({ title, url: location.href }).catch(() => {});
+    setDone(false);
+    setOpen((o) => !o);
+  };
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(location.href);
       setDone(true);
-      setTimeout(() => setDone(false), 2400);
     } catch {
       /* the browser refused: the address bar still has the link */
     }
   };
   return (
-    <div className="st__share">
-      <h2>{w.share}</h2>
-      <button type="button" onClick={copy}>
-        <Icon name={done ? "check" : "clipboard"} size={20} />
-        <span aria-live="polite">{done ? w.copied : w.copy}</span>
+    <div className="st__share" ref={box}>
+      <button type="button" className="st__shareicon" aria-label={w.share} title={w.share} aria-expanded={open} onClick={press}>
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <circle cx="18" cy="5" r="2.6" />
+          <circle cx="6" cy="12" r="2.6" />
+          <circle cx="18" cy="19" r="2.6" />
+          <path d="M8.3 10.7l7.4-4.4M8.3 13.3l7.4 4.4" />
+        </svg>
       </button>
-      <button type="button" onClick={() => (location.href = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(location.href)}`)}>
-        <Icon name="mail" size={20} />
-        {w.email}
-      </button>
-      <button type="button" onClick={() => window.print()}>
-        <Icon name="file-text" size={20} />
-        {w.print}
-      </button>
+      {open && (
+        <div className="st__sharelist">
+          <button type="button" onClick={copy}>
+            <Icon name={done ? "check" : "clipboard"} size={19} />
+            <span aria-live="polite">{done ? w.copied : w.copy}</span>
+          </button>
+          <button type="button" onClick={() => (location.href = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(location.href)}`)}>
+            <Icon name="mail" size={19} />
+            {w.email}
+          </button>
+          <button type="button" onClick={() => window.print()}>
+            <Icon name="file-text" size={19} />
+            {w.print}
+          </button>
+        </div>
+      )}
     </div>
   );
 }
@@ -97,7 +129,7 @@ function Film({ b }: { b: Extract<StoryBlock, { type: "film" }> }) {
           <video src={b.src} controls autoPlay playsInline tabIndex={0} ref={(v) => v?.focus({ preventScroll: true })} />
         ) : (
           <>
-            <Photo src={b.cover} sizes="(max-width: 899px) 100vw, 760px" />
+            <Photo src={b.cover} sizes="100vw" />
             <button type="button" className="st__filmplay" aria-label={b.play} onClick={() => setOn(true)}>
               <i>
                 <PlayMark />
@@ -112,14 +144,14 @@ function Film({ b }: { b: Extract<StoryBlock, { type: "film" }> }) {
 }
 
 function Block({ b }: { b: StoryBlock }) {
-  if (b.type === "photo") return <Shot src={b.src} caption={b.caption} sizes="(max-width: 899px) 100vw, 760px" />;
+  if (b.type === "photo") return <Shot src={b.src} caption={b.caption} sizes="100vw" />;
   if (b.type === "film") return <Film b={b} />;
   if (b.type === "highlight") return <p className="st__key">{b.text}</p>;
   if (b.type === "pair")
     return (
       <div className="st__pair">
         {b.photos.map((x) => (
-          <Shot key={x.src} {...x} sizes="(max-width: 899px) 100vw, 380px" />
+          <Shot key={x.src} {...x} sizes="(max-width: 899px) 100vw, 50vw" />
         ))}
       </div>
     );
@@ -153,7 +185,7 @@ function runs(sections: StorySection[]): Run[] {
 /**
  * The inside page of anything that reads like a blog post: news, leaflets, articles,
  * success stories. The photo opens the page with the title on a white card over its foot;
- * then the text, with Share beside it; then three more. Goes inside <main>, before LetsConnect
+ * with Share beside the title; then the text; then three more. Goes inside <main>, before LetsConnect
  * (index "03"), under a Header that is not `solid`.
  */
 export function Story({ label, title, meta, photo, film, lead, sections, quote, side, more }: StoryProps) {
@@ -192,7 +224,10 @@ export function Story({ label, title, meta, photo, film, lead, sections, quote, 
           </div>
           <div className="st__card">
             <BrandLabel index="01">{label}</BrandLabel>
-            <Title as="h1" lines={[title]} />
+            <div className="st__name">
+              <Title as="h1" lines={[title]} />
+              <Share title={title} />
+            </div>
             <Meta items={meta} />
           </div>
         </header>
@@ -200,14 +235,9 @@ export function Story({ label, title, meta, photo, film, lead, sections, quote, 
           {runs(sections).map((r, n) => (
             <Fragment key={n}>
               <div className="sec st__read">
-                {n === 0 && (
-                  <aside>
-                    {side}
-                    <Share title={title} />
-                  </aside>
-                )}
                 <div className="st__text">
                   {n === 0 && <p className="st__lead">{lead}</p>}
+                  {n === 0 && side && <div className="st__side">{side}</div>}
                   {r.parts.map((s, i) => (
                     <section key={s.title ?? i}>
                       {s.title && <h2>{s.title}</h2>}
