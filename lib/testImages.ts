@@ -27,17 +27,8 @@ export const HERO_IMAGES = [R.building, R.emergency, R.cathLab];
 /** Featured services: Emergency, Cardiology, Maternity, Diagnostics, Surgery — one photo each */
 export const SERVICE_IMAGES = [R.emergency, R.cardiology, R.maternity, R.diagnostics, R.surgery];
 
-/** Latest news: one per story (cardiac rehab, emergency, sleep and heart podcast, neonatal unit). No pregnancy (belly) photos. */
-export const NEWS_IMAGES = [R.team, R.emergency, R.cardiology, R.maternity];
-
 /** Find a doctor: the large frame, then the small one */
 export const FIND_IMAGES = [R.team, R.cardiology];
-
-/**
- * Achievements: one sample certificate per entry (465 × 659), so the swap
- * between them can be judged. Generic, marked "sample", no real body's branding.
- */
-export const CERTIFICATE_IMAGES = [1, 2, 3, 4].map((n) => `/images/test/cert-${n}.svg`);
 
 /** Stand-ins the inner pages still use, until RAH's own photos cover them too. */
 const T = {
@@ -246,6 +237,23 @@ export const ACHIEVEMENT_IMAGES = {
     "home-care": A.bedside,
   } as Record<string, string>,
 };
+
+/** Home's latest news, one per entry in order. None of them is in Find care, which follows. */
+export const NEWS_IMAGES = [
+  { src: MEDIA_IMAGES.news["cardiac-rehab-unit"], at: "50% 50%" },
+  { src: T.emergency, at: "42% 50%" },
+  { src: TOPIC_IMAGES.heart.src, at: "50% 40%" }, // a model of the heart
+  { src: R.maternity, at: FOCUS[R.maternity] },
+];
+
+/** Home's latest achievements, one per entry in order, wide enough to fill the screen. `at` is the part kept in view. */
+const wide = (src: string) => src.replace("w=1600", "w=2400");
+export const HOME_ACHIEVEMENT_IMAGES = [
+  { src: wide(ACHIEVEMENT_IMAGES.items.valve), at: "50% 42%" },
+  { src: wide(DEPARTMENT_IMAGES["intensive-care"]), at: "50% 40%" }, // a nurse checking a patient's monitor
+  { src: wide(A.hands), at: "50% 50%" }, // hands held in care: no badge from another hospital in view
+  { src: R.emergency, at: "75% 50%" },
+];
 
 /** Contact and Careers pages: the banners (hands held in care; a surgical team looking down at you). */
 export const CONTACT_BANNER = A.hands;

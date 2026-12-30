@@ -2096,35 +2096,93 @@ main {
   position: relative;
   z-index: 1;
 }
-.why__metrics {
+/* Three reasons side by side. The open one takes the room; its number turns
+   turquoise and a bar draws along its top line. Words keep one width, so
+   nothing re-wraps while the columns move. */
+.why__reasons {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: 2.1fr 1fr 1fr;
   gap: clamp(21.6px, 2.8vw, 46.8px);
   margin-top: clamp(43.2px, 7vh, 86.4px);
+  transition: grid-template-columns 0.8s var(--ease);
 }
-.why__metric {
-  padding-top: 16.2px;
+.why__reasons[data-open="1"] {
+  grid-template-columns: 1fr 2.1fr 1fr;
+}
+.why__reasons[data-open="2"] {
+  grid-template-columns: 1fr 1fr 2.1fr;
+}
+.why__reason {
+  position: relative;
+  min-width: 0;
   border-top: 1px solid var(--line);
 }
+.why__reason::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  inset-inline: 0;
+  height: 3px;
+  background: var(--turquoise);
+  transform: scaleX(0);
+  transform-origin: var(--start);
+  transition: transform 0.8s var(--ease);
+}
+.why__reason[data-on]::before {
+  transform: scaleX(1);
+}
+.why__pick {
+  display: block;
+  width: 100%;
+  padding: 16.2px 0 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.why__pick:focus-visible {
+  outline: 2px solid var(--turquoise-deep);
+  outline-offset: 4px;
+}
 .why__num {
-  display: flex;
-  align-items: baseline;
-  direction: ltr;
-  font-size: clamp(3rem, min(7vw, 15vh), 8rem);
+  display: block;
+  font-size: clamp(3rem, min(9vw, 17vh), 9.5rem);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.045em;
-  font-variant-numeric: tabular-nums;
+  transition: color 0.4s ease;
 }
-[dir="rtl"] .why__num {
-  justify-content: flex-end;
-}
-.why__num-affix {
+.why__reason[data-on] .why__num,
+.why__pick:hover .why__num {
   color: var(--turquoise);
 }
 .why__label {
+  display: block;
+  max-width: min(14rem, 17vw);
+  text-wrap: balance;
   margin-top: 14.4px;
-  font-size: 1.125rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.why__more {
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0s 0.25s;
+}
+.why__more p {
+  width: min(27rem, 36vw);
+  padding-top: 10.8px;
+  font-size: var(--fs-body);
+  color: var(--ink-2);
+}
+.why__reason[data-on] .why__more {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.6s ease 0.25s;
 }
 
 /* Brand graphics: dot fields, thin frames, flat blocks. They drift with the
@@ -2201,9 +2259,39 @@ main {
   aspect-ratio: 4 / 5;
 }
 @media (max-width: 899px) {
-  .why__metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 36px;
+  /* A list: number and name on one line, the open reason under them. */
+  .why__reasons[data-open] {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .why__reason:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .why__reason {
+    display: grid;
+    grid-template-rows: auto 0fr;
+    padding-block: 18px;
+    transition: grid-template-rows 0.6s var(--ease);
+  }
+  .why__reason[data-on] {
+    grid-template-rows: auto 1fr;
+  }
+  .why__pick {
+    display: grid;
+    grid-template-columns: 3.4rem 1fr;
+    align-items: center;
+    padding: 0;
+  }
+  .why__label {
+    max-width: none;
+    margin: 0;
+  }
+  .why__more {
+    min-height: 0;
+  }
+  .why__more p {
+    width: auto;
+    padding-inline-start: 3.4rem;
   }
   .why__g--ask-block,
   .why__g--ask-bar,
@@ -2582,24 +2670,24 @@ main {
 }
 
 /* ==========================================================================
-   Achievements — an index and a viewer
+   Latest news — an index and a viewer
    ========================================================================== */
-.ach {
+.digest {
   background: var(--white);
 }
-.ach__grid {
+.digest__grid {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   align-items: center;
   gap: clamp(43.2px, 9vw, 135px);
 }
-.ach__viewer {
+.digest__viewer {
   position: relative;
   isolation: isolate;
   width: min(100%, 378px);
   margin-inline-start: 21.6px;
 }
-.ach__block {
+.digest__block {
   position: absolute;
   z-index: -1;
   top: -21.6px;
@@ -2608,8 +2696,8 @@ main {
   height: 34%;
   background: var(--turquoise);
 }
-/* Find care's dot field, behind the certificate's lower far corner. */
-.ach__dots {
+/* Find care's dot field, behind the photo's lower far corner. */
+.digest__dots {
   position: absolute;
   z-index: -1;
   bottom: -11%;
@@ -2619,43 +2707,44 @@ main {
   background: url("/images/dot-field.svg") 0 0 / 100% 100% no-repeat;
   pointer-events: none;
 }
-[dir="rtl"] .ach__dots {
+[dir="rtl"] .digest__dots {
   transform: scaleX(-1);
 }
 /* A plain rectangle: white mount, hairline edge. */
-.ach__mat {
+.digest__mat {
   position: relative;
   aspect-ratio: 465 / 659;
   overflow: hidden;
   background: var(--white);
   box-shadow: 0 0 0 1px var(--line), 0 30.6px 54px -36px rgba(28, 26, 51, 0.4);
 }
-.ach__sheet {
+.digest__sheet {
   position: absolute;
   inset: 12.6px;
   overflow: hidden;
   background: var(--white);
 }
-.ach__sheet:first-child {
+.digest__sheet:first-child {
   z-index: 1;
 }
-.ach__sheet img {
-  object-fit: contain;
+.digest__sheet img {
+  object-fit: cover;
 }
-.ach__list {
+.digest__list {
   border-top: 1px solid var(--line);
 }
-.ach__row {
+.digest__row {
   position: relative;
   display: grid;
-  grid-template-columns: 4.5rem minmax(0, 1fr);
+  grid-template-columns: 6.4rem minmax(0, 1fr); /* a full date */
   align-items: baseline;
   gap: 21.6px;
   padding-block: clamp(18px, 2.5vw, 30.6px);
+  padding-inline-end: 25.2px; /* moves to the start side on the selected row, so its title never re-wraps */
   border-bottom: 1px solid var(--line);
   transition: padding 0.7s var(--ease);
 }
-.ach__row::before {
+.digest__row::before {
   content: "";
   position: absolute;
   top: 22%;
@@ -2666,28 +2755,31 @@ main {
   transform: scaleY(0);
   transition: transform 0.6s var(--ease);
 }
-.ach__row[aria-current="true"] {
-  padding-inline-start: 25.2px;
+.digest__row[aria-current="true"] {
+  padding-inline: 25.2px 0;
 }
-.ach__row[aria-current="true"]::before {
+[dir="rtl"] .digest__row {
+  grid-template-columns: 9.2rem minmax(0, 1fr);
+}
+.digest__row[aria-current="true"]::before {
   transform: scaleY(1);
 }
-.ach__year {
+.digest__date {
   font-size: 0.9375rem;
   color: var(--ink-2);
 }
-.ach__title {
-  font-size: clamp(1.25rem, 2.1vw, 2rem);
+.digest__title {
+  font-size: clamp(1.2rem, 1.75vw, 1.7rem);
   font-weight: 500;
   line-height: 1.3;
   color: var(--ink-2);
   transition: color 0.5s ease;
 }
-[dir="rtl"] .ach__title {
+[dir="rtl"] .digest__title {
   line-height: 1.4;
 }
-.ach__row[aria-current="true"] .ach__title,
-.ach__row:hover .ach__title {
+.digest__row[aria-current="true"] .digest__title,
+.digest__row:hover .digest__title {
   color: var(--ink);
 }
 @media (max-width: 899px) {
@@ -2695,34 +2787,42 @@ main {
     flex-direction: column;
     align-items: flex-start;
   }
-  .ach__grid {
+  .digest__grid {
     grid-template-columns: 1fr;
   }
-  .ach__viewer {
+  .digest__viewer {
     width: min(78%, 288px);
+  }
+  .digest__row,
+  [dir="rtl"] .digest__row {
+    grid-template-columns: 1fr;
+    gap: 5.4px;
   }
 }
 
 /* ==========================================================================
-   Latest news — a full-screen story banner
+   Latest achievements — a full-screen story banner
    ========================================================================== */
-.news {
+.story {
   position: relative;
   background: var(--ink);
   color: var(--white);
 }
-.news__stage {
+.story__stage {
   position: relative;
   height: 100svh;
   min-height: 558px;
   overflow: hidden;
 }
-.news__slide,
-.news__slide .photo {
+.story__slide,
+.story__slide .photo {
   position: absolute;
   inset: 0;
 }
-.news__shade {
+.story__slide .photo__img {
+  object-position: var(--at);
+}
+.story__shade {
   position: absolute;
   inset: 0;
   z-index: 500;
@@ -2734,7 +2834,7 @@ main {
 /* The same strip as the hero's: same thickness, same reach (from under the
    nav to near the foot of the screen) and the same distance from the edge,
    on the start side here because the story box holds the far side. */
-.news__rail {
+.story__rail {
   position: absolute;
   z-index: 501;
   inset-inline-start: var(--rail-inset);
@@ -2744,7 +2844,7 @@ main {
   flex-direction: column;
   gap: 5.4px;
 }
-.news__tick {
+.story__tick {
   position: relative;
   flex: 1;
   width: 2px;
@@ -2752,16 +2852,16 @@ main {
   border: 0;
   background: rgba(255, 255, 255, 0.42);
 }
-.news__tick::before {
+.story__tick::before {
   content: "";
   position: absolute;
   inset-block: 0;
   inset-inline: -10.8px;
 }
-.news__tick:focus-visible {
+.story__tick:focus-visible {
   outline-color: var(--white);
 }
-.news__tick-fill {
+.story__tick-fill {
   position: absolute;
   inset: 0;
   background: var(--green); /* as the hero's strip */
@@ -2769,7 +2869,7 @@ main {
   transform-origin: top;
 }
 /* The guide's edge box: fixed to the side of the screen, side strip on its leading edge. */
-.news__box {
+.story__box {
   position: absolute;
   z-index: 501;
   inset-inline-end: 0;
@@ -2782,10 +2882,10 @@ main {
   background: var(--white);
   color: var(--ink);
 }
-[dir="rtl"] .news__box {
+[dir="rtl"] .story__box {
   padding-inline: clamp(25.2px, 3vw, 39.6px) clamp(25.2px, 3.4vw, 46.8px);
 }
-.news__top {
+.story__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2793,72 +2893,72 @@ main {
   padding-bottom: 18px;
   border-bottom: 1px solid var(--line);
 }
-.news__texts {
+.story__texts {
   display: grid;
   margin-top: 23.4px;
 }
-.news__text {
+.story__text {
   grid-area: 1 / 1;
 }
-.news__tagline {
+.story__tagline {
   display: flex;
   align-items: center;
   gap: 10.8px;
   font-size: var(--fs-small);
   color: var(--ink-2);
 }
-.news__title {
+.story__title {
   margin-block: 14.4px 18px;
   font-size: clamp(1.5rem, 2.3vw, 2.25rem);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
-[dir="rtl"] .news__title {
+[dir="rtl"] .story__title {
   line-height: 1.35;
 }
 /* Without the pinned stage (small screens, reduced motion) the rail simply switches stories. */
 @media (max-width: 899px), (prefers-reduced-motion: reduce) {
-  .news__slide {
+  .story__slide {
     opacity: 0;
     transition: opacity 0.6s ease;
   }
-  .news__slide[data-active="true"] {
+  .story__slide[data-active="true"] {
     opacity: 1;
   }
-  .news__text[data-active="false"] {
+  .story__text[data-active="false"] {
     visibility: hidden;
   }
-  .news__tick[aria-current="step"] .news__tick-fill {
+  .story__tick[aria-current="step"] .story__tick-fill {
     transform: scaleY(1);
   }
 }
 @media (max-width: 899px) {
-  .news__stage {
+  .story__stage {
     height: 92svh;
   }
-  .news__rail {
+  .story__rail {
     top: 9%;
     bottom: auto;
     inset-inline: var(--gutter);
     flex-direction: row;
     height: 2px;
   }
-  .news__tick {
+  .story__tick {
     width: auto;
     height: 2px;
   }
-  .news__tick::before {
+  .story__tick::before {
     inset: -12.6px 0;
   }
-  .news__box {
+  .story__box {
     inset-inline: var(--gutter);
     bottom: 25.2px;
     width: auto;
     padding: 21.6px 19.8px 23.4px;
     border-radius: 0 var(--r-img) var(--r-img) 0;
   }
-  [dir="rtl"] .news__box {
+  [dir="rtl"] .story__box {
     border-radius: var(--r-img) 0 0 var(--r-img);
   }
 }

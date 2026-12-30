@@ -1,141 +1,91 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { gsap, useGSAP, ScrollTrigger, MOTION_OK, DESKTOP } from "@/lib/gsap";
-import { createSteps } from "@/lib/steps";
+import Image from "next/image";
+import { gsap, useGSAP } from "@/lib/gsap";
+import { SHOW_MEDIA } from "@/lib/content";
 import { NEWS_IMAGES } from "@/lib/testImages";
 import { useSite } from "./SiteContext";
-import { BrandLabel, Cta, Photo } from "./ui";
+import { BrandLabel, Cta, isRemote, Lines } from "./ui";
 
 /**
- * Latest news as a full-screen story banner. Each scroll brings the next
- * story: its photo wipes up over the last one and its headline rolls into the
- * box with its own "Read more" button. The box is the brand's edge box — fixed
- * to the side of the screen, with the side strip on its leading edge — and the
- * rail of hairlines shows the position, as in the hero.
+ * Latest news as an index and a viewer: the list on one side, the
+ * selected one's photo in a white mount on the other, a turquoise block behind
+ * its top corner and Find care's dot field behind its lower far corner.
+ * Pointing at or focusing a row brings its photo up.
  */
 export default function News() {
-  const { t, scrollTo } = useSite();
+  const { t, href } = useSite();
+  const page = SHOW_MEDIA ? href("/media") : "#";
   const nw = t.news;
-  const n = nw.items.length;
   const root = useRef<HTMLElement>(null);
-  const st = useRef<ScrollTrigger | null>(null);
   const [active, setActive] = useState(0);
+  const activeRef = useRef(0);
+  const z = useRef(1);
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(`${MOTION_OK} and ${DESKTOP}`, () => {
-        const q = gsap.utils.selector(root);
-        const slides = q<HTMLElement>(".news__slide");
-        const texts = q<HTMLElement>(".news__text");
-        const fills = q<HTMLElement>(".news__tick-fill");
-        let z = 1;
-        gsap.set(slides.slice(1), { clipPath: "inset(100% 0% 0% 0%)" });
-        gsap.set(texts.slice(1), { autoAlpha: 0 });
-        gsap.set(fills, { scaleY: (i: number) => (i === 0 ? 1 : 0) });
-
-        const show = (i: number, prev: number) => {
-          const down = i > prev;
-          setActive(i);
-          const slide = slides[i];
-          gsap.set(slide, { zIndex: ++z, clipPath: down ? "inset(100% 0% 0% 0%)" : "inset(0% 0% 100% 0%)" });
-          gsap.to(slide, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.15, ease: "expo.inOut", overwrite: true });
-          gsap.fromTo(slide.querySelector(".photo__in"), { scale: 1.2 }, { scale: 1, duration: 1.7, ease: "expo.out", overwrite: true });
-          gsap.to(slides[prev].querySelector(".photo__in"), { scale: 1.08, duration: 1.15, ease: "power2.in", overwrite: true });
-          texts.forEach((el, k) => {
-            const lines = el.querySelectorAll(".mask__in, .news__tagline, .news__read");
-            if (k === i) {
-              gsap.set(el, { autoAlpha: 1 });
-              gsap.fromTo(lines, { yPercent: down ? 110 : -110, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.9, delay: 0.35, ease: "expo.out", stagger: 0.07, overwrite: true });
-            } else if (k === prev) {
-              gsap.to(lines, { yPercent: down ? -110 : 110, autoAlpha: 0, duration: 0.4, ease: "power3.in", stagger: 0.03, overwrite: true });
-              gsap.set(el, { autoAlpha: 0, delay: 0.45 });
-            } else gsap.set(el, { autoAlpha: 0 });
-          });
-          fills.forEach((f, k) => gsap.to(f, { scaleY: k <= i ? 1 : 0, duration: 0.8, ease: "expo.out", overwrite: true }));
-        };
-
-        // The banner opens from its leading edge as it comes into view.
-        gsap.from(q(".news__box"), {
-          xPercent: document.documentElement.dir === "rtl" ? -105 : 105,
-          duration: 1.3,
-          ease: "expo.out",
-          scrollTrigger: { trigger: q(".news__stage")[0], start: "top 55%", toggleActions: "play none none reverse" },
-        });
-
-        st.current = createSteps({ trigger: q(".news__stage")[0], steps: n, stepVh: 60, onStep: show, scrollTo });
-        return () => {
-          st.current = null;
-        };
-      });
-    },
-    { scope: root },
-  );
-
-  // Rail: jump to a story. Without the pinned stage (small screens) it simply switches.
-  const jump = (i: number) => {
-    const trigger = st.current;
-    if (trigger) scrollTo(trigger.start + ((trigger.end - trigger.start) * i) / (n - 1));
-    else setActive(i);
-  };
+  const { contextSafe } = useGSAP({ scope: root });
+  const show = contextSafe((i: number) => {
+    if (i === activeRef.current) return;
+    const down = i > activeRef.current;
+    activeRef.current = i;
+    setActive(i);
+    const sheets = gsap.utils.toArray<HTMLElement>(".digest__sheet", root.current);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.set(sheets, { zIndex: (k) => (k === i ? 1 : 0), clipPath: "none" });
+      return;
+    }
+    gsap.set(sheets[i], { zIndex: ++z.current, clipPath: down ? "inset(100% 0% 0% 0%)" : "inset(0% 0% 100% 0%)" });
+    // Set off by the pointer, so it moves on the first frame (an out-ease), as in the services list.
+    gsap.to(sheets[i], { clipPath: "inset(0% 0% 0% 0%)", duration: 0.85, ease: "expo.out", overwrite: true });
+    gsap.fromTo(sheets[i].querySelector("img"), { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "expo.out", overwrite: true });
+  });
 
   return (
-    <section className="news" id="news" ref={root}>
-      <div className="news__stage">
-        {nw.items.map((it, i) => (
-          <div className="news__slide" key={it.title} data-active={active === i}>
-            <Photo src={NEWS_IMAGES[i]} alt="" sizes="100vw" />
-          </div>
-        ))}
-        <div className="news__shade" aria-hidden />
+    <section className="digest sec" id="news" ref={root}>
+      <header className="sec__head">
+        <div>
+          <BrandLabel index="05">{nw.eyebrow}</BrandLabel>
+          <Lines lines={nw.lines} className="h2" />
+        </div>
+        <Cta href={page}>{nw.all}</Cta>
+      </header>
 
-        <nav className="news__rail" aria-label={nw.eyebrow}>
-          {nw.items.map((it, i) => (
-            <button
-              key={it.title}
-              type="button"
-              className="news__tick"
-              aria-label={it.title}
-              aria-current={active === i ? "step" : undefined}
-              onClick={() => jump(i)}
-            >
-              <span className="news__tick-fill" />
-            </button>
-          ))}
-        </nav>
-
-        <div className="news__box">
-          <div className="news__top">
-            <BrandLabel as="h2" index="04" reveal={false}>
-              {nw.eyebrow}
-            </BrandLabel>
-          </div>
-
-          <div className="news__texts">
+      <div className="digest__grid">
+        <div className="digest__viewer" data-reveal="start">
+          <span className="digest__block" aria-hidden />
+          <div className="digest__mat">
             {nw.items.map((it, i) => (
-              <article className="news__text" key={it.title} data-active={active === i} aria-hidden={active !== i}>
-                <p className="news__tagline">
-                  <span>{it.date}</span>
-                </p>
-                <h3 className="news__title">
-                  <span className="mask">
-                    <span className="mask__in">{it.title}</span>
-                  </span>
-                </h3>
-                <Cta
-                  href="#"
-                  reveal="none"
-                  className="news__read"
-                  tabIndex={active === i ? 0 : -1}
-                  aria-label={`${nw.more}: ${it.title}`}
-                >
-                  {nw.more}
-                </Cta>
-              </article>
+              <div className="digest__sheet" key={it.title} aria-hidden={active !== i}>
+                <Image
+                  src={NEWS_IMAGES[i].src}
+                  alt={it.title}
+                  fill
+                  sizes="(max-width: 900px) 80vw, 32vw"
+                  unoptimized={isRemote(NEWS_IMAGES[i].src)}
+                  style={{ objectPosition: NEWS_IMAGES[i].at }}
+                />
+              </div>
             ))}
           </div>
+          <span className="digest__dots" aria-hidden />
         </div>
+
+        <ol className="digest__list">
+          {nw.items.map((it, i) => (
+            <li key={it.title} data-reveal="end">
+              <a
+                href={page}
+                className="digest__row"
+                aria-current={active === i ? "true" : undefined}
+                onPointerEnter={() => show(i)}
+                onFocus={() => show(i)}
+              >
+                <span className="digest__date">{it.date}</span>
+                <span className="digest__title">{it.title}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );
