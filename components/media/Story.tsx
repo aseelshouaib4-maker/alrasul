@@ -5,7 +5,7 @@ import { useSite } from "../SiteContext";
 import { BrandLabel, Photo } from "../ui";
 import { Icon } from "../icons";
 import { Title } from "../about/parts";
-import { Meta, useEntrance } from "./hub/shared";
+import { Meta, PlayMark, useEntrance } from "./hub/shared";
 import "./hub/hub.css";
 import "./archives/archives.css";
 import "./story.css";
@@ -18,6 +18,8 @@ export type StoryProps = {
   /** small facts under the title: date, team, minutes */
   meta: ReactNode[];
   photo: string;
+  /** a film in the photo's place, which stays as its cover until Play; `play` is the button's name */
+  film?: { src: string; play: string };
   lead: string;
   sections: { title: string; text: string[] }[];
   quote?: { text: string; by: string };
@@ -70,8 +72,9 @@ function Share({ title }: { title: string }) {
  * then the text, with Share beside it; then three more. Goes inside <main>, before LetsConnect
  * (index "03"), under a Header that is not `solid`.
  */
-export function Story({ label, title, meta, photo, lead, sections, quote, side, more }: StoryProps) {
+export function Story({ label, title, meta, photo, film, lead, sections, quote, side, more }: StoryProps) {
   const top = useRef<HTMLElement>(null);
+  const [on, setOn] = useState(false);
   useEntrance(
     top,
     (tl, q) => {
@@ -82,9 +85,18 @@ export function Story({ label, title, meta, photo, lead, sections, quote, side, 
   return (
     <div className="mh st">
       <article>
-        <header className="st__top" ref={top}>
+        <header className="st__top" ref={top} data-film={film ? (on ? "on" : "cover") : undefined}>
           <div className="st__photo">
-            <Photo src={photo} sizes="100vw" priority />
+            {film && on ? (
+              <video src={film.src} controls autoPlay playsInline tabIndex={0} ref={(v) => v?.focus({ preventScroll: true })} />
+            ) : (
+              <Photo src={photo} sizes="100vw" priority />
+            )}
+            {film && !on && (
+              <button type="button" className="st__play" aria-label={film.play} onClick={() => setOn(true)}>
+                <PlayMark />
+              </button>
+            )}
           </div>
           <div className="st__card">
             <BrandLabel index="01">{label}</BrandLabel>

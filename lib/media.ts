@@ -28,7 +28,8 @@ export type Article = {
 };
 
 export type Series = "guides" | "inside" | "doctors";
-export type Video = { slug: string; series: Series; title: string; text: string; length: string; date: string };
+/** `youtube` is the film's address there; until it comes, its page shows no YouTube link. */
+export type Video = { slug: string; series: Series; title: string; text: string; length: string; date: string; youtube?: string };
 
 export type Blog = { slug: string; topic: string; title: string; text: string; by: string; date: string; minutes: number };
 export type LeafletTone = "turquoise" | "green" | "deep" | "ink" | "tint";

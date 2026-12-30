@@ -29,7 +29,7 @@ export function useMediaHref() {
 /** A story's, an article's or a blog post's own page. */
 export function useDetailHref() {
   const { locale } = useSite();
-  return (kind: DetailKind, slug: string) => `/${locale}/media/${kind}/${slug}`;
+  return (kind: DetailKind | "videos", slug: string) => `/${locale}/media/${kind}/${slug}`;
 }
 
 /** The departments' colour for each field of research: red for the Heart Center only (L-069). */

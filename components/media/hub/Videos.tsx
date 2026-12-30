@@ -6,7 +6,7 @@ import { VIDEO_STILLS } from "@/lib/testImages";
 import { SecHead } from "../../about/parts";
 import { Cta, Photo } from "../../ui";
 import { FilmScreen } from "../FilmScreen";
-import { motionOk, useMedia, useMediaHref } from "../parts";
+import { motionOk, useDetailHref, useMedia, useMediaHref } from "../parts";
 import { Meta, PlayMark, pick, useEntrance, type Head } from "./shared";
 
 /** The five shown on the Media page. */
@@ -17,6 +17,7 @@ export function Videos({ index, only, head }: { index: string; only?: string[]; 
   const m = useMedia();
   const v = m.videos;
   const href = useMediaHref();
+  const detail = useDetailHref();
   const root = useRef<HTMLElement>(null);
   const items = pick(v.items, only ?? FIVE, 5);
   const [[at, was], setPair] = useState([0, 0]);
@@ -59,7 +60,9 @@ export function Videos({ index, only, head }: { index: string; only?: string[]; 
             <PlayMark />
           </button>
           <div className="mv__words">
-            <h3>{cur.title}</h3>
+            <h3>
+              <a href={detail("videos", cur.slug)}>{cur.title}</a>
+            </h3>
             <Meta items={[v.series[cur.series].name, <bdi key="l">{cur.length}</bdi>]} />
           </div>
         </div>
