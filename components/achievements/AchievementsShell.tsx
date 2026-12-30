@@ -12,6 +12,7 @@ import Header from "../Header";
 import Footer from "../Footer";
 import LetsConnect from "../LetsConnect";
 import { Icon } from "../icons";
+import Select from "../Select";
 import { Cta, Photo } from "../ui";
 import { Curtain, PageBanner, SecHead } from "../about/parts";
 
@@ -179,15 +180,13 @@ function All({ page }: { page: AchievementsPage }) {
               </button>
             ))}
             <span className="ac-year" data-on={year > 0 || undefined}>
-              <select value={year} onChange={(e) => choose(of(cat, Number(e.target.value)).length ? cat : "all", Number(e.target.value))} aria-label={a.all.year}>
-                <option value={0}>{a.all.years}</option>
-                {years.map((y) => (
-                  <option key={y} value={y}>
-                    {y}
-                  </option>
-                ))}
-              </select>
-              <Icon name="chevron-down" size={18} />
+              <Select
+                value={String(year)}
+                min={150}
+                options={[{ value: "0", label: a.all.years }, ...years.map((y) => ({ value: String(y), label: String(y) }))]}
+                onChange={(v) => choose(of(cat, Number(v)).length ? cat : "all", Number(v))}
+                aria-label={a.all.year}
+              />
             </span>
           </div>
         </SecHead>

@@ -70,7 +70,7 @@
   color: var(--turquoise-deep);
   pointer-events: none;
 }
-.fnd__field :is(input, select) {
+.fnd__field :is(input, .sel) {
   flex: 1;
   width: 100%;
   min-width: 0;
@@ -86,14 +86,6 @@
 .fnd__field input::placeholder {
   color: var(--ink-2);
   opacity: 1;
-}
-.fnd__field select {
-  /* It runs under its arrow, so a click there opens it. */
-  margin-inline-end: -30px;
-  padding-inline-end: 30px;
-  appearance: none;
-  text-overflow: ellipsis;
-  cursor: pointer;
 }
 .fnd__hints {
   position: absolute;

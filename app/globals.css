@@ -1625,6 +1625,84 @@ main {
 .pop__tick {
   color: var(--turquoise);
 }
+/* The site's dropdown (Select.tsx). It takes the look of the field around it. */
+.sel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10.8px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+}
+.sel__value {
+  overflow: hidden;
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.sel .sel__chev {
+  flex: none;
+  color: var(--turquoise-deep);
+  transition: rotate 0.4s var(--ease);
+}
+.sel[aria-expanded="true"] .sel__chev {
+  rotate: 180deg;
+}
+/* In the forms: a thin line, dark once the field is in use. */
+.sel--line {
+  width: 100%;
+  min-height: 45px;
+  padding: 7.2px 0 10.8px;
+  border-bottom: 1px solid rgba(28, 26, 51, 0.32);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  outline: 0;
+}
+.sel--line[data-empty] .sel__value {
+  color: var(--ink-2);
+}
+.sel--line:is(:focus-visible, [aria-expanded="true"]) {
+  border-color: var(--ink);
+  box-shadow: 0 1px 0 var(--ink);
+}
+.sel--line[aria-invalid="true"] {
+  border-color: var(--red-text);
+}
+.sel .sel__cal {
+  flex: none;
+  color: var(--turquoise-deep);
+}
+/* Day, month and year side by side (DateParts.tsx). */
+.dparts {
+  display: grid;
+  grid-template-columns: 0.8fr 1.4fr 1fr;
+  gap: 14.4px;
+}
+.sel__list {
+  position: relative; /* its options are measured from it */
+  max-height: min(288px, 50svh);
+}
+.sel__list .pop__opt {
+  min-height: 41.4px;
+}
+.sel__list .pop__opt[aria-selected="true"] {
+  font-weight: 600;
+}
+.sel__list .pop__opt[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+@media (max-width: 719px) {
+  .sel__list .pop__opt {
+    min-height: 46px; /* easy to tap */
+    font-size: 1rem;
+  }
+}
 .pop__empty {
   padding: 14.4px 10.8px;
   color: var(--ink-2);

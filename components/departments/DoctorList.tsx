@@ -10,6 +10,7 @@ import { DOCTOR_ZOOM } from "@/lib/testImages";
 import { useSite } from "../SiteContext";
 import { Cta, Photo } from "../ui";
 import { Icon } from "../icons";
+import Select from "../Select";
 import { Filter, motionOk, useFlipList, useListReveal } from "../media/parts";
 
 /** How many doctors show before "Show all". */
@@ -164,13 +165,7 @@ export function DoctorList({
         <input type="search" value={q} onChange={(e) => type(e.target.value)} placeholder={t.search} aria-label={t.search} />
       </label>
       <label className="docs__field">
-        <select value={role} onChange={(e) => pick(e.target.value)} aria-label={t.specialty}>
-          <option value="">{t.all}</option>
-          {sorted.map((r) => (
-            <option key={r}>{r}</option>
-          ))}
-        </select>
-        <Icon name="chevron-down" size={18} />
+        <Select value={role} onChange={pick} aria-label={t.specialty} options={[{ value: "", label: t.all }, ...sorted.map((r) => ({ value: r, label: r }))]} />
       </label>
       <Cta type="submit" reveal="none">
         {t.go}

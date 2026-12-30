@@ -134,7 +134,7 @@
   margin-inline-end: auto;
 }
 .rj__tabs button,
-.rj__sort select {
+.rj__sort .sel {
   min-height: 44px;
   border: 1px solid rgba(28, 26, 51, 0.34);
   border-radius: 0;
@@ -187,54 +187,14 @@
   align-items: center;
   gap: 10.8px;
 }
-.rj__sort select {
-  padding-inline: 18px 43.2px;
-  appearance: none;
+.rj__sort .sel {
+  gap: 14.4px;
+  padding-inline: 18px 16.2px;
 }
-.rj__sort .ico {
-  position: absolute;
-  inset-inline-end: 16.2px;
-  pointer-events: none;
-}
-.rj :is(.rj__tabs button, .rj__view button, .rj__sort select):focus-visible {
+.rj :is(.rj__tabs button, .rj__view button, .rj__sort .sel):focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
-/* The open list in the site's own look, where the browser can (Chrome); elsewhere it is the system's. */
-@supports (appearance: base-select) {
-  .rj__sort select,
-  .rj__sort select::picker(select) {
-    appearance: base-select;
-  }
-  .rj__sort select {
-    align-items: center;
-  }
-  .rj__sort select::picker-icon {
-    display: none;
-  }
-  .rj__sort select::picker(select) {
-    margin-top: 6px;
-    padding: 6px;
-    border: 0;
-    border-radius: 0;
-    background: var(--white);
-    box-shadow: 0 18px 44px rgba(28, 26, 51, 0.16);
-  }
-  .rj__sort option {
-    min-height: 44px;
-    padding-inline: 14.4px;
-  }
-  .rj__sort option:is(:hover, :focus-visible) {
-    background: var(--tint);
-  }
-  .rj__sort option:checked {
-    font-weight: 600;
-  }
-  .rj__sort option::checkmark {
-    display: none;
-  }
-}
-
 .jc__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -380,7 +340,7 @@
   .rj__sort {
     width: 100%;
   }
-  .rj__sort select {
+  .rj__sort .sel {
     flex: 1;
   }
 }
@@ -1240,51 +1200,8 @@
   font-size: 0.8125rem;
   font-weight: 400;
 }
-.af :is(input, select) {
+.af :is(input, .sel) {
   min-height: 45px;
-}
-.af input[type="date"] {
-  font-family: inherit;
-}
-.af input[type="date"][data-empty] {
-  color: var(--ink-2);
-}
-.af__sel {
-  position: relative;
-  display: block;
-}
-.af__sel select {
-  width: 100%;
-  padding: 7.2px 0 10.8px;
-  padding-inline-end: 25.2px;
-  border: 0;
-  border-bottom: 1px solid rgba(28, 26, 51, 0.32);
-  border-radius: 0;
-  outline: 0;
-  background: none;
-  color: var(--ink);
-  font: inherit;
-  font-size: 1.0625rem;
-  font-weight: 400;
-  appearance: none;
-  cursor: pointer;
-}
-.af__sel select[data-empty] {
-  color: var(--ink-2);
-}
-.af__sel select:focus {
-  border-color: var(--ink);
-  box-shadow: 0 1px 0 var(--ink);
-}
-.af__sel select[aria-invalid="true"] {
-  border-color: var(--red-text);
-}
-.af__sel .ico {
-  position: absolute;
-  top: 50%;
-  inset-inline-end: 1.8px;
-  translate: 0 -50%;
-  pointer-events: none;
 }
 .af__bad {
   margin-top: 5.4px;

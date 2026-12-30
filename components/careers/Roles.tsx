@@ -8,6 +8,7 @@ import { getLenis } from "@/lib/lenis";
 import { useSite } from "../SiteContext";
 import { Cta, Photo } from "../ui";
 import { Icon } from "../icons";
+import Select from "../Select";
 import { SecHead } from "../about/parts";
 import { motionOk, useFlipList, useListReveal } from "../media/parts";
 import { travel } from "../departments/parts";
@@ -188,14 +189,7 @@ export function Roles({ items }: { items: Vacancy[] }) {
         </div>
         <label className="rj__sort">
           <span>{t.sort}</span>
-          <select value={sort} onChange={(e) => change(() => setSort(e.target.value as Sort))}>
-            {(["new", "old", "name"] as const).map((k) => (
-              <option key={k} value={k}>
-                {t.sorts[k]}
-              </option>
-            ))}
-          </select>
-          <Icon name="chevron-down" size={16} stroke={1.75} />
+          <Select value={sort} chevron={16} options={(["new", "old", "name"] as const).map((k) => ({ value: k, label: t.sorts[k] }))} onChange={(v) => change(() => setSort(v as Sort))} />
         </label>
       </div>
 

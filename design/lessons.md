@@ -999,6 +999,10 @@ Pictures: none
 Rule: Filters look like small status tags, not buttons: low, small text, square corners, a fine outline; the chosen one is filled light blue, never teal. One style for every page, in app/buttons.css.
 Wrong: 44px high chips with a teal fill.
 Wanted: "use the solid fill as the light blue not teal, and make them more like status pills, like smaller perhaps"
+
+## L-141 · 2026-12-30
+Rule: No browser dropdowns or browser calendars anywhere. A choice from a list is Select (components/Select.tsx), a long list with a search is ListPicker, a day in the coming or recent months is DatePicker, an older date such as a birthday is DateParts.
+Wanted: "across the site any drop down should be designed and not using native browser drop down"
 Cause: client taste
 Weight: first time
 Pictures: none
