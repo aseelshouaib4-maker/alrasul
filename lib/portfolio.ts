@@ -448,7 +448,7 @@ export function portfolioOf(locale: Locale, slug: string): Portfolio | undefined
 const en = {
   book: "Book now",
   services: { label: "Services", lines: ["How we can help you."] },
-  achievements: { label: "Achievements", lines: ["Milestones along the way."] },
+  achievements: { label: "Achievements", title: (name: string) => `Achievements of ${name}.` },
   papers: { label: "Research", title: (name: string) => `Research by ${name}.` },
   podcasts: { label: "Podcasts", title: (name: string) => `Episodes with ${name}.` },
 };
@@ -457,7 +457,7 @@ export type PortfolioDict = typeof en;
 const ar: PortfolioDict = {
   book: "احجز الآن",
   services: { label: "الخدمات", lines: ["كيف يمكننا مساعدتكم."] },
-  achievements: { label: "الإنجازات", lines: ["محطات على الطريق."] },
+  achievements: { label: "الإنجازات", title: (name: string) => `إنجازات ${name}.` },
   papers: { label: "الأبحاث", title: (name: string) => `أبحاث ${name}.` },
   podcasts: { label: "بودكاست", title: (name: string) => `حلقات مع ${name}.` },
 };

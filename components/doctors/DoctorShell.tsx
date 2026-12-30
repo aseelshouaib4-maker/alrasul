@@ -59,7 +59,7 @@ function Achievements({ p, index }: Part) {
   const photos = [SERVICE_IMAGES[4], FIND_IMAGES[0], HERO_IMAGES[2], SERVICE_IMAGES[3], SERVICE_IMAGES[2], HERO_IMAGES[1]].filter((src) => !p.services.some((s) => s.photo.src === src));
   return (
     <section className="sec ax" id="achievements">
-      <SecHead index={index} label={t.label} lines={t.lines} />
+      <SecHead index={index} label={t.label} lines={[t.title(p.doctor.name)]} />
       <ul>
         {p.achievements.map((a, i) => (
           <li key={a.title}>
