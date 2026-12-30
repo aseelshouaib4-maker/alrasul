@@ -8,21 +8,20 @@ import { useSite } from "../SiteContext";
 import { Photo } from "../ui";
 import { SecHead } from "../about/parts";
 import { Filter, useFlipList } from "../media/parts";
-import { UploadCv } from "./UploadCv";
+import { Icon } from "../icons";
 
 /**
  * 01 · Open positions: job postings as cards, three in a row, any number of
  * them, the most needed first and then the newest. Each says where, when it was
- * posted, what the work is and its terms, and takes a CV by its own button. The
- * last card is for whoever finds nothing on the list.
+ * posted, what the work is and its terms, and opens the job's own page. The
+ * last card is for whoever finds nothing on the list: it opens the application
+ * with no job chosen.
  */
 export function Openings({ items }: { items: Vacancy[] }) {
   const { locale, ready } = useSite();
   const c = careersDictionaries[locale];
   const t = c.jobs;
   const [field, setField] = useState<Field | "all">("all");
-  // Kept here, by position, so that a CV already added survives the filter.
-  const [cvs, setCvs] = useState<Record<string, File | undefined>>({});
   const root = useRef<HTMLElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const change = useFlipList(list, field);
@@ -48,7 +47,13 @@ export function Openings({ items }: { items: Vacancy[] }) {
   const sorted = [...items].sort((a, b) => Number(b.urgent) - Number(a.urgent) || b.posted.localeCompare(a.posted));
   const shown = sorted.filter((x) => field === "all" || x.field === field);
   const fields = FIELDS.filter((f) => items.some((x) => x.field === f));
-  const cv = (job: string, about?: string) => <UploadCv job={job} about={about} cv={cvs[job]} setCv={(f) => setCvs((all) => ({ ...all, [job]: f }))} />;
+  // The title is the link and covers the card, so the underlined words are only drawn.
+  const go = (words: string) => (
+    <span className="jc__go" aria-hidden>
+      <span className="tlink">{words}</span>
+      <Icon name="arrow-right" size={18} />
+    </span>
+  );
   const pick = (f: Field | "all") =>
     f !== field &&
     change(
@@ -71,7 +76,9 @@ export function Openings({ items }: { items: Vacancy[] }) {
                 {t.posted} <time dateTime={x.posted}>{x.date}</time>
               </span>
             </p>
-            <h3>{x.title}</h3>
+            <h3>
+              <a href={`/${locale}/careers/${x.slug}`}>{x.title}</a>
+            </h3>
             <p>{x.line}</p>
             <div className="jc__foot">
               <ul className="jc__terms">
@@ -79,15 +86,17 @@ export function Openings({ items }: { items: Vacancy[] }) {
                 <li>{x.hours}</li>
                 <li>{x.needs}</li>
               </ul>
-              {cv(x.slug, x.title)}
+              {go(t.view)}
             </div>
           </li>
         ))}
         <li className="jc jc--other" data-item="" data-flip-id="other" key="other">
           <Photo src={CAREERS_OTHER} sizes="(max-width: 699px) 100vw, 33vw" />
-          <h3>{c.send.title}</h3>
+          <h3>
+            <a href={`/${locale}/careers/apply`}>{c.send.title}</a>
+          </h3>
           <p>{c.send.text}</p>
-          {cv("")}
+          {go(t.apply)}
         </li>
       </ul>
     </section>

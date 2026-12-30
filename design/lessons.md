@@ -1066,3 +1066,18 @@ Wanted: "make them bigger everywhere like they were before, but leave the colors
 Cause: client taste
 Weight: third time on these filters
 Pictures: none
+
+## L-150 · 2026-12-30
+Rule: A job card opens the job's own page: a plain posting (about, responsibilities, requirements, the facts at the side) with Apply. Apply opens the seven-part application, its parts listed at the side with teal numbers. On the cards the way in is the underlined button with an icon, not a solid one. Replaces the "Upload CV only" half of L-148.
+Wanted: "very neat, very simple, just the requirements", "restore back the stepper", "the numbers could be in teal"
+Cause: the hospital's own form asks for this information
+Weight: stated as a rule
+Pictures: none
+
+## L-151 · 2026-12-30
+Rule: In a form, the field in use turns teal: its label, its line and the words typed. Once filled, the line stays teal and the words go back to ink. No grey, lifeless fields.
+Wrong: thin grey lines that stay the same whether empty, in use or filled.
+Wanted: "when we click on a field to fill it, let's make the text teal", "they seem dull"
+Cause: client taste
+Weight: first time
+Pictures: none
