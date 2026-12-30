@@ -10,12 +10,14 @@
 
 /* ---- The opening -------------------------------------------------------- */
 .hr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); column-gap: clamp(32px, 5vw, 88px); height: clamp(600px, 100svh - 50px, 820px); padding: var(--nav-h) var(--gutter) 0; overflow: hidden; }
-.hr__rise { align-self: center; padding-block: 16px 32px; }
-/* The site's text gray, with the teal dash before this line only. */
-.hr__role { position: relative; padding-inline-start: calc(var(--dash) + 14px); font-size: max(22px, 1.75rem); font-weight: 300; line-height: 1.35; color: var(--ink-2); }
-.hr__role::before { content: ""; position: absolute; inset-block: 0.14em; inset-inline-start: 0; width: var(--dash); background: var(--turquoise); }
-.hr h1 { margin-top: 12px; font-size: clamp(2.7rem, 5.5vw, 5.6rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.035em; overflow-wrap: anywhere; }
+/* The text stands in from the edge, where the teal dash marks the name alone. */
+.hr__rise { --in: clamp(20px, 1.9vw, 30px); padding-inline-start: var(--in); align-self: center; padding-block: 16px 32px; }
+.hr__role { font-size: max(22px, 1.75rem); font-weight: 300; line-height: 1.35; color: var(--ink-2); }
+.hr h1 { position: relative; margin-top: 10px; text-align: left; font-size: clamp(2.7rem, 5.5vw, 5.6rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.035em; overflow-wrap: anywhere; }
 [dir="rtl"] .hr h1 { text-align: right; line-height: 1.35; letter-spacing: 0; }
+/* By side, not by start: a name may be in the other language. */
+.hr h1::before { content: ""; position: absolute; inset-block: 0.14em 0.1em; left: calc(var(--in) * -1); width: var(--dash); background: var(--turquoise); }
+[dir="rtl"] .hr h1::before { inset-block: 0.26em 0.2em; left: auto; right: calc(var(--in) * -1); }
 .hr__text { max-width: 31rem; margin-top: 26px; font-size: 1.2rem; line-height: 1.7; color: var(--ink-2); text-wrap: pretty; }
 .hr .cta { margin-top: 36px; }
 .hr__art { position: relative; container-type: size; }
