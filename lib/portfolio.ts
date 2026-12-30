@@ -1,29 +1,30 @@
-import type { ArtName } from "@/components/departments/art";
 import { SHOW_SAMPLES, type Locale } from "./content";
-import { directory, DOCTOR_SLUGS, slugOf, type Doctor } from "./directory";
+import { DEPARTMENTS as PAGES, type DepartmentSlug } from "./departments";
+import { directory, DOCTOR_SLUGS, slugOf, teamOf, type Doctor } from "./directory";
 import { DEPARTMENTS } from "./doctors";
+import { DEPARTMENT_IMAGES as D, HERO_IMAGES, SERVICE_IMAGES, TOPIC_IMAGES, MEDIA_IMAGES } from "./testImages";
 
 /**
  * A doctor's page (site map: Doctors › Portfolio): Info, Achievements,
- * Podcasts, Services, Articles, Book Appointment.
+ * Podcasts, Services, Articles, Book Appointment (the form in the opening).
  *
  * What is real: the name and the specialties, from the hospital's directory.
  * What follows from the specialty: the services, and the podcasts and articles
  * of the Media pages on its subject (credited there to a team, not to a doctor).
- * What only the hospital can say of a person (achievements, languages, clinic
- * days, years) goes in FACTS. These are real people, so nothing is made up
+ * What only the hospital can say of a person (an introduction,
+ * achievements) goes in FACTS. These are real people, so nothing is made up
  * about them on the live site: a part without facts is left out there, and the
  * samples below stand in only while SHOW_SAMPLES is on (lib/content.ts).
  */
 
-export type Achievement = { year: number; kind: string; title: string; text: string };
-type Facts = { achievements?: Record<Locale, Achievement[]>; languages?: Record<Locale, string[]>; days?: number[] };
+export type Achievement = { year: string; title: string };
+type Facts = { intro?: Record<Locale, string>; achievements?: Record<Locale, Achievement[]> };
 
-/** By slug, as in /doctors/norma-bazzi. `days`: 0 is Sunday. */
+/** By slug, as in /doctors/norma-bazzi. */
 const FACTS: Record<string, Facts> = {};
 
 type Kind = "visit" | "test" | "care";
-type Row = [art: ArtName, kind: Kind, en: string, enText: string, ar: string, arText: string];
+type Row = [photo: PhotoName, kind: Kind, en: string, enText: string, ar: string, arText: string];
 type Subject = "heart" | "children" | "women" | "nerves" | "joints" | "surgery" | "medicine";
 
 /** The Media pages' episodes and articles on each subject, the closest first. */
@@ -36,6 +37,62 @@ const MEDIA: Record<Subject, { episodes: number[]; articles: string[] }> = {
   surgery: { episodes: [8, 7, 10], articles: ["surgical-checklist", "low-dose-ct", "sepsis-bundle"] },
   medicine: { episodes: [8, 14, 7], articles: ["diabetes-clinic", "sepsis-bundle", "low-dose-ct"] },
 };
+
+/**
+ * One stand-in photo per kind of service, until the hospital sends its own.
+ * The first visit to a children's doctor always shows `child`.
+ */
+type Shot = { src: string; at?: string };
+const u = (id: string) => `https://images.unsplash.com/photo-${id}?w=1600&q=75&auto=format&fit=crop`;
+const consult: Shot = { src: u("1631217868264-e5b90bb7e133"), at: "30% 35%" }; // a doctor talking with an older patient
+const bedside: Shot = { src: u("1581056771107-24ca5f033842"), at: "58% 40%" }; // a doctor at a patient's bedside
+const reading: Shot = { src: D.outpatient, at: "72% 40%" }; // a doctor and a patient looking at a screen
+const redStethoscope: Shot = { src: u("1532938911079-1b06ac7ceec7"), at: "82% 50%" };
+const pressure: Shot = { src: MEDIA_IMAGES.news["blood-pressure-saturdays"], at: "56% 40%" };
+const monitor: Shot = { src: D["intensive-care"], at: "66% 40%" };
+const brain: Shot = { src: u("1559757148-5c350d0d3c56"), at: "78% 50%" }; // a model of the brain
+const labCoat: Shot = { src: u("1527613426441-4da17471b66d"), at: "50% 40%" }; // a scientist holding up a sample
+const movement: Shot = { src: D.physiotherapy, at: "50% 40%" };
+const PHOTOS = {
+  child: { src: D.pediatrics, at: "50% 22%" },
+  armchair: consult,
+  bed: { src: D.hospitalization, at: "30% 50%" },
+  blocks: { src: u("1515488042361-ee00e0ddd4e4"), at: "36% 30%" }, // a small child among toys
+  brain,
+  calendar: bedside,
+  carm: { src: HERO_IMAGES[2], at: "30% 40%" },
+  crib: { src: D.neonatal, at: "50% 45%" },
+  dialysis: { src: D.dialysis, at: "50% 55%" },
+  drip: bedside,
+  dumbbell: movement,
+  endoscope: { src: D.diagnostics, at: "44% 50%" },
+  eyelaser: { src: u("1494869042583-f6c911f04b4c"), at: "42% 50%" },
+  eyescan: { src: u("1483519173755-be893fab1f46"), at: "66% 50%" },
+  feet: { src: D.obstetrics, at: "50% 50%" },
+  gauge: reading,
+  heart: pressure,
+  incubator: { src: SERVICE_IMAGES[2], at: "50% 40%" },
+  jug: labCoat,
+  kidneys: consult,
+  lamp: bedside,
+  leads: monitor,
+  liver: bedside,
+  lungs: redStethoscope,
+  microscope: { src: u("1551884170-09fb70a3a2ed"), at: "80% 40%" }, // samples prepared at a bench
+  monitor: { src: SERVICE_IMAGES[1], at: "50% 35%" },
+  probe: reading,
+  retina: reading,
+  scalpel: { src: D.operations, at: "40% 40%" },
+  scanner: { src: SERVICE_IMAGES[3], at: "50% 55%" },
+  stethoscope: redStethoscope,
+  stomach: consult,
+  strip: labCoat,
+  teddy: { src: u("1515488042361-ee00e0ddd4e4"), at: "36% 30%" },
+  tubes: { src: D.laboratory, at: "50% 60%" },
+  wheelchair: movement,
+  xray: { src: TOPIC_IMAGES.tests.src, at: "42% 40%" },
+} satisfies Record<string, Shot>;
+type PhotoName = keyof typeof PHOTOS;
 
 /** Each specialty (its English name in lib/doctors.ts): its subject and three things people come for. */
 const SPECIALTIES: Record<string, { on: Subject; does: Row[] }> = {
@@ -147,7 +204,7 @@ const SPECIALTIES: Record<string, { on: Subject; does: Row[] }> = {
     on: "medicine",
     does: [
       ["stomach", "visit", "Digestive visit", "Heartburn, bowel changes and pain.", "معاينة الجهاز الهضمي", "الحرقة واضطراب الأمعاء والألم."],
-      ["gauge", "test", "Endoscopy", "A look inside the stomach and bowel.", "التنظير", "نظرة داخل المعدة والأمعاء."],
+      ["endoscope", "test", "Endoscopy", "A look inside the stomach and bowel.", "التنظير", "نظرة داخل المعدة والأمعاء."],
       ["liver", "care", "Liver follow-up", "Fatty liver, hepatitis and more.", "متابعة الكبد", "الكبد الدهني والالتهابات وغيرها."],
     ],
   },
@@ -252,7 +309,7 @@ const SPECIALTIES: Record<string, { on: Subject; does: Row[] }> = {
     does: [
       ["stomach", "visit", "Child digestive visit", "Tummy pain, feeding and growth.", "معاينة هضمية للأطفال", "ألم البطن والتغذية والنمو."],
       ["strip", "test", "Reflux and allergy tests", "Find what upsets the stomach.", "فحوص الارتداد والحساسية", "لمعرفة ما يزعج المعدة."],
-      ["gauge", "care", "Child endoscopy", "Done gently, while your child sleeps.", "تنظير الأطفال", "بلطف وأثناء نوم الطفل."],
+      ["endoscope", "care", "Child endoscopy", "Done gently, while your child sleeps.", "تنظير الأطفال", "بلطف وأثناء نوم الطفل."],
     ],
   },
   "Pediatric Neurology": {
@@ -289,36 +346,28 @@ const SPECIALTIES: Record<string, { on: Subject; does: Row[] }> = {
   },
 };
 
-/** Stand-ins, only while SHOW_SAMPLES is on: the same four for everyone, so no one takes them for the person's own. */
-const SAMPLE: Record<Locale, (role: string) => Achievement[]> = {
-  en: (role) => [
-    { year: 2025, kind: "Award", title: "Excellence in patient care", text: "Chosen by patients and colleagues for clear, kind and careful treatment." },
-    { year: 2022, kind: "Research", title: "Study on faster recovery", text: "Two years of results that changed how patients are followed after treatment." },
-    { year: 2018, kind: "Teaching", title: "Trainer of resident doctors", text: "Weekly teaching on the ward for the next generation of specialists." },
-    { year: 2014, kind: "Certification", title: "Board certified", text: `Specialist certification in ${role}, renewed every five years.` },
-  ],
-  ar: (role) => [
-    { year: 2025, kind: "جائزة", title: "التميّز في رعاية المرضى", text: "باختيار المرضى والزملاء، تقديرًا لعلاج واضح ولطيف ودقيق." },
-    { year: 2022, kind: "بحث علمي", title: "دراسة حول تسريع التعافي", text: "نتائج سنتين غيّرت طريقة متابعة المرضى بعد العلاج." },
-    { year: 2018, kind: "تعليم", title: "تدريب الأطباء المقيمين", text: "تعليم أسبوعي في القسم للجيل القادم من الاختصاصيين." },
-    { year: 2014, kind: "شهادة", title: "شهادة الاختصاص", text: `شهادة اختصاص في ${role}، تُجدَّد كل خمس سنوات.` },
-  ],
+/** Stand-ins, only while SHOW_SAMPLES is on. They say what goes there and nothing about the person. */
+const SAMPLE: Record<Locale, { intro: string; year: string; titles: string[] }> = {
+  en: {
+    intro: "Two or three sentences to introduce the doctor go here: the years of experience, what they treat most often and how they work with patients.",
+    year: "Year",
+    titles: ["Award or recognition", "Certificate", "Published study", "Specialist board"],
+  },
+  ar: {
+    intro: "هنا جملتان أو ثلاث للتعريف بالطبيب: سنوات الخبرة وأكثر ما يعالجه وطريقة عمله مع المرضى.",
+    year: "السنة",
+    titles: ["جائزة أو تكريم", "شهادة", "دراسة منشورة", "شهادة اختصاص"],
+  },
 };
-const SAMPLE_LANGUAGES: Record<Locale, string[]> = { en: ["Arabic", "English"], ar: ["العربية", "الإنكليزية"] };
-const SAMPLE_DAYS = [
-  [1, 3, 5],
-  [2, 4],
-  [1, 4],
-  [2, 3, 6],
-];
 
-export type DoctorService = { art: ArtName; kind: string; name: string; text: string };
+export type DoctorService = { photo: Shot; name: string; text: string };
 export type Portfolio = {
   doctor: Doctor;
+  /** the department page the services lead to */
+  department: DepartmentSlug;
+  /** two or three lines about the person, if the hospital sent them */
+  intro?: string;
   achievements: Achievement[];
-  languages: string[];
-  /** short names of the days, first to last */
-  days: string[];
   services: DoctorService[];
   episodes: number[];
   articles: string[];
@@ -342,87 +391,34 @@ export function portfolioOf(locale: Locale, slug: string): Portfolio | undefined
   }
   const spec = SPECIALTIES[DEPARTMENTS.find((s) => s[locale] === doctor.roles[0])!.en];
   const facts = FACTS[slug] ?? {};
-  const seed = [...slug].reduce((n, c) => n + c.charCodeAt(0), 0);
-  const days = facts.days ?? (SHOW_SAMPLES ? SAMPLE_DAYS[seed % SAMPLE_DAYS.length] : []);
-  const t = portfolioDictionaries[locale];
   const at = locale === "en" ? 2 : 4;
+  const sample = SAMPLE[locale];
   return {
     doctor,
-    achievements: facts.achievements?.[locale] ?? (SHOW_SAMPLES ? SAMPLE[locale](doctor.roles[0]) : []),
-    languages: facts.languages?.[locale] ?? (SHOW_SAMPLES ? SAMPLE_LANGUAGES[locale] : []),
-    days: days.map((d) => t.week[d]),
-    services: spec.does.map((r) => ({ art: r[0], kind: t.kinds[r[1]], name: r[at], text: r[at + 1] })),
+    // The wards and the outpatient clinics list nearly everyone: the clinics are where one sees a doctor with no department of their own.
+    department: PAGES.find((d) => d !== "outpatient" && d !== "hospitalization" && [locale, other].some((l) => teamOf(l, d).some((x) => x.slug === slug))) ?? "outpatient",
+    intro: facts.intro?.[locale] ?? (SHOW_SAMPLES ? sample.intro : undefined),
+    achievements: facts.achievements?.[locale] ?? (SHOW_SAMPLES ? sample.titles.map((title) => ({ year: sample.year, title })) : []),
+    services: spec.does.map((r) => ({ photo: PHOTOS[spec.on === "children" && r[1] === "visit" ? "child" : r[0]], name: r[at], text: r[at + 1] })),
     ...MEDIA[spec.on],
   };
 }
 
 const en = {
-  doctors: "Our doctors",
-  book: "Book a visit",
-  week: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
-  kinds: { visit: "Clinic visit", test: "Test", care: "Treatment" } as Record<Kind, string>,
-  info: {
-    label: "Info",
-    days: "Clinic days",
-    languages: "Languages",
-    where: "Where",
-    clinics: "Outpatient clinics",
-    years: "Years of experience",
-    podcasts: "Podcasts",
-    articles: "Articles",
-  },
-  achievements: { label: "Achievements", lines: ["Milestones", "along the way."], prev: "Previous achievement", next: "Next achievement" },
-  podcasts: { label: "Podcasts", lines: ["Listen and", "learn more."] },
-  services: { label: "Services", lines: ["How we can", "help you."], book: "Book" },
+  book: "Book now",
+  services: { label: "Services", lines: ["How we can help you."] },
+  achievements: { label: "Achievements", lines: ["Milestones along the way."] },
   articles: { label: "Articles", lines: ["Worth reading."] },
-  appointment: {
-    label: "Book Appointment",
-    lines: ["Choose a day.", "We’ll call you."],
-    service: "Service",
-    servicePh: "Choose a service",
-    find: "Search services",
-    name: "Full name",
-    submit: "Send request",
-    required: "Please fill this in.",
-    sent: "Thank you. We’ll call you to confirm the time.",
-    again: "Book another visit",
-    all: "See all doctors",
-  },
+  podcasts: { label: "Podcasts", lines: ["Worth listening to."] },
 };
 export type PortfolioDict = typeof en;
 
 const ar: PortfolioDict = {
-  doctors: "أطباؤنا",
-  book: "احجز زيارة",
-  week: ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"],
-  kinds: { visit: "معاينة", test: "فحص", care: "علاج" },
-  info: {
-    label: "معلومات",
-    days: "أيام العيادة",
-    languages: "اللغات",
-    where: "المكان",
-    clinics: "العيادات الخارجية",
-    years: "سنوات الخبرة",
-    podcasts: "بودكاست",
-    articles: "مقالات",
-  },
-  achievements: { label: "الإنجازات", lines: ["محطات", "على الطريق."], prev: "الإنجاز السابق", next: "الإنجاز التالي" },
-  podcasts: { label: "بودكاست", lines: ["استمعوا", "واعرفوا أكثر."] },
-  services: { label: "الخدمات", lines: ["كيف يمكننا", "مساعدتكم."], book: "احجز" },
-  articles: { label: "المقالات", lines: ["تستحق القراءة."] },
-  appointment: {
-    label: "حجز موعد",
-    lines: ["اختاروا اليوم،", "ونتصل بكم."],
-    service: "الخدمة",
-    servicePh: "اختر خدمة",
-    find: "ابحث في الخدمات",
-    name: "الاسم الكامل",
-    submit: "إرسال الطلب",
-    required: "يرجى تعبئة هذا الحقل.",
-    sent: "شكرًا لكم. سنتصل بكم لتأكيد الموعد.",
-    again: "حجز زيارة أخرى",
-    all: "جميع الأطباء",
-  },
+  book: "احجز الآن",
+  services: { label: "الخدمات", lines: ["كيف يمكننا مساعدتكم."] },
+  achievements: { label: "الإنجازات", lines: ["محطات على الطريق."] },
+  articles: { label: "مقالات", lines: ["للقراءة."] },
+  podcasts: { label: "بودكاست", lines: ["للاستماع."] },
 };
 
 export const portfolioDictionaries: Record<Locale, PortfolioDict> = { en, ar };

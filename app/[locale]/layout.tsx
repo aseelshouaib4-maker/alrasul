@@ -9,7 +9,6 @@ import "../media.css";
 import "../contact.css";
 import "../careers.css";
 import "../portal.css";
-import "../portfolio.css";
 import "../connect.css";
 import "../buttons.css";
 
