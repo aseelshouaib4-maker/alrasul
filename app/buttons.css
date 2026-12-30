@@ -60,52 +60,47 @@
   border-radius: var(--r-btn);
 }
 
-/* Filters read as small tags, not as buttons (L-140): a fine outline and no
-   fill, in teal; the chosen one is filled light blue, its words dark blue. The touch area is taller than the tag. */
+/* Filters (L-149): a fine teal outline and teal words; the chosen one is filled
+   light blue, its words dark blue. On a light blue section the others are white, without the outline. */
 :is(.mfilter, .rj__tabs) {
   --tag-on: color-mix(in srgb, var(--turquoise) 32%, transparent); /* see-through, so it stands out on a light blue section too */
-  gap: 7.2px;
+  --tag-off: none;
+  --tag-line: color-mix(in srgb, var(--turquoise-text) 45%, transparent);
+  --tag-line-up: var(--turquoise-text);
+  gap: 9px;
+}
+:is(.aa, .jobs) .mfilter {
+  --tag-line: transparent;
+  --tag-line-up: transparent;
+  --tag-off: var(--white); /* the light blue sections with filters: All articles, Open positions */
 }
 .mfilter .mfilter__mark {
   background: var(--tag-on);
 }
 .mfilter .mfilter__chip.mfilter__chip,
 .rj .rj__tabs button[aria-pressed] {
-  position: relative;
-  height: 28px;
-  min-height: 0;
-  padding: 0 10.8px;
-  border: 1px solid color-mix(in srgb, var(--turquoise-text) 45%, transparent);
-  background: none;
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--tag-line);
+  background: var(--tag-off);
   color: var(--turquoise-text);
-  font-size: 0.8125rem;
-  font-weight: 500;
+  font-size: 1rem;
   text-align: center;
-}
-:is(.mfilter .mfilter__chip, .rj .rj__tabs button)::before {
-  content: "";
-  position: absolute;
-  inset: -8px -3.6px;
 }
 .mfilter .mfilter__chip.mfilter__chip:hover,
 .rj .rj__tabs button[aria-pressed]:hover {
-  border-color: var(--turquoise-text);
+  border-color: var(--tag-line-up);
+}
+:is(.aa, .jobs) .mfilter .mfilter__chip.mfilter__chip:not([aria-pressed="true"]):hover {
+  color: var(--ink); /* no outline to darken there */
 }
 .mfilter .mfilter__chip.mfilter__chip[aria-pressed="true"],
 .rj .rj__tabs button[aria-pressed="true"] {
   border-color: transparent;
+  background: none;
   color: var(--ink);
 }
 .mfilter:not(.is-set) .mfilter__chip.mfilter__chip[aria-pressed="true"],
 .rj .rj__tabs button[aria-pressed="true"] {
   background: var(--tag-on);
-}
-@media (max-width: 719px) {
-  :is(.mfilter, .rj__tabs) {
-    row-gap: 14.4px; /* so two rows are easy to tap apart */
-  }
-  .mfilter .mfilter__chip.mfilter__chip,
-  .rj .rj__tabs button[aria-pressed] {
-    height: 30px;
-  }
 }

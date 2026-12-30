@@ -1050,3 +1050,18 @@ Wanted: "the solid fill to be light blue and the text on it dark blue.. and the 
 Cause: client taste
 Weight: second time on these tags
 Pictures: none
+
+## L-149 · 2026-12-30
+Rule: Filters are 44px high with 16px text, not small tags. Colours as in L-147. On a light blue section the unselected ones are filled white, and the chosen one is a slightly stronger light blue. Replaces the size in L-140.
+Wrong: small tags; unselected ones see-through on a light blue section.
+Wanted: "make them bigger everywhere like they were before, but leave the colors unless we have blue background. Then the fill color of the unselected ones would be white."
+Cause: client taste
+Weight: third time on these filters
+Pictures: none
+
+## L-150 · 2026-12-30
+Rule: On a light blue section the white, unselected filters have no outline. On white the outline stays.
+Wanted: "When we have blue bg remove the stroke from the white buttons"
+Cause: client taste
+Weight: first time
+Pictures: none
