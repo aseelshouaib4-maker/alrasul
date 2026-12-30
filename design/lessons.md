@@ -1120,3 +1120,11 @@ Wanted: "Left and right margins should be the same, which is why i asked you to 
 Cause: the side box was taken out but the text stayed to one side
 Weight: second time asked
 Pictures: none
+
+## L-157 · 2026-12-30
+Rule: The signed-in patient portal has no basic information panel (gender, birthday, phone, email, blood type, allergies). The place picked takes the full width beside the rail.
+Wrong: a column of the patient's basic details beside every place, and under it on phones.
+Wanted: "Remove the basic info from the side please"
+Cause: carried over from the earlier portal after it had been asked out
+Weight: second time asked
+Pictures: none

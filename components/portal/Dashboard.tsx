@@ -44,9 +44,9 @@ type Tab = "up" | "past" | "gone";
 
 /**
  * What logging in opens, laid out like a clinic app: a rail that switches the
- * file's places (overview, appointments, results, documents, booking), the
- * patient's details beside it, then the place picked. All of it is sample
- * data, set on the visitor's real calendar so "today" is always today.
+ * file's places (overview, appointments, results, documents, booking) beside
+ * the place picked. The patient's basic details are left out on purpose
+ * (Bayan, 2026-12-30). All of it is sample data, set on the visitor's real calendar so "today" is always today.
  * PLACEHOLDER: the doctors are the hospital's own names (lib/ourDoctors.ts)
  * paired with made-up appointments; the plan, notes, readings, payments and
  * files are made up too, and booking here only adds to this page. A new
@@ -81,9 +81,7 @@ export function Dashboard({ me, onOut }: { me: Profile | null; onOut: () => void
   const [list, setList] = useState<Item[]>(() => (me ? [] : BOOKINGS.map((b) => ({ ...b, gone: false }))));
 
   // Whose file this is: the new patient's own answers, or the sample.
-  const j = p.join;
   const files = me ? [] : t.files;
-  const comma = locale === "ar" ? "، " : ", ";
   const words = me?.name.trim().split(/\s+/) ?? [];
   const who = me
     ? {
@@ -92,19 +90,6 @@ export function Dashboard({ me, onOut }: { me: Profile | null; onOut: () => void
         file: me.file ? `${t.file} ${me.file}` : "",
       }
     : t.patient;
-  const infoList: [IconName, string, string][] = me
-    ? [
-        ["user", j.gender, me.gender && j.genders[me.gender]],
-        ["calendar", j.birth, fmt(Date.parse(me.birth), { day: "numeric", month: "long", year: "numeric" })],
-        ["phone", j.phone, me.phone],
-        ["mail", p.login.email, me.email],
-        ["droplet", j.blood, me.blood === "?" ? j.unknown : me.blood],
-        ["alert", t.infoList[5][1], me.allergy === "yes" ? me.allergies : t.nothing],
-        ["heart-pulse", t.conditions, me.conditions.map((c) => (c === "other" ? me.condText : j.conds[c])).join(comma)],
-        ["pill", t.meds, me.meds.trim() || t.nothing],
-        ["phone", t.emergency, `${me.ecName}${comma}${me.ecPhone}`],
-      ]
-    : t.infoList;
 
   const [view, setView] = useState<View>("top");
   const [exp, setExp] = useState<string | null>(null);
@@ -134,12 +119,12 @@ export function Dashboard({ me, onOut }: { me: Profile | null; onOut: () => void
   const then = (key: string) => requestAnimationFrame(() => requestAnimationFrame(() => btns.current[key]?.focus({ preventScroll: true })));
   const keep = (key: string) => (el: HTMLElement | null) => void (btns.current[key] = el);
 
-  // The name takes the focus; the patient's details and the header rise in.
+  // The name takes the focus; the header rises in.
   useGSAP(
     () => {
       hi.current?.focus({ preventScroll: true });
       gsap.matchMedia().add(MOTION_OK, () => {
-        gsap.from(".pp__info, .pp__head", { opacity: 0, y: 24, duration: 0.9, ease: "expo.out", stagger: 0.06, clearProps: "opacity,transform" });
+        gsap.from(".pp__head", { opacity: 0, y: 24, duration: 0.9, ease: "expo.out", stagger: 0.06, clearProps: "opacity,transform" });
       });
     },
     { scope: root },
@@ -452,26 +437,6 @@ export function Dashboard({ me, onOut }: { me: Profile | null; onOut: () => void
         );
       })}
     </ul>
-  );
-
-  // ---- The patient's details, beside every place ----------------------------------------
-  const info = (
-    <aside className="pp__info" aria-labelledby="info-h">
-      <h2 id="info-h">{t.info}</h2>
-      <dl className="info">
-        {infoList
-          .filter(([, , v]) => v)
-          .map(([ic, k, v]) => (
-            <div key={k}>
-              <Icon name={ic} size={18} />
-              <dt>{k}</dt>
-              <dd>
-                <bdi dir={latin(v)}>{v}</bdi>
-              </dd>
-            </div>
-          ))}
-      </dl>
-    </aside>
   );
 
   // ---- Overview ---------------------------------------------------------------------------
@@ -1154,8 +1119,6 @@ export function Dashboard({ me, onOut }: { me: Profile | null; onOut: () => void
             </button>
           </div>
         </nav>
-
-        {info}
 
         <div className="pp__main">
           <div className="pp__bar">

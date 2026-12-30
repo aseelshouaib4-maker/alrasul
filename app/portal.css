@@ -814,8 +814,8 @@
 }
 .pp__app {
   display: grid;
-  grid-template-columns: 72px 248px minmax(0, 1fr);
-  grid-template-areas: "rail info main";
+  grid-template-columns: 72px minmax(0, 1fr);
+  grid-template-areas: "rail main";
   max-width: 1560px;
   margin-inline: auto;
   border: 1px solid var(--pp-line);
@@ -975,20 +975,6 @@
   margin-top: auto;
 }
 
-/* The patient's details, beside every place. */
-.pp__info {
-  grid-area: info;
-  padding: 20px;
-  border-inline-end: 1px solid var(--pp-line);
-}
-.pp__info h2 {
-  display: flex;
-  align-items: center;
-  min-height: 40px;
-  margin-bottom: 14px;
-  font-size: 1rem;
-  font-weight: 600;
-}
 .pp__count {
   min-width: 26px;
   padding: 2px 8px;
@@ -1183,32 +1169,6 @@
   align-items: flex-start;
   gap: 12px;
   color: var(--pp-mut);
-}
-
-/* Basic information: an icon, a label, the value. */
-.info {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-.info > div {
-  display: grid;
-  grid-template-columns: 18px minmax(0, 1fr);
-  gap: 1px 12px;
-}
-.info .ico {
-  grid-row: span 2;
-  margin-top: 2px;
-  color: var(--pp-mut);
-}
-.info dt {
-  font-size: 0.75rem;
-  color: var(--pp-mut);
-}
-.info dd {
-  font-size: 0.875rem;
-  font-weight: 500;
-  overflow-wrap: anywhere;
 }
 
 /* Appointment schedule: a timeline. */
@@ -2366,32 +2326,12 @@
 }
 
 @media (max-width: 1279px) {
-  .pp__app {
-    grid-template-columns: 72px 220px minmax(0, 1fr);
-  }
   .bk {
     grid-template-columns: minmax(0, 1fr) 260px;
   }
 }
-/* Narrower: the patient's details move under the panel, the cards to two columns. */
+/* Narrower: the cards go to two columns. */
 @media (max-width: 1199px) {
-  .pp__app {
-    grid-template-columns: 72px minmax(0, 1fr);
-    grid-template-areas:
-      "rail main"
-      "rail info";
-  }
-  .pp__main {
-    border-end-end-radius: 0;
-  }
-  .pp__info {
-    border-inline-end: 0;
-    border-top: 1px solid var(--pp-line);
-  }
-  .pp__info .info {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  }
   .pp__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas:
@@ -2421,7 +2361,7 @@
 @media (max-width: 767px) {
   .pp__app {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "main" "info";
+    grid-template-areas: "main";
   }
   .pp__rail {
     display: none;
@@ -2431,6 +2371,7 @@
   }
   .pp__main {
     border-start-start-radius: 20px;
+    border-end-start-radius: 20px;
   }
   .pp__tabs {
     display: flex;
