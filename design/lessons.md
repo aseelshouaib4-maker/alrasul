@@ -987,3 +987,10 @@ Wanted: "in english, use BCI and on hover it shows the full name. In arabic, م�
 Cause: client taste
 Weight: first time
 Pictures: none
+
+## L-138 · 2026-12-30
+Rule: Media opens a choice in the bar as Achievements does: All media first, then each section by itself. Replaces "the bar's only dropdown" in L-135. Leaflets and Health topics have no page of their own, so they open their section on the Media page.
+Wanted: "also add a drop down with each section alone.. and perhaps we have an "all" button"
+Cause: client taste
+Weight: first time
+Pictures: none

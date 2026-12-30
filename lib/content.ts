@@ -93,7 +93,19 @@ const en = {
       { label: "Home", href: "#top" },
       { label: "About", href: about("/about") },
       { label: "Departments", href: dep("/departments") },
-      { label: "Media", href: media("/media") },
+      {
+        label: "Media",
+        href: media("/media"),
+        menu: [
+          { label: "All media", href: media("/media") },
+          { label: "News", href: media("/media/news") },
+          { label: "Scientific articles", href: media("/media/articles") },
+          { label: "Leaflets", href: media("/media#leaflets") },
+          { label: "Videos", href: media("/media/videos") },
+          { label: "Podcasts", href: media("/media/podcasts") },
+          { label: "Health topics", href: media("/media#topics") },
+        ],
+      },
       {
         label: "Achievements",
         href: ach("/achievements"),
@@ -291,7 +303,19 @@ const ar: Dict = {
       { label: "الرئيسية", href: "#top" },
       { label: "من نحن", href: about("/about") },
       { label: "الأقسام الطبية", href: dep("/departments") },
-      { label: "المركز الإعلامي", href: media("/media") },
+      {
+        label: "المركز الإعلامي",
+        href: media("/media"),
+        menu: [
+          { label: "كل المحتوى", href: media("/media") },
+          { label: "الأخبار", href: media("/media/news") },
+          { label: "المقالات العلمية", href: media("/media/articles") },
+          { label: "المنشورات", href: media("/media#leaflets") },
+          { label: "الفيديو", href: media("/media/videos") },
+          { label: "البودكاست", href: media("/media/podcasts") },
+          { label: "مواضيع صحية", href: media("/media#topics") },
+        ],
+      },
       {
         label: "الإنجازات",
         href: ach("/achievements"),

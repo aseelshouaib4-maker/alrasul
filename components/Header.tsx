@@ -20,8 +20,8 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
   const { t, locale, scrollTo, ready, home, href } = useSite();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [panel, setPanel] = useState<"search" | "lang" | "sub" | null>(null);
-  const [unfolded, setUnfolded] = useState(false); // the phone menu's Achievements
+  const [panel, setPanel] = useState<"search" | "lang" | `sub-${number}` | null>(null);
+  const [unfolded, setUnfolded] = useState<string | null>(null); // the phone menu's open item
   const [active, setActive] = useState(() => (current ? t.nav.items.findIndex((it) => it.href === current) : 0));
   const hdr = useRef<HTMLElement>(null);
   const menu = useRef<HTMLDivElement>(null);
@@ -99,7 +99,7 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
     if (!panel) return;
     const key = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      if (panel === "sub") hdr.current?.querySelector<HTMLElement>(".nav__sub > button")?.focus();
+      if (panel.startsWith("sub")) hdr.current?.querySelector<HTMLElement>('.nav__sub > button[aria-expanded="true"]')?.focus();
       setPanel(null);
     };
     const down = (e: PointerEvent) => !hdr.current?.contains(e.target as Node) && setPanel(null);
@@ -198,30 +198,33 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
               {t.nav.items.map((it, i) => (
                 <li className="nav__item" key={it.label}>
                   {it.menu ? (
-                    // Two pages and none of its own: the word only opens the choice.
-                    <div className="nav__sub" onBlur={(e) => panel === "sub" && !e.currentTarget.contains(e.relatedTarget) && setPanel(null)}>
+                    // The word only opens the choice.
+                    <div className="nav__sub" onBlur={(e) => panel === `sub-${i}` && !e.currentTarget.contains(e.relatedTarget) && setPanel(null)}>
                       <button
                         type="button"
                         className="nav__link"
-                        aria-expanded={panel === "sub"}
-                        aria-controls="nav-sub"
+                        aria-expanded={panel === `sub-${i}`}
+                        aria-controls={`nav-sub-${i}`}
                         aria-current={current && active === i ? "true" : undefined}
-                        onClick={() => setPanel(panel === "sub" ? null : "sub")}
+                        onClick={() => setPanel(panel === `sub-${i}` ? null : `sub-${i}`)}
                         onKeyDown={(e) => {
                           if (e.key !== "ArrowDown") return;
                           e.preventDefault();
                           const first = e.currentTarget.nextElementSibling;
-                          setPanel("sub");
+                          setPanel(`sub-${i}`);
                           requestAnimationFrame(() => first?.querySelector("a")?.focus());
                         }}
                       >
                         {it.label}
                         <Icon name="chevron-down" size={16} stroke={1.75} />
                       </button>
-                      <ul className="nav__sub-pop" id="nav-sub" hidden={panel !== "sub"}>
+                      <ul className="nav__sub-pop" id={`nav-sub-${i}`} hidden={panel !== `sub-${i}`}>
                         {it.menu.map((m) => (
                           <li key={m.label}>
-                            <a href={href(m.href)} aria-current={pathname === href(m.href) ? "page" : undefined} onClick={() => setPanel(null)}>
+                            <a href={href(m.href)} aria-current={pathname === href(m.href) ? "page" : undefined} onClick={(e) => {
+                              setPanel(null);
+                              go(e, m.href);
+                            }}>
                               {m.label}
                             </a>
                           </li>
@@ -327,10 +330,10 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
           {t.nav.searchTitle}
         </button>
         <nav className="menu__nav" aria-label={t.nav.menu}>
-          {pages.map((l) =>
+          {pages.map((l, i) =>
             l.menu ? (
               <div key={l.label} className="menu__sub">
-                <button type="button" className="menu__link" aria-expanded={unfolded} aria-controls="menu-sub" onClick={() => setUnfolded(!unfolded)}>
+                <button type="button" className="menu__link" aria-expanded={unfolded === l.label} aria-controls={`menu-sub-${i}`} onClick={() => setUnfolded(unfolded === l.label ? null : l.label)}>
                   <span className="mask">
                     <span className="mask__in">
                       {l.label}
@@ -338,7 +341,7 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
                     </span>
                   </span>
                 </button>
-                <ul id="menu-sub" hidden={!unfolded}>
+                <ul id={`menu-sub-${i}`} hidden={unfolded !== l.label}>
                   {l.menu.map((m) => (
                     <li key={m.label}>
                       <a href={href(m.href)} onClick={(e) => go(e, m.href)}>
