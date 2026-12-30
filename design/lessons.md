@@ -984,6 +984,11 @@ Pictures: none
 ## L-139 · 2026-12-30
 Rule: The English bar says BCI, and its full name shows on hover and keyboard focus; the phone menu, with no hover, keeps the full name. The Arabic bar keeps مركز بيروت للقلب, and calls the About page من نحن.
 Wanted: "in english, use BCI and on hover it shows the full name. In arabic, من نحن instead of the current one"
+
+## L-138 · 2026-12-30
+Rule: On Contact, the map runs across the screen and the details stand on a white card before it, every detail in one text size: no phone number set larger than the email and address beside it.
+Wrong: the main number set almost twice as large as the rest of the card.
+Wanted: "i'd go with the first option C1 but make the number font size similar to the rest not bigger"
 Cause: client taste
 Weight: first time
 Pictures: none
@@ -1003,6 +1008,19 @@ Wanted: "use the solid fill as the light blue not teal, and make them more like 
 ## L-141 · 2026-12-30
 Rule: No browser dropdowns or browser calendars anywhere. A choice from a list is Select (components/Select.tsx), a long list with a search is ListPicker, a day in the coming or recent months is DatePicker, an older date such as a birthday is DateParts.
 Wanted: "across the site any drop down should be designed and not using native browser drop down"
+
+## L-139 · 2026-12-30
+Rule: A choice inside a form is one neat designed dropdown on the fields' thin line, never a row of boxes. No dropdown on the site is the browser's own.
+Wrong: Question, Complaint and Thank you as three outlined boxes; a native select for the department.
+Wanted: "dont put the choices in boxes but in neat drop down" and "across the site any drop down should be designed and not using native browser drop down"
+Cause: client taste
+Weight: stated as a rule
+Pictures: none
+
+## L-140 · 2026-12-30
+Rule: Beside a form stand only the title and one short line. No list of steps explaining what happens after sending.
+Wrong: "What happens next" with three numbered steps beside the contact form.
+Wanted: "no need to put what happens next.. unneeded chaos"
 Cause: client taste
 Weight: first time
 Pictures: none

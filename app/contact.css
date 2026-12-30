@@ -1,327 +1,332 @@
 /* ==========================================================================
-   Contact page (components/contact): the ways to reach us on the Careers
-   page's cards (P-01, p. 52), a map and a form side by side as on the
-   homepage, and the Question strip (p. 23).
+   Contact page (components/contact). The questions are the service page's
+   (components/service/Questions.tsx).
    ========================================================================== */
+.ct {
+  --half: clamp(72px, 8vw, 116px); /* air between sections */
+}
+.ct :is(.inf, .msg) .ab-head {
+  margin-bottom: 0;
+}
+@media (hover: hover) {
+  .ct :is(.inf, .emg) a:not(.cta):hover {
+    color: var(--turquoise-deep);
+  }
+}
 
-/* ---- 01 Contact info ------------------------------------------------------ */
-.rch__ways {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14.4px;
-}
-.rch__ways li {
-  display: grid;
-  --tone: var(--turquoise);
-}
-.rch__ways li:nth-child(2) {
-  --tone: var(--green);
-}
-.rch__ways li:nth-child(3) {
-  --tone: var(--turquoise-deep);
-}
-.rch__way {
+/* ---- Emergency: a card over the banner's foot ---------------------------- */
+.emg {
   position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 28.8px;
-  min-height: clamp(187.2px, 16.5vw, 252px);
-  padding: clamp(19.8px, 1.9vw, 28.8px);
-  overflow: hidden;
-  border: 1px solid var(--line);
+  z-index: 2;
+  height: 64px;
+  margin: -64px var(--gutter) 0;
 }
-/* The colour waits along the foot, and rises to fill the card. */
-.rch__fill,
-.rch__way::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: var(--tone);
+.emg__card {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px 48px;
+  min-height: 128px;
+  padding: 28px 40px;
+  background: var(--white);
+  box-shadow: var(--shadow);
 }
-.rch__way::after {
-  inset: auto 0 0;
-  height: var(--dash);
+.emg__line {
+  margin-top: 12px;
+  font-size: var(--fs-body);
+  color: var(--ink-2);
 }
-.rch__fill {
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform 0.6s var(--ease);
-}
-.rch__way:is(:hover, :focus-visible) .rch__fill {
-  transform: none;
-}
-.rch__way:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3.6px;
-}
-.rch__top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 14.4px;
-  font-size: 0.875rem;
-}
-.rch__value {
-  font-size: clamp(1.25rem, 1.75vw, 1.6875rem);
+.emg__no {
+  font-size: clamp(2.2rem, 3.9vw, 3.6rem);
   font-weight: 600;
-  line-height: 1.3;
-  font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
 }
-[dir="rtl"] .rch__value {
-  line-height: 1.45;
-}
-@media (max-width: 767px) {
-  .rch__ways {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10.8px;
-  }
-  .rch__way {
-    min-height: 144px;
-  }
+.emg__acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-self: end;
+  gap: 16px 28px;
 }
 
-/* ---- 02 The map and the form ---------------------------------------------- */
-.wrt {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
-  gap: clamp(36px, 7vw, 115.2px);
-  padding-inline-end: var(--gutter);
-}
-.wrt__map,
-.wrt__side {
-  scroll-margin-top: calc(var(--nav-clear) + 28.8px);
-}
-.wrt__map {
-  display: flex;
-  flex-direction: column;
-}
-/* White streets on the brand's light turquoise. */
-.wrt__stage {
+/* ---- 01 The map across the screen, the details on a white card ----------- */
+.inf {
   position: relative;
-  flex: 1;
-  min-height: clamp(432px, 74svh, 684px);
+  display: grid;
+}
+.inf > * {
+  grid-area: 1 / 1;
+}
+.cmap {
+  position: relative;
   overflow: hidden;
   background: var(--tint);
 }
-.wrt__stage > svg:first-child {
+/* Wider than the screen, so the hospital stands clear of the card; taller, to drift. */
+.cmap__sheet {
+  position: absolute;
+  inset-block: -6%;
+  left: 0;
+  width: 136%;
+}
+[dir="rtl"] .cmap__sheet {
+  left: -36%;
+}
+.cmap__zoom,
+.cmap__zoom svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+}
+.cmap__zoom svg {
   fill: none;
   stroke: var(--white);
   stroke-linejoin: round;
   stroke-linecap: round;
 }
-.wrt__stage path {
+.cmap path {
   vector-effect: non-scaling-stroke;
 }
-.wrt__local {
-  stroke-width: 3;
-}
-.wrt__mid {
-  stroke-width: 7;
-}
-.wrt__main {
-  stroke-width: 13;
-}
-.wrt__stage .wrt__site {
+.cmap .cmap__site {
   fill: var(--turquoise);
   stroke: none;
 }
-.wrt__pin {
+.cmap__pin {
   position: absolute;
   bottom: 50%;
-  left: 50%;
-  width: 36px;
-  height: 46px;
+  left: calc(50% - 20px);
+  width: 40px;
+  height: 51px;
   fill: var(--ink);
-  transform: translateX(-50%);
 }
-.wrt__foot {
+.cmap__credit {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  font-size: 0.75rem;
+  color: var(--ink-2);
+}
+.inf__card {
+  position: relative;
+  width: min(560px, 100% - 2 * var(--gutter));
+  margin: 120px var(--gutter) 56px;
+  padding: 40px 48px 44px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+.inf__card .h2 {
+  font-size: clamp(1.9rem, 2.9vw, 2.75rem);
+}
+[dir="rtl"] .inf__card .h2 {
+  font-size: clamp(1.7rem, 2.6vw, 2.5rem);
+}
+.inf dl {
+  margin-block: 26px 30px;
+  border-bottom: 1px solid var(--line);
+}
+.inf dl > div {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  align-items: baseline;
+  padding-block: 15px;
+  border-top: 1px solid var(--line);
+}
+.inf dt {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.inf dd {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+/* ---- 02 Messages and complaints ------------------------------------------ */
+.msg {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(48px, 7vw, 112px);
+  margin-block: var(--half);
+  padding-inline: var(--gutter);
+}
+/* A light blue block from the screen's edge, under the words and the form's near side. */
+.msg::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 48px;
+  inset-inline: 0 34%;
+  background: var(--tint);
+}
+.msg__text {
+  max-width: 28rem;
+  margin-top: 18px;
+  font-size: var(--fs-body);
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+.msg__card {
+  min-height: 566px; /* holds its height as the kind changes */
+  padding: 44px 48px 48px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+.msg .cform {
+  gap: 24px 28px;
+  margin-top: 0;
+}
+/* A dropdown on the fields' thin line; its list opens under it on a white sheet. */
+.drop {
+  position: relative;
+}
+.cform .drop__label {
+  display: block;
+}
+.drop__btn {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14.4px;
-  padding-top: 18px;
-  padding-inline-start: var(--gutter);
+  gap: 12px;
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 7.2px 0 10.8px;
+  border: 0;
+  border-bottom: 1px solid rgba(28, 26, 51, 0.32);
+  outline: 0;
+  background: none;
+  font-size: 1.0625rem;
+  text-align: start;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
-.wrt__credit {
-  font-size: 0.8125rem;
+.drop__btn:focus-visible,
+.drop[data-open] .drop__btn {
+  border-color: var(--ink);
+  box-shadow: 0 1px 0 var(--ink);
+}
+.cform .drop__none {
+  font-size: inherit;
+  font-weight: 400;
   color: var(--ink-2);
 }
-.wrt__side {
-  align-self: center;
-  max-width: 522px;
+.drop__chev {
+  flex: none;
+  transition: rotate 0.4s var(--ease);
 }
-.wrt__side .ab-head {
-  margin-bottom: 0;
+.drop[data-open] .drop__chev {
+  rotate: 180deg;
 }
-.wrt__bad {
+.drop__list {
+  position: absolute;
+  z-index: 3;
+  inset-inline: 0;
+  top: calc(100% + 6px);
+  max-height: 272px;
+  padding: 7.2px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  animation: drop-in 0.35s var(--ease);
+}
+.cform .drop__list span {
+  font-size: 1rem;
+  font-weight: 400;
+}
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drop__list {
+    animation: none;
+  }
+}
+.msg input[type="date"] {
+  height: 2.9rem;
+  appearance: none;
+}
+.msg__bad {
   padding-top: 5.4px;
   font-size: 0.875rem;
   color: var(--red-text);
 }
-.wrt__thanks {
+.msg .cform--done p {
   outline: 0;
-}
-@media (max-width: 899px) {
-  .wrt {
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(57.6px, 9vw, 86.4px);
-    padding-inline-end: 0;
-  }
-  .wrt__stage {
-    min-height: 396px;
-    margin-inline-end: var(--gutter);
-  }
-  .wrt__foot {
-    padding-inline-end: var(--gutter);
-  }
-  .wrt__side {
-    justify-self: stretch;
-    max-width: none;
-    padding-inline: var(--gutter);
-  }
 }
 
-/* ---- 03 FAQs -------------------------------------------------------------- */
-.faqs {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-  gap: clamp(36px, 7vw, 115.2px);
-  align-items: start;
+/* ---- 03 Questions -------------------------------------------------------- */
+.ct.sv > .qs {
+  padding-block: 56px; /* six questions within one screen */
 }
-.faqs__side .ab-head {
-  margin-bottom: clamp(28.8px, 3vw, 43.2px);
-}
-.faqs__search {
-  display: flex;
-  align-items: center;
-  gap: 10.8px;
-  max-width: 25rem;
-  padding-block: 9px;
-  border-bottom: 1px solid rgba(28, 26, 51, 0.32);
-  color: var(--ink-2);
-  transition:
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
-.faqs__search:focus-within {
-  border-color: var(--ink);
-  box-shadow: 0 1px 0 var(--ink);
-}
-.faqs__search input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  outline: 0;
-  background: none;
+.ct .qs__a a {
   color: var(--ink);
-  font: inherit;
-  font-size: 1.0625rem;
-}
-.faqs__search input::placeholder {
-  color: var(--ink-2);
-  opacity: 1;
-}
-.faqs__list {
-  position: relative;
-  min-height: 360px; /* holds its place while the search narrows it */
-}
-.faqs__strip {
-  position: absolute;
-  top: 0;
-  inset-inline-start: 0;
-  width: var(--dash);
-  background: var(--turquoise);
-}
-.faq {
-  border-bottom: 1px solid var(--line);
-}
-.faq__q {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 21.6px;
-  width: 100%;
-  padding: clamp(16.2px, 1.7vw, 23.4px) 0;
-  border: 0;
-  background: none;
-  color: var(--ink);
-  font: inherit;
-  font-size: clamp(1.125rem, 1.5vw, 1.4375rem);
-  font-weight: 500;
-  line-height: 1.4;
-  text-align: start;
-  cursor: pointer;
-  transition: padding 0.5s var(--ease);
-}
-.faq[data-open="true"] .faq__q {
-  padding-inline-start: 28.8px;
   font-weight: 600;
+  white-space: nowrap;
 }
-/* Plus, then minus: two 2px strokes. */
-.faq__sign {
-  position: relative;
-  flex: none;
-  width: 18px;
-  height: 18px;
-}
-.faq__sign::before,
-.faq__sign::after {
-  content: "";
-  position: absolute;
-  inset: 8px 0;
-  background: var(--ink);
-  transition: transform 0.5s var(--ease);
-}
-.faq__sign::after {
-  transform: rotate(90deg);
-}
-.faq[data-open="true"] .faq__sign::after {
-  transform: none;
-}
-.faq__a {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.5s var(--ease);
-}
-.faq[data-open="true"] .faq__a {
-  grid-template-rows: 1fr;
-}
-.faq__a > div {
-  min-height: 0;
-  overflow: hidden;
-  padding-inline: 28.8px 39.6px;
-  font-size: var(--fs-body);
-  color: var(--ink-2);
-}
-.faq__a > div > :last-child {
-  margin-bottom: 23.4px;
-}
-.faq__a .tlink {
-  margin-top: 10.8px;
-  color: var(--ink);
-}
-.faqs__none {
-  padding-block: 21.6px;
-  font-size: 1.125rem;
-}
-.faqs__none a {
-  font-weight: 600;
-}
-@media (max-width: 899px) {
-  .faqs {
+
+@media (max-width: 999px) {
+  .emg__card {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 26px 24px 28px;
+  }
+  .emg__acts {
+    justify-self: start;
+  }
+  .emg__no {
+    font-size: 2.6rem;
+  }
+  .inf > * {
+    grid-area: auto;
+  }
+  .cmap {
+    height: 500px;
+  }
+  .cmap__sheet,
+  [dir="rtl"] .cmap__sheet {
+    inset-block: -8% -36%; /* the pin stands between the two cards */
+    left: 0;
+    width: 100%;
+  }
+  .cmap__credit {
+    bottom: 64px;
+  }
+  .inf__card {
+    margin-block: -56px 0;
+    padding: 30px 24px 32px;
+  }
+  .inf dl > div {
+    grid-template-columns: 96px 1fr;
+  }
+  [dir="rtl"] .inf dl > div {
+    grid-template-columns: 124px 1fr;
+  }
+  .inf dd {
+    font-size: 1.0625rem;
+  }
+  .ct.sv > .qs {
+    padding-block: 72px;
+  }
+  .msg {
     grid-template-columns: minmax(0, 1fr);
   }
-  .faqs__list {
+  .msg {
+    gap: 36px;
+    padding-top: 56px;
+  }
+  .msg::before {
+    inset: 0 0 45%;
+  }
+  .msg__card {
     min-height: 0;
+    padding: 28px 22px 32px;
   }
 }
