@@ -1,12 +1,10 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { gsap, useGSAP, MOTION_OK, DESKTOP } from "@/lib/gsap";
 import { createSteps } from "@/lib/steps";
 import { useSite } from "./SiteContext";
 import { BrandLabel, Lines } from "./ui";
-
-const fmt = (v: number) => Math.round(v).toLocaleString("en-US");
 
 /** Brand graphics for the empty areas: dot fields, thin frames, flat blocks. `depth` sets how far each travels. */
 const ASK_GFX = [
@@ -36,36 +34,26 @@ function Gfx({ items, where }: { items: { kind: string; depth: number }[]; where
 /**
  * "Why RAH?" opens at full strength: the question, with a drawn question mark
  * whose point is a green circle — the section's one accent. One scroll and that
- * circle opens across the screen to show the answer: three figures that count
- * up one after the other. Quiet brand graphics sit in the open areas and drift
+ * circle opens across the screen to show the answer: three reasons, each under
+ * its number. Clicking a number opens its reason; the first one starts open. Quiet brand graphics sit in the open areas and drift
  * with the scroll and the pointer.
  */
 export default function Why() {
   const { t, rtl, scrollTo } = useSite();
   const w = t.why;
   const root = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState(0);
 
   useGSAP(
     () => {
       const q = gsap.utils.selector(root);
       const stage = q<HTMLElement>(".why__stage")[0];
-      const metrics = q<HTMLElement>(".why__metric");
-      const nums = q<HTMLElement>(".why__num-value");
-      const show = (i: number, p: number) => (nums[i].textContent = fmt(w.reasons[i].value * p));
+      const reasons = q<HTMLElement>(".why__reason");
       const mm = gsap.matchMedia();
 
-      /** The figures: each rises and counts, one after the other. */
-      const figures = (tl: gsap.core.Timeline, at: number) => {
-        metrics.forEach((m, i) => {
-          const state = { p: 0 };
-          const start = at + i * 0.38;
-          tl.fromTo(m, { autoAlpha: 0, y: 44 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: "expo.out" }, start).to(
-            state,
-            { p: 1, duration: 1.5, ease: "power3.out", onUpdate: () => show(i, state.p) },
-            start,
-          );
-        });
-      };
+      /** The reasons rise one after the other. */
+      const rise = (tl: gsap.core.Timeline, at: number) =>
+        tl.fromTo(reasons, { autoAlpha: 0, y: 44 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: "expo.out", stagger: 0.16 }, at);
 
       // Graphics: drift with the scroll (continuous travel, so scrubbed) and lean toward the pointer.
       mm.add(MOTION_OK, () => {
@@ -106,9 +94,8 @@ export default function Why() {
         const flood = q<HTMLElement>(".why__flood")[0];
         const answer = q<HTMLElement>(".why__answer")[0];
         const hook = q<SVGPathElement>(".why__hook path")[0];
-        nums.forEach((_, i) => show(i, 0));
         let tl: gsap.core.Timeline | null = null;
-        let open = false;
+        let shown = false;
 
         // The question arrives as it comes into view; the mark is drawn, then its point lands.
         gsap.set(hook, { strokeDasharray: 1, strokeDashoffset: 1 });
@@ -137,7 +124,7 @@ export default function Why() {
             .fromTo(q(".why__answer .bl__text"), { xPercent: rtl ? 105 : -105 }, { xPercent: 0, duration: 0.8, ease: "expo.out" }, 0.7)
             .fromTo(q(".why__title .mask__in"), { yPercent: 112 }, { yPercent: 0, duration: 1.1, ease: "expo.out", stagger: 0.09 }, 0.7)
             .fromTo(q(".why__answer .why__g-in"), { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, duration: 1.2, ease: "expo.out", stagger: 0.1 }, 0.75);
-          figures(t2, 0.9);
+          rise(t2, 0.9);
           return t2;
         };
 
@@ -148,14 +135,14 @@ export default function Why() {
           stepVh: 75,
           scrollTo,
           onStep: (i) => {
-            if (i === 1 && !open) {
-              open = true;
+            if (i === 1 && !shown) {
+              shown = true;
               intro.progress(1);
               tl?.kill();
               tl = build();
               tl.play();
-            } else if (i === 0 && open) {
-              open = false;
+            } else if (i === 0 && shown) {
+              shown = false;
               tl?.timeScale(2).reverse();
             }
           },
@@ -166,9 +153,8 @@ export default function Why() {
         };
       });
 
-      // Small screens: no pin. The answer follows the question; figures count once.
+      // Small screens: no pin. The answer follows the question.
       mm.add(`${MOTION_OK} and (max-width: 899px)`, () => {
-        nums.forEach((_, i) => show(i, 0));
         gsap.set(q(".why__hook path"), { strokeDasharray: 1, strokeDashoffset: 1 });
         gsap
           .timeline({ scrollTrigger: { trigger: stage, start: "top 70%", toggleActions: "play none none reverse" } })
@@ -177,12 +163,7 @@ export default function Why() {
           .from(q(".why__dot"), { scale: 0, duration: 0.8, ease: "back.out(2.4)" }, 1.05);
         const tl = gsap.timeline({ scrollTrigger: { trigger: q(".why__answer")[0], start: "top 72%", toggleActions: "play none none reverse" } });
         tl.fromTo(q(".why__title .mask__in"), { yPercent: 112 }, { yPercent: 0, duration: 1.1, ease: "expo.out", stagger: 0.09 }, 0);
-        figures(tl, 0.2);
-      });
-
-      // Reduced motion: final values, nothing moves.
-      mm.add("(prefers-reduced-motion: reduce)", () => {
-        nums.forEach((_, i) => show(i, 1));
+        rise(tl, 0.2);
       });
     },
     { scope: root, dependencies: [rtl], revertOnUpdate: true },
@@ -221,15 +202,16 @@ export default function Why() {
             {w.eyebrow}
           </BrandLabel>
           <Lines lines={w.lines} as="h3" className="h2 why__title" reveal={false} />
-          <ol className="why__metrics">
-            {w.reasons.map((r) => (
-              <li className="why__metric" key={r.label}>
-                <p className="why__num" aria-label={`${r.prefix}${r.value}${r.suffix} ${r.label}`}>
-                  {r.prefix && <span className="why__num-affix">{r.prefix}</span>}
-                  <span className="why__num-value">{r.value}</span>
-                  {r.suffix && <span className="why__num-affix">{r.suffix}</span>}
-                </p>
-                <p className="why__label">{r.label}</p>
+          <ol className="why__reasons" data-open={open}>
+            {w.reasons.map((r, i) => (
+              <li className="why__reason" key={r.title} data-on={open === i || undefined}>
+                <button type="button" className="why__pick" aria-expanded={open === i} aria-controls={`why-${i}`} onClick={() => setOpen(i)}>
+                  <span className="why__num">{i + 1}</span>
+                  <span className="why__label">{r.title}</span>
+                </button>
+                <div className="why__more" id={`why-${i}`} aria-hidden={open !== i}>
+                  <p>{r.text}</p>
+                </div>
               </li>
             ))}
           </ol>

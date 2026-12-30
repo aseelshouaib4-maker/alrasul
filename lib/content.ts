@@ -156,12 +156,12 @@ const en = {
     eyebrow: "Why RAH",
     lead: "Why",
     brand: "RAH",
-    lines: ["Four reasons", "families choose us."],
+    lines: ["Three reasons", "families choose us."],
+    // SAMPLE reasons, built from what the site already says: the hospital is to confirm them.
     reasons: [
-      { value: 120, prefix: "", suffix: "+", label: "consultant physicians" },
-      { value: 24, prefix: "", suffix: "/7", label: "imaging & laboratory" },
-      { value: 98, prefix: "", suffix: "%", label: "patient satisfaction" },
-      { value: 30, prefix: "", suffix: "+", label: "medical specialties" },
+      { title: "Emergency care, day and night", text: "Our emergency team is on site around the clock, every day of the year, with rapid triage and on-call specialists." },
+      { title: "Heart care under one roof", text: "At Beirut Cardiac Institution, one cardiac team follows each patient through diagnosis, catheterization, surgery and rehabilitation." },
+      { title: "Specialists who work together", text: "Over 30 specialties in one place, with teams working side by side from the first consultation to recovery." },
     ],
   },
   heart: {
@@ -181,11 +181,10 @@ const en = {
   },
   achievements: {
     eyebrow: "Latest achievements",
-    lines: ["Recognized for", "the care we give."],
-    all: "All achievements",
+    more: "Read more",
     items: [
-      { year: "2026", title: "Patient safety accreditation" },
       { year: "2026", title: "First minimally invasive valve procedure" },
+      { year: "2026", title: "Patient safety accreditation" },
       { year: "2025", title: "Nursing excellence award" },
       { year: "2025", title: "Emergency triage study" },
     ],
@@ -193,7 +192,7 @@ const en = {
   news: {
     eyebrow: "Latest news",
     lines: ["From our", "newsroom."],
-    more: "Read more",
+    all: "All news",
     items: [
       { tag: "News", date: "12 Nov 2026", title: "Beirut Cardiac Institution opens a new cardiac rehabilitation unit" },
       { tag: "Article", date: "4 Nov 2026", title: "When to go to the emergency room" },
@@ -346,12 +345,11 @@ const ar: Dict = {
     eyebrow: "لماذا مستشفى الرسول الأعظم (ص)",
     lead: "لماذا",
     brand: "مستشفى الرسول الأعظم (ص)",
-    lines: ["أربعة أسباب", "تجعل العائلات تختارنا."],
+    lines: ["ثلاثة أسباب", "تجعل العائلات تختارنا."],
     reasons: [
-      { value: 120, prefix: "+", suffix: "", label: "طبيبًا استشاريًا" },
-      { value: 24, prefix: "", suffix: "/7", label: "تصوير ومختبر" },
-      { value: 98, prefix: "", suffix: "%", label: "رضا المرضى" },
-      { value: 30, prefix: "+", suffix: "", label: "اختصاصًا طبيًا" },
+      { title: "طوارئ ليلًا ونهارًا", text: "فريق الطوارئ حاضر على مدار الساعة، طوال أيام السنة، مع فرز سريع وأطباء اختصاصيين مناوبين." },
+      { title: "رعاية القلب تحت سقف واحد", text: "في مركز بيروت للقلب، يرافق فريق قلب واحد كل مريض في التشخيص والقسطرة والجراحة والتأهيل." },
+      { title: "اختصاصيون يعملون معًا", text: "أكثر من 30 اختصاصًا في مكان واحد، وفرق تعمل جنبًا إلى جنب من الاستشارة الأولى حتى التعافي." },
     ],
   },
   heart: {
@@ -371,11 +369,10 @@ const ar: Dict = {
   },
   achievements: {
     eyebrow: "أحدث الإنجازات",
-    lines: ["تقدير لرعاية", "نقدّمها كل يوم."],
-    all: "جميع الإنجازات",
+    more: "اقرأ المزيد",
     items: [
-      { year: "2026", title: "اعتماد سلامة المرضى" },
       { year: "2026", title: "أول إجراء صمام بأقل تدخل جراحي" },
+      { year: "2026", title: "اعتماد سلامة المرضى" },
       { year: "2025", title: "جائزة التميز التمريضي" },
       { year: "2025", title: "دراسة الفرز في الطوارئ" },
     ],
@@ -383,7 +380,7 @@ const ar: Dict = {
   news: {
     eyebrow: "أحدث الأخبار",
     lines: ["من مركزنا", "الإعلامي."],
-    more: "اقرأ المزيد",
+    all: "جميع الأخبار",
     items: [
       { tag: "خبر", date: "12 تشرين الثاني 2026", title: "مركز بيروت للقلب يفتتح وحدة جديدة للتأهيل القلبي" },
       { tag: "مقال", date: "4 تشرين الثاني 2026", title: "متى تذهب إلى الطوارئ؟" },

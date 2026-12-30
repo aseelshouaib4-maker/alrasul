@@ -937,3 +937,19 @@ Wanted: "in the honepage, the sitemap says latest acheievemnts. In the current s
 Cause: the signed sitemap was not checked
 Weight: once
 Pictures: none
+
+## L-132 · 2026-12-30
+Rule: On Home, "Latest achievements" has the full-screen photo design and comes first; "Latest news" follows with the photo and list. No photo in either repeats one in the section next to it. (The design part of L-131 no longer holds; its photos rule does.)
+Wrong: news had the more striking design and came before achievements.
+Wanted: "lets swap the design of latest achievements with the latest news. Because latest news is more hooking.. so it should be latest achievements instead"
+Cause: prominence given to the less important content
+Weight: once
+Pictures: none
+
+## L-133 · 2026-12-30
+Rule: Home's "Why RAH" gives three reasons in words, numbered 1 to 3; clicking a number opens its reason. No statistics there.
+Wrong: the section was titled "reasons" but showed four figures.
+Wanted: "we have why RAH with reasons.. what we currently have in the jomepage is stats"
+Cause: the signed sitemap was not checked
+Weight: once
+Pictures: none

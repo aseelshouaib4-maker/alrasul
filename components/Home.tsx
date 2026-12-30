@@ -36,8 +36,8 @@ function Page() {
         <Services />
         <Why />
         <Heart />
-        <News />
         <Achievements />
+        <News />
         <Finder />
         {SHOW_PORTAL && <Portal />}
         <Contact />
