@@ -3,14 +3,15 @@
 import { useEffect, useMemo, useRef } from "react";
 import type { Locale } from "@/lib/content";
 import { portfolioDictionaries, portfolioOf, type Portfolio } from "@/lib/portfolio";
-import { FIND_IMAGES, SERVICE_IMAGES } from "@/lib/testImages";
+import { FIND_IMAGES, HERO_IMAGES, SERVICE_IMAGES } from "@/lib/testImages";
 import { SiteProvider, useSite } from "../SiteContext";
 import { useReveals } from "../motion";
 import Header from "../Header";
 import Footer from "../Footer";
 import LetsConnect from "../LetsConnect";
 import { pad, SecHead } from "../about/parts";
-import { Podcasts } from "../media/hub/Podcasts";
+import { PodcastsArchive } from "../media/archives/Podcasts";
+import { useMedia } from "../media/parts";
 import { Research } from "../media/hub/Research";
 import { Photo } from "../ui";
 import { Hero } from "./Hero";
@@ -51,32 +52,31 @@ function Services({ p, index }: Part) {
   );
 }
 
-/** A year and a title each, beside a photo in the site's white mount. */
+/** On the Achievements page's cards: a large photo, the year and the title in a white corner. Photos stand in, never one already used by the services. */
 function Achievements({ p, index }: Part) {
   const t = portfolioDictionaries[useSite().locale].achievements;
+  const photos = [SERVICE_IMAGES[4], FIND_IMAGES[0], HERO_IMAGES[2], SERVICE_IMAGES[3], SERVICE_IMAGES[2], HERO_IMAGES[1]].filter((src) => !p.services.some((s) => s.photo.src === src));
   return (
     <section className="sec ax" id="achievements">
-      <div className="ax__art" aria-hidden>
-        <span className="ax__dots" />
-        <span className="ax__block" />
-        <span className="ax__mount" data-reveal="">
-          <span>
-            <Photo src={SERVICE_IMAGES[4]} sizes="(max-width: 899px) 90vw, 40vw" />
-          </span>
-        </span>
-        <span className="ax__frame" />
-      </div>
-      <div>
-        <SecHead index={index} label={t.label} lines={t.lines} />
-        <ol>
-          {p.achievements.map((a) => (
-            <li key={a.title} data-reveal="">
-              <span>{a.year}</span>
-              <h3>{a.title}</h3>
-            </li>
-          ))}
-        </ol>
-      </div>
+      <SecHead index={index} label={t.label} lines={t.lines} />
+      <ul>
+        {p.achievements.map((a, i) => (
+          <li key={a.title}>
+            <article>
+              <span className="ax__pic" data-reveal="">
+                <Photo src={photos[i % photos.length]} sizes="(max-width: 899px) 100vw, 50vw" />
+              </span>
+              <div className="ax__cut">
+                <p>{a.year}</p>
+                <h3>
+                  <span className="ax__bar" aria-hidden />
+                  <span>{a.title}</span>
+                </h3>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -88,7 +88,8 @@ function Body({ slug }: { slug: string }) {
   useEffect(() => setReady(true), [setReady]);
   useReveals(root, ready);
 
-  const t = portfolioDictionaries[locale];
+  // The Media page's own section, full: the articles on the doctor's subject first, then the newest.
+  const articles = [...new Set([...p.articles, ...useMedia().articles.items.map((x) => x.slug)])].slice(0, 5);
   // Numbered from the first section under the opening, as on the homepage.
   let n = 0;
   const next = () => pad(++n);
@@ -98,8 +99,8 @@ function Body({ slug }: { slug: string }) {
         <Hero p={p} />
         <Services p={p} index={next()} />
         {p.achievements.length > 0 && <Achievements p={p} index={next()} />}
-        <Research index={next()} only={p.articles} head={t.articles} />
-        <Podcasts index={next()} only={p.episodes} head={t.podcasts} cover={FIND_IMAGES[0]} />
+        <Research index={next()} only={articles} />
+        <PodcastsArchive index={[next(), next()]} label={portfolioDictionaries[locale].podcasts} />
         <LetsConnect index={next()} />
       </main>
       <Footer />

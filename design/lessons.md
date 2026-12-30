@@ -975,10 +975,10 @@ Weight: three rounds
 Pictures: none
 
 ## L-137 · 2026-12-30
-Rule: Below the opening, a doctor's page keeps articles and podcasts as two separate sections. White and light blue alternate. Texts stay short.
-Wrong: both in one row of three cards.
+Rule: Below the opening, a doctor's page uses the full designs other pages already have, not shortened copies: the department page's service cards, the Achievements page's large photo cards, Media's research section with five titles, and the podcasts page (series covers, then newest episodes). Articles and podcasts stay apart.
+Wrong: short versions made for this page: "they felt stripped out"; articles and podcasts in one row.
 Cause: client taste
-Weight: first time
+Weight: twice
 Pictures: none
 
 ## L-139 · 2026-12-30

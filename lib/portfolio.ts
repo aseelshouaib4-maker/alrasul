@@ -408,8 +408,7 @@ const en = {
   book: "Book now",
   services: { label: "Services", lines: ["How we can help you."] },
   achievements: { label: "Achievements", lines: ["Milestones along the way."] },
-  articles: { label: "Articles", lines: ["Worth reading."] },
-  podcasts: { label: "Podcasts", lines: ["Worth listening to."] },
+  podcasts: "Podcasts",
 };
 export type PortfolioDict = typeof en;
 
@@ -417,8 +416,7 @@ const ar: PortfolioDict = {
   book: "احجز الآن",
   services: { label: "الخدمات", lines: ["كيف يمكننا مساعدتكم."] },
   achievements: { label: "الإنجازات", lines: ["محطات على الطريق."] },
-  articles: { label: "مقالات", lines: ["للقراءة."] },
-  podcasts: { label: "بودكاست", lines: ["للاستماع."] },
+  podcasts: "بودكاست",
 };
 
 export const portfolioDictionaries: Record<Locale, PortfolioDict> = { en, ar };

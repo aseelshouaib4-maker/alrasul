@@ -16,8 +16,8 @@ export const PODCASTS = {
   ar: { series: "سلاسلنا", find: "اختر سلسلة تتابعها.", latest: "أحدث الحلقات", just: "نُشرت حديثًا." },
 };
 
-/** The podcasts page: every series as a cover that opens its own page, then the newest episodes of all of them. */
-export function PodcastsArchive() {
+/** The podcasts page: every series as a cover that opens its own page, then the newest episodes of all of them. `index` and `label`: the two sections' numbers and the first one's label when they stand on another page (a doctor's). */
+export function PodcastsArchive({ index = ["01", "02"], label }: { index?: [string, string]; label?: string }) {
   const m = useMedia();
   const { locale } = useSite();
   const w = PODCASTS[locale];
@@ -51,7 +51,7 @@ export function PodcastsArchive() {
   return (
     <div className="mh">
       <section className="sec ps__shelved" id="series" ref={root}>
-        <SecHead index="01" label={w.series} lines={[w.find]} />
+        <SecHead index={index[0]} label={label ?? w.series} lines={[w.find]} />
         <ul className="ps__shelf">
           {series.map((s) => (
             <li key={s.slug}>
@@ -62,7 +62,7 @@ export function PodcastsArchive() {
         </ul>
       </section>
       <section className="sec ps__list" id="episodes">
-        <SecHead index="02" label={w.latest} lines={[w.just]} />
+        <SecHead index={index[1]} label={w.latest} lines={[w.just]} />
         <div>
           <p className="sr-only" aria-live="polite">
             {m.common.count(Math.min(shown, all.length), all.length)}

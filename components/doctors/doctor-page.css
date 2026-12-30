@@ -8,6 +8,10 @@
 .dr > .sec:nth-child(even) { background: var(--tint); }
 .dr > .sec:nth-child(odd) { background: var(--white); }
 
+/* The podcasts bring their own two sections; without achievements they fall on light blue. */
+.dr > .mh:nth-child(even) { background: var(--tint); }
+.dr > .mh:nth-child(even) .mp__back { background: var(--white); }
+
 /* ---- The opening -------------------------------------------------------- */
 .hr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr); column-gap: clamp(32px, 5vw, 88px); height: clamp(600px, 100svh - 50px, 820px); padding: var(--nav-h) var(--gutter) 0; overflow: hidden; }
 /* The text stands in from the edge, where the teal dash marks the name alone. */
@@ -38,23 +42,22 @@
 /* ---- Services ------------------------------------------------------------ */
 .dr .ds .ds__grid::before { content: none; }
 
-/* ---- Achievements -------------------------------------------------------- */
-.ax { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(40px, 7vw, 110px); align-items: center; overflow: clip; }
-.dr .ax h3 { font-size: 1.3rem; }
-.ax__art { position: relative; isolation: isolate; height: clamp(400px, 36vw, 520px); }
-.ax__art > span { position: absolute; }
-.ax__mount { inset: 0 7% 7% 0; inset-inline: 7% 7%; padding: 13px; background: var(--white); box-shadow: var(--shadow); }
-.ax__mount > span { position: relative; display: block; height: 100%; overflow: hidden; }
-.ax__block { z-index: -1; top: -5%; inset-inline-start: 0; width: 50%; height: 62%; background: var(--turquoise); }
-.ax__frame { bottom: 0; inset-inline-end: 0; width: 62%; height: 58%; border: 1.5px solid var(--green); }
-.ax__dots { z-index: -1; bottom: -14%; inset-inline-start: -8%; width: 34%; aspect-ratio: 160 / 214; background: var(--dots); }
-.ax li { display: grid; grid-template-columns: 110px 1fr; align-items: baseline; padding-block: 18px; border-bottom: 1px solid var(--line); }
-.ax li:first-child { border-top: 1px solid var(--line); }
-.ax li span { font-size: 1.1rem; color: var(--ink-2); }
-
-/* ---- Articles, podcasts -------------------------------------------------- */
-.dr .mr { --h: 440px; }
-.dr .mp:nth-child(even) .mp__back { background: var(--white); }
+/* ---- Achievements: the Achievements page's cards (.ac-grid there), edge to edge ---- */
+.dr > .ax { padding-inline: 0; padding-bottom: 0; overflow: clip; }
+.ax .ab-head { padding-inline: var(--gutter); }
+.ax ul { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ax li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.ax article { position: relative; }
+.ax__pic { position: relative; display: block; height: clamp(420px, 68svh, 680px); overflow: hidden; }
+.ax .photo { transition: scale 1.2s var(--ease); }
+.ax article:hover .photo { scale: 1.05; }
+.ax__cut { --pad: 28px; position: absolute; bottom: 32px; inset-inline-start: 32px; width: fit-content; min-width: min(56%, 400px); max-width: calc(100% - 64px); padding: 22px 34px 22px var(--pad); background: var(--white); transition: translate 0.6s var(--ease); }
+[dir="rtl"] .ax__cut { padding: 22px var(--pad) 22px 34px; }
+.ax li:nth-child(odd) .ax__cut { inset-inline-start: calc(var(--gutter) - var(--pad)); max-width: min(560px, calc(100% - var(--gutter))); }
+.ax article:hover .ax__cut { translate: 0 -8px; }
+.ax__cut p { font-size: 1.1rem; color: var(--ink-2); }
+.dr .ax__cut h3 { display: flex; gap: 16px; margin-top: 6px; font-size: clamp(1.4rem, 1.9vw, 2rem); }
+.ax__bar { flex: none; width: var(--dash); margin-block: 0.25em; background: var(--green); }
 
 /* ---- Smaller screens ----------------------------------------------------- */
 @media (max-width: 899px) {
@@ -63,9 +66,10 @@
   .hr__text { margin-top: 16px; font-size: 1.125rem; }
   .hr .cta { margin-top: 24px; }
   .hr__art { height: clamp(350px, 100vw, 600px); }
-  .ax { grid-template-columns: minmax(0, 1fr); }
-  .ax__art { order: 1; height: 88vw; }
-  .ax li { grid-template-columns: 84px 1fr; }
+  .ax ul { grid-template-columns: minmax(0, 1fr); }
+  .ax__pic { height: 380px; }
+  .ax li:nth-child(n) .ax__cut { --pad: 18px; bottom: 18px; inset-inline-start: 18px; min-width: 62%; max-width: calc(100% - 36px); padding-block: 14px 16px; }
+  .dr .ax__cut h3 { gap: 12px; }
 }
 @media (max-width: 699px) {
   .dr .ds .ds__grid { grid-template-columns: 1fr; }
