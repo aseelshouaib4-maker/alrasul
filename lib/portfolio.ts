@@ -2,40 +2,51 @@ import { SHOW_SAMPLES, type Locale } from "./content";
 import { DEPARTMENTS as PAGES, type DepartmentSlug } from "./departments";
 import { directory, DOCTOR_SLUGS, slugOf, teamOf, type Doctor } from "./directory";
 import { DEPARTMENTS } from "./doctors";
-import { DEPARTMENT_IMAGES as D, HERO_IMAGES, SERVICE_IMAGES, TOPIC_IMAGES, MEDIA_IMAGES } from "./testImages";
+import type { Article } from "./media";
+import { ARTICLE_PHOTOS, DEPARTMENT_IMAGES as D, HERO_IMAGES, SERVICE_IMAGES, TOPIC_IMAGES, MEDIA_IMAGES } from "./testImages";
 
 /**
  * A doctor's page (site map: Doctors › Portfolio): Info, Achievements,
  * Podcasts, Services, Articles, Book Appointment (the form in the opening).
  *
  * What is real: the name and the specialties, from the hospital's directory.
- * What follows from the specialty: the services, and the podcasts and articles
- * of the Media pages on its subject (credited there to a team, not to a doctor).
- * What only the hospital can say of a person (an introduction,
- * achievements) goes in FACTS. These are real people, so nothing is made up
- * about them on the live site: a part without facts is left out there, and the
- * samples below stand in only while SHOW_SAMPLES is on (lib/content.ts).
+ * What follows from the specialty: the services.
+ * What only the hospital can say of a person (an introduction, achievements,
+ * the episodes they speak in, the papers they wrote) goes in FACTS. These are real people, so nothing is made up
+ * about them as fact: without facts a part is left out, unless SAMPLES is on, when the
+ * samples below, which say that they are samples, stand in.
  */
 
 export type Achievement = { year: string; title: string };
-type Facts = { intro?: Record<Locale, string>; achievements?: Record<Locale, Achievement[]> };
+/** An episode this doctor speaks in, and a paper this doctor wrote. */
+export type OwnEpisode = { n: number; title: string; guest: string; at: string; date: string; minutes: number };
+export type OwnPaper = Article & { photo: string };
+type Facts = { intro?: Record<Locale, string>; achievements?: Record<Locale, Achievement[]>; episodes?: Record<Locale, OwnEpisode[]>; papers?: Record<Locale, OwnPaper[]> };
 
 /** By slug, as in /doctors/norma-bazzi. */
 const FACTS: Record<string, Facts> = {};
+
+/**
+ * The doctors' pages show their samples on the live site too, for the demo:
+ * each one says that it is a sample and claims nothing about the person. Turn
+ * this off, and a part without facts is left out there.
+ */
+const DEMO = true;
+const SAMPLES = SHOW_SAMPLES || DEMO;
 
 type Kind = "visit" | "test" | "care";
 type Row = [photo: PhotoName, kind: Kind, en: string, enText: string, ar: string, arText: string];
 type Subject = "heart" | "children" | "women" | "nerves" | "joints" | "surgery" | "medicine";
 
-/** The Media pages' episodes and articles on each subject, the closest first. */
-const MEDIA: Record<Subject, { episodes: number[]; articles: string[] }> = {
-  heart: { episodes: [12, 7, 14], articles: ["door-to-balloon", "valve-procedure", "low-dose-ct"] },
-  children: { episodes: [13, 14, 8], articles: ["neonatal-jaundice", "sepsis-bundle", "triage-study"] },
-  women: { episodes: [9, 7, 14], articles: ["anaemia-pregnancy", "neonatal-jaundice", "surgical-checklist"] },
-  nerves: { episodes: [11, 12, 10], articles: ["triage-study", "low-dose-ct", "surgical-checklist"] },
-  joints: { episodes: [10, 8, 7], articles: ["surgical-checklist", "low-dose-ct", "triage-study"] },
-  surgery: { episodes: [8, 7, 10], articles: ["surgical-checklist", "low-dose-ct", "sepsis-bundle"] },
-  medicine: { episodes: [8, 14, 7], articles: ["diabetes-clinic", "sepsis-bundle", "low-dose-ct"] },
+/** Stand-in photos for the papers on each subject, from the Media pages. */
+const PAPER_PHOTOS: Record<Subject, string[]> = {
+  heart: ["door-to-balloon", "valve-procedure", "low-dose-ct"],
+  children: ["neonatal-jaundice", "sepsis-bundle", "triage-study"],
+  women: ["anaemia-pregnancy", "neonatal-jaundice", "surgical-checklist"],
+  nerves: ["triage-study", "low-dose-ct", "surgical-checklist"],
+  joints: ["surgical-checklist", "low-dose-ct", "triage-study"],
+  surgery: ["surgical-checklist", "low-dose-ct", "sepsis-bundle"],
+  medicine: ["diabetes-clinic", "sepsis-bundle", "low-dose-ct"],
 };
 
 /**
@@ -346,17 +357,29 @@ const SPECIALTIES: Record<string, { on: Subject; does: Row[] }> = {
   },
 };
 
-/** Stand-ins, only while SHOW_SAMPLES is on. They say what goes there and nothing about the person. */
-const SAMPLE: Record<Locale, { intro: string; year: string; titles: string[] }> = {
+/** Stand-ins, only while SAMPLES is on. They say what goes there and nothing about the person. */
+const SAMPLE: Record<Locale, { intro: string; year: string; titles: string[]; more: string; episode: string; paper: string; kind: string; date: string; abstract: string }> = {
   en: {
     intro: "Two or three sentences to introduce the doctor go here: the years of experience, what they treat most often and how they work with patients.",
     year: "Year",
-    titles: ["Award or recognition", "Certificate", "Published study", "Specialist board"],
+    titles: ["Sample award", "Sample certificate", "Sample study", "Sample specialist board"],
+    more: "Questions patients ask",
+    episode: "Sample episode",
+    paper: "Sample paper",
+    kind: "Research paper",
+    date: "Date",
+    abstract: "The paper’s summary goes here: what the doctor studied, how it was done, what was found and what it means for patients, in three or four sentences.",
   },
   ar: {
     intro: "هنا جملتان أو ثلاث للتعريف بالطبيب: سنوات الخبرة وأكثر ما يعالجه وطريقة عمله مع المرضى.",
     year: "السنة",
-    titles: ["جائزة أو تكريم", "شهادة", "دراسة منشورة", "شهادة اختصاص"],
+    titles: ["جائزة نموذجية", "شهادة نموذجية", "دراسة نموذجية", "شهادة اختصاص نموذجية"],
+    more: "أسئلة يطرحها المرضى",
+    episode: "حلقة نموذجية",
+    paper: "بحث نموذجي",
+    kind: "بحث علمي",
+    date: "التاريخ",
+    abstract: "هنا ملخص البحث: ما الذي درسه الطبيب وكيف أُجري البحث وما نتائجه وما الذي يعنيه للمرضى، في ثلاث أو أربع جمل.",
   },
 };
 
@@ -369,8 +392,9 @@ export type Portfolio = {
   intro?: string;
   achievements: Achievement[];
   services: DoctorService[];
-  episodes: number[];
-  articles: string[];
+  /** newest first */
+  episodes: OwnEpisode[];
+  papers: OwnPaper[];
 };
 
 /** Everyone in the directory, in either language. */
@@ -393,14 +417,31 @@ export function portfolioOf(locale: Locale, slug: string): Portfolio | undefined
   const facts = FACTS[slug] ?? {};
   const at = locale === "en" ? 2 : 4;
   const sample = SAMPLE[locale];
+  // The samples take their subjects from the doctor's own services, and say that they are samples.
+  const subjects = [...spec.does.map((r) => r[at] as string), sample.more];
+  const by = doctor.name;
+  const episodes = subjects.map((x, i) => ({ n: subjects.length - i, title: `${sample.episode}: ${x}`, guest: by, at: "", date: sample.date, minutes: [28, 24, 31, 19][i] }));
+  const papers = subjects.map((x, i): OwnPaper => ({
+    slug: `sample-${i}`,
+    field: "diagnostics",
+    kind: sample.kind,
+    title: `${sample.paper}: ${x}`,
+    line: "",
+    abstract: sample.abstract,
+    by,
+    date: sample.date,
+    minutes: [12, 9, 7, 5][i],
+    photo: ARTICLE_PHOTOS[PAPER_PHOTOS[spec.on][i % 3]],
+  }));
   return {
     doctor,
     // The wards and the outpatient clinics list nearly everyone: the clinics are where one sees a doctor with no department of their own.
     department: PAGES.find((d) => d !== "outpatient" && d !== "hospitalization" && [locale, other].some((l) => teamOf(l, d).some((x) => x.slug === slug))) ?? "outpatient",
-    intro: facts.intro?.[locale] ?? (SHOW_SAMPLES ? sample.intro : undefined),
-    achievements: facts.achievements?.[locale] ?? (SHOW_SAMPLES ? sample.titles.map((title) => ({ year: sample.year, title })) : []),
+    intro: facts.intro?.[locale] ?? (SAMPLES ? sample.intro : undefined),
+    achievements: facts.achievements?.[locale] ?? (SAMPLES ? sample.titles.map((title) => ({ year: sample.year, title })) : []),
     services: spec.does.map((r) => ({ photo: PHOTOS[spec.on === "children" && r[1] === "visit" ? "child" : r[0]], name: r[at], text: r[at + 1] })),
-    ...MEDIA[spec.on],
+    episodes: facts.episodes?.[locale] ?? (SAMPLES ? episodes : []),
+    papers: facts.papers?.[locale] ?? (SAMPLES ? papers : []),
   };
 }
 
@@ -408,8 +449,8 @@ const en = {
   book: "Book now",
   services: { label: "Services", lines: ["How we can help you."] },
   achievements: { label: "Achievements", lines: ["Milestones along the way."] },
-  articles: { label: "Articles", lines: ["Worth reading."] },
-  podcasts: { label: "Podcasts", lines: ["Worth listening to."] },
+  papers: { label: "Research", title: (name: string) => `Research by ${name}.` },
+  podcasts: { label: "Podcasts", title: (name: string) => `Episodes with ${name}.` },
 };
 export type PortfolioDict = typeof en;
 
@@ -417,8 +458,8 @@ const ar: PortfolioDict = {
   book: "احجز الآن",
   services: { label: "الخدمات", lines: ["كيف يمكننا مساعدتكم."] },
   achievements: { label: "الإنجازات", lines: ["محطات على الطريق."] },
-  articles: { label: "مقالات", lines: ["للقراءة."] },
-  podcasts: { label: "بودكاست", lines: ["للاستماع."] },
+  papers: { label: "الأبحاث", title: (name: string) => `أبحاث ${name}.` },
+  podcasts: { label: "بودكاست", title: (name: string) => `حلقات مع ${name}.` },
 };
 
 export const portfolioDictionaries: Record<Locale, PortfolioDict> = { en, ar };

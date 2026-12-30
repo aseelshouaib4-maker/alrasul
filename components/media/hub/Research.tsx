@@ -33,15 +33,18 @@ function Page({ it }: { it: Article }) {
  * Scientific articles: titles on one side, the paper itself on the other. Point
  * at a title and its paper comes to the front. Without a pointer, and on small
  * screens, the first tap opens the summary under the title.
- * `only` (slugs, in order) and `head` are for the same section on a doctor's page.
+ * `own` is for a doctor's page: that doctor's papers instead of the hospital's, with a photo each.
  */
-export function Research({ index, only, head }: { index: string; only?: string[]; head?: Head }) {
+export function Research({ index, own, head }: { index: string; own?: (Article & { photo: string })[]; head?: Head }) {
   const m = useMedia();
   const { rtl } = useSite();
   const href = useMediaHref();
-  const detail = useDetailHref();
+  const page = useDetailHref();
+  // A doctor's sample has no page of its own yet.
+  const detail = (kind: "articles", slug: string) => (own ? href(kind) : page(kind, slug));
+  const photo = (it: Article) => own?.find((x) => x.slug === it.slug)?.photo ?? ARTICLE_PHOTOS[it.slug];
   const root = useRef<HTMLElement>(null);
-  const items = pick(m.articles.items, only, 5);
+  const items: Article[] = own ?? pick(m.articles.items, undefined, 5);
   const [[at, was], setPair] = useState([0, 0]);
   const show = (i: number) => setPair(([a]) => (a === i ? [a, a] : [i, a]));
 
@@ -75,14 +78,14 @@ export function Research({ index, only, head }: { index: string; only?: string[]
   return (
     <section className="sec mr" id="articles" ref={root}>
       <SecHead index={index} label={head?.label ?? m.hub.articles.eyebrow} lines={head?.lines ?? [m.hub.articles.lines.join(" ")]}>
-        <Cta href={href("articles")}>{m.hub.articles.all}</Cta>
+        {!own && <Cta href={href("articles")}>{m.hub.articles.all}</Cta>}
       </SecHead>
       <div className="mr__grid">
         <ol>
           {items.map((it, i) => (
             <li key={it.slug} className="mr__row" data-on={i === at}>
               <a href={detail("articles", it.slug)} onPointerEnter={(e) => e.pointerType === "mouse" && show(i)} onFocus={(e) => e.currentTarget.matches(":focus-visible") && show(i)} onClick={(e) => go(e, i)}>
-                <span className="mr__field">{m.articles.fields[it.field]}</span>
+                <span className="mr__field">{own ? it.by : m.articles.fields[it.field]}</span>
                 <h3>{it.title}</h3>
               </a>
               <div className="mr__fold">
@@ -109,7 +112,7 @@ export function Research({ index, only, head }: { index: string; only?: string[]
             <span className="mr__sheet" key={at}>
               <Page it={cur} />
               <span className="mr__strip">
-                <Photo src={ARTICLE_PHOTOS[cur.slug]} sizes="200px" />
+                <Photo src={photo(cur)} sizes="200px" />
               </span>
             </span>
           </div>
