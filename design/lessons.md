@@ -840,7 +840,7 @@ Weight: stated as a preference
 Pictures: none
 
 ## L-119 · 2026-12-27
-Rule: A department card says three things: the name, how many services, how many doctors. One object on one calm ground shared by all cards, the same light and shadow, cropped by the card's edge ("crop") or standing out of it ("out"): LOOK in components/departments/Cards.tsx. Objects must be plainly medical.
+Rule: A department card says three things: the name, how many services, how many doctors. One object on one calm ground shared by all cards, the same light and shadow, cut a little by the card's start edge. The objects are photos, one per department, in public/images/departments (white and teal equipment on pale teal, clear colours, never washed out). Objects must be plainly medical, no toys. A photo that cannot be read backwards (a liver, a heart trace) gets its own Arabic file.
 Wrong: stock photos on many different grounds; later stand-ins of a teddy bear, shoes and a dumbbell.
 Wanted: "something more medical"
 Cause: client taste
