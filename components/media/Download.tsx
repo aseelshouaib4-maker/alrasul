@@ -13,7 +13,7 @@ const Arrow = () => (
 
 /**
  * The leaflet as a PDF, beside its text on its own page, as the icon alone (`small`) on
- * its booklet, or as an underlined line (`line`) in the title card of its page. It becomes a link once the leaflet has its `file`.
+ * its booklet, or as one small line (`line`) in the title card of its page. It becomes a link once the leaflet has its `file`.
  */
 export function Download({ l, small, line }: { l: Leaflet; small?: boolean; line?: boolean }) {
   const { locale } = useSite();

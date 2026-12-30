@@ -8,12 +8,14 @@
 .st__text { max-width: 820px; margin-inline: auto; }
 .st__side { margin-top: 28px; }
 .st__foot { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
-.st__pdf { display: inline-flex; flex-direction: row-reverse; align-items: center; gap: 12px; color: var(--ink); }
-.st__pdf svg { flex: none; color: var(--turquoise-deep); transition: translate 0.4s var(--ease); }
-.st__pdf:hover svg { translate: 0 3px; }
+/* The same colours as the share icon above it */
+.st__pdf { display: inline-flex; flex-direction: row-reverse; align-items: center; gap: 12px; min-height: 44px; padding: 8px 18px 8px 14px; background: var(--tint); color: var(--ink); transition: background-color 0.3s; }
+[dir="rtl"] .st__pdf { padding: 8px 14px 8px 18px; }
+.st__pdf:hover { background: var(--turquoise); }
+.st__pdf svg { flex: none; }
 .st__pdf span { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; }
-.st__pdf b { font-weight: 600; text-decoration: underline; text-decoration-color: var(--turquoise-deep); text-decoration-thickness: 2px; text-underline-offset: 7px; }
-.st__pdf small { font-size: 0.95rem; color: var(--ink-2); }
+.st__pdf b { font-weight: 600; }
+.st__pdf small { font-size: 0.95rem; }
 /* Share: one icon, level with the title */
 .st__name { display: flex; align-items: flex-start; gap: 24px; }
 .st__name h1 { flex: 1; min-width: 0; }

@@ -1106,9 +1106,9 @@ Weight: first time
 Pictures: none
 
 ## L-155 · 2026-12-30
-Rule: A leaflet's download on its own page is one underlined line with an icon, at the foot of the title card. No coloured block between the first lines and the text.
+Rule: A leaflet's download on its own page is one small line at the foot of the title card, in the share icon's colours (light blue, dark icon and words, teal on hover). No heavy teal block between the first lines and the text.
 Wrong: a wide teal block with two lines of text inside it.
-Wanted: "The download button is very ugly", "I dont like the leaflet inside"
+Wanted: "The download button is very ugly", "I dont like the leaflet inside", then "make it similar to the share in terms of colors"
 Cause: a heavy button in the middle of a page made for reading
 Weight: first time
 Pictures: none
