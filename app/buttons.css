@@ -18,8 +18,6 @@
 
 /* The quiet ones: light turquoise, and turquoise once chosen. */
 .srv__btn:disabled,
-.mfilter:not(.mfilter--dark) .mfilter__chip:not([aria-pressed="true"]),
-.rj__tabs button:not([aria-pressed="true"]),
 .cform .af--choice input:not(:checked) + span,
 .ag__add,
 .ppb:not(.ppb--acc, .ppb--ink, .ppb--slot),
@@ -27,8 +25,6 @@
 .cert__close {
   background: var(--tint);
 }
-.mfilter:not(.mfilter--dark) .mfilter__chip:not([aria-pressed="true"]):hover,
-.rj__tabs button:not([aria-pressed="true"]):hover,
 .cform .af--choice label:hover input:not(:checked) + span,
 .ag__add:hover,
 .ppb:not(.ppb--acc, .ppb--ink, .ppb--slot, :disabled):is(:hover, [aria-expanded="true"]),
@@ -41,8 +37,6 @@
 }
 
 .srv__btn.srv__btn,
-.mfilter .mfilter__chip.mfilter__chip,
-.rj .rj__tabs button[aria-pressed],
 .cform .af--choice label span,
 .ag__add.ag__add,
 .ppb.ppb.ppb,
@@ -64,4 +58,52 @@
 .ppb.ppb,
 .ppi.ppi {
   border-radius: var(--r-btn);
+}
+
+/* Filters read as small tags, not as buttons (L-140): a fine outline and no
+   fill; the chosen one is filled light blue. The touch area is taller than the tag. */
+:is(.mfilter, .rj__tabs) {
+  --tag-on: color-mix(in srgb, var(--turquoise) 26%, var(--white));
+  gap: 7.2px;
+}
+.mfilter .mfilter__mark {
+  background: var(--tag-on);
+}
+.mfilter .mfilter__chip.mfilter__chip,
+.rj .rj__tabs button[aria-pressed] {
+  position: relative;
+  height: 28px;
+  min-height: 0;
+  padding: 0 10.8px;
+  border: 1px solid rgba(28, 26, 51, 0.2);
+  background: none;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-align: center;
+}
+:is(.mfilter .mfilter__chip, .rj .rj__tabs button)::before {
+  content: "";
+  position: absolute;
+  inset: -8px -3.6px;
+}
+.mfilter .mfilter__chip.mfilter__chip:hover,
+.rj .rj__tabs button[aria-pressed]:hover {
+  border-color: var(--turquoise-deep);
+}
+.mfilter .mfilter__chip.mfilter__chip[aria-pressed="true"],
+.rj .rj__tabs button[aria-pressed="true"] {
+  border-color: transparent;
+}
+.mfilter:not(.is-set) .mfilter__chip.mfilter__chip[aria-pressed="true"],
+.rj .rj__tabs button[aria-pressed="true"] {
+  background: var(--tag-on);
+}
+@media (max-width: 719px) {
+  :is(.mfilter, .rj__tabs) {
+    row-gap: 14.4px; /* so two rows are easy to tap apart */
+  }
+  .mfilter .mfilter__chip.mfilter__chip,
+  .rj .rj__tabs button[aria-pressed] {
+    height: 30px;
+  }
 }

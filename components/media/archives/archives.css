@@ -3,11 +3,6 @@
    (components/media/archives). Shared pieces are in hub/hub.css.
    ========================================================================== */
 .md .mh .ab-head { align-items: flex-end; }
-/* The filters: an outline and no fill; only the chosen one is filled. */
-.mh .mfilter .mfilter__chip { height: 44px; padding-inline: 18px; border: 1px solid rgba(28, 26, 51, 0.28); font-size: 1rem; text-align: center; }
-.mh .mfilter .mfilter__chip:hover { border-color: var(--ink); }
-.mh .mfilter .mfilter__chip[aria-pressed="true"] { border-color: var(--turquoise); }
-.mh .mfilter .mfilter__chip.mfilter__chip:not([aria-pressed="true"]) { background: none; }
 .mh button.ar__more { margin-top: 44px; background: var(--turquoise); text-align: center; }
 
 /* ---- News ---------------------------------------------------------------- */

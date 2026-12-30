@@ -994,3 +994,11 @@ Wanted: "also add a drop down with each section alone.. and perhaps we have an "
 Cause: client taste
 Weight: first time
 Pictures: none
+
+## L-140 · 2026-12-30
+Rule: Filters look like small status tags, not buttons: low, small text, square corners, a fine outline; the chosen one is filled light blue, never teal. One style for every page, in app/buttons.css.
+Wrong: 44px high chips with a teal fill.
+Wanted: "use the solid fill as the light blue not teal, and make them more like status pills, like smaller perhaps"
+Cause: client taste
+Weight: first time
+Pictures: none
