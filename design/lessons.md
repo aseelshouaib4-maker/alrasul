@@ -980,3 +980,13 @@ Wrong: both in one row of three cards.
 Cause: client taste
 Weight: first time
 Pictures: none
+
+## L-138 · 2026-12-30
+Rule: Podcasts are several series, each with its own episodes. Wherever episodes of different series stand together, each names its series; a series has its own page and so has an episode. Episode rows look the same everywhere (`EpisodeList` in components/media/hub/Podcasts.tsx), without small photos; on the podcasts pages they stand on white.
+Why: Bayan: "there could be several series and each series has episodes.. rn it's designed to curate to one series only", and on the podcasts page the rows "should match the ones in the prev page", without the blue background.
+Applies to: Media, the podcasts pages, a doctor's page.
+
+## L-139 · 2026-12-30
+Rule: In a grid of cards the gap is the same across and down; the cards take the size that leaves.
+Why: Bayan, on the health topics.
+Applies to: every grid of photo cards.
