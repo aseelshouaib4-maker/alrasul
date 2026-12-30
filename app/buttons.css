@@ -18,15 +18,11 @@
 
 /* The quiet ones: light turquoise, and turquoise once chosen. */
 .srv__btn:disabled,
-.cform .af--choice input:not(:checked) + span,
-.ag__add,
 .ppb:not(.ppb--acc, .ppb--ink, .ppb--slot),
 .ppi:not(.ppi--rail),
 .cert__close {
   background: var(--tint);
 }
-.cform .af--choice label:hover input:not(:checked) + span,
-.ag__add:hover,
 .ppb:not(.ppb--acc, .ppb--ink, .ppb--slot, :disabled):is(:hover, [aria-expanded="true"]),
 .ppi:not(.ppi--rail, :disabled):is(:hover, [aria-expanded="true"]),
 .cert__close:hover {
@@ -37,8 +33,6 @@
 }
 
 .srv__btn.srv__btn,
-.cform .af--choice label span,
-.ag__add.ag__add,
 .ppb.ppb.ppb,
 .ppi.ppi.ppi,
 .cert__close {
@@ -49,11 +43,8 @@
 .srv__btn,
 .mfilter__chip,
 .mfilter__mark,
-.rj__tabs button,
 .op__go,
 .go,
-.cform .af--choice label span,
-.ag__add,
 .cal__nav,
 .ppb.ppb,
 .ppi.ppi {
@@ -62,15 +53,14 @@
 
 /* Filters read as small tags, not as buttons (L-140): a fine outline and no
    fill, in teal; the chosen one is filled light blue, its words dark blue. The touch area is taller than the tag. */
-:is(.mfilter, .rj__tabs) {
+.mfilter {
   --tag-on: color-mix(in srgb, var(--turquoise) 32%, transparent); /* see-through, so it stands out on a light blue section too */
   gap: 7.2px;
 }
 .mfilter .mfilter__mark {
   background: var(--tag-on);
 }
-.mfilter .mfilter__chip.mfilter__chip,
-.rj .rj__tabs button[aria-pressed] {
+.mfilter .mfilter__chip.mfilter__chip {
   position: relative;
   height: 28px;
   min-height: 0;
@@ -82,30 +72,26 @@
   font-weight: 500;
   text-align: center;
 }
-:is(.mfilter .mfilter__chip, .rj .rj__tabs button)::before {
+.mfilter .mfilter__chip::before {
   content: "";
   position: absolute;
   inset: -8px -3.6px;
 }
-.mfilter .mfilter__chip.mfilter__chip:hover,
-.rj .rj__tabs button[aria-pressed]:hover {
+.mfilter .mfilter__chip.mfilter__chip:hover {
   border-color: var(--turquoise-text);
 }
-.mfilter .mfilter__chip.mfilter__chip[aria-pressed="true"],
-.rj .rj__tabs button[aria-pressed="true"] {
+.mfilter .mfilter__chip.mfilter__chip[aria-pressed="true"] {
   border-color: transparent;
   color: var(--ink);
 }
-.mfilter:not(.is-set) .mfilter__chip.mfilter__chip[aria-pressed="true"],
-.rj .rj__tabs button[aria-pressed="true"] {
+.mfilter:not(.is-set) .mfilter__chip.mfilter__chip[aria-pressed="true"] {
   background: var(--tag-on);
 }
 @media (max-width: 719px) {
-  :is(.mfilter, .rj__tabs) {
+  .mfilter {
     row-gap: 14.4px; /* so two rows are easy to tap apart */
   }
-  .mfilter .mfilter__chip.mfilter__chip,
-  .rj .rj__tabs button[aria-pressed] {
+  .mfilter .mfilter__chip.mfilter__chip {
     height: 30px;
   }
 }
