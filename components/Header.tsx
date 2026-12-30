@@ -173,7 +173,7 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
   ));
 
   // The menu has room for every page; the bar keeps to the approved five.
-  const pages = [...t.nav.items.slice(0, -1), ...t.nav.more, ...t.nav.items.slice(-1), { label: t.nav.account, href: PORTAL_URL }];
+  const pages = [...t.nav.items.slice(0, -1), ...t.nav.more, ...t.nav.items.slice(-1)];
 
   return (
     <>
@@ -202,6 +202,13 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
                   </a>
                 </li>
               ))}
+              {/* The institution has a site of its own: a link like the others, red, its arrow pointing out. */}
+              <li className="nav__item">
+                <a className="nav__link nav__link--out" href={BCI_URL} target="_blank" rel="noopener noreferrer" aria-label={t.nav.bciTitle}>
+                  {t.nav.bci}
+                  <Icon name="arrow-up-right" size={16} stroke={1.75} />
+                </a>
+              </li>
             </ul>
           </nav>
 
@@ -231,24 +238,11 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
                 {langs}
               </ul>
             </div>
-            <a className="nav__icon" href={href(PORTAL_URL)} aria-label={t.nav.account} title={t.nav.account}>
-              <Icon name="user" size={18} />
-            </a>
-            <Cta href={href("#book")} size="sm" reveal="none" className="nav__book" onClick={book}>
+            <Cta href={href("#book")} size="sm" tone="quiet" reveal="none" className="nav__book" onClick={book}>
               {t.nav.book}
             </Cta>
-            <Cta
-              href={BCI_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t.nav.bciTitle}
-              size="sm"
-              tone="red"
-              reveal="none"
-              className="nav__bci"
-              icon={<Icon name="heart-pulse" size={18} stroke={1.5} className="nav__bci-ico" />}
-            >
-              {t.nav.bci}
+            <Cta href={href(PORTAL_URL)} size="sm" reveal="none" className="nav__portal" aria-label={t.nav.account} icon={<Icon name="user" size={18} stroke={1.5} />}>
+              {t.nav.account}
             </Cta>
             <button
               type="button"
@@ -297,26 +291,28 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
               </span>
             </a>
           ))}
+          <a className="menu__link menu__link--out" href={BCI_URL} target="_blank" rel="noopener noreferrer" aria-label={t.nav.bciTitle}>
+            <span className="mask">
+              <span className="mask__in">
+                {/* The arrow keeps to the last word when a long name takes two lines. */}
+                {t.nav.bci.slice(0, t.nav.bci.lastIndexOf(" ") + 1)}
+                <span className="menu__last">
+                  {t.nav.bci.slice(t.nav.bci.lastIndexOf(" ") + 1)}
+                  <Icon name="arrow-up-right" size={22} stroke={1.75} />
+                </span>
+              </span>
+            </span>
+          </a>
         </nav>
         <div className="menu__foot">
-          <Cta
-            href={BCI_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={t.nav.bciTitle}
-            size="sm"
-            tone="red"
-            reveal="none"
-            className="nav__bci"
-            icon={<Icon name="heart-pulse" size={18} stroke={1.5} className="nav__bci-ico" />}
-          >
-            {t.nav.bci}
-          </Cta>
           <ul className="menu__langs" aria-label={t.nav.language}>
             {langs}
           </ul>
-          <Cta href={href("#book")} reveal="none" onClick={book}>
+          <Cta href={href("#book")} tone="quiet" reveal="none" onClick={book}>
             {t.nav.book}
+          </Cta>
+          <Cta href={href(PORTAL_URL)} reveal="none" icon={<Icon name="user" size={20} stroke={1.5} />}>
+            {t.nav.account}
           </Cta>
         </div>
       </div>

@@ -324,6 +324,11 @@ ol {
 .cta--red:focus-visible {
   outline-color: var(--red-text);
 }
+/* The second of two buttons: light turquoise, still a flat fill. */
+.cta--quiet {
+  --pane: var(--tint);
+  --fill-hover: color-mix(in srgb, var(--turquoise) 38%, var(--white));
+}
 .cta--sm {
   --h: 39.6px;
   padding-inline: 21.6px;
@@ -654,36 +659,40 @@ ol {
   gap: 3.6px;
   margin-inline-start: auto;
 }
-/* BCI: the red call-to-action button (.cta--red), small, with its beating heart. */
-.nav__bci {
-  margin-inline-start: 7.2px;
-  padding-inline: 14.4px 18px;
-  letter-spacing: 0.06em;
+/* Beirut Cardiac Institution, the last of the links: red, with an arrow, as it leaves the site. */
+.nav__link--out,
+.menu__link--out {
+  color: var(--red-text);
 }
-/* The full name is long for a nav button, so it sits on two short lines
-   ("Beirut Cardiac / Institution", "مركز بيروت / للقلب"); the label still rolls on hover. */
-.nav__tools > .nav__bci {
-  padding-inline: 12.6px 16.2px;
-  letter-spacing: 0.02em;
+.nav__link--out::after {
+  background: var(--red-text);
 }
-.nav__tools > .nav__bci .cta__label {
-  height: 2.3em;
-  font-size: 0.78rem;
-  line-height: 1.15;
-  white-space: normal;
+.nav[data-hero="true"]:not([data-open]) .nav__link.nav__link--out {
+  color: #ff6470; /* the same red, light enough to read on the hero's dark fade */
 }
-.nav__tools > .nav__bci .cta__roll {
-  width: 7.4em;
+.nav[data-hero="true"]:not([data-open]) .nav__link.nav__link--out::after {
+  background: #ff6470;
 }
-[dir="rtl"] .nav__tools > .nav__bci {
-  letter-spacing: 0;
+:is(.nav__link--out, .menu__link--out) .ico {
+  flex: none;
+  transition: transform 0.5s var(--ease);
 }
-[dir="rtl"] .nav__tools > .nav__bci .cta__label {
-  height: 2.5em;
-  line-height: 1.25;
+[dir="rtl"] :is(.nav__link--out, .menu__link--out) .ico {
+  transform: scaleX(-1);
 }
-[dir="rtl"] .nav__tools > .nav__bci .cta__roll {
-  width: 5.4em;
+.nav__link--out:hover .ico {
+  transform: translate(2px, -2px);
+}
+[dir="rtl"] .nav__link--out:hover .ico {
+  transform: translate(-2px, -2px) scaleX(-1);
+}
+.menu__last {
+  white-space: nowrap;
+}
+.menu__link--out .ico {
+  display: inline-block;
+  margin-inline-start: 9px;
+  vertical-align: -0.05em;
 }
 /* Arabic labels run longer: on narrower desktops the links sit a little closer. */
 @media (max-width: 1399px) {
@@ -696,9 +705,6 @@ ol {
   [dir="rtl"] .nav__link {
     font-size: 0.875rem;
   }
-}
-.nav__bci-ico {
-  animation: beat 1.7s ease-in-out infinite;
 }
 .nav__icon {
   display: grid;
@@ -737,6 +743,16 @@ ol {
 }
 .nav__book {
   margin-inline-start: 9px;
+}
+/* On the hero's dark fade light turquoise would outshine the main button beside it. */
+.nav[data-hero="true"]:not([data-open]) .nav__book {
+  --pane: rgba(255, 255, 255, 0.2);
+  --fill-hover: rgba(255, 255, 255, 0.18);
+  color: var(--white);
+}
+.nav__portal {
+  margin-inline-start: 7.2px;
+  padding-inline: 16.2px 18px;
 }
 .nav__burger {
   position: relative;
@@ -946,8 +962,13 @@ ol {
 }
 .menu__langs {
   display: flex;
+  flex-basis: 100%;
   gap: 18px;
-  margin-inline-end: auto;
+}
+.menu__foot .cta {
+  flex: 1 1 auto;
+  max-width: 280px;
+  padding-inline: 14.4px;
 }
 .menu__langs a {
   display: flex;
@@ -967,9 +988,6 @@ ol {
 @media (max-width: 719px) {
   :root {
     --nav-h: 57.6px;
-  }
-  .menu .nav__bci {
-    margin-inline-start: 0;
   }
   .nav__logo-text,
   .nav__lang,
@@ -1006,8 +1024,16 @@ ol {
   }
 }
 @media (max-width: 479px) {
-  .nav__tools > .nav__bci {
+  /* Both buttons stay on a phone; the portal keeps its icon and gives up its words. */
+  .nav__portal {
+    width: 39.6px;
+    padding: 0;
+  }
+  .nav__portal .cta__label {
     display: none;
+  }
+  .nav__portal .cta__icon {
+    margin: 0;
   }
 }
 

@@ -929,3 +929,11 @@ Wrong: both moved the same cards, and filtered cards stopped partway.
 Cause: bug
 Weight: once
 Pictures: none (motion)
+
+## L-134 · 2026-12-30
+Rule: In the bar, Patient portal is the main button (teal, with its icon) and Book now the second one (Cta tone="quiet": light turquoise, see-through white on the hero). Beirut Cardiac Institution is a menu item like the others, in red, with an arrow pointing out. On phones the portal button shows its icon alone.
+Wrong: the institution was a red button and the portal a small icon.
+Wanted: "make BCI a button like the main items with an external arrow icon near it, and write it in red"
+Cause: client taste
+Weight: first time
+Pictures: none
