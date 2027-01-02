@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { SHOW_DOCTORS } from "@/lib/content";
 import { countOf, departmentsDictionaries } from "@/lib/departments";
 import { directory, type Doctor } from "@/lib/directory";
-import { gsap, useGSAP, ScrollTrigger, MOTION_OK } from "@/lib/gsap";
+import { gsap, useGSAP, ScrollTrigger, MOTION_OK, PHONE } from "@/lib/gsap";
 import { getLenis } from "@/lib/lenis";
 import { about, bare, matches } from "@/lib/search";
 import { cameBack, useSite } from "../SiteContext";
@@ -110,14 +110,28 @@ export default function FindDoctor({ index }: { index: string }) {
     setAll(false);
     setOpen(false);
     setAt(-1);
-    requestAnimationFrame(() => scrollTo(root.current!.querySelector(".fnd__panel")));
+    // On a phone the panel fills the screen, so the page goes on to the results, and the keyboard closes off them.
+    const phone = matchMedia(PHONE).matches;
+    if (phone) input.current?.blur();
+    requestAnimationFrame(() => {
+      scrollTo(phone ? results.current : root.current!.querySelector(".fnd__panel"));
+      // The chosen specialty comes to the middle of its row.
+      const tag = phone && root.current!.querySelector<HTMLElement>(".fnd__tags [aria-pressed='true']");
+      if (!tag) return;
+      const row = tag.closest("ul")!;
+      const a = tag.getBoundingClientRect();
+      const b = row.getBoundingClientRect();
+      row.scrollLeft += a.left + a.width / 2 - (b.left + b.width / 2);
+    });
   };
   const clear = () => {
     setQ("");
     setRole("");
     setAsked(null);
     setAll(false);
-    input.current?.focus({ preventScroll: true });
+    // On a phone the field is off the screen by now, and focusing it would open the keyboard.
+    if (matchMedia(PHONE).matches) requestAnimationFrame(() => scrollTo(root.current!.querySelector(".fnd__panel")));
+    else input.current?.focus({ preventScroll: true });
   };
   const choose = (h: Hint) => (h.doctor ? router.push(hrefOf(h.doctor)) : search({ q: "", role: h.role! }));
 

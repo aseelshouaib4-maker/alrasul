@@ -29,7 +29,7 @@ export function NewsArchive() {
   const of = (k: NewsCat | "all") => n.items.filter((it) => k === "all" || it.cat === k);
   const list = of(cat);
   const visible = list.slice(0, shown);
-  const options = [{ key: "all" as const, label: m.common.all }, ...CATS.filter((c) => of(c).length).map((c) => ({ key: c, label: n.cats[c] }))];
+  const options = [{ key: "all" as const, label: m.common.all, count: n.items.length }, ...CATS.filter((c) => of(c).length).map((c) => ({ key: c, label: n.cats[c], count: of(c).length }))];
   const choose = (k: NewsCat | "all") => {
     if (k === cat) return;
     const keep = new Set(of(k).slice(0, STEP).map((it) => it.slug));

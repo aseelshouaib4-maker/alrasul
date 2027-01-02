@@ -72,7 +72,7 @@ export function ArticlesArchive() {
             )}
           </label>
         </SecHead>
-        <Filter label={a.filter} options={fields.map((f) => ({ key: f, label: f === "all" ? m.common.all : a.fields[f] }))} value={field} onChange={choose} />
+        <Filter label={a.filter} options={fields.map((f) => ({ key: f, label: f === "all" ? m.common.all : a.fields[f], count: of(f).length }))} value={field} onChange={choose} />
         <p className="sr-only" aria-live="polite">
           {m.common.count(items.length, found.length)}
         </p>

@@ -161,18 +161,23 @@ export function LogoMark({ height = 40, full = false, className }: { height?: nu
  */
 export const isRemote = (src: string) => src.startsWith("http");
 
-/** A photo that fills its box. The inner wrapper is the one animations scale. */
+/** A stand-in photo from Unsplash at the width it is shown, not at its full one. */
+const sized = ({ src, width }: { src: string; width: number }) => src.replace(/([?&]w=)\d+/, `$1${width}`);
+
+/** A photo that fills its box. The inner wrapper is the one animations scale. `now`: loaded with the page, before it is scrolled to. */
 export function Photo({
   src,
   alt = "",
   sizes = "(max-width: 900px) 100vw, 60vw",
   priority,
+  now,
   className,
 }: {
   src: string;
   alt?: string;
   sizes?: string;
   priority?: boolean;
+  now?: boolean;
   className?: string;
 }) {
   return (
@@ -184,7 +189,9 @@ export function Photo({
           fill
           sizes={sizes}
           priority={priority}
-          unoptimized={isRemote(src)}
+          loading={now ? "eager" : undefined}
+          loader={now && isRemote(src) ? sized : undefined}
+          unoptimized={isRemote(src) && !now}
           className="photo__img"
           style={FOCUS[src] ? { objectPosition: FOCUS[src] } : undefined}
         />

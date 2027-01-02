@@ -1,16 +1,18 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { SHOW_DOCTORS } from "@/lib/content";
 import { departmentPageWords } from "@/lib/departmentPage";
 import { countOf, departmentsDictionaries } from "@/lib/departments";
 import { plain, type Doctor } from "@/lib/directory";
+import { gsap, PHONE } from "@/lib/gsap";
 import { getLenis } from "@/lib/lenis";
 import { DOCTOR_ZOOM } from "@/lib/testImages";
 import { useSite } from "../SiteContext";
 import { Cta, Photo } from "../ui";
 import { Icon } from "../icons";
 import Select from "../Select";
+import { FilterSheet, openSheet } from "../FilterSheet";
 import { Filter, motionOk, useFlipList, useListReveal } from "../media/parts";
 
 /** How many doctors show before "Show all". */
@@ -30,22 +32,21 @@ export const Outline = () => (
  * One doctor: the portrait and the name on one white card, a thin green frame
  * behind it. Pointed at, or reached with the keyboard, the photo makes room for
  * the two things to do next, book with this doctor or read their profile, and
- * the frame closes around the card. Where there is no pointer the first tap
- * opens it, and a second one on the photo closes it.
+ * the frame closes around the card. On a touch screen, and on any phone-wide one,
+ * nothing waits for a pointer: both are always there, and a tap anywhere else on
+ * the card opens the profile. Phones lay the card on its side, photo beside words.
  */
-function Card({ d, role, book, open, onOpen }: { d: Doctor; role: string; book: boolean; open: boolean; onOpen: (open: boolean) => void }) {
+function Card({ d, role, book }: { d: Doctor; role: string; book: boolean }) {
   const { locale } = useSite();
   const w = departmentPageWords[locale];
   const near = DOCTOR_ZOOM[d.photo ?? ""];
   const profile = SHOW_DOCTORS ? `/${locale}/doctors/${d.slug}` : undefined;
   const tap = (e: React.MouseEvent<HTMLElement>) => {
-    const onButton = open && (e.target as Element).closest(".cta");
-    if (onButton || !matchMedia("(hover: none)").matches) return;
-    e.preventDefault();
-    onOpen(!open);
+    if ((e.target as Element).closest("a") || !matchMedia(`(hover: none), ${PHONE}`).matches) return;
+    e.currentTarget.querySelector<HTMLElement>(".dd__pic")?.click();
   };
   return (
-    <li className="doc dd__card" data-flip-id={d.id} data-open={open || undefined} onClick={tap}>
+    <li className="doc dd__card" data-flip-id={d.id} onClick={tap}>
       <span className="dd__frame" aria-hidden />
       <a className="dd__pic" href={profile} tabIndex={-1} aria-hidden style={{ "--zoom": near?.zoom, "--from": near?.from } as React.CSSProperties}>
         {d.photo ? <Photo src={d.photo} sizes="(max-width: 699px) 50vw, 25vw" /> : <Outline />}
@@ -75,7 +76,7 @@ function Card({ d, role, book, open, onOpen }: { d: Doctor; role: string; book: 
 /**
  * Doctors as cards, with the way to narrow them that suits how many there are:
  * a few specialties are chips; a long list gets a search by name and a list of
- * specialties. When the list changes, the cards that stay slide to their new
+ * specialties. Phones always get the search beside one Filter button. When the list changes, the cards that stay slide to their new
  * places and the new ones rise in.
  */
 export function DoctorList({
@@ -93,17 +94,11 @@ export function DoctorList({
   const t = departmentsDictionaries[locale].find;
   const root = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLUListElement>(null);
+  const sheet = useRef<HTMLDialogElement>(null);
+  const w = departmentPageWords[locale];
   const [q, setQ] = useState("");
   const [role, setRole] = useState("");
   const [all, setAll] = useState(false);
-  const [open, setOpen] = useState<Doctor["id"] | null>(null);
-  // A tap anywhere else closes the open card.
-  useEffect(() => {
-    if (open === null) return;
-    const away = (e: PointerEvent) => !(e.target as Element).closest(".dd__card[data-open]") && setOpen(null);
-    document.addEventListener("pointerdown", away);
-    return () => document.removeEventListener("pointerdown", away);
-  }, [open]);
 
   const roles = useMemo(() => (specialties?.length ? specialties : [...new Set(doctors.flatMap((d) => d.roles))]), [doctors, specialties]);
   const sorted = useMemo(() => [...roles].sort((a, b) => a.localeCompare(b, locale)), [roles, locale]);
@@ -121,6 +116,11 @@ export function DoctorList({
   // slide, as a second rise would stop a card halfway to its new place.
   const [touched, setTouched] = useState(false);
   useListReveal(root, touched ? ".doc[data-rise]" : ".doc", touched);
+  // Ending the rise puts the cards back to where it began, unseen: show them before the slide
+  // below measures them. (The order of these three hooks matters.)
+  useLayoutEffect(() => {
+    if (touched && list.current) gsap.set(list.current.children, { clearProps: "opacity,transform" });
+  }, [touched]);
   const slide = useFlipList(list, key);
   const change = (update: () => void) =>
     slide(() => {
@@ -175,6 +175,49 @@ export function DoctorList({
 
   return (
     <div ref={root} className="docs">
+      {/* Phones only (department-page.css); the wider screens' tools follow. */}
+      <div className="dtools">
+        {(doctors.length > 4 || roles.length > 1) && (
+          <div className="dtools__row">
+            <label className="dtools__find">
+              <Icon name="search" size={20} />
+              <input type="search" enterKeyHint="search" value={q} onChange={(e) => type(e.target.value)} onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()} placeholder={w.name} aria-label={t.search} />
+            </label>
+            {roles.length > 1 && (
+              <button
+                type="button"
+                className="dtools__open"
+                data-on={role ? "" : undefined}
+                aria-haspopup="dialog"
+                onClick={() => openSheet(sheet)}
+              >
+                <Icon name="sliders" size={20} />
+                {w.filter}
+              </button>
+            )}
+          </div>
+        )}
+        {found.length > 0 && (
+          <div className="dtools__now">
+            <p aria-hidden>{countOf("doctors", found.length, locale)}</p>
+            {role && (
+              <button type="button" aria-label={`${w.remove}: ${role}`} onClick={() => pick("")}>
+                <span>{role}</span>
+                <Icon name="close" size={16} />
+              </button>
+            )}
+          </div>
+        )}
+        {roles.length > 1 && (
+          <FilterSheet
+            sheet={sheet}
+            title={t.specialty}
+            value={role}
+            onPick={pick}
+            options={[{ key: "", label: t.all, count: doctors.length }, ...sorted.map((r) => ({ key: r, label: r, count: doctors.filter((d) => d.roles.includes(r)).length }))]}
+          />
+        )}
+      </div>
       {!chips ? (
         form
       ) : (
@@ -195,8 +238,6 @@ export function DoctorList({
             d={d}
             role={role || (roles.find((r) => d.roles.includes(r)) ?? d.roles[0])}
             book={book}
-            open={open === d.id}
-            onOpen={(yes) => setOpen(yes ? d.id : null)}
           />
         ))}
       </ul>

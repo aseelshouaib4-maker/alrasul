@@ -64,3 +64,19 @@
 .lc :focus-visible {
   outline-color: var(--white);
 }
+/* Phones: a low band, its label, title and the two ways on. */
+@media (max-width: 559px) {
+  .lc {
+    padding-block: 30px 32px;
+  }
+  .lc .bl + .h2 {
+    margin-top: 8px;
+  }
+  .lc__text {
+    display: none;
+  }
+  .lc__acts {
+    gap: 10px 24px;
+    margin-top: 18px;
+  }
+}

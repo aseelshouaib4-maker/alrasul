@@ -1,0 +1,163 @@
+/* ==========================================================================
+   Filters on phones (FilterSheet.tsx, and Filter in media/parts.tsx): one button
+   and the choice made, and a sheet with every choice from the foot of the screen.
+   ========================================================================== */
+.mpick {
+  display: none;
+}
+@media (max-width: 559px) {
+  .mfilter {
+    display: none;
+  }
+  .mpick {
+    display: flex;
+    width: 100%;
+    height: 52px;
+    background: var(--tint);
+  }
+  :is(.aa, .jobs) .mpick {
+    background: var(--white);
+  }
+  .mpick button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    text-align: start;
+  }
+  .mpick > .mpick__open {
+    flex: none;
+    padding-inline: 16px;
+    background: var(--turquoise);
+    font-weight: 600;
+  }
+  .mpick > .mpick__now {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 16px;
+  }
+  .mpick__now span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mpick > .mpick__x {
+    flex: none;
+    justify-content: center;
+    width: 52px;
+  }
+
+  .dsheet {
+    width: 100%;
+    max-width: none;
+    max-height: 82dvh;
+    margin: auto 0 0;
+    padding: 0;
+    border: 0;
+    background: var(--white);
+    color: var(--ink);
+    overflow: hidden;
+  }
+  .dsheet::backdrop {
+    background: rgba(28, 26, 51, 0.55);
+  }
+  .dsheet__in {
+    display: flex;
+    flex-direction: column;
+    max-height: 82dvh;
+  }
+  .dsheet__head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 10px 12px var(--gutter);
+    border-top: 4px solid var(--turquoise);
+  }
+  [dir="rtl"] .dsheet__head {
+    padding: 12px var(--gutter) 12px 10px;
+  }
+  .dsheet__head h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+  .dsheet__head button {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    background: none;
+    color: inherit;
+  }
+  .dsheet ul {
+    min-height: 0;
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .dsheet li button {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    min-height: 54px;
+    padding: 8px var(--gutter);
+    border: 0;
+    border-top: 1px solid var(--line);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 1.125rem;
+    text-align: start;
+  }
+  .dsheet li span {
+    flex: 1;
+  }
+  .dsheet li small {
+    font-size: 1rem;
+    color: var(--ink-2);
+  }
+  .dsheet li .ico {
+    flex: none;
+    color: var(--turquoise-deep);
+    visibility: hidden;
+  }
+  .dsheet li button[aria-pressed="true"] {
+    background: var(--tint);
+    font-weight: 600;
+  }
+  .dsheet li button[aria-pressed="true"] .ico {
+    visibility: visible;
+  }
+  html:has(.dsheet[open]) {
+    overflow: hidden;
+  }
+}
+@media (max-width: 559px) and (prefers-reduced-motion: no-preference) {
+  .dsheet,
+  .dsheet::backdrop {
+    transition:
+      transform 0.45s var(--ease),
+      opacity 0.35s ease,
+      overlay 0.45s allow-discrete,
+      display 0.45s allow-discrete;
+  }
+  .dsheet:not([open]) {
+    transform: translateY(100%);
+  }
+  .dsheet:not([open])::backdrop {
+    opacity: 0;
+  }
+  @starting-style {
+    .dsheet[open] {
+      transform: translateY(100%);
+    }
+    .dsheet[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}

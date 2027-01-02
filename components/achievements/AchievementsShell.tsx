@@ -1,13 +1,15 @@
 "use client";
 
 import "./achievements-page.css";
-import { useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { gsap } from "@/lib/gsap";
 import type { Locale } from "@/lib/content";
 import { achievements, achievementsDictionaries, PAGE_PATHS, PAGES, yearFigures, type Achievement, type AchievementsPage, type Category } from "@/lib/achievements";
 import { ACHIEVEMENT_IMAGES } from "@/lib/testImages";
 import { SiteProvider, useSite } from "../SiteContext";
 import { useReveals } from "../motion";
-import { useFlipList, useListReveal } from "../media/parts";
+import { motionOk, useFlipList, useListReveal } from "../media/parts";
+import { FilterSheet, openSheet, type Choice } from "../FilterSheet";
 import Header from "../Header";
 import Footer from "../Footer";
 import LetsConnect from "../LetsConnect";
@@ -63,16 +65,101 @@ function Pager({ at, last, onGo }: { at: number; last: number; onGo: (n: number)
   );
 }
 
-/** The year in numbers: one slim row of figures standing on the banner's foot, so the photos below still come early. */
+const STOP = 110; // px of scrolling each figure holds (achievements-page.css, .ac-hold::after: six of them)
+const TOP = 88; // px from the top of the screen where the panel waits (.ac-stick)
+
+/**
+ * Phones: the year's figures one after another in the same place, changed by the scroll.
+ * The page waits with the panel in view (.ac-stick) while its figures pass: the number
+ * counts on to the next one and its name gives way to the new name, and back again on the
+ * way up. A line below goes straight to its figure.
+ */
+function YearPlay({ items }: { items: ReturnType<typeof yearFigures> }) {
+  const { ready, scrollTo } = useSite();
+  const box = useRef<HTMLDivElement>(null);
+  const num = useRef<HTMLSpanElement>(null);
+  const unit = useRef<HTMLElement>(null);
+  const count = useRef({ v: 0 });
+  const [{ at, was, up }, setNow] = useState({ at: 0, was: -1, up: true });
+  /** How far the scroll has come since the page began to wait, in px. */
+  const gone = () => TOP - box.current!.closest(".ac-hold")!.getBoundingClientRect().top;
+
+  useEffect(() => {
+    const read = () => {
+      if (!box.current?.offsetWidth) return; // wider screens have the plain row
+      const y = Math.max(0, Math.min(items.length * STOP - 1, gone()));
+      const i = Math.floor(y / STOP);
+      box.current.style.setProperty("--p", String(y / STOP - i));
+      setNow((n) => (i === n.at ? n : { at: i, was: n.at, up: i > n.at }));
+    };
+    read();
+    addEventListener("scroll", read, { passive: true });
+    addEventListener("resize", read);
+    return () => {
+      removeEventListener("scroll", read);
+      removeEventListener("resize", read);
+    };
+  }, [items]);
+
+  useEffect(() => {
+    if (!ready) return;
+    const to = items[at];
+    const put = () => (num.current!.textContent = Math.round(count.current.v).toLocaleString("en-US"));
+    const end = () => (unit.current!.textContent = to.unit);
+    if (!motionOk()) {
+      count.current.v = to.value;
+      put();
+      end();
+      return;
+    }
+    unit.current!.textContent = "";
+    const t = gsap.to(count.current, { v: to.value, duration: 0.6, ease: "power2.out", onUpdate: put, onComplete: end });
+    return () => void t.kill();
+  }, [at, ready, items]);
+
+  return (
+    <div className="ac-play" ref={box}>
+      {/* Screen readers have the whole list beside this. */}
+      <div className="ac-play__now" aria-hidden style={{ "--d": up ? 1 : -1 } as React.CSSProperties}>
+        <p className="ac-play__n" dir="ltr">
+          <span ref={num}>{items[0].value.toLocaleString("en-US")}</span>
+          <i ref={unit} />
+        </p>
+        <div className="ac-play__names">
+          {items.map((x, i) => (
+            <p key={x.label} data-is={i === at ? (was < 0 ? "first" : "on") : i === was ? "was" : undefined}>
+              {x.label}
+            </p>
+          ))}
+        </div>
+      </div>
+      <div className="ac-play__go">
+        {items.map((x, i) => (
+          <button
+            key={x.label}
+            type="button"
+            aria-label={x.label}
+            aria-pressed={i === at}
+            data-past={i < at || undefined}
+            onClick={() => scrollTo(scrollY - gone() + (i + 0.5) * STOP, { duration: 0.8 })}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** The year in numbers: one slim row of figures standing on the banner's foot, so the photos below still come early. Phones: YearPlay. */
 function Numbers() {
   const { locale } = useSite();
   const { stats } = achievementsDictionaries[locale];
+  const figures = useMemo(() => yearFigures(locale), [locale]);
   return (
     <section className="ac-num" id="statistics" aria-labelledby="ac-num">
       <div className="ac-num__in" data-reveal="">
         <h2 id="ac-num">{stats.title}</h2>
         <dl>
-          {yearFigures(locale).map((x) => (
+          {figures.map((x) => (
             <div key={x.label}>
               <dt>{x.label}</dt>
               <dd dir="ltr">
@@ -82,6 +169,7 @@ function Numbers() {
             </div>
           ))}
         </dl>
+        <YearPlay items={figures} />
       </div>
     </section>
   );
@@ -94,7 +182,7 @@ function Story({ item }: { item: Achievement }) {
     <article data-item="">
       <a href={`/${locale}${PAGE_PATHS.stories}/${item.slug}`}>
       <div className="ac-pic">
-        <Photo src={ACHIEVEMENT_IMAGES.items[item.slug]} sizes="(max-width: 899px) 100vw, 50vw" />
+        <Photo now src={ACHIEVEMENT_IMAGES.items[item.slug]} sizes="(max-width: 559px) 50vw, (max-width: 899px) 100vw, 50vw" />
       </div>
       <div className="ac-cut">
         <p>{item.year}</p>
@@ -128,6 +216,21 @@ function Certificate({ item }: { item: Achievement }) {
       <h3>{item.title}</h3>
       <p>{item.year}</p>
     </article>
+  );
+}
+
+/** Phones: one of the two filters as a button, with what it is set to; its choices are on a sheet. */
+function Pick<K extends string>({ label, value, options, onPick }: { label: string; value: K; options: Choice<K>[]; onPick: (k: K) => void }) {
+  const sheet = useRef<HTMLDialogElement>(null);
+  return (
+    <>
+      <button type="button" className="ac-pick__b" aria-haspopup="dialog" data-on={value !== options[0].key || undefined} onClick={() => openSheet(sheet)}>
+        <small>{label}</small>
+        <span>{options.find((o) => o.key === value)!.label}</span>
+        <Icon name="chevron-down" size={18} />
+      </button>
+      <FilterSheet sheet={sheet} title={label} value={value} options={options} onPick={onPick} />
+    </>
   );
 }
 
@@ -192,6 +295,20 @@ function All({ page }: { page: AchievementsPage }) {
               />
             </span>
           </div>
+          <div className="ac-pick">
+            <Pick
+              label={a.all.kind}
+              value={cat}
+              options={(["all", ...kinds] as const).map((c) => ({ key: c, label: a.cats[c], count: of(c, year).length })).filter((o) => o.key === "all" || o.count)}
+              onPick={(c) => choose(c, year)}
+            />
+            <Pick
+              label={a.all.year}
+              value={String(year)}
+              options={[0, ...years].map((y) => ({ key: String(y), label: y ? String(y) : a.all.years, count: of(cat, y).length })).filter((o) => o.key === "0" || o.count)}
+              onPick={(y) => choose(cat, Number(y))}
+            />
+          </div>
         </SecHead>
       </div>
       <ul className={page === "stories" ? "ac-grid" : "ac-cert"} ref={list}>
@@ -228,8 +345,16 @@ function Body({ page }: { page: AchievementsPage }) {
     <>
       <main ref={root} className="ab ac" id="top">
         <PageBanner crumb={a.pages[page]} image={ACHIEVEMENT_IMAGES.banner} parent={{ label: a.title, href: `/${locale}/achievements` }} />
-        {page === "stories" && <Numbers />}
-        <All page={page} />
+        {page === "stories" ? (
+          <div className="ac-hold">
+            <div className="ac-stick">
+              <Numbers />
+              <All page={page} />
+            </div>
+          </div>
+        ) : (
+          <All page={page} />
+        )}
         <LetsConnect index="02" />
       </main>
       <Footer />

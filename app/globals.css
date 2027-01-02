@@ -100,6 +100,8 @@
    Viewport units (vw, vh, svh) are left as they are, as browser zoom leaves them. */
 html {
   font-size: 90%;
+  -webkit-text-size-adjust: 100%; /* iPhones keep the set sizes when turned on their side */
+  text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -152,6 +154,21 @@ textarea {
   font: inherit;
   color: inherit;
   border-radius: 0; /* no corners anywhere, form controls included */
+}
+/* iPhones zoom the page in on any field set under 16px, and stay zoomed. On touch
+   screens what is typed is 16px; the phone hint in the booking card keeps its size. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"]),
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+  .nav__search-form input {
+    font-size: 1.25rem !important;
+  }
+  .bw__field--input input::placeholder {
+    font-size: 0.9375rem;
+  }
 }
 button {
   cursor: pointer;
@@ -403,6 +420,14 @@ ol {
 .tlink:hover::after,
 .tlink:focus-visible::after {
   transform: scaleX(1);
+}
+/* On touch screens the link answers a little above and below its words. */
+@media (pointer: coarse) {
+  .tlink::before {
+    content: "";
+    position: absolute;
+    inset: -8px -6px;
+  }
 }
 
 /* Category chip (the guide's light turquoise badge) */
@@ -1221,7 +1246,7 @@ ol {
   position: absolute;
   inset: 0;
   background: var(--green);
-  transform: scaleY(0);
+  transform: scaleY(var(--filled, 0)); /* Hero.tsx runs --filled from 0 to 1 */
   transform-origin: top;
 }
 
@@ -1565,6 +1590,104 @@ main {
   }
 }
 
+/* Phones: the photo takes about 60% of the screen and carries only the title and
+   its link, with the slide dashes in a row under them. The widget stands below
+   the photo, over its bottom edge. */
+@media (max-width: 899px) {
+  .hero {
+    --lap: 32.4px; /* how far the widget rises over the photo */
+    --row-b: calc(var(--lap) + 23.4px); /* the dashes' distance from the photo's foot */
+    height: auto;
+    min-height: 0;
+    padding-bottom: 28.8px;
+    background: var(--white);
+  }
+  /* The same white behind the hem's clear band, which starts where the hero ends. */
+  .hero::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    height: var(--hem-h);
+    background: inherit;
+  }
+  .hero__stage {
+    position: relative;
+    inset: auto;
+    height: 60svh;
+    min-height: calc(var(--top-clear) + var(--msg-h) + var(--row-b) + 23.4px);
+  }
+  .hero__media .photo__img {
+    object-position: var(--focus) !important; /* over the photo's own, set for wide crops */
+  }
+  .hero__veil,
+  [dir="rtl"] .hero__veil {
+    background: linear-gradient(to bottom, rgba(28, 26, 51, 0.55) 0%, rgba(28, 26, 51, 0.1) 32%, rgba(28, 26, 51, 0.3) 48%, rgba(28, 26, 51, 0.88) 84%);
+  }
+  .hero__slides {
+    bottom: calc(var(--row-b) + 23.4px);
+    justify-content: flex-end;
+    width: calc(100% - var(--gutter) * 2);
+  }
+  .hero__slides::before,
+  .hero__slides::after {
+    content: none;
+  }
+  .hero__slide {
+    align-self: end;
+  }
+  .hero__text {
+    display: none;
+  }
+  .hero__strip {
+    top: auto;
+    bottom: var(--row-b);
+    inset-inline: var(--gutter);
+    flex-direction: row;
+    gap: 7.2px;
+    width: max-content;
+  }
+  .hero__seg {
+    flex: none;
+    width: 36px;
+    height: 3px;
+  }
+  .hero__seg::before {
+    inset: -14px -3.6px -18px;
+  }
+  .hero__seg-fill {
+    transform: scaleX(var(--filled, 0));
+    transform-origin: var(--start) center;
+  }
+  .book {
+    position: relative;
+    bottom: auto;
+    margin-top: calc(var(--lap) * -1);
+  }
+  /* On the white around the widget, the turquoise layer's foot would show as a hairline under the front one. */
+  .sheet > .hem .hem__back {
+    transform: scaleY(0.98);
+  }
+  /* The widget on the same screen has the same button. */
+  .nav[data-home] .nav__book {
+    display: none;
+  }
+}
+
+/* The hospital's sign is at the foot of its photo, where the title stands. Held
+   upright, that photo ends just under the title's top and fades into the ink,
+   so the whole sign shows above the words. */
+@media (max-width: 899px) and (orientation: portrait) {
+  .hero__media:first-child .photo {
+    bottom: calc(var(--row-b) + var(--msg-h) + 10.8px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent);
+    mask-image: linear-gradient(to bottom, #000 86%, transparent);
+  }
+  .hero__media:first-child .photo__img {
+    object-position: 25% 100% !important; /* a small screen trims the sky, not the sign */
+  }
+}
+
 /* Popovers (rendered into <body>) */
 .pop {
   position: fixed;
@@ -1842,6 +1965,39 @@ main {
 .svc__card p {
   margin: 7.2px 0 14.4px;
   color: var(--ink-2);
+}
+
+/* Upright phones: the cards stack. Each holds under the nav while the next one
+   slides up over it, a little lower, so the edges of the earlier ones show. */
+@media (max-width: 599px) and (prefers-reduced-motion: no-preference) {
+  .svc__cards {
+    display: flow-root; /* keeps the last card's margin inside, so the stack leaves as one */
+  }
+  .svc__card {
+    position: sticky;
+    top: calc(var(--nav-h) + 10.8px + var(--i) * 9px);
+    margin-bottom: 25.2px; /* the same on every card: it sets where they all let go */
+    padding: 14.4px 14.4px 7.2px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    box-shadow: 0 -10px 24px -14px rgba(28, 26, 51, 0.1); /* light: five of them add up */
+  }
+  .svc__card p {
+    min-height: 3.2em; /* room for two lines, so no card is taller than the one that covers it */
+    line-height: 1.6;
+  }
+}
+
+/* Tablets and phones on their side: two cards to a row, so a photo never fills the screen. */
+@media (min-width: 600px) and (max-width: 899px) {
+  .svc__cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 25.2px;
+  }
+  .svc__cards > :not(.svc__card) {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
@@ -2285,7 +2441,7 @@ main {
 }
 .why__reason[data-on] .why__more {
   opacity: 1;
-  visibility: visible;
+  visibility: inherit; /* not "visible": it would show through while the whole answer is hidden */
   transition: opacity 0.6s ease 0.25s;
 }
 
@@ -2363,6 +2519,10 @@ main {
   aspect-ratio: 4 / 5;
 }
 @media (max-width: 899px) {
+  /* The full name and its question mark still fit one line on a phone. */
+  [dir="rtl"] .why__q {
+    font-size: 5.7vw;
+  }
   /* A list: number and name on one line, the open reason under them. */
   .why__reasons[data-open] {
     grid-template-columns: 1fr;
@@ -2408,7 +2568,7 @@ main {
     scale: 0.6;
   }
 }
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference), (max-width: 559px) and (prefers-reduced-motion: no-preference) {
   .why__stage {
     position: relative;
     height: 100svh;
@@ -2435,6 +2595,47 @@ main {
     flex-direction: column;
     justify-content: center;
     padding-block: 86.4px 50.4px;
+  }
+}
+/* The same stage on a phone. Its height is the screen with the browser's bar
+   away; --bar keeps the content clear of the part the bar can cover. */
+@media (max-width: 559px) and (prefers-reduced-motion: no-preference) {
+  .why__stage,
+  .heart__stage,
+  .story__stage {
+    --bar: calc(100lvh - 100svh);
+    height: 100lvh;
+    min-height: 0;
+  }
+  .why__mark {
+    margin-inline-start: 0; /* clear of the H at this size */
+  }
+  .why__dot {
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+  }
+  .why__answer {
+    padding-block: 64.8px calc(21.6px + var(--bar));
+  }
+  .why__title {
+    font-size: min(2.1rem, 4.6svh, 7.4vw);
+  }
+  .why__reasons[data-open] {
+    margin-top: clamp(18px, 4svh, 36px);
+  }
+  .why__reason {
+    padding-block: clamp(5.4px, 1.3svh, 12.6px);
+  }
+  .why__pick {
+    grid-template-columns: 4.1rem 1fr;
+  }
+  .why__num {
+    font-size: min(4.8rem, 9svh); /* the open one's size; the others are scaled down (Why.tsx) */
+  }
+  .why__more p {
+    padding: 3.6px 0 7.2px;
+    padding-inline-start: 4.1rem;
   }
 }
 
@@ -2659,6 +2860,9 @@ main {
   .heart__top {
     grid-template-columns: 1fr;
   }
+  .heart__heads {
+    margin-top: 19.8px; /* clear of the label, as the other titles */
+  }
   .heart__texts {
     justify-self: start;
   }
@@ -2668,7 +2872,7 @@ main {
     grid-template-columns: 1fr;
   }
 }
-@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference), (max-width: 559px) and (prefers-reduced-motion: no-preference) {
   .heart__stage {
     position: relative;
     height: 100svh;
@@ -2770,6 +2974,95 @@ main {
   .heart__per {
     font-size: 1rem;
     color: var(--ink-2);
+  }
+}
+/* Phones: one heartbeat to the screen's width. The line is four screens long and
+   slides on by one beat a scroll; each figure stands on its peak (Heart.tsx). */
+.heart__peaks {
+  display: none;
+}
+@media (max-width: 559px) and (prefers-reduced-motion: no-preference) {
+  .heart__stage {
+    height: 100lvh;
+    min-height: 0;
+  }
+  .heart__body {
+    padding-block: 64.8px calc(25.2px + var(--bar));
+  }
+  .heart__top {
+    gap: clamp(9px, 2svh, 18px);
+  }
+  .heart__heads {
+    margin-top: clamp(10.8px, 2.4svh, 19.8px);
+  }
+  .heart__head {
+    font-size: min(6.7vw, 4.6svh, 2.1rem); /* each of its lines on one line */
+  }
+  .heart__text {
+    font-size: min(var(--fs-body), 2.5svh);
+  }
+  .heart__rail {
+    --peak: clamp(2.6rem, min(17vw, 9.5svh), 4.8rem);
+    position: relative;
+    width: 400%;
+    padding-top: calc(var(--peak) * 0.9);
+  }
+  .heart__ecg svg {
+    height: clamp(72px, min(21svh, 40svh - 148px), 190px); /* gives way first on a short screen */
+    max-height: none;
+  }
+  .heart__peaks {
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+  .heart__peak {
+    position: absolute;
+    top: 0;
+    translate: -50% 0;
+  }
+  [dir="rtl"] .heart__peak {
+    translate: 50% 0;
+  }
+  .heart__peak-in {
+    display: block;
+    font-size: var(--peak);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .heart__name {
+    font-size: 11.6vw;
+  }
+  [dir="rtl"] .heart__name {
+    font-size: 13vw;
+  }
+  .heart__spikes,
+  .heart__num {
+    display: none;
+  }
+  .heart__bottom {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 14.4px;
+  }
+  .heart__bottom .cta {
+    flex: none;
+  }
+  .heart__label {
+    font-size: 1.125rem;
+    white-space: normal;
+  }
+  /* The full list stays for screen readers. */
+  .heart__list {
+    display: block;
+    position: absolute;
+    width: 1px;
+    min-width: 0;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 
@@ -2903,6 +3196,56 @@ main {
     gap: 5.4px;
   }
 }
+/* Phones: the photo and the whole list share one screen and hold there; each
+   scroll selects the next story (News.tsx). Nothing passes under the photo. */
+@media (max-width: 559px) and (prefers-reduced-motion: no-preference) {
+  .digest {
+    padding-bottom: 0;
+  }
+  .digest .sec__head {
+    margin-bottom: 0;
+  }
+  .digest__grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: clamp(12.6px, 3svh, 28.8px);
+    height: 100lvh;
+    padding-block: 36px calc(14.4px + 100lvh - 100svh);
+  }
+  .digest__viewer {
+    flex: 0 1 auto;
+    width: auto;
+    margin-inline-start: 14.4px;
+  }
+  .digest__mat {
+    width: 100%;
+    height: min(66vw, 33svh);
+    aspect-ratio: auto;
+  }
+  .digest__block {
+    top: -14.4px;
+    inset-inline-start: -14.4px;
+  }
+  .digest__dots {
+    display: none;
+  }
+  .digest__list {
+    flex: none;
+  }
+  .digest__row,
+  [dir="rtl"] .digest__row {
+    gap: 1.8px;
+    padding-block: clamp(7.2px, 1.6svh, 16.2px);
+  }
+  .digest__date {
+    font-size: 0.875rem;
+  }
+  .digest__title {
+    font-size: min(1.2rem, 2.8svh);
+  }
+}
 
 /* ==========================================================================
    Latest achievements — a full-screen story banner
@@ -2969,7 +3312,7 @@ main {
   position: absolute;
   inset: 0;
   background: var(--green); /* as the hero's strip */
-  transform: scaleY(0);
+  transform: scaleY(var(--filled, 0)); /* Achievements.tsx runs --filled */
   transform-origin: top;
 }
 /* The guide's edge box: fixed to the side of the screen, side strip on its leading edge. */
@@ -3022,7 +3365,7 @@ main {
   line-height: 1.35;
 }
 /* Without the pinned stage (small screens, reduced motion) the rail simply switches stories. */
-@media (max-width: 899px), (prefers-reduced-motion: reduce) {
+@media (min-width: 560px) and (max-width: 899px), (prefers-reduced-motion: reduce) {
   .story__slide {
     opacity: 0;
     transition: opacity 0.6s ease;
@@ -3064,6 +3407,29 @@ main {
   }
   [dir="rtl"] .story__box {
     border-radius: var(--r-img) 0 0 var(--r-img);
+  }
+}
+/* Phones: the web's stage. The box comes in from the far edge and stays fixed to it. */
+@media (max-width: 559px) and (prefers-reduced-motion: no-preference) {
+  .story__stage {
+    height: 100lvh;
+  }
+  .story__rail {
+    top: 32.4px;
+  }
+  .story__tick-fill {
+    transform: scaleX(var(--filled, 0));
+    transform-origin: var(--start) center;
+  }
+  .story__box {
+    inset-inline: var(--gutter) 0;
+    bottom: calc(36px + var(--bar));
+    padding-inline: 19.8px var(--gutter);
+    border-radius: 0;
+  }
+  [dir="rtl"] .story__box {
+    padding-inline: 19.8px var(--gutter);
+    border-radius: 0;
   }
 }
 
@@ -3284,6 +3650,65 @@ main {
   }
   .foot__brand {
     grid-column: 1 / -1;
+  }
+  /* Easy to tap, one link clear of the next. */
+  .foot__brand a,
+  .foot__col a {
+    padding-block: 9px;
+  }
+  .foot__title {
+    margin-bottom: 5.4px;
+  }
+}
+
+/* The phones' own footer: short and centred. */
+.foot__m {
+  display: none;
+}
+@media (max-width: 559px) {
+  .foot__in {
+    display: none;
+  }
+  .foot__m {
+    display: block;
+    text-align: center;
+  }
+  .foot__logo {
+    padding: 30px var(--gutter) 0;
+  }
+  .foot__logo .logo {
+    width: auto;
+    height: 54px;
+    margin-inline: auto;
+  }
+  .foot__logo p {
+    margin-top: 10px;
+    font-weight: 600;
+  }
+  .foot__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 24px;
+    padding: 14px var(--gutter) 16px;
+  }
+  .foot__links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink-2);
+  }
+  .foot__links a[aria-current] {
+    color: var(--turquoise-text);
+    font-weight: 600;
+  }
+  .foot__rights {
+    margin-inline: var(--gutter);
+    padding-block: 18px max(20px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    font-size: 0.8125rem;
+    color: var(--ink-2);
+    text-wrap: balance;
   }
 }
 

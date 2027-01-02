@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, useGSAP, ScrollTrigger, MOTION_OK, DESKTOP } from "@/lib/gsap";
+import { gsap, useGSAP, ScrollTrigger, MOTION_OK, DESKTOP, PHONE, BETWEEN } from "@/lib/gsap";
 import { createSteps } from "@/lib/steps";
 import { BCI_URL } from "@/lib/content";
 import { useSite } from "./SiteContext";
@@ -45,6 +45,9 @@ const fmt = (v: number) => Math.round(v).toLocaleString("en-US");
  * one more heartbeat, then stops while the figure counts to the next statistic.
  * Each statistic brings its own headline and text: the whole block changes
  * with it, only the section's label stays.
+ *
+ * On a phone one heartbeat fills the screen's width: each scroll carries the line
+ * on to the next beat, and that beat's figure springs out of its peak.
  */
 export default function Heart() {
   const { t, rtl, scrollTo } = useSite();
@@ -58,7 +61,9 @@ export default function Heart() {
       const q = gsap.utils.selector(root);
       const mm = gsap.matchMedia();
 
-      mm.add(`${MOTION_OK} and ${DESKTOP}`, () => {
+      const pinned = (phone: boolean) => () => {
+        // How far a line moves to be out of its mask: Arabic letters and their marks reach past the line.
+        const out = rtl ? 165 : 112;
         const stage = q<HTMLElement>(".heart__stage")[0];
         const line = q<SVGSVGElement>(".heart__ecg svg")[0];
         const trace = q<SVGPathElement>(".heart__trace")[0];
@@ -67,6 +72,14 @@ export default function Heart() {
         const labels = q<HTMLElement>(".heart__label .mask__in");
         const cta = q<HTMLElement>(".heart__bottom .cta")[0];
         const spikes = q<HTMLButtonElement>(".heart__spike");
+        // Phone: the line is four screens long, and a figure stands on each peak.
+        const rail = q<HTMLElement>(".heart__rail")[0];
+        const peaks = q<HTMLElement>(".heart__peak-in");
+        const peakCounts = h.stats.map(() => ({ v: 0 }));
+        const hidePeak = (k: number, duration = 0.35) => gsap.to(peaks[k], { scale: 0, autoAlpha: 0, duration, ease: "power2.in", overwrite: true });
+        const toBeat = (k: number, delay = 0, duration = 1.1) =>
+          gsap.to(rail, { xPercent: ((rtl ? 1 : -1) * 100 * k) / n, duration, delay, ease: "power3.inOut", overwrite: true });
+        if (phone) gsap.set(peaks, { scale: 0, autoAlpha: 0, transformOrigin: "50% 100%" });
         // Per-statistic copy. The opening timeline owns the outer line masks of
         // copy 0 and the texts' wrapper; the swaps below own only the inner
         // lines and the individual texts, so the two never fight.
@@ -79,7 +92,7 @@ export default function Heart() {
         const count = { v: 0 };
         let shown = -1;
         // "Heart" travels on the start side, "Center" on the end side.
-        const off = (side: -1 | 1) => side * (rtl ? -1 : 1) * innerWidth * 0.75;
+        const off = (side: -1 | 1) => side * (rtl ? -1 : 1) * innerWidth * (phone ? 1.1 : 0.75);
 
         // The line is the stats' own line, never moved: the name is set around it,
         // "Heart" just above and "Center" just below.
@@ -100,17 +113,17 @@ export default function Heart() {
         };
         gsap.set(trace, { strokeDasharray: len });
         gsap.set(tip, { strokeDasharray: `${TIP} ${len + TIP}` });
-        gsap.set(labels, { yPercent: 110 });
+        gsap.set(labels, { yPercent: out });
         gsap.set(heads, { visibility: "visible" });
-        lns.forEach((l, i) => gsap.set(l, { yPercent: i ? 112 : 0 }));
+        lns.forEach((l, i) => gsap.set(l, { yPercent: i ? out : 0 }));
         gsap.set(texts, { autoAlpha: (i: number) => (i ? 0 : 1) });
 
         /** Swaps the headline and text from copy `a` to copy `b`. */
         const swapCopy = (a: number, b: number, delay = 0) => {
           if (a === b) return;
           const up = b > a;
-          gsap.to(lns[a], { yPercent: up ? -112 : 112, duration: 0.45, delay, ease: "power3.in", stagger: 0.04, overwrite: true });
-          gsap.fromTo(lns[b], { yPercent: up ? 112 : -112 }, { yPercent: 0, duration: 1, delay: delay + 0.4, ease: "expo.out", stagger: 0.08, overwrite: true });
+          gsap.to(lns[a], { yPercent: up ? -out : out, duration: 0.45, delay, ease: "power3.in", stagger: 0.04, overwrite: true });
+          gsap.fromTo(lns[b], { yPercent: up ? out : -out }, { yPercent: 0, duration: 1, delay: delay + 0.4, ease: "expo.out", stagger: 0.08, overwrite: true });
           gsap.to(texts[a], { autoAlpha: 0, y: up ? -14 : 14, duration: 0.4, delay, ease: "power2.in", overwrite: true });
           gsap.fromTo(texts[b], { autoAlpha: 0, y: up ? 18 : -18 }, { autoAlpha: 1, y: 0, duration: 0.9, delay: delay + 0.5, ease: "expo.out", overwrite: true });
           heads.forEach((hd, i) => hd.toggleAttribute("aria-hidden", i !== b));
@@ -134,10 +147,30 @@ export default function Heart() {
             overwrite: true,
             onUpdate: () => (num.textContent = fmt(count.v)),
           });
+          if (phone) {
+            toBeat(k, delay);
+            peaks.forEach((p, i) => {
+              if (i > k) return void hidePeak(i);
+              const c = peakCounts[i];
+              if (i < k) {
+                // Passed on the way: it stands on its peak, at its full figure.
+                gsap.to(p, { scale: 1, autoAlpha: 1, duration: 0.3, overwrite: true });
+                gsap.killTweensOf(c);
+                c.v = h.stats[i].value;
+                p.textContent = fmt(c.v);
+                return;
+              }
+              // The beat's peak is halfway along its stretch of the line: the figure comes as the trace gets there.
+              gsap.fromTo(p, { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.9, delay: delay + 0.6, ease: "back.out(1.9)", overwrite: true });
+              c.v = 0;
+              p.textContent = "0";
+              gsap.to(c, { v: h.stats[i].value, duration: 1.2, delay: delay + 0.6, ease: "power3.out", overwrite: true, onUpdate: () => (p.textContent = fmt(c.v)) });
+            });
+          }
           labels.forEach((l, i) => {
-            if (i === k) gsap.fromTo(l, { yPercent: up ? 110 : -110 }, { yPercent: 0, duration: 0.9, delay: delay + 0.55, ease: "expo.out", overwrite: true });
-            else if (i === shown) gsap.to(l, { yPercent: up ? -110 : 110, duration: 0.45, delay, ease: "power3.in", overwrite: true });
-            else gsap.set(l, { yPercent: 110 });
+            if (i === k) gsap.fromTo(l, { yPercent: up ? out : -out }, { yPercent: 0, duration: 0.9, delay: delay + 0.55, ease: "expo.out", overwrite: true });
+            else if (i === shown) gsap.to(l, { yPercent: up ? -out : out, duration: 0.45, delay, ease: "power3.in", overwrite: true });
+            else gsap.set(l, { yPercent: out });
           });
           shown = k;
           spikes.forEach((s, i) => (i === k ? s.setAttribute("aria-current", "true") : s.removeAttribute("aria-current")));
@@ -159,7 +192,7 @@ export default function Heart() {
           .to(q(".heart__word--b .heart__word-mid"), { x: off(-1), autoAlpha: 0, duration: 0.8, ease: "power3.in" }, 0.05)
           .fromTo(q(".heart__top .bl__bar"), { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: "expo.out", immediateRender: true }, 0.55)
           .fromTo(q(".heart__top .bl__text"), { xPercent: rtl ? 105 : -105 }, { xPercent: 0, duration: 0.8, ease: "expo.out", immediateRender: true }, 0.65)
-          .fromTo(q(".heart__head--0 .mask__in"), { yPercent: 112 }, { yPercent: 0, duration: 1.1, ease: "expo.out", stagger: 0.09, immediateRender: true }, 0.65)
+          .fromTo(q(".heart__head--0 .mask__in"), { yPercent: out }, { yPercent: 0, duration: 1.1, ease: "expo.out", stagger: 0.09, immediateRender: true }, 0.65)
           .fromTo(q(".heart__texts"), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 1, ease: "expo.out", immediateRender: true }, 0.8)
           .fromTo(q(".heart__num, .heart__caption"), { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 1, ease: "expo.out", stagger: 0.08, immediateRender: true }, 0.8)
           .call(() => cta.classList.add("is-in"), [], 1.05);
@@ -168,16 +201,20 @@ export default function Heart() {
         const close = () => {
           swap.timeScale(1.8).reverse();
           cta.classList.remove("is-in");
+          if (phone) {
+            toBeat(0, 0, 0.7);
+            peaks.forEach((_, i) => hidePeak(i, 0.25));
+          }
           gsap.to(ecg, { p: 0, duration: 0.5, onUpdate: drawEcg, overwrite: true });
           gsap.to(count, { v: 0, duration: 0.5, overwrite: true, onUpdate: () => (num.textContent = fmt(count.v)) });
-          gsap.to(labels, { yPercent: 110, duration: 0.3, overwrite: true });
+          gsap.to(labels, { yPercent: out, duration: 0.3, overwrite: true });
           shown = -1;
           spikes.forEach((s) => s.removeAttribute("aria-current"));
           // Leave copy 0 ready for the next opening: the current copy slides out
           // now, copy 0 is put back once the closing has hidden its masks.
           if (copy !== 0) {
             const was = copy;
-            gsap.to(lns[was], { yPercent: 112, duration: 0.4, ease: "power3.in", overwrite: true });
+            gsap.to(lns[was], { yPercent: out, duration: 0.4, ease: "power3.in", overwrite: true });
             gsap.to(texts[was], { autoAlpha: 0, duration: 0.3, overwrite: true });
             gsap.set(lns[0], { yPercent: 0, delay: 1.1 });
             gsap.set(texts[0], { autoAlpha: 1, y: 0, delay: 1.1 });
@@ -189,7 +226,8 @@ export default function Heart() {
         const steps = createSteps({
           trigger: stage,
           steps: n + 1,
-          stepVh: 60,
+          stepVh: phone ? 50 : 60,
+          hold: phone ? 0.35 : 0,
           scrollTo,
           onStep: (i, prev) => {
             if (i === 0) return close();
@@ -207,10 +245,12 @@ export default function Heart() {
           swap.kill();
           ScrollTrigger.removeEventListener("refresh", align);
         };
-      });
+      };
+      mm.add(`${MOTION_OK} and ${DESKTOP}`, pinned(false));
+      mm.add(`${MOTION_OK} and ${PHONE}`, pinned(true));
 
-      // Small screens: no pin. Each figure counts once as it enters.
-      mm.add(`${MOTION_OK} and (max-width: 899px)`, () => {
+      // In between: no pin. Each figure counts once as it enters.
+      mm.add(`${MOTION_OK} and ${BETWEEN}`, () => {
         const cta = q<HTMLElement>(".heart__bottom .cta")[0];
         ScrollTrigger.create({ trigger: cta, start: "top 94%", once: true, onEnter: () => cta.classList.add("is-in") });
         q<HTMLElement>(".heart__row").forEach((row, i) => {
@@ -222,7 +262,7 @@ export default function Heart() {
             duration: 1.6,
             ease: "power3.out",
             onUpdate: () => (el.textContent = fmt(state.v)),
-            scrollTrigger: { trigger: row, start: "top 88%", once: true },
+            scrollTrigger: { trigger: row, start: "top 88%" },
           });
         });
       });
@@ -280,11 +320,21 @@ export default function Heart() {
           </header>
 
           <div className="heart__ecg">
-            <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden>
-              <path d={D} className="heart__ghost" />
-              <path d={D} className="heart__trace" />
-              <path d={D} className="heart__tip" />
-            </svg>
+            <div className="heart__rail">
+              <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden>
+                <path d={D} className="heart__ghost" />
+                <path d={D} className="heart__trace" />
+                <path d={D} className="heart__tip" />
+              </svg>
+              {/* Phones: each figure stands on its beat's peak. */}
+              <div className="heart__peaks" aria-hidden>
+                {h.stats.map((s, k) => (
+                  <span className="heart__peak" key={s.label} style={{ insetInlineStart: `${PEAKS[k] * 100}%` }}>
+                    <span className="heart__peak-in">{fmt(s.value)}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
             {/* Desktop: each spike is a way to its statistic. */}
             <div className="heart__spikes">
               {h.stats.map((s, k) => (

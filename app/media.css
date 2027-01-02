@@ -1281,11 +1281,20 @@
 }
 .fs__time {
   margin-inline: 9px;
+  white-space: nowrap;
   font-size: 0.9375rem;
   font-variant-numeric: tabular-nums;
 }
 .fs__time + .fs__b {
   margin-inline-start: auto;
+}
+@media (max-width: 359px) {
+  .fs__bar {
+    gap: 2px;
+  }
+  .fs__bar .fs__b {
+    width: 42px;
+  }
 }
 .fs__b,
 .fs__x {

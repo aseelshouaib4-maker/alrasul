@@ -36,7 +36,7 @@ export function Services({ dept, index }: { dept: Department; index: string }) {
         gsap.set(part(cards, ".ds__sq"), { scale: 0 });
         gsap.set(part(cards, "h3, p"), { autoAlpha: 0, y: 26 });
         const grid = root.current!.querySelector(".ds__grid");
-        gsap.fromTo(grid, { "--grow": 0 }, { "--grow": 1, duration: 1.5, ease: "expo.inOut", scrollTrigger: { trigger: grid, start: "top 82%", once: true } });
+        gsap.fromTo(grid, { "--grow": 0 }, { "--grow": 1, duration: 1.5, ease: "expo.inOut", scrollTrigger: { trigger: grid, start: "top 82%" } });
         ScrollTrigger.batch(cards, {
           start: "top 82%",
           once: true,

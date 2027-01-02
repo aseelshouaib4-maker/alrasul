@@ -325,7 +325,9 @@ export function DatePicker({
   const fmt = useMemo(() => new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "long", year: first ? "numeric" : undefined }), [locale, first]);
   const monthFmt = useMemo(() => new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }), [locale]);
   const dayFmt = useMemo(() => new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" }), [locale]);
-  const wdFmt = useMemo(() => new Intl.DateTimeFormat(locale, { weekday: "short" }), [locale]);
+  // Arabic has no short day names (they come out whole and run together), so it takes the one-letter ones.
+  const wdFmt = useMemo(() => new Intl.DateTimeFormat(locale, { weekday: locale.startsWith("ar") ? "narrow" : "short" }), [locale]);
+  const wdName = useMemo(() => new Intl.DateTimeFormat(locale, { weekday: "long" }), [locale]);
   const numFmt = useMemo(() => new Intl.NumberFormat(locale), [locale]);
 
   useEffect(() => {
@@ -343,7 +345,7 @@ export function DatePicker({
     const start = addDays(first, -((first.getDay() + 6) % 7));
     return Array.from({ length: 6 }, (_, w) => Array.from({ length: 7 }, (_, d) => addDays(start, w * 7 + d)));
   }, [focus]);
-  const weekdays = useMemo(() => Array.from({ length: 7 }, (_, i) => wdFmt.format(new Date(2024, 0, 1 + i))), [wdFmt]);
+  const weekdays = useMemo(() => Array.from({ length: 7 }, (_, i) => new Date(2024, 0, 1 + i)).map((d) => ({ short: wdFmt.format(d), name: wdName.format(d) })), [wdFmt, wdName]);
 
   const move = (d: Date) => setFocus(clamp(d));
   const rtl = typeof document !== "undefined" && document.documentElement.dir === "rtl";
@@ -420,8 +422,8 @@ export function DatePicker({
             <div className="cal__grid" role="grid" aria-label={monthFmt.format(focus)} ref={grid} onKeyDown={onGridKey}>
               <div role="row" className="cal__row">
                 {weekdays.map((w) => (
-                  <span role="columnheader" className="cal__wd" key={w}>
-                    {w}
+                  <span role="columnheader" className="cal__wd" key={w.name} aria-label={w.name}>
+                    {w.short}
                   </span>
                 ))}
               </div>

@@ -130,8 +130,8 @@ export const departmentIntros: Record<Locale, Record<DepartmentSlug, Intro>> = {
 
 /** The few words of this page that lib/departments.ts does not have. */
 export const departmentPageWords = {
-  en: { about: "About the department", book: "Book", view: "View profile" },
-  ar: { about: "عن القسم", book: "احجز", view: "عرض الملف" },
+  en: { about: "About the department", book: "Book", view: "View profile", filter: "Filter", close: "Close", remove: "Remove filter", name: "Doctor’s name" },
+  ar: { about: "عن القسم", book: "احجز", view: "عرض الملف", filter: "تصفية", close: "إغلاق", remove: "إزالة التصفية", name: "اسم الطبيب" },
 } satisfies Record<Locale, unknown>;
 
 /**

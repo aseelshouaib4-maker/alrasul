@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { gsap, useGSAP, MOTION_OK, PHONE } from "@/lib/gsap";
 import { HERO_IMAGES } from "@/lib/testImages";
 import { useSite } from "./SiteContext";
 import { BrandLabel, Cta, Lines, Photo } from "./ui";
@@ -60,12 +61,43 @@ function MessageForm() {
  * The footer (components/Footer.tsx) follows.
  */
 export default function Contact() {
-  const { t } = useSite();
+  const { t, rtl } = useSite();
   const c = t.contact;
+  const root = useRef<HTMLElement>(null);
+
+  // Phones: the ways to reach us come in one by one over the photo, then the form's lines draw themselves.
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(`${MOTION_OK} and ${PHONE}`, () => {
+        const q = gsap.utils.selector(root);
+        const start = rtl ? 1 : -1;
+        const replay = "play none none reverse";
+        gsap.from(q(".contact__facts > div"), {
+          x: 48 * start,
+          autoAlpha: 0,
+          duration: 1,
+          ease: "expo.out",
+          stagger: 0.14,
+          scrollTrigger: { trigger: q(".contact__facts")[0], start: "top 82%", toggleActions: replay, refreshPriority: -1 },
+        });
+        q<HTMLElement>(".cform__field").forEach((field) =>
+          gsap.from(field, {
+            clipPath: rtl ? "inset(0% 0% 0% 100%)" : "inset(0% 100% 0% 0%)",
+            clearProps: "clipPath",
+            duration: 1.1,
+            ease: "expo.out",
+            scrollTrigger: { trigger: field, start: "top 90%", refreshPriority: -1 },
+          }),
+        );
+      });
+    },
+    { scope: root, dependencies: [rtl], revertOnUpdate: true },
+  );
 
   return (
     <>
-      <section className="contact" id="contact">
+      <section className="contact" id="contact" ref={root}>
         <div className="contact__media" data-wipe="" data-parallax="">
           <Photo src={HERO_IMAGES[0]} alt="" sizes="(max-width: 900px) 100vw, 50vw" />
           <span className="contact__veil" aria-hidden />

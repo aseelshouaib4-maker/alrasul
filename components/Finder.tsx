@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
+import { gsap, useGSAP, MOTION_OK, PHONE } from "@/lib/gsap";
 import { FIND_IMAGES } from "@/lib/testImages";
 import { SHOW_DEPARTMENTS } from "@/lib/content";
 import { useSite } from "./SiteContext";
@@ -38,6 +38,19 @@ export default function Finder() {
           .from(q(".find__sub"), { y: 64, autoAlpha: 0, duration: 1.2, ease: "expo.out" }, 0.6)
           .from(q(".find__frame"), { xPercent: -8 * back, yPercent: 8, autoAlpha: 0, duration: 1.1, ease: "expo.out" }, 1)
           .from(q(".find__dots"), { autoAlpha: 0, duration: 1.2, ease: "power2.out" }, 1.1);
+      });
+      // Phones: the tint opens out to the screen's edges as it comes in, and the two photos drift apart with the scroll.
+      mm.add(`${MOTION_OK} and ${PHONE}`, () => {
+        const q = gsap.utils.selector(root);
+        const side = rtl ? -1 : 1;
+        gsap.fromTo(
+          root.current,
+          { clipPath: "inset(0% 9% 0% 9%)" },
+          { clipPath: "inset(0% 0% 0% 0%)", ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "top 35%", scrub: 0.4, refreshPriority: -1 } },
+        );
+        const drift = { trigger: q(".find__art")[0], start: "top bottom", end: "bottom top", scrub: 0.6, refreshPriority: -1 };
+        gsap.fromTo(q(".find__main"), { y: 34 }, { y: -34, ease: "none", scrollTrigger: { ...drift } });
+        gsap.fromTo(q(".find__sub"), { x: 26 * side }, { x: -10 * side, ease: "none", scrollTrigger: { ...drift } });
       });
     },
     { scope: root, dependencies: [rtl], revertOnUpdate: true },

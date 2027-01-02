@@ -173,6 +173,9 @@
   font-weight: 400;
   color: var(--ink-2);
 }
+.fnd__bar p span {
+  margin-inline-start: 0.3em;
+}
 .fnd__bar p span::before {
   content: "· ";
 }
@@ -356,5 +359,104 @@
   }
   .dcard {
     --h: 168px;
+  }
+}
+/* The smallest phones: the longest name ("Hospitalization") stays inside its card. */
+@media (max-width: 359px) {
+  .dcard__name {
+    font-size: 1.0625rem;
+  }
+  .dcard__words {
+    padding-inline-end: 8px;
+  }
+}
+
+/* ---- Upright phones ------------------------------------------------------- */
+@media (max-width: 559px) {
+  /* The quick specialties: one row to swipe, out to the panel's edges. */
+  .fnd__tags {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin: 18px -24px 0;
+    padding-inline: 24px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .fnd__tags::-webkit-scrollbar {
+    display: none;
+  }
+  .fnd__tags li {
+    flex: none;
+  }
+  .fnd__tags button {
+    padding-inline: 14px;
+    border: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  .fnd__tags button[aria-pressed="true"] {
+    border-color: var(--turquoise);
+    background: var(--tint);
+  }
+  .fnd__tags button::after {
+    display: none;
+  }
+
+  /* All departments: tiles, two to a row, the picture over the words. */
+  .dcards__grid {
+    gap: 12px;
+  }
+  .dcards__grid > li:nth-child(n) {
+    grid-column: span 3 !important;
+  }
+  .dcard {
+    --pic: clamp(118px, 37vw, 176px);
+    flex-direction: column;
+    align-items: stretch;
+    height: 100%;
+  }
+  .dcard__obj {
+    position: relative;
+    flex: none;
+    inset: auto;
+    height: var(--pic);
+    overflow: hidden;
+    /* the photo's ground runs out into the card's colour */
+    mask-image: linear-gradient(to bottom, #000 78%, transparent);
+  }
+  .dcard__words {
+    padding: 10px 14px 18px;
+  }
+  .dcard__name {
+    font-size: min(1.2rem, 4.6vw);
+    text-wrap: wrap;
+  }
+  .dcard__n {
+    margin-top: 6px;
+    font-size: 0.9375rem;
+  }
+  /* The odd one at the end keeps the whole row, its picture beside its words. */
+  .dcards__grid > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1 !important;
+  }
+  .dcards__grid > li:last-child:nth-child(odd) .dcard {
+    flex-direction: row;
+    align-items: center;
+    height: 150px;
+  }
+  .dcards__grid > li:last-child:nth-child(odd) .dcard__obj {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    mask-image: none;
+  }
+  .dcards__grid > li:last-child:nth-child(odd) .dcard__words {
+    padding: 0;
+    padding-inline: 54% 14px;
+  }
+}
+@media (max-width: 359px) {
+  .fnd__field {
+    gap: 8px;
+    padding-inline: 12px;
   }
 }

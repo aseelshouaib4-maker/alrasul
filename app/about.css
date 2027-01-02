@@ -212,6 +212,12 @@
 .bn__crumbs a:hover {
   text-decoration-color: currentColor;
 }
+/* On touch screens the whole line height and a little more can be tapped; inline, so nothing moves. */
+@media (pointer: coarse) {
+  :is(.bn__crumbs, .dh__crumbs, .dt__crumbs) a {
+    padding-block: 10px;
+  }
+}
 .bn__crumbs [aria-current] {
   color: var(--white);
 }

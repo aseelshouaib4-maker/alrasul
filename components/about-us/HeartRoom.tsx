@@ -62,7 +62,7 @@ export default function HeartRoom() {
           })
           .fromTo(".au-heart__veil", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.8, ease: "power2.out" }, 0)
           .from(".au-heart__copy .bl", { autoAlpha: 0, duration: 0.7 }, 0)
-          .from(".au-heart__copy .mask__in", { yPercent: 112, duration: 1.2, ease: "expo.out", stagger: 0.1 }, 0.1)
+          .from(".au-heart__copy .mask__in", { yPercent: rtl ? 165 : 112, duration: 1.2, ease: "expo.out", stagger: 0.1 }, 0.1)
           .from(".au-heart__text", { autoAlpha: 0, y: 24, duration: 1, ease: "expo.out" }, 0.4);
       });
       mm.add("(prefers-reduced-motion: reduce)", () => root.current!.querySelector(".cta")!.classList.add("is-in"));

@@ -24,6 +24,13 @@ const R = {
 /** Hero slider: one per slide (also the contact photo: the building) */
 export const HERO_IMAGES = [R.building, R.emergency, R.cathLab];
 
+/** The part of each hero photo a phone's narrow crop keeps in view, in the same order. */
+export const HERO_FOCUS = [
+  "25% 50%", // the hospital's sign, name and logo (globals.css sets this photo above the title)
+  "80% 50%", // the staff behind the desk
+  "84% 50%", // the team's faces, without the screen
+];
+
 /** Featured services: Emergency, Cardiology, Maternity, Diagnostics, Surgery — one photo each */
 export const SERVICE_IMAGES = [R.emergency, R.cardiology, R.maternity, R.diagnostics, R.surgery];
 

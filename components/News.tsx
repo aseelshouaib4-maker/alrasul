@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, useGSAP, MOTION_OK, PHONE } from "@/lib/gsap";
+import { createSteps } from "@/lib/steps";
 import { SHOW_MEDIA } from "@/lib/content";
 import { NEWS_IMAGES } from "@/lib/testImages";
 import { useSite } from "./SiteContext";
@@ -12,10 +13,11 @@ import { BrandLabel, Cta, isRemote, Lines } from "./ui";
  * Latest news as an index and a viewer: the list on one side, the
  * selected one's photo in a white mount on the other, a turquoise block behind
  * its top corner and Find care's dot field behind its lower far corner.
- * Pointing at or focusing a row brings its photo up.
+ * Pointing at or focusing a row brings its photo up. On a phone the photo
+ * and the whole list hold on the screen together, and each scroll selects the next.
  */
 export default function News() {
-  const { t, href } = useSite();
+  const { t, href, scrollTo } = useSite();
   const page = SHOW_MEDIA ? href("/media") : "#";
   const nw = t.news;
   const root = useRef<HTMLElement>(null);
@@ -39,6 +41,23 @@ export default function News() {
     gsap.to(sheets[i], { clipPath: "inset(0% 0% 0% 0%)", duration: 0.85, ease: "expo.out", overwrite: true });
     gsap.fromTo(sheets[i].querySelector("img"), { scale: 1.08 }, { scale: 1, duration: 1.2, ease: "expo.out", overwrite: true });
   });
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(`${MOTION_OK} and ${PHONE}`, () => {
+        createSteps({
+          trigger: root.current!.querySelector(".digest__grid")!,
+          steps: nw.items.length,
+          stepVh: 45,
+          hold: 0.3,
+          onStep: (i) => show(i),
+          scrollTo,
+        });
+      });
+    },
+    { scope: root },
+  );
 
   return (
     <section className="digest sec" id="news" ref={root}>
@@ -77,7 +96,7 @@ export default function News() {
                 href={page}
                 className="digest__row"
                 aria-current={active === i ? "true" : undefined}
-                onPointerEnter={() => show(i)}
+                onPointerEnter={(e) => e.pointerType === "mouse" && show(i)}
                 onFocus={() => show(i)}
               >
                 <span className="digest__date">{it.date}</span>

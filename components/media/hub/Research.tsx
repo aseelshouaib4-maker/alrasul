@@ -8,6 +8,7 @@ import { SecHead } from "../../about/parts";
 import { useSite } from "../../SiteContext";
 import { Cta, LogoMark, Photo } from "../../ui";
 import { motionOk, useDetailHref, useMedia, useMediaHref } from "../parts";
+import { Swipe } from "./Swipe";
 import { Line, Meta, pick, useEntrance, type Head } from "./shared";
 
 /** The words of one paper. Its title is in the list beside it, so it is not said twice. */
@@ -30,11 +31,49 @@ function Page({ it }: { it: Article }) {
 }
 
 /**
+ * The papers on phones: one whole card each, with its photo, title and summary,
+ * to swipe through. Nothing waits for a pointer.
+ */
+function Deck({ items }: { items: { it: Article; label: string; photo: string; to: string }[] }) {
+  const m = useMedia();
+  return (
+    <div className="mr__deck">
+      <Swipe n={items.length} className="mr__cards">
+        {items.map(({ it, label, photo, to }) => (
+          <li key={it.slug}>
+            <a className="mr__card" href={to}>
+              <span className="mr__shot">
+                <Photo src={photo} sizes="90vw" />
+              </span>
+              <span className="mr__words">
+                <small>
+                  <b>{label}</b>
+                  {it.date}
+                </small>
+                <h3>{it.title}</h3>
+                <p>{it.abstract}</p>
+                <span className="mr__end">
+                  <strong>
+                    {m.hub.readArticle}
+                    <Line d="arrow" />
+                  </strong>
+                  <span>{m.common.minRead(it.minutes)}</span>
+                </span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </Swipe>
+    </div>
+  );
+}
+
+/**
  * Scientific articles: titles on one side, the paper itself on the other. Point
- * at a title and its paper comes to the front. Without a pointer, and on small
- * screens, the first tap opens the summary under the title.
+ * at a title and its paper comes to the front. Without a pointer, and on
+ * tablets, the first tap opens the summary under the title; phones get the Deck.
  * `own` is for a doctor's page: that doctor's papers instead of the hospital's, with a photo each.
- * There the pile stays on small screens too, above the titles, and a tap brings the paper forward.
+ * There the pile stays on tablets too, above the titles, and a tap brings the paper forward.
  */
 export function Research({ index, own, head }: { index: string; own?: (Article & { photo: string })[]; head?: Head }) {
   const m = useMedia();
@@ -65,6 +104,7 @@ export function Research({ index, own, head }: { index: string; own?: (Article &
   useEntrance(root, (tl, q) => {
     tl.from(q(".mr__row"), { y: 44, autoAlpha: 0, stagger: 0.08 })
       .from(q(".mr__desk"), { y: 130, autoAlpha: 0, duration: 1.4 }, 0.5);
+    tl.from(q(".mr__card, .mh-turn"), { y: 60, autoAlpha: 0, stagger: 0.1 }, 0);
   });
 
   const go = (e: React.MouseEvent, i: number) => {
@@ -82,13 +122,15 @@ export function Research({ index, own, head }: { index: string; own?: (Article &
   return (
     <section className={own ? "sec mr mr--own" : "sec mr"} id="articles" ref={root}>
       <SecHead index={index} label={head?.label ?? m.hub.articles.eyebrow} lines={head?.lines ?? [m.hub.articles.lines.join(" ")]}>
-        {!own && <Cta href={href("articles")}>{m.hub.articles.all}</Cta>}
+        {!own && <Cta className="mh-top" href={href("articles")}>{m.hub.articles.all}</Cta>}
       </SecHead>
+      <Deck items={items.map((it) => ({ it, label: own ? it.kind : m.articles.fields[it.field], photo: photo(it), to: detail("articles", it.slug) }))} />
+      {!own && <Cta className="mh-end" href={href("articles")}>{m.hub.articles.all}</Cta>}
       <div className="mr__grid">
         <ol>
           {items.map((it, i) => (
             <li key={it.slug} className="mr__row" data-on={i === at}>
-              <a href={detail("articles", it.slug)} onPointerEnter={(e) => e.pointerType === "mouse" && show(i)} onFocus={(e) => e.currentTarget.matches(":focus-visible") && show(i)} onClick={(e) => go(e, i)}>
+              <a href={detail("articles", it.slug)} onPointerEnter={(e) => e.pointerType === "mouse" && matchMedia("(min-width: 900px)").matches && show(i)} onFocus={(e) => e.currentTarget.matches(":focus-visible") && show(i)} onClick={(e) => go(e, i)}>
                 <span className="mr__field">{own ? it.by : m.articles.fields[it.field]}</span>
                 <h3>{it.title}</h3>
               </a>

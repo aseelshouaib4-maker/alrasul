@@ -91,3 +91,37 @@
   .mr--own .mr__fold p { display: none; }
   .mr--own .mr__read { padding: 0 0 14px; }
 }
+
+/* ---- Phones: the doctor first, then the name and the words ---- */
+@media (max-width: 559px) {
+  .hr__art { order: -1; height: clamp(290px, 88vw, 420px); margin-top: 6px; }
+  .hr__rise { padding-block: 44px 48px; }
+  /* The figure is cut flat at the waist: it stands on the block's own edge here, not the section's. */
+  .hr__block { inset: 14cqh 7cqw 0; }
+  .hr__frame { inset-block: 22cqh -14px; }
+  .hr__who { inset: 2cqh 7cqw 0; overflow: clip; }
+}
+
+/* ---- Phones: the podcasts open with their cover, one photo across the screen, the name and a small tag on it ---- */
+@media (max-width: 559px) {
+  .dr > .mp { padding-top: 0; }
+  .dr .mp__cover { order: -1; height: clamp(380px, 112vw, 500px); min-height: 0; margin-inline: calc(var(--gutter) * -1); }
+  .dr .mp__back, .dr .mp__name .logo { display: none; }
+  .dr .mp__photo { inset: 0; }
+  .dr .mp__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(28, 26, 51, 0.88), rgba(28, 26, 51, 0.5) 26%, rgba(28, 26, 51, 0) 58%); }
+  .dr .mp__name { inset-inline: 0; width: auto; padding: 0 var(--gutter) 26px; background: none; box-shadow: none; color: var(--white); }
+  .dr .mp__name > div { display: flex; flex-direction: column; align-items: flex-start; }
+  .dr .mp__name p { order: -1; padding: 4px 11px; background: var(--white); color: var(--ink); font-size: 0.95rem; font-weight: 600; }
+  .dr .mp__name h3 { margin: 12px 0 0; font-size: 1.9rem; text-wrap: balance; }
+}
+
+/* ---- Phones: the achievements are a pile in the middle of the screen; each slides over the one before ---- */
+@media (max-width: 559px) and (prefers-reduced-motion: no-preference) {
+  .ax ul { display: block; padding-inline: var(--gutter); }
+  .ax li { --h: clamp(340px, 62svh, 540px); position: sticky; top: calc((100svh + var(--nav-h) - var(--h)) / 2 + (var(--i) - 1) * 9px); border-top: 3px solid var(--white); background: var(--white); box-shadow: 0 0 0 1px var(--line), 0 -12px 26px -14px rgba(28, 26, 51, 0.22); }
+  /* The space between them is the time each one has to itself; the last has its own after it, then all leave together. */
+  .ax li + li { margin-top: 32svh; }
+  .ax ul::after { content: ""; display: block; height: 26svh; }
+  .ax li .ax__pic { height: var(--h); }
+  .dr > .ax { padding-bottom: clamp(72px, 6.6vw, 104px); }
+}

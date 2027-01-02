@@ -64,7 +64,7 @@ export function Openings({ items }: { items: Vacancy[] }) {
   return (
     <section className="jobs" id="vacancies" ref={root}>
       <SecHead index="01" label={t.label} lines={t.lines}>
-        {fields.length > 1 && <Filter label={t.filter} value={field} onChange={pick} options={(["all", ...fields] as const).map((f) => ({ key: f, label: c.fields[f] }))} />}
+        {fields.length > 1 && <Filter label={t.filter} value={field} onChange={pick} options={(["all", ...fields] as const).map((f) => ({ key: f, label: c.fields[f], count: items.filter((x) => f === "all" || x.field === f).length }))} />}
       </SecHead>
       {!items.length && <p className="jobs__none">{t.none}</p>}
       <ul ref={list}>

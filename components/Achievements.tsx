@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { gsap, useGSAP, ScrollTrigger, MOTION_OK, DESKTOP } from "@/lib/gsap";
+import { gsap, useGSAP, ScrollTrigger, MOTION_OK, DESKTOP, PHONE } from "@/lib/gsap";
 import { createSteps } from "@/lib/steps";
 import { SHOW_ACHIEVEMENTS } from "@/lib/content";
 import { HOME_ACHIEVEMENT_IMAGES } from "@/lib/testImages";
@@ -27,7 +27,8 @@ export default function Achievements() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add(`${MOTION_OK} and ${DESKTOP}`, () => {
+      // The same stage on a desktop and on a phone; only its layout differs (globals.css).
+      mm.add(`${MOTION_OK} and ${DESKTOP}, ${MOTION_OK} and ${PHONE}`, () => {
         const q = gsap.utils.selector(root);
         const slides = q<HTMLElement>(".story__slide");
         const texts = q<HTMLElement>(".story__text");
@@ -35,7 +36,7 @@ export default function Achievements() {
         let z = 1;
         gsap.set(slides.slice(1), { clipPath: "inset(100% 0% 0% 0%)" });
         gsap.set(texts.slice(1), { autoAlpha: 0 });
-        gsap.set(fills, { scaleY: (i: number) => (i === 0 ? 1 : 0) });
+        gsap.set(fills, { "--filled": (i: number) => (i === 0 ? 1 : 0) });
 
         const show = (i: number, prev: number) => {
           const down = i > prev;
@@ -55,7 +56,7 @@ export default function Achievements() {
               gsap.set(el, { autoAlpha: 0, delay: 0.45 });
             } else gsap.set(el, { autoAlpha: 0 });
           });
-          fills.forEach((f, k) => gsap.to(f, { scaleY: k <= i ? 1 : 0, duration: 0.8, ease: "expo.out", overwrite: true }));
+          fills.forEach((f, k) => gsap.to(f, { "--filled": k <= i ? 1 : 0, duration: 0.8, ease: "expo.out", overwrite: true }));
         };
 
         // The banner opens from its leading edge as it comes into view.
@@ -66,7 +67,7 @@ export default function Achievements() {
           scrollTrigger: { trigger: q(".story__stage")[0], start: "top 55%", toggleActions: "play none none reverse" },
         });
 
-        st.current = createSteps({ trigger: q(".story__stage")[0], steps: n, stepVh: 60, onStep: show, scrollTo });
+        st.current = createSteps({ trigger: q(".story__stage")[0], steps: n, stepVh: 60, hold: matchMedia(PHONE).matches ? 0.3 : 0, onStep: show, scrollTo });
         return () => {
           st.current = null;
         };

@@ -23,7 +23,7 @@ export function VideosArchive() {
 
   const of = (s: Series | "all") => v.items.filter((it) => s === "all" || it.series === s);
   const items = of(series);
-  const options = [{ key: "all" as const, label: m.common.all }, ...(Object.keys(v.series) as Series[]).map((s) => ({ key: s, label: v.series[s].name }))];
+  const options = [{ key: "all" as const, label: m.common.all, count: v.items.length }, ...(Object.keys(v.series) as Series[]).map((s) => ({ key: s, label: v.series[s].name, count: of(s).length }))];
   const choose = (s: Series | "all") => {
     if (s === series) return;
     const keep = new Set(of(s).map((it) => it.slug));

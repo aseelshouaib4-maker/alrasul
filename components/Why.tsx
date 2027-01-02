@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { gsap, useGSAP, MOTION_OK, DESKTOP } from "@/lib/gsap";
+import { gsap, useGSAP, MOTION_OK, DESKTOP, PHONE, BETWEEN } from "@/lib/gsap";
 import { createSteps } from "@/lib/steps";
 import { useSite } from "./SiteContext";
 import { BrandLabel, Lines } from "./ui";
@@ -35,7 +35,8 @@ function Gfx({ items, where }: { items: { kind: string; depth: number }[]; where
  * "Why RAH?" opens at full strength: the question, with a drawn question mark
  * whose point is a green circle — the section's one accent. One scroll and that
  * circle opens across the screen to show the answer: three reasons, each under
- * its number. Clicking a number opens its reason; the first one starts open. Quiet brand graphics sit in the open areas and drift
+ * its number. Clicking a number opens its reason; the first one starts open. On a
+ * phone each further scroll opens the next reason, its number springing up. Quiet brand graphics sit in the open areas and drift
  * with the scroll and the pointer.
  */
 export default function Why() {
@@ -43,6 +44,7 @@ export default function Why() {
   const w = t.why;
   const root = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(0);
+  const pick = useRef<(i: number) => void>(setOpen);
 
   useGSAP(
     () => {
@@ -88,14 +90,36 @@ export default function Why() {
         return () => el.removeEventListener("pointermove", move);
       });
 
-      // Desktop: pinned; the circle opens on the first scroll and closes if you go back up.
-      mm.add(`${MOTION_OK} and ${DESKTOP}`, () => {
+      // Pinned; the circle opens on the first scroll and closes if you go back up.
+      // On a phone the reasons take one scroll each.
+      const pinned = (phone: boolean) => () => {
         const dot = q<HTMLElement>(".why__dot")[0];
         const flood = q<HTMLElement>(".why__flood")[0];
         const answer = q<HTMLElement>(".why__answer")[0];
         const hook = q<SVGPathElement>(".why__hook path")[0];
         let tl: gsap.core.Timeline | null = null;
         let shown = false;
+        let reason = 0;
+
+        // Phone: the open reason's number springs up to full size; the others wait, small.
+        const nums = q<HTMLElement>(".why__num");
+        const small = 0.56;
+        const grow = (k: number, delay = 0) => {
+          nums.forEach((n, i) => {
+            if (i !== k) return void gsap.to(n, { scale: small, yPercent: 0, rotation: 0, autoAlpha: 1, duration: 0.5, delay, ease: "power3.out", overwrite: true });
+            gsap.fromTo(
+              n,
+              { scale: 0.2, yPercent: 55, rotation: rtl ? 14 : -14, autoAlpha: 0 },
+              { scale: 1, yPercent: 0, rotation: 0, autoAlpha: 1, duration: 1.1, delay, ease: "back.out(2)", overwrite: true },
+            );
+          });
+        };
+        const turn = (k: number, delay = 0) => {
+          reason = k;
+          setOpen(k);
+          grow(k, delay);
+        };
+        if (phone) gsap.set(nums, { scale: 0, transformOrigin: rtl ? "100% 50%" : "0% 50%" });
 
         // The question arrives as it comes into view; the mark is drawn, then its point lands.
         gsap.set(hook, { strokeDasharray: 1, strokeDashoffset: 1 });
@@ -131,30 +155,36 @@ export default function Why() {
         // Two states: the question, then the answer. One scroll moves between them.
         const pin = createSteps({
           trigger: stage,
-          steps: 2,
-          stepVh: 75,
+          steps: phone ? 1 + reasons.length : 2,
+          stepVh: phone ? 50 : 75,
+          hold: phone ? 0.35 : 0,
           scrollTo,
           onStep: (i) => {
-            if (i === 1 && !shown) {
+            if (i > 0 && !shown) {
               shown = true;
               intro.progress(1);
               tl?.kill();
               tl = build();
               tl.play();
+              if (phone) turn(i - 1, 0.95);
             } else if (i === 0 && shown) {
               shown = false;
               tl?.timeScale(2).reverse();
-            }
+            } else if (phone && i - 1 !== reason) turn(i - 1);
           },
         });
+        if (phone) pick.current = (k) => pin.go(k + 1); // a tap goes to that reason's own place in the scroll
         return () => {
+          pick.current = setOpen;
           pin.kill();
           tl?.kill();
         };
-      });
+      };
+      mm.add(`${MOTION_OK} and ${DESKTOP}`, pinned(false));
+      mm.add(`${MOTION_OK} and ${PHONE}`, pinned(true));
 
-      // Small screens: no pin. The answer follows the question.
-      mm.add(`${MOTION_OK} and (max-width: 899px)`, () => {
+      // In between: no pin. The answer follows the question.
+      mm.add(`${MOTION_OK} and ${BETWEEN}`, () => {
         gsap.set(q(".why__hook path"), { strokeDasharray: 1, strokeDashoffset: 1 });
         gsap
           .timeline({ scrollTrigger: { trigger: stage, start: "top 70%", toggleActions: "play none none reverse" } })
@@ -205,7 +235,7 @@ export default function Why() {
           <ol className="why__reasons" data-open={open}>
             {w.reasons.map((r, i) => (
               <li className="why__reason" key={r.title} data-on={open === i || undefined}>
-                <button type="button" className="why__pick" aria-expanded={open === i} aria-controls={`why-${i}`} onClick={() => setOpen(i)}>
+                <button type="button" className="why__pick" aria-expanded={open === i} aria-controls={`why-${i}`} onClick={() => pick.current(i)}>
                   <span className="why__num">{i + 1}</span>
                   <span className="why__label">{r.title}</span>
                 </button>

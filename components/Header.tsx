@@ -50,8 +50,12 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
     // Over the hero the bar is a dark fade with white content; it turns to the
     // white glass once the page's hem has risen past it.
     const hem = document.querySelector<HTMLElement>(".hem");
+    const stage = document.querySelector<HTMLElement>(".hero__stage"); // on phones the photo ends above the widget
     const overHero = () => {
-      el.dataset.hero = String(!!hem && hem.getBoundingClientRect().bottom > el.offsetHeight);
+      const under = (part: HTMLElement | null) => !!part && part.getBoundingClientRect().bottom > el.offsetHeight;
+      // Once a hero taller than the screen scrolls, its title would run into the clear bar.
+      const still = !!stage && stage.getBoundingClientRect().top > -18;
+      el.dataset.hero = String(under(hem) && under(stage) && still);
     };
     overHero();
     const hide = ScrollTrigger.create({
@@ -164,7 +168,7 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
     e.preventDefault();
     if (menuOpen) toggleMenu(false);
     setPanel(null);
-    scrollTo(0);
+    scrollTo("#book");
     const focus = () => document.querySelector<HTMLButtonElement>("#book .bw__trigger")?.focus({ preventScroll: true });
     setTimeout(focus, window.scrollY > 40 ? 1700 : 100);
   };
@@ -182,7 +186,7 @@ export default function Header({ solid = false, current }: { solid?: boolean; cu
 
   return (
     <>
-      <header className="nav" ref={hdr} data-open={open || undefined} data-scrolled={solid ? "true" : undefined}>
+      <header className="nav" ref={hdr} data-home={home || undefined} data-open={open || undefined} data-scrolled={solid ? "true" : undefined}>
         <div className="nav__in">
           <a className="nav__logo" href={href("#top")} onClick={(e) => go(e, "#top")} aria-label={t.name}>
             <LogoMark height={40} />

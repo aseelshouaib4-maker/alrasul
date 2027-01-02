@@ -47,7 +47,9 @@ export function useEntrance(root: RefObject<HTMLElement | null>, build: (tl: gsa
     () => {
       if (!ready) return;
       gsap.matchMedia().add(MOTION_OK, () => {
-        const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start, once: true }, defaults: { ease: "expo.out", duration: 1.2 } });
+        // Without toggleActions it plays once and stays. Not `once`: that removes the trigger, and where sections
+        // are set up again further down a page, ScrollTrigger breaks on one that goes while it measures the next.
+        const tl = gsap.timeline({ scrollTrigger: { trigger: root.current, start }, defaults: { ease: "expo.out", duration: 1.2 } });
         build(tl, gsap.utils.selector(root));
       });
     },

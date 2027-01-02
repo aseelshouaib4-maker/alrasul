@@ -62,7 +62,7 @@ function Achievements({ p, index }: Part) {
       <SecHead index={index} label={t.label} lines={[t.title(p.doctor.name)]} />
       <ul>
         {p.achievements.map((a, i) => (
-          <li key={a.title}>
+          <li key={a.title} style={{ "--i": i } as React.CSSProperties}>
             <article>
               <span className="ax__pic" data-reveal="">
                 <Photo src={photos[i % photos.length]} sizes="(max-width: 899px) 100vw, 50vw" />

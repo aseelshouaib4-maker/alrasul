@@ -9,7 +9,7 @@
 .an__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 30px; }
 .an__grid a { display: block; }
 .an__photo { position: relative; display: block; height: clamp(170px, 24svh, 260px); margin-bottom: 14px; overflow: hidden; }
-.an__grid a:hover .photo__in { scale: 1.06; }
+@media (hover: hover) and (min-width: 560px) { .an__grid a:hover .photo__in { scale: 1.06; } }
 .an__title { display: flex; gap: 14px; margin-top: 8px; }
 .an__title i { flex: none; width: 5px; margin-block: 4px; background: var(--green); }
 .an__title h3 { font-size: 1.3rem; }
@@ -24,7 +24,7 @@
 .aa__under { rotate: calc(var(--dir) * 2.2deg); }
 .aa__grid li:nth-child(even) .aa__under { rotate: calc(var(--dir) * -1.8deg); }
 .aa__sheet { display: flex; flex-direction: column; padding: 22px 24px 118px; overflow: hidden; }
-.aa__paper:is(:hover, :focus-visible) .aa__sheet { rotate: calc(var(--dir) * -2deg); translate: 0 -12px; }
+@media (hover: hover) and (min-width: 560px) { .aa__paper:is(:hover, :focus-visible) .aa__sheet { rotate: calc(var(--dir) * -2deg); translate: 0 -12px; } }
 .aa__paper .mr__top { padding-bottom: 12px; }
 .aa__kind { margin: 16px 0 6px; font-size: 0.97rem; font-weight: 500; color: var(--turquoise-deep); }
 .aa__paper h3 { font-size: 1.26rem; }
@@ -42,7 +42,7 @@
 .av__grid[data-n="4"] > li:nth-child(4) { grid-column: 2 / 4; }
 .mh .av__card { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; color: var(--white); }
 .av__card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(28, 26, 51, 0.85), rgba(28, 26, 51, 0.1) 62%); }
-.av__card:hover .photo__in { scale: 1.06; }
+@media (hover: hover) and (min-width: 560px) { .av__card:hover .photo__in { scale: 1.06; } }
 .av__card bdi { position: absolute; z-index: 1; top: 0; inset-inline-end: 0; padding: 4px 10px; background: var(--white); color: var(--ink); font-size: 0.92rem; font-weight: 600; }
 .av__words { position: absolute; z-index: 1; inset: auto 20px 18px; display: flex; align-items: center; }
 .av__words > span:last-child > span { display: block; font-size: 0.97rem; }
@@ -50,7 +50,7 @@
 .av__play { flex: none; display: grid; place-items: center; width: 54px; height: 54px; margin-inline-end: 18px; background: var(--turquoise); color: var(--ink); transition: width 0.5s var(--ease), margin 0.5s var(--ease), opacity 0.3s; }
 .av__grid > li:first-child .av__words { inset: auto 30px 28px; }
 .av__grid > li:first-child b { font-size: 1.8rem; }
-@media (hover: hover) {
+@media (hover: hover) and (min-width: 560px) {
   .av__grid > li:not(:first-child) .av__card:not(:hover, :focus-visible) .av__play { width: 0; margin: 0; opacity: 0; }
 }
 
@@ -65,8 +65,8 @@
 .ps__shelf a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
 .mh .ps__shelf a:focus-visible { outline: 0; }
 .ps__shelf li:has(a:focus-visible) .mp__name { outline: 2px solid var(--turquoise-deep); outline-offset: 4px; }
-.ps__shelf li:is(:hover, :focus-within) .photo__in { scale: 1.06; }
-.ps__shelf li:is(:hover, :focus-within) .mp__name { translate: 0 -10px; }
+@media (hover: hover) and (min-width: 560px) { .ps__shelf li:is(:hover, :focus-within) .photo__in { scale: 1.06; } }
+@media (hover: hover) and (min-width: 560px) { .ps__shelf li:is(:hover, :focus-within) .mp__name { translate: 0 -10px; } }
 .ps__shelf li > p { margin-top: 18px; padding-inline-start: 20px; line-height: 1.65; color: var(--ink-2); }
 /* The rows are as wide here as in the Media page's own podcasts. */
 .ps__list { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(40px, 5.6vw, 84px); }
@@ -79,7 +79,7 @@
 .po__text { margin: 22px 0 30px; font-size: 1.3rem; line-height: 1.6; text-wrap: pretty; }
 .po .mp__cover { height: clamp(480px, 68svh, 620px); }
 .po .mp__name a::after { content: ""; position: absolute; inset: 0; }
-.po .mp__name a:hover { color: var(--turquoise-deep); }
+@media (hover: hover) and (min-width: 560px) { .po .mp__name a:hover { color: var(--turquoise-deep); } }
 .po .mp__player { padding: 0; }
 .po__apps { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 30px; color: var(--ink-2); }
 .po__apps b { color: var(--ink); }

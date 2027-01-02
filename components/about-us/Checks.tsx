@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState, type CSSProperties } from "react";
-import { gsap, useGSAP, ScrollTrigger, MOTION_OK, DESKTOP } from "@/lib/gsap";
+import { gsap, useGSAP, ScrollTrigger, MOTION_OK, DESKTOP, PHONE } from "@/lib/gsap";
+import { createSteps } from "@/lib/steps";
 import { ABOUT_IMAGES } from "@/lib/testImages";
 import { useSite } from "../SiteContext";
 import { BrandLabel, Lines, Photo } from "../ui";
@@ -24,12 +25,15 @@ const HOLD = 0.5;
  * Quality and patient safety: six checks, each with its own photo. The picture
  * and a large number stay in place while the list scrolls past; only the
  * current check is lit and open, and its photo rises over the one before it.
+ * On a phone each scroll shows one check: the title, a large photo, and under it
+ * that check alone, set large.
  */
 export default function Checks() {
   const c = useCopy().quality;
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const { scrollTo } = useSite();
+  const pin = useRef<ReturnType<typeof createSteps> | null>(null);
 
   useGSAP(
     () => {
@@ -94,6 +98,19 @@ export default function Checks() {
         document.fonts?.ready.then(measure);
         return () => removeEventListener("resize", measure);
       });
+      mm.add(`${MOTION_OK} and ${PHONE}`, () => {
+        pin.current = createSteps({
+          trigger: el.querySelector(".au-chk__stage")!,
+          steps: PHOTOS.length,
+          stepVh: 70, // far enough apart that a hard swipe does not skip one
+          hold: 0.32,
+          onStep: (i) => setActive(i),
+          scrollTo,
+        });
+        return () => {
+          pin.current = null;
+        };
+      });
     },
     { scope: root },
   );
@@ -104,6 +121,7 @@ export default function Checks() {
     // Where the scroll sets the check, a click travels to that check's place in it.
     if (matchMedia(`${MOTION_OK} and ${DESKTOP}`).matches)
       scrollTo(el.getBoundingClientRect().top + scrollY + (run * (i + HOLD / 2)) / PHOTOS.length, { duration: 1 });
+    else if (pin.current) pin.current.go(i);
     else setActive(i);
   };
 
@@ -127,7 +145,7 @@ export default function Checks() {
             <span className="au-chk__of">/0{PHOTOS.length}</span>
             <span className="au-chk__ticks">
               {PHOTOS.map((_, i) => (
-                <i key={i} data-on={i <= active} />
+                <i key={i} data-on={i <= active} onClick={() => pick(i)} />
               ))}
             </span>
           </div>

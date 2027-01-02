@@ -9,6 +9,8 @@ import { useSite } from "../SiteContext";
 import { BrandLabel, Cta, LogoMark, Photo } from "../ui";
 import { Icon, type IconName } from "../icons";
 import { Title } from "../about/parts";
+import { FilterSheet, openSheet, type Choice } from "../FilterSheet";
+import { departmentPageWords } from "@/lib/departmentPage";
 
 if (typeof window !== "undefined") gsap.registerPlugin(Flip);
 
@@ -130,7 +132,8 @@ export function useFlipList<T>(list: React.RefObject<HTMLElement | null>, deps: 
 
 /* ---------------------------------------------------------------------------
    Filter: a row of square choices (L-060) with one turquoise block behind the
-   chosen one; choose another and the block slides over to it.
+   chosen one; choose another and the block slides over to it. On phones, one
+   Filter button beside the choice made, and the choices on a sheet.
    ------------------------------------------------------------------------- */
 export function Filter<K extends string>({
   label,
@@ -140,7 +143,7 @@ export function Filter<K extends string>({
   tone = "light",
 }: {
   label: string;
-  options: { key: K; label: string; n?: number }[];
+  options: (Choice<K> & { n?: number })[];
   value: K;
   onChange: (k: K) => void;
   tone?: "light" | "dark";
@@ -148,6 +151,10 @@ export function Filter<K extends string>({
   const root = useRef<HTMLDivElement>(null);
   const mark = useRef<HTMLSpanElement>(null);
   const placed = useRef(false);
+  const sheet = useRef<HTMLDialogElement>(null);
+  const w = departmentPageWords[useSite().locale];
+  const now = options.find((o) => o.key === value)!;
+  const first = options[0]; // "All"
 
   useEffect(() => {
     const place = () => {
@@ -172,15 +179,32 @@ export function Filter<K extends string>({
   }, [value]);
 
   return (
-    <div className={`mfilter mfilter--${tone}`} role="group" aria-label={label} ref={root}>
-      <span className="mfilter__mark" ref={mark} aria-hidden />
-      {options.map((o) => (
-        <button key={o.key} type="button" className="mfilter__chip" aria-pressed={value === o.key} onClick={() => onChange(o.key)}>
-          {o.label}
-          {o.n !== undefined && <span className="mfilter__n">{o.n}</span>}
+    <>
+      <div className={`mfilter mfilter--${tone}`} role="group" aria-label={label} ref={root}>
+        <span className="mfilter__mark" ref={mark} aria-hidden />
+        {options.map((o) => (
+          <button key={o.key} type="button" className="mfilter__chip" aria-pressed={value === o.key} onClick={() => onChange(o.key)}>
+            {o.label}
+            {o.n !== undefined && <span className="mfilter__n">{o.n}</span>}
+          </button>
+        ))}
+      </div>
+      <div className="mpick">
+        <button type="button" className="mpick__open" aria-haspopup="dialog" onClick={() => openSheet(sheet)}>
+          <Icon name="sliders" size={20} />
+          {w.filter}
         </button>
-      ))}
-    </div>
+        <button type="button" className="mpick__now" tabIndex={-1} onClick={() => openSheet(sheet)}>
+          <span>{now.label}</span>
+        </button>
+        {value !== first.key && (
+          <button type="button" className="mpick__x" aria-label={`${w.remove}: ${now.label}`} onClick={() => onChange(first.key)}>
+            <Icon name="close" size={18} />
+          </button>
+        )}
+        <FilterSheet sheet={sheet} title={label} value={value} options={options} onPick={onChange} />
+      </div>
+    </>
   );
 }
 

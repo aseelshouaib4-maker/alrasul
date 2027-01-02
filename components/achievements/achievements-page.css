@@ -64,6 +64,8 @@
 [dir="rtl"] .ac-num dd { text-align: right; }
 .ac-num dt { font-size: 1.02rem; line-height: 1.35; color: var(--ink-2); }
 
+.ac-play, .ac-pick { display: none; }
+
 /* ---- Certificates ---- */
 .ac-cert { --out: 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 56px; margin-inline: var(--gutter); padding: 0 0 clamp(48px, 4.4vw, 72px); padding-inline-start: var(--out); }
 .ac-cert__box { position: relative; isolation: isolate; margin-bottom: calc(var(--out) + 24px); }
@@ -98,4 +100,64 @@
   .ac-num { margin-top: -40px; }
   .ac-num dl { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 16px; }
   .ac-cert { --out: 10px; gap: 34px 28px; }
+}
+
+/* ---- Phones: the year one figure at a time, the two filters as buttons, two stories to a row ---- */
+@media (max-width: 559px) {
+  .ac-num__in { display: block; padding: 24px 22px 8px; background: var(--ink); color: var(--white); }
+  .ac .ac-num h2 { padding: 0; border: 0; font-size: 1.15rem; font-weight: 500; }
+  /* The list stays for screen readers; the figure playing below shows the same. */
+  .ac-num dl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  /* The page waits here while the figures pass (AchievementsShell, YearPlay: TOP, STOP). */
+  .ac-stick { position: sticky; z-index: 2; top: 88px; }
+  .ac-hold::after { content: ""; display: block; height: 660px; }
+  .ac-play { display: block; margin-top: 18px; }
+  .ac-play__now { padding-inline-start: 20px; border-inline-start: 1px solid rgba(255, 255, 255, 0.34); }
+  .ac-play__n { font-size: 17.5vw; font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; color: var(--turquoise); font-variant-numeric: tabular-nums; }
+  [dir="rtl"] .ac-play__n { text-align: right; }
+  .ac-play__n i { font-style: normal; }
+  .ac-play__names { display: grid; margin-top: 6px; }
+  .ac-play__names p { grid-area: 1 / 1; font-size: 1.3rem; font-weight: 600; line-height: 1.4; opacity: 0; }
+  .ac-play__names p:is([data-is="on"], [data-is="first"]) { opacity: 1; }
+  .ac-play__go { display: flex; gap: 6px; margin-top: 10px; }
+  .ac-play__go button { position: relative; flex: 1; height: 44px; padding: 0; border: 0; background: none; -webkit-tap-highlight-color: transparent; }
+  .ac-play__go button::before, .ac-play__go button::after { content: ""; position: absolute; inset: 50% 0 auto; height: 3px; background: rgba(255, 255, 255, 0.28); }
+  .ac-play__go button::after { background: var(--green); scale: 0 1; transform-origin: var(--start) 50%; }
+  .ac-play__go button[aria-pressed="true"]::after { scale: var(--p, 0) 1; }
+  .ac-play__go button[data-past]::after { scale: 1; }
+  .ac-play__go button:focus-visible { outline: 2px solid var(--white); outline-offset: -6px; }
+
+  /* The stories and certificates stand there from the start. */
+  .ac [data-item] { opacity: 1 !important; transform: none !important; }
+
+  .ac-kinds { display: none; }
+  .ac-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+  .ac-pick__b { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; min-height: 58px; padding: 8px 12px; border: 0; background: var(--tint); color: var(--ink); text-align: start; }
+  .ac-pick__b small { font-size: 0.92rem; color: var(--ink-2); }
+  .ac-pick__b span { grid-row: 2; font-size: 1.08rem; font-weight: 600; line-height: 1.35; }
+  .ac-pick__b .ico { grid-area: 1 / 2 / 3; }
+  .ac-pick__b[data-on] { box-shadow: inset 0 -3px var(--turquoise); }
+
+  .ac-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; padding-inline: var(--gutter); }
+  .ac-grid:last-of-type:not(:has(+ .ac-more)) { padding-bottom: 48px; }
+  .ac-pic { height: 200px; }
+  .ac-grid li:nth-child(n) .ac-cut { position: static; width: auto; min-width: 0; max-width: none; padding: 12px 0 0; background: none; }
+  .ac .ac-cut h3 { display: block; margin-top: 2px; font-size: 1.2rem; line-height: 1.35; }
+  [dir="rtl"] .ac .ac-cut h3 { line-height: 1.5; }
+  .ac-cut h3 > span:last-child { text-wrap: wrap; }
+  .ac-cut p { font-size: 1rem; }
+  .ac-grid .ac-bar { display: none; }
+  .ac-grid article:hover .photo { scale: none; }
+  .ac-grid article:hover .ac-cut { translate: none; }
+}
+@media (max-width: 559px) and (prefers-reduced-motion: no-preference) {
+  .ac-play__names [data-is="on"] { animation: ac-name-in 0.4s var(--ease) 0.16s backwards; }
+  .ac-play__names [data-is="was"] { animation: ac-name-out 0.16s ease-in; }
+}
+@keyframes ac-name-in {
+  from { opacity: 0; translate: 0 calc(var(--d) * 0.9em); }
+}
+@keyframes ac-name-out {
+  from { opacity: 1; }
+  to { opacity: 0; translate: 0 calc(var(--d) * -0.9em); }
 }

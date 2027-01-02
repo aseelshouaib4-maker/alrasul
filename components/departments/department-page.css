@@ -345,8 +345,8 @@
   background: var(--tint);
 }
 
-/* The open card. Written twice: a pointer opens it by hovering, a tap or the keyboard by the rule after. */
-@media (hover: hover) {
+/* The open card. Written twice: a pointer opens it by hovering, the keyboard by the rule after. Touch screens: at the end. */
+@media (hover: hover) and (min-width: 560px) {
   .dd__card:hover {
     .dd__more {
       grid-template-rows: 1fr;
@@ -361,7 +361,7 @@
     }
   }
 }
-.dd__card:is([data-open], :has(.dd__acts :focus-visible)) {
+.dd__card:has(.dd__acts :focus-visible) {
   .dd__more {
     grid-template-rows: 1fr;
   }
@@ -456,5 +456,202 @@
   .dd__more,
   .dd__acts {
     transition: none;
+  }
+}
+
+/* Touch screens wider than a phone have no hover either: the card grows by its buttons, which are always there.
+   Cards in a row end level, their photos the same height and their buttons on one line. */
+@media (hover: none) and (min-width: 560px) {
+  .dd .docs__grid {
+    align-items: stretch;
+  }
+  .dd .docs__grid .dd__card {
+    height: auto;
+  }
+  .dd__pic {
+    flex: none;
+    height: 290px;
+  }
+  .dd__plate {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .dd__more {
+    grid-template-rows: 1fr;
+    margin-top: auto;
+  }
+  .dd__acts {
+    align-content: end;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+@media (hover: none) and (min-width: 560px) and (max-width: 699px) {
+  .dd__pic {
+    height: clamp(150px, 48vw, 260px);
+  }
+  .dd__acts {
+    justify-content: flex-end;
+  }
+  .dd__acts .cta {
+    --h: 44px;
+  }
+}
+
+/* ---- Doctors on a phone: their own tools and their own card, by width alone, no hover anywhere ---- */
+.dtools {
+  display: none;
+}
+@media (max-width: 559px) {
+  .docs > :is(.docs__bar, .docs__find) {
+    display: none;
+  }
+  .dtools {
+    display: block;
+    margin-bottom: 20px;
+  }
+  .dtools__row {
+    display: flex;
+    gap: 8px;
+  }
+  .dtools__find,
+  .dtools__open {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 52px;
+    padding-inline: 14px;
+  }
+  .dtools__find {
+    flex: 1;
+    min-width: 0;
+    background: var(--tint);
+    box-shadow: inset 0 0 0 var(--turquoise);
+    transition: box-shadow 0.3s ease;
+  }
+  .dtools__find:focus-within {
+    box-shadow: inset 0 -3px 0 var(--turquoise);
+  }
+  .dtools__find .ico {
+    flex: none;
+    color: var(--turquoise-deep);
+  }
+  .dtools__find input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px; /* under 16px, iPhones zoom in on the field */
+    text-overflow: ellipsis;
+    appearance: none;
+  }
+  .dtools__find input::placeholder {
+    color: var(--ink-2);
+    opacity: 1;
+    text-overflow: ellipsis;
+  }
+  .dtools__find input::-webkit-search-cancel-button {
+    filter: grayscale(1) brightness(0.45);
+  }
+  .dtools__open {
+    flex: none;
+    border: 0;
+    background: var(--turquoise);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+  }
+  .dtools__now {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    margin-top: 12px;
+  }
+  .dtools__now p {
+    flex: none;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+  .dtools__now button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 44px;
+    padding-inline: 14px 12px;
+    border: 1px solid var(--turquoise);
+    background: var(--tint);
+    color: var(--ink);
+    font: inherit;
+    text-align: start;
+  }
+  .dtools__now .ico {
+    flex: none;
+  }
+
+  /* The card on its side: photo, then the name over its two buttons. */
+  .dd .docs__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .dd__card {
+    --o: 8px;
+    flex-direction: row;
+    height: auto;
+    min-height: 176px;
+  }
+  .dd__frame,
+  .dd__card:has(.dd__acts :focus-visible) .dd__frame {
+    inset-block: var(--o) calc(var(--o) * -1);
+    inset-inline: var(--o) calc(var(--o) * -1);
+    border-color: var(--green);
+  }
+  .dd__pic {
+    flex: none;
+    width: 36%;
+    height: auto;
+    margin: 8px;
+    margin-inline-end: 0;
+  }
+  .dd__plate {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    padding: 14px;
+  }
+  .dd__plate h3 {
+    font-size: 1.3rem;
+  }
+  .dd__plate p {
+    font-size: 1rem;
+  }
+  .dd__more {
+    grid-template-rows: 1fr;
+    margin-top: auto;
+    padding-top: 14px;
+  }
+  .dd__acts {
+    flex-flow: row wrap;
+    gap: 8px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .dd__acts .cta,
+  .dd__acts .cta:first-child {
+    --h: 44px;
+    flex: 1 0 auto;
+    margin-top: 0;
+    padding-inline: 10px;
   }
 }

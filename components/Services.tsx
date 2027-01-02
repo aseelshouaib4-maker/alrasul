@@ -172,7 +172,7 @@ export default function Services() {
         </div>
       </div>
 
-      {/* Small screens and reduced motion: one card per service */}
+      {/* Small screens and reduced motion: one card per service. On an upright phone each slides over the one before (globals.css). */}
       <div className="svc__cards">
         <BrandLabel index="01">{s.eyebrow}</BrandLabel>
         <Lines lines={s.lines} className="h2 svc__title" />
@@ -180,7 +180,7 @@ export default function Services() {
           {s.intro}
         </p>
         {s.items.map((it, i) => (
-          <article className="svc__card" key={it.name} data-reveal="">
+          <article className="svc__card" key={it.name} data-reveal="" style={{ "--i": i } as React.CSSProperties}>
             <div className="svc__card-media">
               <Photo src={SERVICE_IMAGES[i]} alt={it.name} sizes="100vw" />
             </div>

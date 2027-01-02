@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP, ScrollTrigger, MOTION_OK } from "@/lib/gsap";
-import { HERO_IMAGES } from "@/lib/testImages";
+import { HERO_FOCUS, HERO_IMAGES } from "@/lib/testImages";
 import { useSite } from "./SiteContext";
 import { Photo } from "./ui";
 import Booking from "./Booking";
@@ -18,6 +18,9 @@ const SLIDE_S = 6.5;
  * the title, and a vertical strip on the far side. The strip is cut into one
  * hairline dash per slide and each dash fills while its slide is on screen.
  * Slides change on a timer, from the strip or a swipe — never from scrolling.
+ * On phones the photo takes about 60% of the screen with the title and its link
+ * only, the dashes lie in a row under them, and the widget stands below the
+ * photo, over its bottom edge (globals.css).
  */
 export default function Hero() {
   const { t, ready, rtl, scrollTo } = useSite();
@@ -46,20 +49,20 @@ export default function Hero() {
       // Resting state: first slide up, the others waiting behind it.
       gsap.set(medias, { autoAlpha: (i) => (i === 0 ? 1 : 0), zIndex: (i) => (i === 0 ? 1 : 0) });
       gsap.set(copies, { autoAlpha: (i) => (i === 0 ? 1 : 0) });
-      gsap.set(fills, { scaleY: 0 });
+      gsap.set(fills, { "--filled": 0 });
 
       const startTimer = () => {
         timer?.kill();
         const i = activeRef.current;
-        gsap.set(fills, { scaleY: (k: number) => (k < i ? 1 : 0) });
+        gsap.set(fills, { "--filled": (k: number) => (k < i ? 1 : 0) });
         if (!motion) {
-          gsap.set(fills[i], { scaleY: 1 }); // reduced motion: no autoplay, the strip shows the position
+          gsap.set(fills[i], { "--filled": 1 }); // reduced motion: no autoplay, the strip shows the position
           return;
         }
         timer = gsap.fromTo(
           fills[i],
-          { scaleY: 0 },
-          { scaleY: 1, duration: SLIDE_S, ease: "none", onComplete: () => go((i + 1) % n, 1) },
+          { "--filled": 0 },
+          { "--filled": 1, duration: SLIDE_S, ease: "none", onComplete: () => go((i + 1) % n, 1) },
         );
         sync();
       };
@@ -228,10 +231,10 @@ export default function Hero() {
 
   return (
     <section className="hero" id="top" ref={root}>
-      <div className="hero__stage" onPointerDown={onDown} onPointerUp={onUp}>
+      <div className="hero__stage" onPointerDown={onDown} onPointerUp={onUp} onPointerCancel={() => (drag.current = null)}>
         <div className="hero__medias">
           {h.slides.map((s, i) => (
-            <div className="hero__media" key={i}>
+            <div className="hero__media" key={i} style={{ "--focus": HERO_FOCUS[i] } as React.CSSProperties}>
               <Photo src={HERO_IMAGES[i]} alt={s.alt} sizes="100vw" priority={i === 0} />
             </div>
           ))}

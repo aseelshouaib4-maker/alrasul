@@ -1,9 +1,54 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useSite } from "./SiteContext";
 import { LogoMark } from "./ui";
 
-/** The footer: a light ground, so the logo keeps its colours. Shared by every page. */
+/**
+ * The footer on phones: the logo, the site's main pages
+ * in centred rows, and the rights. Everything else the wide footer lists is in
+ * the menu or on those pages.
+ */
+function Small() {
+  const { t, scrollTo, href, home } = useSite();
+  const pathname = usePathname();
+  const links = [...t.nav.items.slice(0, -1), ...t.nav.more, ...t.nav.items.slice(-1)];
+
+  return (
+    <div className="foot__m">
+      <div className="foot__logo">
+        <LogoMark height={54} />
+        <p>{t.name}</p>
+      </div>
+      <nav className="foot__links" aria-label={t.name}>
+        {links.map((l) => {
+          const top = l.href === "#top";
+          const on = top ? home : pathname.startsWith(href(l.href));
+          return (
+            <a
+              key={l.label}
+              href={href(l.href)}
+              aria-current={on ? "page" : undefined}
+              onClick={
+                top && home
+                  ? (e) => {
+                      e.preventDefault();
+                      scrollTo(0);
+                    }
+                  : undefined
+              }
+            >
+              {l.label}
+            </a>
+          );
+        })}
+      </nav>
+      <p className="foot__rights">{t.footer.rights}</p>
+    </div>
+  );
+}
+
+/** The footer: a light ground, so the logo keeps its colours. Shared by every page. Phones get a short one of their own (globals.css shows one or the other). */
 export default function Footer() {
   const { t, scrollTo, href, home } = useSite();
   const c = t.contact;
@@ -17,6 +62,7 @@ export default function Footer() {
 
   return (
     <footer className="foot">
+      <Small />
       <div className="foot__in">
         <div className="foot__cols">
           <div className="foot__brand">

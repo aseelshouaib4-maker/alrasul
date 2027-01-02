@@ -27,7 +27,7 @@ export function News({ index }: { index: string }) {
   return (
     <section className="sec mn" id="news" ref={root}>
       <SecHead index={index} label={m.hub.news.eyebrow} lines={[m.hub.news.lines.join(" ")]}>
-        <Cta href={href("news")}>{m.hub.news.all}</Cta>
+        <Cta className="mh-top" href={href("news")}>{m.hub.news.all}</Cta>
       </SecHead>
       <div className="mn__grid">
         <a className="mn__lead" href={detail("news", lead.slug)}>
@@ -61,6 +61,7 @@ export function News({ index }: { index: string }) {
           ))}
         </ul>
       </div>
+      <Cta className="mh-end" href={href("news")}>{m.hub.news.all}</Cta>
     </section>
   );
 }

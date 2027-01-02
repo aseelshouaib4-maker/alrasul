@@ -9,6 +9,8 @@ type StepsOptions = {
   steps: number;
   /** scroll distance between two states, in % of the viewport height */
   stepVh?: number;
+  /** how far into the first step (0–1) a native scroll must go before it leaves the opening state */
+  hold?: number;
   /** called once each time the state changes; animations inside play on their own clock */
   onStep: (index: number, previous: number) => void;
   /** the site's smooth scroll, used to carry the page to a state's resting position */
@@ -95,8 +97,9 @@ function trackWheel(e: WheelEvent) {
  *
  * Touch, keyboard and scrollbar scroll natively: there the state follows the
  * scroll position (with a little hysteresis) and the page settles on it at rest.
+ * One swipe still moves one state at most, however far its inertia runs.
  */
-export function createSteps({ trigger, steps, stepVh = 55, onStep, scrollTo }: StepsOptions) {
+export function createSteps({ trigger, steps, stepVh = 55, hold = 0, onStep, scrollTo }: StepsOptions) {
   // Registered once, before any stage's own listener, so it sees every wheel event
   // (a stage that swallows one stops it from reaching listeners added after it).
   if (!wheelLog.installed) {
@@ -109,6 +112,7 @@ export function createSteps({ trigger, steps, stepVh = 55, onStep, scrollTo }: S
   let settling = false; // the page is being carried to a resting position: ignore the positions it passes
   let landing = false; // easing into the stage from outside
   let landedAt = 0;
+  let swipeFrom: number | null = null; // the state the latest swipe began in; null once keys or a wheel take over
 
   const set = (next: number) => {
     next = Math.max(0, Math.min(last, next));
@@ -142,6 +146,7 @@ export function createSteps({ trigger, steps, stepVh = 55, onStep, scrollTo }: S
     const now = performance.now();
     const quiet = now - lastWheel > 140;
     lastWheel = now;
+    swipeFrom = null;
     const swallow = () => {
       e.preventDefault();
       e.stopImmediatePropagation();
@@ -206,7 +211,9 @@ export function createSteps({ trigger, steps, stepVh = 55, onStep, scrollTo }: S
   gsap.ticker.add(watch);
 
   /* ---- native scrolling: follow the position, settle at rest ---- */
+  let touching = false; // a finger resting on the screen still holds the page
   const settle = gsap.delayedCall(0.14, () => {
+    if (touching) return void settle.restart(true);
     // A timer alone can fire in the middle of a swipe if a frame runs long, so
     // wait for two real frames with no movement before taking over the scroll.
     const y = st.scroll();
@@ -220,7 +227,15 @@ export function createSteps({ trigger, steps, stepVh = 55, onStep, scrollTo }: S
     );
   });
   settle.pause();
-  const release = () => (landing = settling = false);
+  const release = (e: Event) => {
+    landing = settling = false;
+    swipeFrom = e.type === "touchstart" ? current : null;
+  };
+  const onTouch = (e: TouchEvent) => (touching = e.touches.length > 0);
+  const onTap = () => (swipeFrom = null); // a tap may carry the page any distance (a tick, a link)
+  window.addEventListener("click", onTap, { capture: true });
+  const touches = ["touchstart", "touchend", "touchcancel"] as const;
+  touches.forEach((e) => window.addEventListener(e, onTouch, { passive: true }));
   const events = ["touchstart", "keydown"] as const;
   events.forEach((e) => window.addEventListener(e, release, { passive: true }));
 
@@ -242,7 +257,10 @@ export function createSteps({ trigger, steps, stepVh = 55, onStep, scrollTo }: S
     onUpdate: (self) => {
       if (settling) return;
       const raw = self.progress * last;
-      set(self.direction > 0 ? Math.floor(raw + 1 - HYSTERESIS) : Math.ceil(raw - 1 + HYSTERESIS));
+      // A swipe that brings the stage in runs on a little: the opening stays for it.
+      if (current === 0 && raw < hold) return void settle.restart(true);
+      const next = self.direction > 0 ? Math.floor(raw + 1 - HYSTERESIS) : Math.ceil(raw - 1 + HYSTERESIS);
+      set(swipeFrom === null ? next : Math.max(swipeFrom - 1, Math.min(swipeFrom + 1, next)));
       settle.restart(true);
     },
     onLeave: () => set(last),
@@ -253,7 +271,9 @@ export function createSteps({ trigger, steps, stepVh = 55, onStep, scrollTo }: S
       settle.kill();
       gsap.ticker.remove(watch);
       window.removeEventListener("wheel", onWheel, { capture: true });
+      window.removeEventListener("click", onTap, { capture: true });
       events.forEach((e) => window.removeEventListener(e, release));
+      touches.forEach((e) => window.removeEventListener(e, onTouch));
     },
   });
   /** Jump straight to a state (a click), gliding the page to its resting position. */
